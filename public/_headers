@@ -22,3 +22,14 @@
 /cdn-cgi/zaraz/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 
+# Machine-readable manifests, sitemaps, and LLM indexes
+/manifest.json
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/ai-catalog.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/sitemap*.xml
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/*.txt
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+

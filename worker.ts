@@ -256,7 +256,7 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
   const json = (body: unknown, status = 200) =>
     new Response(JSON.stringify(body), {
       status,
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
     });
 
   let payload: {
@@ -471,6 +471,9 @@ export default {
         if (!ct || !/charset=/i.test(ct)) {
           headers.set('Content-Type', `${ct?.split(';')[0].trim() || 'text/plain'}; charset=utf-8`);
         }
+        if (assetRes.status === 200 && !headers.has('cache-control')) {
+          headers.set('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+        }
         if (!isCanonical) {
           headers.set('X-Robots-Tag', 'noindex, nofollow');
         }
@@ -520,6 +523,7 @@ export default {
       if (mdRes.status === 200) {
         const headers = new Headers(mdRes.headers);
         headers.set('Content-Type', 'text/markdown; charset=utf-8');
+        headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
         appendVaryAccept(headers);
         if (url.hostname !== CANONICAL_HOST) {
           headers.set('X-Robots-Tag', 'noindex, nofollow');
@@ -650,9 +654,12 @@ export default {
       });
     }
 
-    // Standard HTML page response: add Vary: Accept and advertise markdown alternate if it exists
+    // Standard HTML page response: add Vary: Accept, edge SWR caching, and markdown alternate links
     const headers = new Headers(response.headers);
     appendVaryAccept(headers);
+    if (response.status === 200 && !headers.has('cache-control')) {
+      headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
+    }
 
     if (url.hostname !== CANONICAL_HOST) {
       headers.set('X-Robots-Tag', 'noindex, nofollow');

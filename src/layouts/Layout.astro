@@ -228,6 +228,7 @@ const websiteSchema = createWebsiteSchema(siteUrl, supportedLang);
             as="font"
             type="font/woff2"
             href="/fonts/ar/ibm-plex-sans-arabic-400-arabic.woff2"
+            fetchpriority="high"
             crossorigin
           />
           <link
@@ -246,6 +247,7 @@ const websiteSchema = createWebsiteSchema(siteUrl, supportedLang);
           as="font"
           type="font/woff2"
           href={lang === 'en' ? '/fonts/ltr.woff2' : '/fonts/rtl.woff2'}
+          fetchpriority="high"
           crossorigin
         />
       )
@@ -366,6 +368,24 @@ const websiteSchema = createWebsiteSchema(siteUrl, supportedLang);
     </main>
     <Footer lang={lang} />
     <FloatingActions lang={lang} />
+    <!-- Native Speculation Rules: zero-bundle-cost hover/pointerdown prefetch -->
+    <script type="speculationrules" is:inline>
+      {
+        "prefetch": [
+          {
+            "where": {
+              "and": [
+                { "href_matches": "/(en|fa|ar)/*" },
+                { "not": { "href_matches": "/api/*" } },
+                { "not": { "href_matches": "/*/404*" } },
+                { "not": { "href_matches": "*.md" } }
+              ]
+            },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
     <script is:inline>
       (() => {
         if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
@@ -373,6 +393,32 @@ const websiteSchema = createWebsiteSchema(siteUrl, supportedLang);
             navigator.serviceWorker.register('/sw.js').catch(() => {});
           });
         }
+
+        // Lightweight Save-Data-aware hover prefetch fallback for browsers without Speculation Rules
+        if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) return;
+        const conn = navigator.connection;
+        if (conn && (conn.saveData || /(2g|slow-2g)/i.test(conn.effectiveType || ''))) return;
+        const prefetched = new Set();
+        const prefetchUrl = (href) => {
+          if (!href || prefetched.has(href)) return;
+          try {
+            const u = new URL(href, location.origin);
+            if (u.origin !== location.origin || u.pathname === location.pathname) return;
+            if (!/^\/(en|fa|ar)\//.test(u.pathname) || u.pathname.endsWith('.md')) return;
+            prefetched.add(href);
+            const link = document.createElement('link');
+            link.rel = 'prefetch';
+            link.as = 'document';
+            link.href = u.href;
+            document.head.appendChild(link);
+          } catch {}
+        };
+        const onIntent = (e) => {
+          const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+          if (a) prefetchUrl(a.href);
+        };
+        document.addEventListener('pointerenter', onIntent, { capture: true, passive: true });
+        document.addEventListener('touchstart', onIntent, { capture: true, passive: true });
       })();
     </script>
   </body>

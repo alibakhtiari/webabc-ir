@@ -195,15 +195,16 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
 
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
-  --animate-fade-in: fade-in 0.6s ease-out;
-  --animate-fade-up: fade-up 0.6s ease-out;
-  --animate-fade-down: fade-down 0.6s ease-out;
-  --animate-slide-up: slide-up 0.6s ease-out;
-  --animate-slide-down: slide-down 0.6s ease-out;
-  --animate-zoom-in: zoom-in 0.6s ease-out;
-  --animate-blur-in: blur-in 0.6s ease-out;
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-accordion-down: accordion-down 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-accordion-up: accordion-up 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-in: fade-in 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-up: fade-up 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-down: fade-down 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-slide-up: slide-up 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-slide-down: slide-down 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-zoom-in: zoom-in 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-blur-in: blur-in 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 
   --font-sans: 'Lato', system-ui, sans-serif;
   --font-persian: 'IRANSansX', sans-serif;
@@ -469,7 +470,12 @@
 }
 
 @utility content-transition {
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@utility cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
 }
 
 @utility snap-container {
@@ -484,6 +490,23 @@
 @layer utilities {
   html {
     scroll-padding-top: 6rem;
+  }
+
+  /* Anti-slop typographic hygiene: prevent single orphan words & numeric jitter */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  table,
+  .font-mono {
+    font-variant-numeric: tabular-nums;
   }
 
   html:lang(en) {
