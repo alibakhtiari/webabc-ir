@@ -25,7 +25,7 @@ export const toolConfigMap: Record<string, ToolConfig> = {
     related: [
       { key: 'glassGen', route: 'glassmorphism-generator' },
       { key: 'gradientGen', route: 'css-gradient-generator' },
-      { key: 'colorContrast', route: 'color-contrast-checker' },
+      { key: 'loremGenerator', route: 'lorem-generator' },
     ],
     serviceSlug: 'web-design',
   },
@@ -100,7 +100,7 @@ export const toolConfigMap: Record<string, ToolConfig> = {
     related: [
       { key: 'headlineAnalyzer', route: 'headline-analyzer' },
       { key: 'readabilityChecker', route: 'readability-checker' },
-      { key: 'metaGenerator', route: 'meta-generator' },
+      { key: 'paaScraper', route: 'paa-scraper' },
     ],
     serviceSlug: 'content-creation',
   },
@@ -154,7 +154,7 @@ export const toolConfigMap: Record<string, ToolConfig> = {
     related: [
       { key: 'headlineAnalyzer', route: 'headline-analyzer' },
       { key: 'tools.keywordDensity', route: 'keyword-density-analyzer' },
-      { key: 'metaGenerator', route: 'meta-generator' },
+      { key: 'paaScraper', route: 'paa-scraper' },
     ],
     serviceSlug: 'content-creation',
   },
@@ -163,7 +163,7 @@ export const toolConfigMap: Record<string, ToolConfig> = {
     related: [
       { key: 'metaGenerator', route: 'meta-generator' },
       { key: 'schemaGenerator', route: 'schema-generator' },
-      { key: 'headlineAnalyzer', route: 'headline-analyzer' },
+      { key: 'privacyGenerator', route: 'privacy-policy-generator' },
     ],
     serviceSlug: 'seo',
   },

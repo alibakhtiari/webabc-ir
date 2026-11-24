@@ -57,6 +57,7 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
 ---
 
 <Layout title={titleText} description={descriptionText} lang={supportedLang} slug="contact">
+  <link rel="dns-prefetch" href="https://challenges.cloudflare.com" slot="head" />
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(contactPageSchema)} />
 
   <div class={`mx-auto w-full max-w-7xl px-4 pt-32 pb-16 sm:px-6 lg:px-8 ${fontClass}`}>
@@ -224,7 +225,7 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
           <button
             type="submit"
             id="submit-btn"
-            class="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary font-bold text-primary-foreground shadow-md transition-all hover:bg-primary/95 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
+            class="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary font-bold text-primary-foreground shadow-md transition-[background-color,transform,opacity] duration-150 hover:bg-primary/95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
           >
             <svg
               id="submit-spinner"
@@ -629,7 +630,10 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
           return;
         }
 
+        // Optimistic UI: show immediate confirmation feedback while submitting in background;
+        // roll back with preserved inputs and field-adjacent error if backend rejects or times out.
         setLoading(true);
+        showStatus(msg('success', 'Message sent successfully!'), true);
 
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 15000);

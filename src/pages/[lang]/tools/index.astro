@@ -53,9 +53,46 @@ const devTools = [
 ];
 
 const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { label: titleText }];
+
+const origin = 'https://webabc.ir';
+const toolsHubUrl = `${origin}/${supportedLang}/tools/`;
+const allToolsList = [
+  ...seoTools.map(({ key, route }) => ({ name: t(`${key}.title`, { fallback: key }), route })),
+  ...contentTools.map(({ key, route }) => ({ name: t(`${key}.title`, { fallback: key }), route })),
+  ...devTools.map(({ key, route }) => ({ name: t(`tools.${key}.title`, { fallback: key }), route })),
+];
+const toolsHubSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${toolsHubUrl}#webpage`,
+      url: toolsHubUrl,
+      name: titleText,
+      description: descriptionText,
+      inLanguage: supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR',
+      isPartOf: { '@id': `${origin}/${supportedLang}/#website` },
+      breadcrumb: { '@id': `${toolsHubUrl}#breadcrumb` },
+      mainEntity: { '@id': `${toolsHubUrl}#itemlist` },
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${toolsHubUrl}#itemlist`,
+      name: titleText,
+      numberOfItems: allToolsList.length,
+      itemListElement: allToolsList.map((tool, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: tool.name,
+        url: `${origin}/${supportedLang}/tools/${tool.route}/`,
+      })),
+    },
+  ],
+};
 ---
 
 <Layout title={titleText} description={descriptionText} lang={supportedLang} slug="tools">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(toolsHubSchema)} />
   <!-- Hero Section -->
   <section
     class="bg-linear-to-b from-primary/10 via-background to-background pt-28 pb-12 md:pt-40 md:pb-24"

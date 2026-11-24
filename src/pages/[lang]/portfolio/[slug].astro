@@ -132,21 +132,38 @@ const reviewSchemaPart = hasReviewData
     }
   : {};
 
+const inLang = supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR';
+const webPageSchema = {
+  '@type': 'WebPage',
+  '@id': `${canonicalUrl}#webpage`,
+  url: canonicalUrl,
+  name: project.data.title,
+  description: project.data.description,
+  inLanguage: inLang,
+  isPartOf: { '@id': `${origin}/${supportedLang}/#website` },
+  breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+  mainEntity: { '@id': `${canonicalUrl}#project` },
+  speakable: {
+    '@type': 'SpeakableSpecification',
+    cssSelector: ['h1', '#overview'],
+  },
+};
+
 const caseStudySchema = {
-  '@type': ['CreativeWork', 'CaseStudy'],
-  '@id': `${origin}/${supportedLang}/portfolio/${slug}/#project`,
+  '@type': 'CreativeWork',
+  '@id': `${canonicalUrl}#project`,
   name: project.data.title,
   description: project.data.description,
   image: project.data.image.startsWith('http')
     ? project.data.image
     : `${origin}${project.data.image}`,
-  url: `${origin}/${supportedLang}/portfolio/${slug}/`,
+  url: canonicalUrl,
   about: pillarLabel,
   keywords: project.data.technologies?.join(', ') || '',
   creator: { '@id': `${origin}/#organization` },
   publisher: { '@id': `${origin}/#organization` },
   author: { '@id': `${origin}/${supportedLang}/about/ali-bakhtiari/#person` },
-  inLanguage: supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR',
+  inLanguage: inLang,
   ...reviewSchemaPart,
 };
 
@@ -154,7 +171,9 @@ const faqSchema =
   faqs.length > 0
     ? {
         '@type': 'FAQPage',
-        '@id': `${origin}/${supportedLang}/portfolio/${slug}/#faq`,
+        '@id': `${canonicalUrl}#faq`,
+        isPartOf: { '@id': `${canonicalUrl}#webpage` },
+        inLanguage: inLang,
         mainEntity: faqs.map((f) => ({
           '@type': 'Question',
           name: f.question,
@@ -168,7 +187,7 @@ const faqSchema =
 
 const fullSchema = {
   '@context': 'https://schema.org',
-  '@graph': [caseStudySchema, ...(faqSchema ? [faqSchema] : [])],
+  '@graph': [webPageSchema, caseStudySchema, ...(faqSchema ? [faqSchema] : [])],
 };
 
 // Fetch related projects & Next/Previous navigation
@@ -1093,13 +1112,14 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
                   <div class="mt-2 flex flex-wrap gap-1.5">
                     {
                       project.data.technologies?.map((tech) => (
-                        <a
-                          href={`/${supportedLang}/portfolio/?q=${encodeURIComponent(tech)}`}
-                          class="rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1 font-mono text-xs text-gray-700 transition-colors hover:border-primary hover:bg-primary/5 hover:text-primary dark:border-slate-700 dark:bg-slate-800 dark:text-gray-300 dark:hover:border-primary dark:hover:text-primary"
+                        <button
+                          type="button"
+                          data-tech-filter={`/${supportedLang}/portfolio/?q=${encodeURIComponent(tech)}`}
+                          class="cursor-pointer rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1 font-mono text-xs text-gray-700 transition-colors hover:border-primary hover:bg-primary/5 hover:text-primary dark:border-slate-700 dark:bg-slate-800 dark:text-gray-300 dark:hover:border-primary dark:hover:text-primary"
                           title={`Filter case studies by ${tech}`}
                         >
                           {tech}
-                        </a>
+                        </button>
                       ))
                     }
                   </div>
@@ -1427,8 +1447,27 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
         });
       }
 
-      window.addEventListener('scroll', updateActivePill, { passive: true });
+      let scrollTicking = false;
+      const onScroll = () => {
+        if (!scrollTicking) {
+          window.requestAnimationFrame(() => {
+            updateActivePill();
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
       updateActivePill();
+
+      // 3. Tech stack filter pills (buttons instead of crawlable query-param links)
+      document.querySelectorAll('[data-tech-filter]').forEach((btn) => {
+        btn.onclick = () => {
+          const target = btn.getAttribute('data-tech-filter');
+          if (target) window.location.href = target;
+        };
+      });
     }
 
     document.addEventListener('astro:page-load', initCaseStudyUtilities);

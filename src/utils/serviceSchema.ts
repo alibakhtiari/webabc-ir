@@ -32,6 +32,7 @@ export function createServiceSchema(
         mainEntity: {
           '@id': `${canonicalUrl}#service`,
         },
+        keywords: offersList.join(', '),
         speakable: {
           '@type': 'SpeakableSpecification',
           cssSelector: ['h1', '.aeo-quick-answer'],
@@ -46,7 +47,6 @@ export function createServiceSchema(
         image: `https://webabc.ir${ogImageMap[slugVal] || '/images/og/services/web-development.webp'}`,
         serviceType: selectedType,
         category: serviceTypeMap[slugVal]?.en || 'Digital Services',
-        keywords: offersList.join(', '),
         audience: {
           '@type': 'BusinessAudience',
           audienceType: 'Small to medium-sized businesses and startups',

@@ -313,6 +313,13 @@ const phoneList = [
             </li>
             <li>
               <a
+                href={linkPath('/faq')}
+                class="text-foreground/70 transition-colors hover:text-primary"
+                >{t('common.faq', { fallback: lang === 'fa' ? 'سوالات متداول' : lang === 'ar' ? 'الأسئلة الشائعة' : 'FAQ' })}</a
+              >
+            </li>
+            <li>
+              <a
                 href={linkPath('/privacy')}
                 class="text-foreground/70 transition-colors hover:text-primary"
                 >{t('common.privacyPolicy')}</a

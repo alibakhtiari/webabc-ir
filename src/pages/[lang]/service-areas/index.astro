@@ -27,9 +27,41 @@ const breadcrumbs = [
   { label: t('common.home'), url: `/${supportedLang}/` },
   { label: t('common.serviceAreas') },
 ];
+
+const origin = 'https://webabc.ir';
+const areasHubUrl = `${origin}/${supportedLang}/service-areas/`;
+const areasHubSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${areasHubUrl}#webpage`,
+      url: areasHubUrl,
+      name: titleText,
+      description: descriptionText,
+      inLanguage: supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR',
+      isPartOf: { '@id': `${origin}/${supportedLang}/#website` },
+      breadcrumb: { '@id': `${areasHubUrl}#breadcrumb` },
+      mainEntity: { '@id': `${areasHubUrl}#itemlist` },
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${areasHubUrl}#itemlist`,
+      name: titleText,
+      numberOfItems: locationsList.length,
+      itemListElement: locationsList.map((loc: any, index: number) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: loc.name,
+        url: `${origin}/${supportedLang}/service-areas/${loc.slug}/`,
+      })),
+    },
+  ],
+};
 ---
 
 <Layout title={titleText} description={descriptionText} lang={supportedLang} slug="service-areas">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(areasHubSchema)} />
   <!-- Hero Section -->
   <section class="bg-linear-to-b from-primary/10 via-background to-background pt-36 pb-16 md:pb-24">
     <div class="container mx-auto max-w-4xl px-4 text-center">

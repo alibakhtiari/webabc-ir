@@ -114,7 +114,7 @@ const formFeedback = {
           <!-- Mega Menu dropdown content -->
           <div
             id="desktop-services-panel"
-            class={`absolute top-full ${isRtl ? '-right-25' : '-left-25'} mt-2 w-185 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity duration-200 z-50 ${fontClass}`}
+            class={`absolute top-full ${isRtl ? '-right-25' : '-left-25'} mt-2 w-185 origin-top scale-95 opacity-0 invisible group-hover:scale-100 group-hover:opacity-100 group-hover:visible group-focus-within:scale-100 group-focus-within:opacity-100 group-focus-within:visible transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] z-50 ${fontClass}`}
           >
             <div
               class="rounded-2xl border border-gray-100 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900"
@@ -447,7 +447,7 @@ const formFeedback = {
           </button>
           <div
             id="desktop-lang-panel"
-            class="invisible absolute top-full end-0 z-50 mt-2 w-28 rounded-md border border-gray-100 bg-white py-1 opacity-0 shadow-lg transition-opacity duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 dark:border-slate-800 dark:bg-slate-900"
+            class="invisible absolute top-full end-0 z-50 mt-2 w-28 origin-top-right scale-95 rounded-md border border-gray-100 bg-white py-1 opacity-0 shadow-lg transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-within:visible group-focus-within:scale-100 group-focus-within:opacity-100 group-hover:visible group-hover:scale-100 group-hover:opacity-100 dark:border-slate-800 dark:bg-slate-900"
           >
             {
               Object.keys(languages).map((l) => (
@@ -503,7 +503,7 @@ const formFeedback = {
         <button
           type="button"
           id="open-consultation-btn"
-          class={`cursor-pointer rounded-xl bg-primary px-4 py-2 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/95 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${fontClass}`}
+          class={`cursor-pointer rounded-xl bg-primary px-4 py-2 text-sm font-bold text-primary-foreground transition-[background-color,transform] duration-150 hover:bg-primary/95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${fontClass}`}
         >
           {t('common.freeConsultation')}
         </button>
@@ -1073,50 +1073,59 @@ const formFeedback = {
           const msgSuccess = consultForm.dataset.msgSuccess || 'Request submitted!';
           const msgError = consultForm.dataset.msgError || 'Could not send request.';
           const msgNetwork = consultForm.dataset.msgNetwork || 'Network error. Please try again.';
-          consultSubmitBtn.disabled = true;
-          consultSubmitBtn.textContent = '...';
-          consultResponseMsg.classList.add('hidden');
 
           const fd = new FormData(consultForm);
           const payload = {
-            name: fd.get('name'),
-            phone: fd.get('phone'),
-            email: fd.get('email'),
-            message: fd.get('message'),
+            name: String(fd.get('name') || '').trim(),
+            phone: String(fd.get('phone') || '').trim(),
+            email: String(fd.get('email') || '').trim(),
+            message: String(fd.get('message') || '').trim(),
+            company: String(fd.get('company') || ''),
           };
+
+          // Optimistic UI: immediately confirm receipt to the user while syncing in background;
+          // roll back cleanly with preserved inputs if the server rejects or network fails.
+          consultSubmitBtn.disabled = true;
+          consultSubmitBtn.textContent = '✓ ' + origText;
+          consultResponseMsg.textContent = msgSuccess;
+          consultResponseMsg.className =
+            'rounded-xl bg-emerald-50 px-4 py-2.5 text-center text-sm font-medium text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 block';
+
+          const controller = new AbortController();
+          const timeout = setTimeout(() => controller.abort(), 12000);
 
           try {
             const res = await fetch('/api/contact', {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
               body: JSON.stringify(payload),
+              signal: controller.signal,
             });
 
             if (res.ok) {
-              consultResponseMsg.textContent = msgSuccess;
-              consultResponseMsg.className =
-                'text-center text-sm text-emerald-600 dark:text-emerald-400 block';
               consultForm.reset();
               setTimeout(() => {
                 if (dialog && dialog.open) dialog.close();
                 consultResponseMsg.classList.add('hidden');
                 consultSubmitBtn.disabled = false;
                 consultSubmitBtn.textContent = origText;
-              }, 2200);
+              }, 1600);
             } else {
               const data = await res.json().catch(() => ({}));
               consultResponseMsg.textContent = data.error || msgError;
               consultResponseMsg.className =
-                'text-center text-sm text-rose-600 dark:text-rose-400 block';
+                'rounded-xl bg-rose-50 px-4 py-2.5 text-center text-sm font-medium text-rose-600 dark:bg-rose-950/60 dark:text-rose-300 block';
               consultSubmitBtn.disabled = false;
               consultSubmitBtn.textContent = origText;
             }
           } catch (err) {
             consultResponseMsg.textContent = msgNetwork;
             consultResponseMsg.className =
-              'text-center text-sm text-rose-600 dark:text-rose-400 block';
+              'rounded-xl bg-rose-50 px-4 py-2.5 text-center text-sm font-medium text-rose-600 dark:bg-rose-950/60 dark:text-rose-300 block';
             consultSubmitBtn.disabled = false;
             consultSubmitBtn.textContent = origText;
+          } finally {
+            clearTimeout(timeout);
           }
         };
       }

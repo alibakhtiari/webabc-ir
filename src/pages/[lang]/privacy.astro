@@ -49,6 +49,21 @@ const breadcrumbs = [
   { label: dictionary.common?.home || 'Home', url: `/${supportedLang}/` },
   { label: privacy.title },
 ];
+
+const origin = 'https://webabc.ir';
+const privacyUrl = `${origin}/${supportedLang}/privacy/`;
+const privacyPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${privacyUrl}#webpage`,
+  url: privacyUrl,
+  name: privacy.title,
+  description: privacy.introduction.substring(0, 160),
+  inLanguage: supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR',
+  isPartOf: { '@id': `${origin}/${supportedLang}/#website` },
+  breadcrumb: { '@id': `${privacyUrl}#breadcrumb` },
+  publisher: { '@id': `${origin}/#organization` },
+};
 ---
 
 <Layout
@@ -57,6 +72,7 @@ const breadcrumbs = [
   lang={supportedLang}
   slug="privacy"
 >
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(privacyPageSchema)} />
   <div class="container mx-auto max-w-3xl px-4 py-16 pt-36 font-persian font-sans">
     <Breadcrumbs items={breadcrumbs} lang={supportedLang} />
     <h1 class="mb-4 text-4xl leading-normal font-bold text-gray-900 dark:text-white">

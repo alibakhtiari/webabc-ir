@@ -138,36 +138,53 @@ const content = {
     ],
   },
 }[supportedLang];
+const profileUrl = `${origin}/${supportedLang}/about/ali-bakhtiari/`;
+const inLang = supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR';
 const personSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  '@id': `${origin}/${supportedLang}/about/ali-bakhtiari/#person`,
-  name: name,
-  jobTitle: role,
-  description: bio,
-  worksFor: { '@id': `${origin}/#organization` },
-  image: `${origin}/ali-bakhtiari.webp`,
-  url: `${origin}/${supportedLang}/about/ali-bakhtiari/`,
-  sameAs: [
-    'https://www.linkedin.com/in/alibakhtiarii/',
-    'https://github.com/alibakhtiari',
-    'https://www.instagram.com/aliibakhtiari/',
-    'https://www.facebook.com/Alii.bakhtiari',
-    'https://x.com/aliib1991',
-    'https://alibakhtiari.ir',
-    'https://aliib.ir',
-  ],
-  alumniOf: {
-    '@type': 'EducationalOrganization',
-    name: 'Imam Khomeini International University',
-  },
-  knowsAbout: [
-    'Search Engine Optimization (SEO)',
-    'WordPress Development',
-    'Web Application Architecture',
-    'Core Web Vitals Optimization',
-    'Full-Stack Web Development',
-    'Programmatic SEO',
+  '@graph': [
+    {
+      '@type': 'ProfilePage',
+      '@id': `${profileUrl}#webpage`,
+      url: profileUrl,
+      name: titleText,
+      description: descriptionText,
+      inLanguage: inLang,
+      isPartOf: { '@id': `${origin}/${supportedLang}/#website` },
+      breadcrumb: { '@id': `${profileUrl}#breadcrumb` },
+      mainEntity: { '@id': `${profileUrl}#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${profileUrl}#person`,
+      name: name,
+      jobTitle: role,
+      description: bio,
+      worksFor: { '@id': `${origin}/#organization` },
+      image: `${origin}/ali-bakhtiari.webp`,
+      url: profileUrl,
+      sameAs: [
+        'https://www.linkedin.com/in/alibakhtiarii/',
+        'https://github.com/alibakhtiari',
+        'https://www.instagram.com/aliibakhtiari/',
+        'https://www.facebook.com/Alii.bakhtiari',
+        'https://x.com/aliib1991',
+        'https://alibakhtiari.ir',
+        'https://aliib.ir',
+      ],
+      alumniOf: {
+        '@type': 'EducationalOrganization',
+        name: 'Imam Khomeini International University',
+      },
+      knowsAbout: [
+        'Search Engine Optimization (SEO)',
+        'WordPress Development',
+        'Web Application Architecture',
+        'Core Web Vitals Optimization',
+        'Full-Stack Web Development',
+        'Programmatic SEO',
+      ],
+    },
   ],
 };
 ---

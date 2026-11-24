@@ -185,15 +185,57 @@ const authorRole = isAliBakhtiari
       : 'WordPress Developer & SEO Specialist'
   : '';
 
-// Internal Linking: Contextual Related Articles (same language, prioritizing matching category)
+// Internal Linking: Chronological Prev/Next + Tag/Category-Scored Related Articles
+// Ensures every post receives balanced bidirectional internal links across its topic cluster
+// rather than concentrating all related links on the first 3 posts of each category.
 const allPosts = await getCollection('blog');
-const langPosts = allPosts.filter((p) => {
-  const [pLang, pSlug] = p.id.split('/');
-  return pLang === supportedLang && pSlug !== slug;
+const sortedLangPosts = allPosts
+  .filter((p) => p.id.startsWith(`${supportedLang}/`))
+  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+
+const currentPostIndex = sortedLangPosts.findIndex((p) => p.id.split('/')[1] === slug);
+const prevPostEntry =
+  currentPostIndex > 0
+    ? sortedLangPosts[currentPostIndex - 1]
+    : sortedLangPosts[sortedLangPosts.length - 1];
+const nextPostEntry =
+  currentPostIndex >= 0 && currentPostIndex < sortedLangPosts.length - 1
+    ? sortedLangPosts[currentPostIndex + 1]
+    : sortedLangPosts[0];
+
+const prevPost = prevPostEntry
+  ? {
+      slug: prevPostEntry.id.split('/')[1],
+      title: prevPostEntry.data.title,
+      category: getCategoryLabel(prevPostEntry.data.category, supportedLang),
+    }
+  : null;
+const nextPost = nextPostEntry
+  ? {
+      slug: nextPostEntry.id.split('/')[1],
+      title: nextPostEntry.data.title,
+      category: getCategoryLabel(nextPostEntry.data.category, supportedLang),
+    }
+  : null;
+
+const currentTags = new Set((post.data.tags || []).map((tag) => tag.toLowerCase()));
+const currentSlugHash = (slug || '').split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+const langPosts = sortedLangPosts.filter((p) => {
+  const pSlug = p.id.split('/')[1];
+  return pSlug !== slug && pSlug !== prevPost?.slug && pSlug !== nextPost?.slug;
 });
-const sameCategoryPosts = langPosts.filter((p) => p.data.category === post.data.category);
-const otherCategoryPosts = langPosts.filter((p) => p.data.category !== post.data.category);
-const relatedPosts = [...sameCategoryPosts, ...otherCategoryPosts].slice(0, 3).map((p) => {
+const scoredPosts = langPosts
+  .map((p, idx) => {
+    const pTags = (p.data.tags || []).map((tag) => tag.toLowerCase());
+    const sharedTags = pTags.filter((tag) => currentTags.has(tag)).length;
+    const sameCat = p.data.category === post.data.category ? 3 : 0;
+    const score = sameCat + sharedTags * 2;
+    const tieBreak = (idx + currentSlugHash) % Math.max(1, langPosts.length);
+    return { p, score, tieBreak };
+  })
+  .sort((a, b) => b.score - a.score || a.tieBreak - b.tieBreak);
+
+const relatedPosts = scoredPosts.slice(0, 3).map(({ p }) => {
   const [_, pSlug] = p.id.split('/');
   return {
     slug: pSlug,
@@ -568,12 +610,9 @@ const activeServiceTool =
           })()}
           {
             post.data.tags?.map((tag) => (
-              <a
-                href={`/${supportedLang}/blog/?tag=${encodeURIComponent(tag)}`}
-                class="rounded bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-600 transition-all hover:bg-primary/10 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:bg-slate-800 dark:text-gray-300"
-              >
+              <span class="rounded bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-600 dark:bg-slate-800 dark:text-gray-300">
                 #{tag}
-              </a>
+              </span>
             ))
           }
         </div>
@@ -905,6 +944,60 @@ const activeServiceTool =
           </div>
         </div>
       </section>
+
+      <!-- Previous / Next Article Navigation (Bidirectional Cluster Linking) -->
+      {
+        (prevPost || nextPost) && (
+          <nav aria-label="Article Navigation" class="my-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {prevPost && (
+              <a
+                href={`/${supportedLang}/blog/${prevPost.slug}/`}
+                class="group flex flex-col rounded-2xl border border-gray-200/80 bg-white p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+              >
+                <div class="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-gray-500 uppercase dark:text-gray-400">
+                  <span>{isRtl ? '→' : '←'}</span>
+                  <span>
+                    {supportedLang === 'fa'
+                      ? 'مقاله قبلی'
+                      : supportedLang === 'ar'
+                        ? 'المقال السابق'
+                        : 'Previous Article'}
+                  </span>
+                </div>
+                <div class="line-clamp-1 font-bold text-gray-900 transition-colors group-hover:text-primary dark:text-white">
+                  {prevPost.title}
+                </div>
+                {prevPost.category && (
+                  <div class="mt-1 text-xs font-medium text-primary">{prevPost.category}</div>
+                )}
+              </a>
+            )}
+            {nextPost && (
+              <a
+                href={`/${supportedLang}/blog/${nextPost.slug}/`}
+                class="group flex flex-col items-end rounded-2xl border border-gray-200/80 bg-white p-5 text-end shadow-xs transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+              >
+                <div class="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-gray-500 uppercase dark:text-gray-400">
+                  <span>
+                    {supportedLang === 'fa'
+                      ? 'مقاله بعدی'
+                      : supportedLang === 'ar'
+                        ? 'المقال التالي'
+                        : 'Next Article'}
+                  </span>
+                  <span>{isRtl ? '←' : '→'}</span>
+                </div>
+                <div class="line-clamp-1 font-bold text-gray-900 transition-colors group-hover:text-primary dark:text-white">
+                  {nextPost.title}
+                </div>
+                {nextPost.category && (
+                  <div class="mt-1 text-xs font-medium text-primary">{nextPost.category}</div>
+                )}
+              </a>
+            )}
+          </nav>
+        )
+      }
 
       <!-- Contextual Internal Linking: Related Blog Articles -->
       {

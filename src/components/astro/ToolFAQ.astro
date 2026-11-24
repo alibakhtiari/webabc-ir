@@ -1,5 +1,6 @@
 ---
 import type { SupportedLanguage } from '@/types/language';
+import { canonicalPageUrl, webpageId } from '@/utils/schemaIds';
 
 interface Props {
   lang: SupportedLanguage;
@@ -17,12 +18,24 @@ const { lang, faqSchema } = Astro.props;
 const fontClass = lang === 'en' ? 'font-sans' : lang === 'ar' ? 'font-arabic' : 'font-persian';
 
 const items = faqSchema?.mainEntity || [];
+const pageUrl = canonicalPageUrl(Astro.url.pathname);
+const inLanguage = lang === 'en' ? 'en-US' : lang === 'ar' ? 'ar-SA' : 'fa-IR';
 
-// Single FAQPage emitter for tool pages (replaces the former head-slot block in
-// ToolLayout.astro): emitted only when visible FAQ items actually render, so an
-// empty faqSchema never produces a thin FAQPage node. Payload is byte-identical
-// to what ToolLayout emitted (same object via JSON.stringify).
-const faqJsonLd: string | null = items.length > 0 && faqSchema ? JSON.stringify(faqSchema) : null;
+// Single FAQPage emitter for tool pages: enriches the node with canonical @id,
+// isPartOf -> #webpage (emitted by ToolLayout.astro), and inLanguage so every
+// tool FAQPage connects cleanly into the page's JSON-LD entity graph.
+const enrichedFaqSchema =
+  items.length > 0 && faqSchema
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        isPartOf: { '@id': webpageId(pageUrl) },
+        inLanguage,
+        mainEntity: items,
+      }
+    : null;
+const faqJsonLd: string | null = enrichedFaqSchema ? JSON.stringify(enrichedFaqSchema) : null;
 
 const heading =
   lang === 'fa'

@@ -112,16 +112,14 @@ const locationSchema = {
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: `Web & SEO Services in ${locationInfo.name}`,
-    itemListElement: (locationInfo.services || []).map((srv: string, idx: number) => ({
+    itemListElement: (locationInfo.services || []).map((srv: string) => ({
       '@type': 'Offer',
       itemOffered: {
         '@type': 'Service',
         name: srv,
       },
-      position: idx + 1,
     })),
   },
-  inLanguage: supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR',
 };
 
 const getServiceLink = (srvName: string) => {

@@ -65,9 +65,41 @@ const breadcrumbs = [
   { label: t('common.home', { fallback: 'Home' }), url: `/${supportedLang}/` },
   { label: t('common.portfolio', { fallback: 'Portfolio' }) },
 ];
+
+const origin = 'https://webabc.ir';
+const portfolioHubUrl = `${origin}/${supportedLang}/portfolio/`;
+const portfolioHubSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${portfolioHubUrl}#webpage`,
+      url: portfolioHubUrl,
+      name: titleText,
+      description: descriptionText,
+      inLanguage: supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR',
+      isPartOf: { '@id': `${origin}/${supportedLang}/#website` },
+      breadcrumb: { '@id': `${portfolioHubUrl}#breadcrumb` },
+      mainEntity: { '@id': `${portfolioHubUrl}#itemlist` },
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${portfolioHubUrl}#itemlist`,
+      name: titleText,
+      numberOfItems: items.length,
+      itemListElement: items.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.title,
+        url: `${origin}/${supportedLang}/portfolio/${item.slug}/`,
+      })),
+    },
+  ],
+};
 ---
 
 <Layout title={titleText} description={descriptionText} lang={supportedLang} slug="portfolio">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(portfolioHubSchema)} />
   <!-- Hero Section with Breadcrumbs -->
   <Hero
     title={titleText}

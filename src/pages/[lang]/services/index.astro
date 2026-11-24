@@ -227,7 +227,6 @@ const servicesSchema = {
   name: titleText,
   description: descriptionText,
   url: `https://webabc.ir/${supportedLang}/services/`,
-  inLanguage: supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR',
   numberOfItems: servicesList.length + enterpriseSolutions.length,
   itemListElement: [
     ...servicesList.map((srv, index) => ({
