@@ -546,9 +546,9 @@
         "d": "Structured data JSON-LD generator for Organization, Service, and FAQ schemas."
       },
       {
-        "t": "FAQ Schema Generator",
+        "t": "FAQ Schema Generator – Free FAQPage JSON-LD Schema Maker",
         "u": "/en/tools/faq-generator/",
-        "d": "Create Schema.org FAQPage structured data markup."
+        "d": "Generate FAQPage JSON-LD and accessible HTML accordions from the same questions and answers. Edit the examples, then copy the code for your site."
       },
       {
         "t": "Base64 Encoder/Decoder",
@@ -660,7 +660,7 @@
       {
         "t": "سازنده اسکیمای سوالات متداول – JSON-LD رایگان",
         "u": "/fa/tools/faq-generator/",
-        "d": "ابزار رایگان ساخت اسکیما برای سوالات متداول. تولید سریع کدهای معتبر FAQPage JSON-LD و آکاردئون HTML."
+        "d": "با وارد کردن پرسش و پاسخ، کد JSON-LD از نوع FAQPage و آکاردئون HTML بسازید. نمونه‌ها را ویرایش کنید و کد را در صفحه‌ای بگذارید که همان پاسخ‌ها را نشان می‌دهد."
       },
       {
         "t": "تبدیل عکس به Base64 و انکودر متون",
@@ -772,7 +772,7 @@
       {
         "t": "منشئ مخطط الأسئلة الشائعة – مولد FAQPage JSON-LD مجاني",
         "u": "/ar/tools/faq-generator/",
-        "d": "أداة مجانية لإنشاء مخطط الأسئلة الشائعة. توليد كود FAQPage JSON-LD وHTML منظم ومطابق للمعايير القياسية."
+        "d": "أنشئ ترميز FAQPage بصيغة JSON-LD وأقسام HTML قابلة للطي من الأسئلة والأجوبة نفسها. عدّل الأمثلة وانسخ الكود إلى الصفحة التي تعرض تلك الإجابات."
       },
       {
         "t": "محول الصور والنصوص إلى Base64",
@@ -927,9 +927,9 @@
         "d": "Master website maintenance and security in 2026. Learn automated backup scheduling, SSL renewals, malware scans, database optimization, and uptime protocols."
       },
       {
-        "t": "SEO Best Practices for 2026: The Definitive Search Guide",
+        "t": "SEO Best Practices for 2026: 8 Practical Checks",
         "u": "/en/blog/seo-best-practices/",
-        "d": "SEO best practices for 2026: 8 proven steps covering Core Web Vitals, AEO/AI search, E-E-A-T and technical SEO to boost rankings. Free checklist included."
+        "d": "Use this eight-point SEO checklist to improve on-page content, mobile performance, internal links and local visibility, then measure results in Search Console."
       },
       {
         "t": "Local SEO Strategies for Middle East Businesses",
@@ -1095,6 +1095,11 @@
         "t": "Multilingual SEO, Hreflang & RTL Architecture Guide 2026",
         "u": "/en/blog/multilingual-seo-hreflang-rtl-guide-2026/",
         "d": "Engineer multilingual websites in 2026: configure reciprocal hreflang clusters, build CSS logical RTL/LTR layouts, and scale Arabic, Persian, and English SEO."
+      },
+      {
+        "t": "Monthly SEO Report Template for Service Businesses",
+        "u": "/en/blog/monthly-seo-report-template/",
+        "d": "Build a monthly SEO report using Search Console and verified inquiries. Download a reusable worksheet and see how WebABC turned search data into priorities."
       }
     ],
     "fa": [
@@ -1234,9 +1239,9 @@
         "d": "راهنمای طراحی سایت و سئوی محلی در عمان؛ معماری دوزبانه عربی و انگلیسی، درگاه‌های پرداخت عمانی، صفحات محلی مسقط و تاکتیک‌های جستجوی خلیج فارس در سال ۲۰۲۶."
       },
       {
-        "t": "بهترین روش‌های سئو ۲۰۲۶: راهنمای نهایی رتبه‌بندی",
+        "t": "بهترین روش‌های سئو در ۲۰۲۶ | ۸ بررسی عملی",
         "u": "/fa/blog/seo-best-practices/",
-        "d": "بهترین روش‌های سئو در ۲۰۲۶ را بشناسید: استراتژی‌های تازه برای Core Web Vitals، بهینه‌سازی جستجوی هوشمند (AEO) و سئوی تکنیکال برای ارتقای پایدار رتبه در گوگل."
+        "d": "با هشت بررسی عملی سئو، محتوای صفحه، عملکرد موبایل، لینک‌های داخلی و دیده‌شدن محلی سایت را بهبود دهید و نتیجه این تغییرات را ماهانه در گوگل سرچ کنسول بسنجید."
       },
       {
         "t": "چک‌لیست سئو ۲۰۲۶/۱۴۰۵: ممیزی گام‌به‌گام گوگل",
@@ -1312,6 +1317,11 @@
         "t": "راهنمای سئوی چندزبانه، Hreflang و معماری RTL در ۲۰۲۶",
         "u": "/fa/blog/multilingual-seo-hreflang-rtl-guide-2026/",
         "d": "مهندسی سایت چندزبانه و صادراتی در ۲۰۲۶: پیاده‌سازی اصولی تگ‌های متقابل hreflang، چیدمان استاندارد RTL/LTR در CSS و سئوی عربی، انگلیسی و فارسی برای بازار جهانی."
+      },
+      {
+        "t": "قالب گزارش ماهانه سئو برای کسب‌وکارهای خدماتی",
+        "u": "/fa/blog/monthly-seo-report-template/",
+        "d": "با داده‌های سرچ کنسول و درخواست‌های تأییدشده گزارش ماهانه سئو بسازید. فایل قابل ویرایش را دانلود کنید و ببینید وب‌سی چطور داده‌های جستجو را به اولویت تبدیل کرد."
       }
     ],
     "ar": [
@@ -1451,9 +1461,9 @@
         "d": "دليل تصميم المواقع وSEO المحلي في سلطنة عمان: تخطيطات ثنائية اللغة من اليمين لليسار، بوابات الدفع العمانية، صفحات الأحياء في مسقط واستراتيجيات بحث الخليج."
       },
       {
-        "t": "أفضل ممارسات تحسين محركات البحث 2026: الدليل",
+        "t": "أفضل ممارسات السيو في 2026 | 8 فحوص عملية",
         "u": "/ar/blog/seo-best-practices/",
-        "d": "تعرّف أفضل ممارسات تحسين محركات البحث لعام 2026: أحدث استراتيجيات لمؤشرات تجربة الموقع، وتحسين محركات الإجابة AEO، والسيو التقني لرفع الترتيب في جوجل بثبات."
+        "d": "طبّق ثمانية فحوص عملية للسيو لتحسين محتوى الصفحات وأداء الجوال والروابط الداخلية والظهور المحلي، ثم قِس نتائج التعديلات بدقة شهرياً في جوجل سيرش كونسول."
       },
       {
         "t": "قائمة تحقق السيو 2026: تدقيق شامل وخطوات ترتيب الصفحات",
@@ -1529,6 +1539,11 @@
         "t": "دليل السيو متعدد اللغات وHreflang وهندسة RTL لعام 2026",
         "u": "/ar/blog/multilingual-seo-hreflang-rtl-guide-2026/",
         "d": "هندسة المواقع متعددة اللغات في 2026: ضبط عناقيد hreflang المتبادلة، وبناء تخطيطات CSS المنطقية لاتجاهي RTL وLTR، وتوسيع السيو العربي والإنجليزي والفارسي."
+      },
+      {
+        "t": "قالب تقرير سيو شهري للشركات الخدمية",
+        "u": "/ar/blog/monthly-seo-report-template/",
+        "d": "أنشئ تقرير سيو شهرياً من بيانات Search Console والاستفسارات المؤكدة. حمّل ورقة عمل قابلة لإعادة الاستخدام واطّلع على طريقة تحويل بيانات البحث إلى أولويات عملية."
       }
     ]
   }

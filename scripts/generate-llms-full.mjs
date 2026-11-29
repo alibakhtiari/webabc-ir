@@ -26,6 +26,7 @@ const KEY_PAGES = {
     'qazvin-web-design-seo-guide-2026',
     'schema-markup-json-ld-seo-guide-2026',
     'multilingual-seo-hreflang-rtl-guide-2026',
+    'monthly-seo-report-template',
   ],
   fa: [
     'website-development-cost-calculator-guide-2026',
@@ -38,6 +39,7 @@ const KEY_PAGES = {
     'qazvin-web-design-seo-guide-2026',
     'schema-markup-json-ld-seo-guide-2026',
     'multilingual-seo-hreflang-rtl-guide-2026',
+    'monthly-seo-report-template',
   ],
   ar: [
     'website-development-cost-calculator-guide-2026',
@@ -50,6 +52,7 @@ const KEY_PAGES = {
     'qazvin-web-design-seo-guide-2026',
     'schema-markup-json-ld-seo-guide-2026',
     'multilingual-seo-hreflang-rtl-guide-2026',
+    'monthly-seo-report-template',
   ],
 };
 
