@@ -1,6 +1,6 @@
 {
   "title": "Website Cost Calculator & Price Estimator – Free Web Design",
-  "description": "Free interactive website cost calculator and price estimator. Calculate estimated budgets for custom web design, WordPress, e-commerce, and SEO services.",
+  "description": "Estimate a WordPress, custom or e-commerce website with WebABC’s calculator. Compare platforms, pages and add-ons, then request a review of your project scope.",
   "customize": "Customize Your Project",
   "numberOfPages": "Number of Pages",
   "designStyle": "Design Style",
@@ -44,7 +44,11 @@
   "pagesCost": "Pages Cost:",
   "addonsCost": "Addons & Features:",
   "estimatedBudget": "Estimated Budget",
-  "bookConsultation": "Book Consultation",
+  "bookConsultation": "Review my estimate",
+  "quickAnswer": "Use the WebABC calculator to estimate the cost of a WordPress site, custom build or online store. Choose a platform, enter a page count and select optional features to see a USD planning total. Request a review to confirm the scope and get a proposal for your project.",
+  "estimateNote": "Planning estimate in USD. Content preparation, migration and third-party fees can change the final proposal.",
+  "consultationNote": "The consultation form opens with your selections and estimate. Add your site address, deadline or requirements before sending.",
+  "benchmarkNote": "These ranges are illustrative planning scenarios in USD. Timing depends on the agreed scope, content readiness and access to any connected systems.",
   "howMuchTitle": "How Much Does a Website Really Cost?",
   "howMuchBody": "This free website cost calculator gives you an instant price estimate based on the same variables agencies use in a real quote: platform (WordPress, custom code, or e-commerce), page count, and add-on features like multilingual support, advanced SEO setup, speed optimization, and security hardening. Adjust any option to see the estimated budget update in real time.",
   "wpVsCustomTitle": "WordPress vs. Custom Coding",
@@ -55,16 +59,16 @@
     "how": {
       "title": "How the Website Cost Calculator Works",
       "paragraphs": [
-        "The calculator estimates project cost from two inputs you control: page count and the feature set your site needs. Each additional page adds design, build, and content-layout effort, while toggles for multilingual support, SEO foundations, speed optimization, and security reflect the work that goes into production-grade builds.",
-        "Estimates are based on current market rates for agency-quality custom websites — not template reseller pricing. Treat the result as a realistic budgeting range: a final quote depends on content readiness, integrations, and the complexity of your design direction."
+        "Choose a starting platform, set the page count and select any optional features. The calculator adds the base cost, the cost per page and the selected add-ons to show a planning total in USD.",
+        "A project review can account for content preparation, migration, design requirements, third-party fees and integrations. Include those details with your estimate when you request a proposal."
       ]
     },
     "useCases": {
       "title": "When to Use This Calculator",
       "items": [
-        "Budgeting a new website before you request proposals, so vendor quotes are comparable.",
-        "Sanity-checking an received quote against transparent, market-rate line items.",
-        "Scoping a minimum viable launch: see exactly which features move the price and decide what can ship in phase two."
+        "Set an initial budget before requesting comparable proposals.",
+        "Prepare questions about the scope, deliverables and exclusions in a proposal you received.",
+        "Compare the cost of launching with the features you need now and adding others later."
       ]
     }
   }

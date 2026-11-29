@@ -1,6 +1,6 @@
 {
   "title": "FAQ Schema Generator – Free FAQPage JSON-LD Schema Maker",
-  "description": "Free FAQ schema generator: create valid FAQPage JSON-LD markup in seconds and win Google rich results. No signup, copy-paste ready.",
+  "description": "Generate FAQPage JSON-LD and accessible HTML accordions from the same questions and answers. Edit the examples, then copy the code for your site.",
   "addQuestion": "Add Question",
   "questionLabel": "Question",
   "answerLabel": "Answer",
@@ -12,7 +12,7 @@
   "copied": "Copied code to clipboard!",
   "noQuestions": "Add at least one question to generate schema.",
   "placeholder": "// JSON-LD Schema will appear here...",
-  "faqHeading": "Frequently Asked Questions",
+  "faqHeading": "Your questions and answers",
   "jsonLdCode": "JSON-LD Schema Code",
   "htmlAccordion": "HTML Accordion Markup",
   "copyHtml": "Copy HTML",
@@ -32,5 +32,20 @@
         "Reviewing exactly what the generated code says before handing it to whoever installs it."
       ]
     }
-  }
+  },
+  "source": "Google Search documentation updates",
+  "faq": {
+    "question": "Does FAQPage markup make an FAQ rich result appear in Google?",
+    "answer": "Google Search retired FAQ rich results in May 2026. FAQPage remains a Schema.org type for describing questions and answers readers can find on a page. Use the HTML accordion to display the answers and keep the JSON-LD consistent with the visible text."
+  },
+  "examples": [
+    {
+      "question": "How can I update my delivery address?",
+      "answer": "Contact support with your order number before the order ships. We will confirm whether the address can still be changed."
+    },
+    {
+      "question": "Where can I find my invoice?",
+      "answer": "Open your order confirmation email and select the invoice link."
+    }
+  ]
 }

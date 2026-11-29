@@ -31,6 +31,15 @@ const t = createTranslator(dictionary);
 const serviceAreasData = dictionary['service-areas'] || {};
 const locationsList = serviceAreasData.locations || [];
 const locationInfo = locationsList.find((loc: any) => loc.slug === slug) || {};
+const projectScope = locationInfo.projectScope as
+  | {
+      title: string;
+      intro: string;
+      columns: [string, string];
+      items: Array<[string, string]>;
+      calculatorLabel: string;
+    }
+  | undefined;
 
 if (!locationInfo.name) {
   return Astro.redirect(`/${supportedLang}/404`);
@@ -158,8 +167,8 @@ const REGIONAL_RESOURCES: Record<string, Record<SupportedLanguage, RegionalResou
   qazvin: {
     fa: {
       caseStudies: [
-        { title: 'مجتمع تجاری مهروماه قزوین', slug: 'mehromah-qazvin', metric: 'رتبه ۱ نقشه گوگل + ۳۰۰ واحد تجاری' },
-        { title: 'فروشگاه سهیل اکسسوری قزوین', slug: 'soheil-accessory', metric: 'فروشگاه آنلاین + سئو محلی قزوین' },
+        { title: 'مجتمع تجاری مهروماه قزوین', slug: 'mehromah-qazvin', metric: 'فهرست قابل جست‌وجوی فروشگاه‌ها، اطلاعات طبقات و پارکینگ' },
+        { title: 'فروشگاه سهیل اکسسوری قزوین', slug: 'soheil-accessory', metric: 'فیلتر محصولات ووکامرس و سبد خرید سازگار با موبایل' },
       ],
       guides: [
         { title: 'راهنمای طراحی سایت در قزوین و سئو محلی ۲۰۲۶', slug: 'qazvin-web-design-seo-guide-2026', desc: 'مهندسی دیجیتال شهرک‌های صنعتی کاسپین و لیا و سئو نقشه' },
@@ -169,8 +178,8 @@ const REGIONAL_RESOURCES: Record<string, Record<SupportedLanguage, RegionalResou
     },
     en: {
       caseStudies: [
-        { title: 'Mehromah Commercial Mall', slug: 'mehromah-qazvin', metric: '#1 Google Maps Qazvin + 300 Units' },
-        { title: 'Soheil Accessory E-Commerce', slug: 'soheil-accessory', metric: 'Modern Store + Local Qazvin SEO' },
+        { title: 'Mehromah Commercial Mall', slug: 'mehromah-qazvin', metric: 'Searchable shop directory, floor guides and parking information' },
+        { title: 'Soheil Accessory E-Commerce', slug: 'soheil-accessory', metric: 'WooCommerce product filters and a mobile shopping cart' },
       ],
       guides: [
         { title: 'Qazvin Web Design & Local SEO Guide 2026', slug: 'qazvin-web-design-seo-guide-2026', desc: 'Digital Engineering for Caspian & Liya Industrial Parks' },
@@ -180,8 +189,8 @@ const REGIONAL_RESOURCES: Record<string, Record<SupportedLanguage, RegionalResou
     },
     ar: {
       caseStudies: [
-        { title: 'مجمع مهروماه التجاري', slug: 'mehromah-qazvin', metric: 'المركز الأول في الخرائط + 300 متجر' },
-        { title: 'متجر سهيل إكسسوري قزوين', slug: 'soheil-accessory', metric: 'متجر إلكتروني وسيو محلي' },
+        { title: 'مجمع مهروماه التجاري', slug: 'mehromah-qazvin', metric: 'دليل متاجر قابل للبحث ومعلومات الطوابق ومواقف السيارات' },
+        { title: 'متجر سهيل إكسسوري قزوين', slug: 'soheil-accessory', metric: 'فلاتر منتجات WooCommerce وسلة تسوق للهاتف' },
       ],
       guides: [
         { title: 'دليل تصميم المواقع والسيو المحلي في قزوين 2026', slug: 'qazvin-web-design-seo-guide-2026', desc: 'تطوير منصات مصانع كاسبيان وليا الصناعية' },
@@ -377,7 +386,7 @@ const siblingAreas = locationsList.filter((loc: any) => loc?.slug && loc.slug !=
           {supportedLang === 'fa' ? `خلاصه خدمات وب اِی‌بی‌سی در ${locationInfo.name}` : supportedLang === 'ar' ? `ملخص خدمات ويب إيه بي سي في ${locationInfo.name}` : `WebABC Regional Summary: ${locationInfo.name}`}
         </div>
         <p class="text-sm leading-relaxed font-medium text-gray-800 sm:text-base dark:text-gray-100">
-          {descriptionText} {locationInfo.localNotes || ''}
+          {locationInfo.quickAnswer || `${descriptionText} ${locationInfo.localNotes || ''}`}
         </p>
       </aside>
 
@@ -533,6 +542,46 @@ const siblingAreas = locationsList.filter((loc: any) => loc?.slug && loc.slug !=
               {locationInfo.localNotes}
             </p>
           </div>
+        )
+      }
+
+      {
+        projectScope && (
+          <section aria-labelledby="project-scope-heading" class="mx-auto mb-12 max-w-4xl space-y-4">
+            <h2 id="project-scope-heading" class="text-2xl font-bold text-gray-900 dark:text-white">
+              {projectScope.title}
+            </h2>
+            <p class="leading-relaxed text-gray-600 dark:text-gray-300">{projectScope.intro}</p>
+            <div class="overflow-x-auto rounded-xl border border-gray-200 dark:border-slate-800">
+              <table class="w-full border-collapse text-start text-sm">
+                <thead class="bg-gray-50 dark:bg-slate-800">
+                  <tr>
+                    {projectScope.columns.map((column) => (
+                      <th scope="col" class="p-4 text-start font-bold text-gray-900 dark:text-white">
+                        {column}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200 dark:divide-slate-800">
+                  {projectScope.items.map(([label, scope]) => (
+                    <tr>
+                      <th scope="row" class="p-4 text-start font-semibold text-gray-900 dark:text-white">
+                        {label}
+                      </th>
+                      <td class="p-4 text-gray-600 dark:text-gray-300">{scope}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <a
+              href={`/${supportedLang}/tools/cost-calculator/`}
+              class="inline-flex font-semibold text-primary underline underline-offset-4"
+            >
+              {projectScope.calculatorLabel}
+            </a>
+          </section>
         )
       }
 

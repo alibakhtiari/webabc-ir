@@ -27,12 +27,12 @@ const faqItems =
         {
           question: 'هزینه طراحی سایت وردپرس در سال ۱۴۰۵ (۲۰۲۶) چقدر است؟',
           answer:
-            'هزینه طراحی سایت وردپرس حرفه‌ای بر اساس تعداد صفحات و اختصاصی بودن قالب معمولاً از حدود ۸۵۰ تا ۲,۸۰۰ دلار (معادل ریالی روز بازار ایران برای قالب‌های سفارشی و فروشگاهی ووکامرس) متغیر است و امکانات چندزبانه یا سئو پیشرفته به صورت شفاف به پایه اضافه می‌شوند.',
+            'در این ماشین‌حساب، سایت وردپرسی پنج‌صفحه‌ای بدون امکانات اضافه برآورد اولیه ۱٬۰۵۰ دلار آمریکا دارد. برای برآورد پروژه خود، تعداد صفحات و امکانات را تغییر دهید. هزینه محتوا، انتقال سایت و اتصال به سامانه‌های دیگر در پیشنهاد پروژه بررسی می‌شود.',
         },
         {
           question: 'تفاوت قیمت طراحی سایت وردپرسی با کدنویسی اختصاصی (Astro / Next.js) چیست؟',
           answer:
-            'سایت‌های وردپرسی هزینه اولیه پایین‌تر و پنل مدیریت آماده دارند، در حالی که توسعه اختصاصی با Astro و Next.js هزینه مهندسی بالاتری دارد اما سرعت بارگذاری زیر یک ثانیه، امنیت بدون افزونه و قابلیت اتصال نامحدود به ERP و CRM را فراهم می‌کند.',
+            'وردپرس پنل آماده مدیریت محتوا دارد و در این ماشین‌حساب با مبلغ پایه پایین‌تری شروع می‌شود. در توسعه اختصاصی، اجزای رابط و اتصال به سامانه‌ها براساس پروژه طراحی می‌شوند و می‌توانند برآورد را افزایش دهند.',
         },
         {
           question: 'چه عواملی بیشترین تاثیر را در افزایش قیمت طراحی سایت فروشگاهی دارند؟',
@@ -42,7 +42,7 @@ const faqItems =
         {
           question: 'چگونه پس از محاسبه آنلاین هزینه طراحی سایت پیش‌فاکتور رسمی دریافت کنم؟',
           answer:
-            'کافی است گزینه‌های پروژه خود را در ماشین‌حساب بالا انتخاب کرده و روی دکمه «رزرو مشاوره و دریافت پیش‌فاکتور» کلیک کنید تا مشخصات انتخابی شما مستقیماً در فرم مشاوره درج و برای تیم فنی ارسال شود.',
+            '«درخواست بررسی برآورد» را انتخاب کنید تا فرم مشاوره با مشخصات پروژه و مبلغ اولیه باز شود. پیش از ارسال می‌توانید نشانی سایت فعلی، زمان تحویل یا نیازهای دیگر را اضافه کنید. پیشنهاد رسمی پس از بررسی محدوده کار تهیه می‌شود.',
         },
       ]
     : supportedLang === 'ar'
@@ -50,12 +50,12 @@ const faqItems =
           {
             question: 'كم تبلغ تكلفة تصميم موقع إلكتروني احترافي في عام 2026؟',
             answer:
-              'تتراوح تكلفة موقع الأعمال الاحترافي المبني على ووردبريس المخصص بين 800 و2,800 دولار أمريكي، بينما تبدأ المتاجر الإلكترونية المتكاملة والمنصات المخصصة عبر Astro وNext.js من 1,500 إلى 8,000+ دولار حسب عدد الصفحات والتكاملات البرمجية.',
+              'تعرض الحاسبة تقديراً أولياً قدره 1,050 دولاراً أمريكياً لموقع ووردبريس من خمس صفحات من دون ميزات إضافية. غيّر عدد الصفحات والميزات لتقدير مشروعك. تُراجع تكاليف إعداد المحتوى والنقل والتكاملات عند إعداد العرض.',
           },
           {
             question: 'ما الفرق في التكلفة بين ووردبريس والبرمجة المخصصة (Astro / Next.js)؟',
             answer:
-              'يوفر ووردبريس تكلفة تأسيس أقل ولوحة إدارة محتوى جاهزة، بينما تتطلب البرمجة المخصصة استثماراً أولياً أعلى مقابل سرعة تحميل دون الثانية، وأمان خالٍ من ثغرات الإضافات، وربط مرن مع أنظمة ERP وCRM.',
+              'يبدأ ووردبريس بتكلفة أساسية أقل في الحاسبة ويوفر لوحة جاهزة لإدارة المحتوى. أما التطوير المخصص فيتطلب برمجة عناصر الواجهة والتكاملات حسب المشروع، ما قد يرفع التقدير.',
           },
           {
             question: 'ما أبرز العوامل التي ترفع تكلفة تصميم المتاجر الإلكترونية؟',
@@ -65,19 +65,19 @@ const faqItems =
           {
             question: 'كيف أحصل على عرض سعر رسمي ومفصل بعد استخدام الحاسبة؟',
             answer:
-              'اختر نوع الموقع وعدد الصفحات والمزايا المطلوبة في الحاسبة أعلاه ثم اضغط على زر حجز الاستشارة، ليتم نقل تقديرك تلقائياً إلى نموذج التواصل ومراجعته مع مهندسينا مجاناً.',
+              'اختر «اطلب مراجعة التقدير» لفتح نموذج الاستشارة وفيه تفاصيل المشروع والتكلفة الأولية. أضف عنوان موقعك الحالي أو موعد التسليم أو المتطلبات الأخرى قبل الإرسال. يُعد العرض بعد مراجعة نطاق العمل.',
           },
         ]
       : [
           {
             question: 'How much does a professional website cost in 2026?',
             answer:
-              'Custom-themed WordPress business websites typically range from $800 to $2,800, full WooCommerce or Shopify stores run $1,800 to $6,500, and custom full-stack Astro or Next.js web applications range from $1,500 to $12,000+ depending on page scope and API integrations.',
+              'The calculator shows a USD 1,050 planning estimate for a five-page WordPress site with no add-ons. Change the page count and features for your own estimate. Content work, migration and integrations can affect the final proposal.',
           },
           {
             question: 'Why does custom Astro or Next.js development cost more than WordPress?',
             answer:
-              'WordPress reuses an existing CMS core and database schema, lowering initial setup hours. Custom Astro or Next.js engineering hand-builds frontend components, edge routing, and typed API integrations from scratch for sub-second Core Web Vitals and zero plugin maintenance.',
+              'WordPress includes an existing content management system and starts at a lower base cost in the calculator. Custom development may involve building interface components and integrations around the project, which can raise the estimate.',
           },
           {
             question: 'Which features increase website development budgets the most?',
@@ -87,7 +87,7 @@ const faqItems =
           {
             question: 'How do I turn this instant estimate into a fixed-scope proposal?',
             answer:
-              'Select your platform, page count, and add-on modules above, then click Book Consultation—your exact configuration and estimated budget pre-fill directly into our consultation request form for a free technical scoping review.',
+              'Select Review my estimate to open the consultation form with your configuration and budget. Add your current site address, timeline or other requirements before sending. A proposal can follow review of the project scope.',
           },
         ];
 
@@ -103,13 +103,6 @@ const faqSchema = {
     },
   })),
 };
-
-const quickAnswer =
-  supportedLang === 'fa'
-    ? 'ماشین‌حساب آنلاین هزینه طراحی سایت وب اِی‌بی‌سی بر اساس چهار متغیر واقعی پروژه‌های مهندسی وب—نوع پلتفرم (وردپرس، کدنویسی اختصاصی Astro/Next.js یا فروشگاه اینترنتی)، تعداد صفحات، چندزبانه بودن و ماژول‌های سئو، سرعت و امنیت—بازه شفاف بودجه پروژه شما را در لحظه محاسبه می‌کند.'
-    : supportedLang === 'ar'
-      ? 'تحسب أداة تقدير تكلفة تصميم المواقع من ويب إيه بي سي ميزانية مشروعك فوريّاً بناءً على المتغيرات الهندسية الفعلية: نوع المنصة (ووردبريس، برمجة مخصصة Astro/Next.js، أو متجر إلكتروني)، وعدد الصفحات، ودعم تعدد اللغات، وإضافات السيو والسرعة والأمان.'
-      : 'The WebABC Website Cost Calculator estimates your 2026 web design and development budget in real time using transparent agency scoping variables: base platform (WordPress, custom Astro/Next.js code, or e-commerce), page count, multilingual RTL/LTR parity, technical SEO/GEO setup, Core Web Vitals tuning, and WAF security.';
 
 const costBenchmarks =
   supportedLang === 'fa'
@@ -180,7 +173,7 @@ const quoteTemplate =
   <section class={`container mx-auto mt-8 px-4 ${fontClass}`}>
     <aside class="aeo-quick-answer mx-auto max-w-5xl rounded-2xl border-s-4 border-primary bg-primary/5 p-5 sm:p-6 dark:bg-slate-900/80">
       <p class="text-sm leading-relaxed font-medium text-gray-800 sm:text-base dark:text-gray-100">
-        {quickAnswer}
+        {t('costCalculator.quickAnswer')}
       </p>
     </aside>
   </section>
@@ -423,24 +416,22 @@ const quoteTemplate =
               >{t('costCalculator.estimatedBudget', { fallback: 'Estimated Budget' })}</span
             >
             <span dir="ltr" class="text-4xl font-extrabold text-primary" id="total-price-text">$1,050</span>
-            <span id="local-currency-hint" class="text-xs font-medium text-gray-500 dark:text-gray-400">
-              {
-                supportedLang === 'fa'
-                  ? 'معادل ریالی/تومانی طبق توافق پروژه محاسبه می‌شود'
-                  : supportedLang === 'ar'
-                    ? 'متاح الدفع بالدرهم الإماراتي أو الريال أو الدولار'
-                    : 'Transparent fixed-milestone billing'
-              }
-            </span>
+            <p class="text-center text-xs leading-relaxed text-gray-600 dark:text-gray-300">
+              {t('costCalculator.estimateNote')}
+            </p>
           </div>
 
           <button
             type="button"
             id="book-calculator-consultation-btn"
+            aria-describedby="calculator-consultation-note"
             class="w-full min-h-12 cursor-pointer rounded-xl bg-primary py-3 text-sm font-bold text-primary-foreground shadow-md transition-colors hover:bg-primary/95 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
-            {t('costCalculator.bookConsultation', { fallback: 'Book Consultation & Lock Quote' })}
+            {t('costCalculator.bookConsultation', { fallback: 'Review my estimate' })}
           </button>
+          <p id="calculator-consultation-note" class="text-xs leading-relaxed text-gray-600 dark:text-gray-300">
+            {t('costCalculator.consultationNote')}
+          </p>
         </div>
       </div>
     </div>
@@ -451,22 +442,25 @@ const quoteTemplate =
     <div class="mx-auto max-w-7xl space-y-14">
       <!-- Cost Comparison Table -->
       <div>
-        <h2 class="mb-6 text-2xl font-bold text-gray-900 md:text-3xl dark:text-white">
+        <h2 id="cost-benchmarks-title" class="mb-2 text-2xl font-bold text-gray-900 md:text-3xl dark:text-white">
           {costBenchmarks.title}
         </h2>
+        <p id="cost-benchmarks-note" class="mb-6 text-sm text-gray-600 dark:text-gray-300">
+          {t('costCalculator.benchmarkNote')}
+        </p>
         <div class="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
-          <table class="w-full border-collapse text-start text-sm">
+          <table aria-labelledby="cost-benchmarks-title" aria-describedby="cost-benchmarks-note" class="w-full border-collapse text-start text-sm">
             <thead>
               <tr class="border-b border-gray-200 bg-gray-50 dark:border-slate-800 dark:bg-slate-800/70">
                 {costBenchmarks.headers.map((h) => (
-                  <th class="px-4 py-3.5 font-bold text-gray-900 dark:text-white">{h}</th>
+                  <th scope="col" class="px-4 py-3.5 text-start font-bold text-gray-900 dark:text-white">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody class="divide-y divide-gray-100 dark:divide-slate-800">
               {costBenchmarks.rows.map((r) => (
                 <tr class="hover:bg-gray-50/60 dark:hover:bg-slate-800/40">
-                  <td class="px-4 py-3 font-semibold text-gray-900 dark:text-white">{r[0]}</td>
+                  <th scope="row" class="px-4 py-3 text-start font-semibold text-gray-900 dark:text-white">{r[0]}</th>
                   <td class="px-4 py-3 text-gray-700 dark:text-gray-300">{r[1]}</td>
                   <td class="px-4 py-3 text-gray-600 dark:text-gray-400">{r[2]}</td>
                   <td dir="ltr" class="px-4 py-3 font-bold text-primary text-start">{r[3]}</td>
@@ -587,41 +581,6 @@ const quoteTemplate =
               )
             }
           </p>
-        </div>
-      </div>
-
-      <!-- Visible Accessible FAQ Block matching faqSchema -->
-      <div class="mx-auto max-w-4xl rounded-2xl border border-gray-100 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900">
-        <h2 class="mb-6 text-2xl font-bold text-gray-900 dark:text-white">
-          {
-            supportedLang === 'fa'
-              ? 'سوالات متداول درباره هزینه طراحی سایت در سال ۱۴۰۵ (۲۰۲۶)'
-              : supportedLang === 'ar'
-                ? 'الأسئلة الشائعة حول تكلفة تصميم وتطوير المواقع (2026)'
-                : 'Frequently Asked Questions: Website Pricing in 2026'
-          }
-        </h2>
-        <div class="divide-y divide-gray-100 dark:divide-slate-800">
-          {faqItems.map((item) => (
-            <details class="group py-4 first:pt-0 last:pb-0">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-gray-900 hover:text-primary dark:text-gray-100">
-                <span>{item.question}</span>
-                <svg
-                  aria-hidden="true"
-                  class="h-5 w-5 shrink-0 text-gray-500 transition-transform duration-200 group-open:rotate-180"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  viewBox="0 0 24 24"
-                >
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </summary>
-              <p class="mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
-                {item.answer}
-              </p>
-            </details>
-          ))}
         </div>
       </div>
     </div>

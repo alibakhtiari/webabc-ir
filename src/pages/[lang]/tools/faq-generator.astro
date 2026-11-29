@@ -32,29 +32,19 @@ const guide = guideDict
   : undefined;
 
 const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
   mainEntity: [
     {
       '@type': 'Question',
-      name:
-        supportedLang === 'fa'
-          ? 'چرا کدهای اسکیما FAQPage برای سئو اهمیت دارند؟'
-          : supportedLang === 'ar'
-            ? 'لماذا تعد كود مخطط FAQPage مهمة للسيو؟'
-            : 'Why are FAQPage Schema Markups important for SEO?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text:
-          supportedLang === 'fa'
-            ? 'کدهای FAQPage به موتورهای جستجو و هوش مصنوعی اجازه می‌دهند سوالات و پاسخ‌های متداول را به‌طور مستقیم در نتایج گوگل و پاسخ‌های هوشمند نمایش دهند.'
-            : supportedLang === 'ar'
-              ? 'تسمح كود مخطط FAQPage لموتورات البحث والذكاء الاصطناعي بتوليد الإجابات المباشرة للأسئلة الشائعة في نتائج البحث.'
-              : 'FAQPage Schema allows search engines and AI engines to display rich expandable Q&A accordions directly in search results.',
-      },
+      name: t('faqGenerator.faq.question'),
+      acceptedAnswer: { '@type': 'Answer', text: t('faqGenerator.faq.answer') },
     },
   ],
 };
+const examples = [0, 1].map((index) => ({
+  question: t(`faqGenerator.examples.${index}.question`),
+  answer: t(`faqGenerator.examples.${index}.answer`),
+}));
+
 ---
 
 <ToolLayout
@@ -89,42 +79,27 @@ const faqSchema = {
             </button>
           </div>
 
-          <div id="faq-list" class="space-y-4">
-            <!-- Item 1 -->
-            <div
-              class="faq-item space-y-2 rounded-xl border border-gray-100 bg-gray-50 p-4 dark:border-slate-700 dark:bg-slate-800/80"
-            >
-              <input
-                type="text"
-                class="faq-q w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-                aria-label={t('faqGenerator.questionLabel', { fallback: 'Question' })}
-                value="What is FAQ Schema Markup?"
-              />
-              <textarea
-                class="faq-a w-full resize-none rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-                aria-label={t('faqGenerator.answerLabel', { fallback: 'Answer' })}
-                rows="2"
-                >FAQ Schema is structured data code added to a website to help search engines
-                display interactive rich snippets directly in Google search results.</textarea
-              >
-            </div>
-            <!-- Item 2 -->
-            <div
-              class="faq-item space-y-2 rounded-xl border border-gray-100 bg-gray-50 p-4 dark:border-slate-700 dark:bg-slate-800/80"
-            >
-              <input
-                type="text"
-                class="faq-q w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-                aria-label={t('faqGenerator.questionLabel', { fallback: 'Question' })}
-                value="What does FAQPage markup describe?"
-              />
-              <textarea
-                class="faq-a w-full resize-none rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-                aria-label={t('faqGenerator.answerLabel', { fallback: 'Answer' })}
-                >FAQPage markup describes the questions and their corresponding answers
-                in a machine-readable format.</textarea
-              >
-            </div>
+          <div
+            id="faq-list"
+            class="space-y-4"
+            data-question-label={t('faqGenerator.questionLabel')}
+            data-answer-label={t('faqGenerator.answerLabel')}
+          >
+            {examples.map(({ question, answer }) => (
+              <div class="faq-item space-y-2 rounded-xl border border-gray-100 bg-gray-50 p-4 dark:border-slate-700 dark:bg-slate-800/80">
+                <input
+                  type="text"
+                  class="faq-q w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  aria-label={t('faqGenerator.questionLabel', { fallback: 'Question' })}
+                  value={question}
+                />
+                <textarea
+                  class="faq-a w-full resize-none rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  aria-label={t('faqGenerator.answerLabel', { fallback: 'Answer' })}
+                  rows="2"
+                >{answer}</textarea>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -188,6 +163,14 @@ const faqSchema = {
           </p>
         </div>
       </div>
+      <p class="text-sm">
+        <a
+          href="https://developers.google.com/search/updates#may-2026"
+          class="text-primary underline underline-offset-4"
+        >
+          {t('faqGenerator.source')}
+        </a>
+      </p>
     </div>
   </section>
 </ToolLayout>
@@ -201,6 +184,10 @@ const faqSchema = {
     const copyJsonBtn = document.getElementById('copy-json-btn');
     const copyHtmlBtn = document.getElementById('copy-html-btn');
     const copyStatus = document.getElementById('copy-status');
+
+    function escapeHtml(value) {
+      return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    }
 
     function updateOutputs() {
       const items = document.querySelectorAll('.faq-item');
@@ -228,12 +215,13 @@ const faqSchema = {
         })),
       };
 
-      jsonOutput.textContent = `<script type="application/ld+json">\n${JSON.stringify(schemaObj, null, 2)}\n<\/script>`;
+      const json = JSON.stringify(schemaObj, null, 2).replaceAll('<', '\\u003c');
+      jsonOutput.textContent = `<script type="application/ld+json">\n${json}\n<\/script>`;
 
       // Generate HTML
       let htmlSnippet = `<div class="faq-accordion space-y-3">\n`;
       qaPairs.forEach((pair) => {
-        htmlSnippet += `  <details class="border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-900 dark:text-white rounded-lg p-4">\n    <summary class="font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-lg">${pair.q}</summary>\n    <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">${pair.a}</p>\n  </details>\n`;
+        htmlSnippet += `  <details class="border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-900 dark:text-white rounded-lg p-4">\n    <summary class="font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-lg">${escapeHtml(pair.q)}</summary>\n    <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">${escapeHtml(pair.a)}</p>\n  </details>\n`;
       });
       htmlSnippet += `</div>`;
 
@@ -245,9 +233,15 @@ const faqSchema = {
       div.className =
         'faq-item p-4 bg-gray-50 dark:bg-slate-800/80 border border-gray-100 dark:border-slate-700 rounded-xl space-y-2';
       div.innerHTML = `
-      <input type="text" class="faq-q w-full border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-900 dark:text-white rounded-lg px-3 py-2 text-sm focus:border-primary focus:outline-none" placeholder="Enter question..." aria-label="Question" />
-      <textarea class="faq-a w-full border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-900 dark:text-white rounded-lg px-3 py-2 text-sm focus:border-primary focus:outline-none resize-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" rows="2" placeholder="Enter answer..." aria-label="Answer"></textarea>
+      <input type="text" class="faq-q w-full border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-900 dark:text-white rounded-lg px-3 py-2 text-sm focus:border-primary focus:outline-none" />
+      <textarea class="faq-a w-full border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-900 dark:text-white rounded-lg px-3 py-2 text-sm focus:border-primary focus:outline-none resize-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" rows="2"></textarea>
     `;
+      const question = div.querySelector('.faq-q');
+      const answer = div.querySelector('.faq-a');
+      question.placeholder = faqList.dataset.questionLabel;
+      question.setAttribute('aria-label', question.placeholder);
+      answer.placeholder = faqList.dataset.answerLabel;
+      answer.setAttribute('aria-label', answer.placeholder);
       faqList.appendChild(div);
       updateOutputs();
     });
