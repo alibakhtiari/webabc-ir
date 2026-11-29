@@ -1,0 +1,112 @@
+---
+title: 'Website Redesign SEO Migration Checklist'
+description: 'Plan a website redesign with a migration SEO checklist. Map old URLs, test redirects and language tags, and monitor landing pages in Google Search Console.'
+date: '2026-12-08'
+updatedDate: '2026-12-08'
+category: 'SEO'
+author: 'Ali Bakhtiari'
+image: '/images/blog/website-redesign-seo-migration-checklist.webp'
+imageAlt: 'Migration diagram showing one stable route and two redirects to matching language pages'
+tags: ['SEO Migration', 'Website Redesign', 'Redirects', 'Hreflang']
+readTime: 9
+keyTakeaways:
+  - 'Keep valuable public URLs stable wherever the new site can support them.'
+  - 'Map changed URLs to equivalent pages and verify the complete HTTP response trail.'
+  - 'Test canonicals, language alternates, sitemaps and inquiry forms on production.'
+  - 'Compare old and new URLs together in Search Console during the transition.'
+faq:
+  - question: 'Do I need redirects when I redesign my website?'
+    answer: 'Add permanent redirects for URLs that change and have relevant replacements. Stable addresses can keep serving the updated content with a 200 response.'
+  - question: 'Should a removed page redirect to the homepage?'
+    answer: 'Use a permanent redirect when an equivalent destination satisfies the same need. Return 404 or 410 when the content was removed and no suitable replacement exists.'
+  - question: 'How long should migration redirects stay in place?'
+    answer: 'Google recommends keeping them for as long as possible, generally at least a year. Keeping redirects longer can help visitors who follow old links or bookmarks.'
+  - question: 'How do I test hreflang after a migration?'
+    answer: 'Compare the alternate set on each live language page. Each must include itself and point to accessible canonical language equivalents that link back.'
+---
+
+A website redesign becomes an SEO migration when public URLs change. Map old addresses before replacing them, test the production response at both ends, and track the old and new landing pages together after launch. A CMS switch can preserve the same paths. A new domain, translated slug, or permalink pattern needs an explicit route plan.
+
+This checklist uses a fictional service business with English, Persian, and Arabic pages. Its expected responses are examples you can reproduce on a test site. Start with the [technical SEO audit](/en/blog/technical-seo-audit-guide-2026/) for a wider site review and use the checklist below to decide whether the redesign can go live.
+
+## Which URLs should the redesign keep?
+
+Keep established URLs wherever the new system can serve the same purpose at the same address. Start with service pages, local landing pages, articles and files that still receive search visits or backlinks. Put each URL in an inventory with its canonical address, locale, current status, primary intent and template.
+
+Export URLs from the production sitemap, the CMS, an internal crawl and the Search Console Pages report. Each source catches something the others may miss. The crawl reveals internal links to old aliases. Search Console surfaces addresses that still get attention. A document might be linked from a supplier’s website while being absent from your current navigation. Include such files if they are moving with the redesign.
+
+Record the last complete prelaunch period with its dates, clicks, impressions and landing pages. Use analytics or your lead system to identify pages that support real inquiries. Note the event definition alongside the count so the team knows whether it measures a form view, a successful submission or a qualified inquiry. Preserve enough context to repeat the measurement after launch.
+
+Agree on which changes require a new URL. A new visual design, headline or content model can often keep the old path. A language reorganization may need changes, but can be staged independently of the design. Google distinguishes infrastructure moves from moves with URL changes and recommends separating major changes where feasible so problems can be attributed and diagnosed. [Google site-move guide](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes).
+
+## How should you build the redirect map?
+
+Give every changed address one reviewed outcome. Use a permanent server-side redirect when an equivalent destination exists, keep the original address at 200 when it remains in place, and return 404 or 410 for intentionally removed pages that lack a replacement. Map by what the visitor needs and account for language.
+
+Start with one row per old address. Fill in the action, current status, expected first response, expected final canonical address and the owner who reviewed the content match. A destination should answer the same question or fulfill the same task. A request for an Arabic maintenance contract should reach the equivalent Arabic offer. A broad service listing makes it harder to complete the original task.
+
+Google treats permanent redirects such as 301 and 308 as strong signals for canonical selection. Configure permanent moves on the server or edge where possible. Point historical aliases straight to the final destination. A prior move from an old HTML file to a service route can be updated so both routes lead directly to their current equivalent. Confirm host, trailing slash and query handling as separate checks. [Google redirect guidance](https://developers.google.com/search/docs/crawling-indexing/301-redirects).
+
+Group similar rows for implementation only after reviewing exceptions. A blanket rule can move regional pages into the wrong language or map discontinued offers to an unrelated landing page. Trial the rule with a surviving page, a historic alias, a retired path and a path that never existed. The last test exposes overly broad matches that can turn a normal 404 into a misleading redirect.
+
+## What does a multilingual redirect map look like?
+
+Map each old locale to the matching new page and test the alternate-language cluster on all destinations. For a trilingual service page, each destination should have a self-referencing canonical and reciprocal hreflang links to equivalent new pages. Include the original address, first status, expected final address and verification evidence in your worksheet.
+
+The following is a fictional migration for a maintenance offer. Paths are on the same example host. The English service stays at its current address, while the Persian and Arabic service pages move. A short-lived Persian offer is removed after its terms end.
+
+| Locale | Old path | First status | Expected final path |
+| --- | --- | --- | --- |
+| en | `/en/services/maintenance/` | 200 | `/en/services/maintenance/` |
+| fa | `/fa/maintenance/` | 301 | `/fa/services/maintenance/` |
+| ar | `/ar/maintenance/` | 301 | `/ar/services/maintenance/` |
+| fa | `/fa/maintenance-offer/` | 410 | No replacement |
+
+Copy the [redirect QA worksheet](/downloads/website-redesign-redirect-qa.csv) and replace the example addresses with yours. The three service destinations should report the same set of en, fa and ar alternates. The English page needs updated alternate links even though its address remains stable. Test each destination from each locale. A link from Persian to Arabic without a link back leaves an incomplete pair. [Google localized-page guidance](https://developers.google.com/search/docs/specialty/international/localized-versions).
+
+Keep the sitemap and contextual links aligned with the same destination set. In this demo, the removed offer stays outside the sitemap and the maintenance sitemap entries use the three service addresses. Replace any old offer links in articles where readers still need an explanation. If an article is documenting what the offer used to include, preserve the relevant facts in visible text and remove the expired application path.
+
+## What needs to pass before launch?
+
+Test the redesigned site with the intended production settings before directing visitors to it. Verify priority URLs, redirects, canonical tags, locale selection, sitemap entries and inquiry forms. Save evidence for each result and name who can stop the release if an unresolved defect affects access, indexing or lead capture.
+
+On staging, confirm that each template renders its main heading, key content and contextual links. Ensure critical content is readable on mobile and in the appropriate writing direction. For a service with pricing or technical limits, check whether a visitor can find the answer and the source of any claimed metric after the layout change. Verify visible copy and any corresponding structured data together.
+
+Check that staging hostnames stay protected and that production settings leave intended pages accessible. Record both the HTML meta directives and HTTP headers. Look for header-level `noindex` inherited from a reverse proxy, staging canonicals, an incorrect robots rule, or alternates that still name the previous hostname. Inspect at least one language switch from each template, then check every priority group.
+
+Test the business journey with a labelled test submission. Confirm that forms acknowledge success, notices reach the right inbox and contact buttons dial or open the correct destination on mobile. Confirm the expected analytics event in the intended property. Run through restoration steps with the owner before launch, including where to find the previous redirect configuration and how to disable a faulty rule.
+
+## What should you verify on production?
+
+Use a real GET request on each priority source and record its first status, location, final URL and final status. Then inspect the destination HTML, compare canonicals and hreflang against your worksheet, and complete the inquiry journey again on the production hostname. Test direct routes and historic aliases.
+
+Replace the placeholder host in these commands with a hostname you control. The first request inspects the initial response without following it. The second follows redirects and reports the final URL, status and redirect count.
+
+```bash
+curl -sS -D - -o /dev/null 'https://example.com/fa/maintenance/'
+curl -sSL --max-redirs 5 -o /dev/null -w '%{url_effective} %{http_code} %{num_redirects}\n' 'https://example.com/fa/maintenance/'
+```
+
+The Persian demo should start at 301 and land on the Persian destination at 200 after one redirect. The Arabic case should preserve Arabic the same way. The English URL should already return 200, and the expired offer should return 410 at its original URL with zero redirects. If edge hosting rewrites the path internally, check the public URL and canonical independently so an internal routing success does not mask a bad public address.
+
+Once the new sitemap is accessible, submit it in Search Console and inspect a representative set of destination URLs. Record the live test separately from Google’s indexed view, which may still reflect its last crawl. Verify analogous addresses across locales and test key assets such as PDFs. If a domain also changed, consult the site-move instructions for the applicable [Change of Address workflow](https://support.google.com/webmasters/answer/9370220).
+
+## What should you monitor after the redesign?
+
+Track site availability, index status, search performance and successful inquiries as separate indicators. Use the redirect map to join old and new landing-page results during the transition. Review equivalent periods against your saved baseline, mark work that changed page intent, and investigate persistent differences by language, page type, and visitor task.
+
+During launch, check for broken redirects, widespread server errors, blocked pages and broken form delivery. These issues warrant immediate investigation even without new Search Console figures. A single missed link in a low-priority guide can go into a backlog. A redirect to the wrong language on every service page should be treated as a release issue.
+
+In later checks, look at old and new URL groups together. Falling clicks on old routes can accompany rising clicks on replacements. A combined loss concentrated in Arabic pages might point to that template’s canonicals, internal links or formatting. An inquiry drop with stable search visits calls for a form test, event validation and, if necessary, checking whether the offer changed.
+
+Keep permanent redirects for as long as possible. Google recommends generally keeping them in place for at least a year so the move can be processed, while bookmarks and external links can remain useful beyond that period. Schedule recurring checks if you are retaining a legacy host. Keep control of the domain and its TLS certificate while those redirects serve users. [Google migration monitoring guidance](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes).
+
+## How can you decide whether the redesign is ready?
+
+Release when priority URLs match the approved map, each important template passes the accessibility and indexing checks, and the team has verified how to collect inquiries and restore a working configuration. Identify who signs off on unresolved items and which defects must be fixed before traffic reaches the redesigned site.
+
+Use a narrow go-live checklist so the pass criteria stay observable. For each priority group, save one completed row showing the source status, final status, canonical and language destination. Record a successful form submission with a test label and confirm someone received it. Verify that the new sitemap lists only intended indexable destinations for the affected section. Record who made each check and when.
+
+When problems surface, choose the smallest corrective action that restores the intended experience. Update an individual wrong redirect, restore a missing locale cross-link or revert a faulty edge rule. If restoring service requires rolling back the release, verify public paths again from both the old and intended addresses. Cache behavior and temporary changes made during incident response can hide mismatches.
+
+After the release stabilizes, add redirect ownership, sitemap verification and periodic form checks to your [website maintenance schedule](/en/blog/website-maintenance-security-guide-2026/). If your team is choosing a new CMS or preparing a redesign brief, bring the URL inventory and successful inquiry flow to the first [web design scoping discussion](/en/services/web-design/).

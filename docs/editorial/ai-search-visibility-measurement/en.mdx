@@ -1,0 +1,86 @@
+---
+title: 'How to Measure AI Search Visibility'
+description: 'Measure AI search visibility with Search Console, repeatable prompt samples and a citation log. Compare impressions, links and referral visits separately.'
+date: '2026-12-11'
+updatedDate: '2026-12-11'
+category: 'SEO'
+author: 'Ali Bakhtiari'
+image: '/images/blog/ai-search-visibility-measurement.webp'
+imageAlt: 'Three panels use an eye, a link and an entry arrow to represent impressions, citations and referral visits'
+tags: ['AI Search', 'GEO', 'Google Search Console', 'Citation Measurement']
+readTime: 9
+keyTakeaways:
+  - 'Use Google Search Console to measure impressions in supported Google AI search features.'
+  - 'Keep a fixed, dated prompt sample to observe mentions and links under repeatable conditions.'
+  - 'Verify the cited destination and count it separately from unlinked mentions and referral visits.'
+  - 'Treat unavailable reports, unavailable features and observed zeros as distinct outcomes.'
+faq:
+  - question: 'Can Search Console identify the prompts that earned an AI citation?'
+    answer: 'The dedicated Search Generative AI report provides impressions grouped by pages, countries, devices and dates. A fixed prompt sample is a separate observation and cannot be joined to individual reported impressions.'
+  - question: 'Does a brand mention count as a citation?'
+    answer: 'Log an unlinked mention in its own field. Count a linked citation when a visible source points to a verified URL on the site you are measuring.'
+  - question: 'What if the AI report is missing?'
+    answer: 'Record the report as unavailable. Google says a site may have insufficient impressions or be excluded from Search generative AI features. Verify settings and review again on the next reporting date.'
+---
+
+## What does AI search visibility measure?
+
+AI search visibility combines three observations: whether a site's links appeared in supported search features, whether a sampled answer mentioned or cited the site, and whether visitors arrived from a detectable assistant referral. Record the three separately. Each has a different source, a different unit and a different use in a content decision.
+
+Use Google Search Console impressions to find URLs already appearing in supported Google AI features. Use a fixed prompt sample to see whether an answer gives readers a link and whether that link supports the claim. Use analytics to count detectable referrals and any later action that your team can verify. Neither the prompt sample nor the analytics count gives you the number of all appearances across assistant platforms.
+
+Agree on units before you start. An impression belongs to Google's report. A mention is an observed brand or site name in an answer. A linked citation points to a source URL on the measured site. A referral is a visit recorded by analytics and classified with your documented rule. For a service business, a verified inquiry is another event and should have its own review process. Pick a small question set that fits the pages you can improve. For page structure and technical eligibility, start with the [guide to AI search optimization](/en/blog/ai-search-optimization-guide-2026/).
+
+## How do you export Google's AI search impressions?
+
+Open the Search Generative AI performance report for the same property each time. Select matching dates and search type, save the property total, and export the pages you want to review. Keep country and device filters with the export so another person can reproduce the view before interpreting any change.
+
+Google's report covers impressions in AI Overviews and AI Mode. It exposes page, country, device and date groupings. Its text-based Web and multimodal filters let you observe different inputs, when relevant. Choose a fixed window such as 28 days and save the latest included date. If your report overlaps the most recent days, label any preliminary figures. Use the Search report for this comparison and record Discover separately if it matters to your site. [Search Console reporting documentation](https://support.google.com/webmasters/answer/16984139).
+
+The charts and page rows use different aggregation. A property total counts an appearance for the site under Google's rules, while rows grouped by page can attribute appearances to more than one URL. Use the total for the site trend and page rows to prioritize individual URLs. Those impressions also appear in the main Search results report. Adding figures from the two reports double counts appearances. [Google's report announcement](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports).
+
+If you cannot access the report, record “unavailable,” then check the property and Search generative AI settings. Google says insufficient impressions may also prevent the report from appearing. A blank export, an unavailable report and an observed zero need different labels. Check [Google's data anomalies log](https://support.google.com/webmasters/answer/6211453) before explaining a sharp move, and compare the timing with your own release register.
+
+## How do you build a repeatable prompt sample?
+
+Write a fixed set of questions real customers ask when choosing or using your service. Save the exact wording, language and intended task. Run the same prompts in fresh sessions at a regular interval, log the platform and mode, and record when an AI answer appeared before checking whether it cited you.
+
+A small sample might include a question about choosing a web designer in Qazvin, one about estimating a WordPress project, and one about what to include in a technical SEO audit. Each describes a different task and can be mapped to an existing page. Write down the exact version you intend to repeat. A translated question forms its own row. Even a close translation may produce an answer based on a different set of local sources.
+
+When you run a sample, record the time and time zone, language and approximate market, device class, account state if relevant, and the mode displayed by the platform. Use a fresh conversation for each prompt when the platform supports it. Capture the response or a privacy-safe screenshot without putting customer details in the prompt. If the answer did not use search, the AI feature did not display, or service access was unavailable, preserve that outcome separately. For ChatGPT, confirm whether the response used Search and inspect the available sources. [OpenAI documentation on ChatGPT search](https://openai.com/index/introducing-chatgpt-search/).
+
+A single response reflects one set of conditions. Use consistent conditions to spot recurring examples, and label any deliberate variation. Your log can answer whether a page was cited in your sample and how often. Use the label “observed sample” for any rate. Your own prompts do not represent all users, markets or assistant sessions.
+
+Write the denominator down before running the sample. If you want the share of eligible runs that displayed an AI answer, count completed runs even when the feature did not appear. If you want the share of AI answers that cited your site, count only runs that actually showed an answer in the chosen mode. For both measures, report the numerator, the denominator and how many runs were unavailable. Keep results by platform and language because access and search behavior can differ. If the platform changes a mode or no longer lets you use the same conditions, start a new series and keep the old one for reference.
+
+## How do you tell a linked citation from a mention?
+
+Open the source link and verify that it reaches a page on the measured site. Save the linked URL, final destination and the claim it supports. Record the brand mention independently, even if both appear in one answer. If the response lists a third-party page about the business, classify that source separately.
+
+Use one result row per prompt run. Fields can include `prompt_id`, `run_date`, `platform_mode`, `answer_available`, `brand_mentioned`, `site_cited`, `linked_url`, `final_url`, `claim_supported` and `evidence_reference`. If the answer contains several links to the site, put each link in a second table keyed by the run. Count one successful run for a sample rate and use the link table to see which URLs were cited. This keeps repeated links from inflating the share of answers that cite the site.
+
+Suppose an answer says “WebABC has a cost estimator” without a link. Mark the mention and record that the answer supplied no link to the site. If it links to the [cost calculator](/en/tools/cost-calculator/), open the URL and mark the verified citation. If it links only to a directory's profile, the linked source belongs to the directory. This is an illustrative example of classification, with no claim that a platform actually returned any of these results.
+
+Check the match between the cited page and the surrounding claim. A page link can be genuine even when the answer summarises an assumption poorly. Record both facts. Preserve the citation for follow-up and correct any ambiguity on your page that you can verify. Date the screenshot because the next run might show a different answer or destination.
+
+## How do you track measurable visits and outcomes?
+
+Use analytics to count visits from assistant referrers you can identify, and record the attribution rule with the report. Confirm form submissions and qualified inquiries in the systems that own those outcomes. Keep unknown sources visible. A referral count represents measurable traffic, while the prompt log describes links observed during your own sample.
+
+Set up a saved view using the referral domains you can verify in raw traffic reports. Record whether you are using session source or another attribution scope, and apply the rule consistently across months. Some browsers, apps and privacy settings may strip or alter referral information. Analytics can then classify an arrival under a different source or leave its origin unclear. Record the measurement boundary instead of allocating unknown sessions based on a guess.
+
+For inquiries, confirm that a successful submission event reflects a form accepted by the application. A WhatsApp or phone button click represents an attempt to contact. Match confirmed qualified inquiries to the lead register using a privacy-safe reference when the systems support it. You can use the [monthly SEO report template](/en/blog/monthly-seo-report-template/) to keep Google AI impressions, detectable referral sessions and confirmed leads in distinct rows. Weekly or monthly segments often make more sense than daily percentage changes when counts are small.
+
+## What decisions can the next review support?
+
+Review a change only after you can name its live date, affected pages, reporting window and expected observation. A recurring linked citation can suggest useful source material. A missing link prompts an eligibility or content check when the question fits the page. Keep one failed observation from outweighing the rest of your evidence.
+
+Start with three questions. Did the dedicated Google report show more or fewer impressions for the affected page? Did the fixed sample surface an attributable link that supported its surrounding claim? Did detectable referral visits or verified inquiries move? Where the sources disagree, describe the difference. If Google impressions rose and the sample stayed unchanged, check whether your prompt set targets the pages or markets gaining exposure. If a sampled citation repeats while measurable visits stay flat, report both results and verify the destination is usable.
+
+Check live HTTP status, canonical, indexability and whether the relevant answer is available as visible text. Use a [technical SEO audit](/en/blog/technical-seo-audit-guide-2026/) if several pages show the same issue. If the page is healthy, review if your answer gives a reader enough specific evidence to choose or act. A date, scope and verifiable reference can make a practical example easier to assess. [Google's AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
+
+Consider a page updated with a comparison table that explains what a quote covers. Record the date of the change, the questions the table answers and the page you expect an answer to link to. In the next window, report whether the relevant answers include a link, whether the link goes to the intended locale, and whether the claim matches the table. Check the independent Google impression and referral views for the same period. If an unrelated page gained exposure at the same time, include that context. A useful result identifies which evidence changed and where, while leaving causation open when other conditions also changed.
+
+If the landing page redirects readers to a different language, note both URLs and ask a colleague to repeat the check. If the answer still misstates the price or service scope, locate the ambiguity on the page before you pick another change. This observation can be useful even when aggregate numbers stay flat.
+
+End the review with one change, its owner, and when to measure it again. Keep the raw export and the prompt log so another colleague can reproduce the observation. When a feature, report or attribution source was unavailable, record the missing part before interpreting the result. Over time, this shows which content changes come with observable differences and which need more evidence.

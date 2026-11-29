@@ -1,0 +1,5 @@
+locale,old_url,baseline_status,expected_action,expected_first_status,expected_final_url,expected_final_status,expected_hops,observed_first_status,observed_final_url,observed_final_status,observed_hops,canonical,reciprocal_hreflang,sitemap_entry,owner,verified_at,evidence
+en,https://example.com/en/services/maintenance/,,keep,200,https://example.com/en/services/maintenance/,200,0,,,,,,,,,,
+fa,https://example.com/fa/maintenance/,,redirect,301,https://example.com/fa/services/maintenance/,200,1,,,,,,,,,,
+ar,https://example.com/ar/maintenance/,,redirect,301,https://example.com/ar/services/maintenance/,200,1,,,,,,,,,,
+fa,https://example.com/fa/maintenance-offer/,,remove,410,https://example.com/fa/maintenance-offer/,410,0,,,,,,,,,,

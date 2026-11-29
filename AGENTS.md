@@ -47,19 +47,14 @@ Running `astro build` alone skips `lastmod` resolution, both `llms.txt` corpora,
 
 ```bash
 python3 scripts/verify-blog-spec.py      # word band + frontmatter contract
-python3 scripts/verify-blog-parity.py    # cross-locale structural parity
+python3 scripts/verify-blog-parity.py src/content/blog/{en,fa,ar}/seo-best-practices.mdx
 ```
 
-**Two traps here, both verified 2026-10-05:**
-
-1. **`verify-blog-spec.py` only checks 8 of the 38 EN posts.** It iterates
-   `scripts/blog-links-baseline.json`, not the content directory. The other 30
-   posts have **no spec gate**. Do not read a green run as "all posts pass".
-2. **It hardcodes `updatedDate: 2026-09-23`.** Any legitimate future bump fails with
-   `updatedDate not 2026-09-23` — even though the standing rule (§4) *requires* you
-   to bump it. If you legitimately edit one of the 8 covered posts, update the
-   regex in `scripts/verify-blog-spec.py` in the same commit. Do not "fix" it by
-   leaving a stale `updatedDate`.
+`verify-blog-spec.py` checks the 10 English posts in
+`scripts/blog-links-baseline.json`. Pass each changed file to
+`verify-blog-parity.py` and compare the locale results. The scripts accept an
+`updatedDate` between publication and today. A future scheduled draft will
+show a date diagnostic until its release day.
 
 ---
 
@@ -179,25 +174,16 @@ submit normal pages to it — it violates Google's policy. Always tell the user 
    `fix(seo): front-load outcome metrics into Remido snippets (§3.2b)`.
    `docs(audit): …` for ledger-only changes.
 
-### Clocks worth knowing (as of 2026-10-05)
-
-| Item | Due | Read |
-|---|---|---|
-| §3.2b Remido CTR read | 2026-10-19 | title trimmed 65→58ch; read CTR on brand query `remido` |
-| §1.3 headline-analyzer title | 2026-10-27 | 6 days exposure — unmeasurable; check impression volume first |
-| §3.5 `ويب سي` brand (fa/ar) | 2026-11-10 | both home titles reinforced with `(ويب سي)`; pos ≤ 2 target |
-| §2.6 pricing post | 2026-11-16 | decides whether to produce more pricing content |
-| §3.1 buried pages | 2026-11-24 | services still rank 43–86 |
-
-**Do not open a new work item whose clock has not expired.** Editing a page mid-clock
-destroys the measurement.
+See [open measurement windows](docs/audit/ACTION-PLAN.md#2-open-work)
+and the [editorial queue](docs/editorial/README.md) for current dates.
 
 ---
 
 ## 6. Layout
 
 ```
-src/content/blog/{en,fa,ar}/   38 posts × 3 locales, MDX, slugs byte-identical
+src/content/blog/{en,fa,ar}/   live collection, MDX, slugs byte-identical
+docs/editorial/               staged blog drafts and release queue
 src/pages/[lang]/              every route is locale-parameterised — add [lang], never a bare path
 src/i18n/{lang}/               translations, incl. tools/*.json per tool
 src/components/astro/          TLDR, FAQ, Breadcrumbs, TableOfContents, OptimizedImage

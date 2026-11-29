@@ -47,6 +47,11 @@ google-api.json
 *.sln
 *.sw?
 *.csv
+!/public/downloads/monthly-seo-report-template.csv
+!/docs/editorial/website-redesign-seo-migration-checklist/assets/website-redesign-redirect-qa.csv
+!/docs/editorial/whatsapp-lead-tracking-ga4/assets/whatsapp-lead-reconciliation.csv
+!/docs/editorial/wordpress-website-quote-brief/assets/wordpress-website-quote-brief.csv
+!/docs/editorial/why-google-rewrites-title-tags/assets/google-title-link-qa.csv
 tsconfig.tsbuildinfo
 *.xlsx
 prd.md

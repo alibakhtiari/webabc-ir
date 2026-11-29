@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebABC · Search Console</title>
+<style>
+  :root {color-scheme:light; --ink:#152b27; --muted:#52635f; --paper:#f4f5ef; --panel:#fff; --line:#d8e0da; --green:#13634c; --blue:#375685; --amber:#8e410d}
+  * {box-sizing:border-box}
+  body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+  main {width:min(1100px,calc(100% - 36px));margin:42px auto 56px}
+  header p, .note {color:var(--muted)}
+  h1 {font-size:clamp(2.1rem,5vw,3.7rem);letter-spacing:-.05em;line-height:1.05;margin:10px 0}
+  h2 {font-size:1.35rem;margin:0 0 12px}
+  p {margin:.55em 0}
+  .overview {display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:24px 0}
+  .card,.panel {background:var(--panel);border:1px solid var(--line);border-radius:12px}
+  .card {padding:15px}
+  .card strong {display:block;font-size:1.9rem;letter-spacing:-.04em}
+  .card span {display:block;color:var(--muted);font-size:.88rem}
+  .card .up {color:var(--green)} .card .down {color:var(--amber)}
+  .panel {margin:14px 0;padding:clamp(13px,3vw,24px)}
+  .toolbar {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 16px}
+  a {color:var(--green);text-underline-offset:3px}
+  button,input,select {font:inherit;color:var(--ink);padding:.4em .65em;background:#fff;border:1px solid #a6b8b0;border-radius:6px}
+  button {cursor:pointer}
+  button[aria-pressed=true] {background:var(--green);border-color:var(--green);color:#fff}
+  :focus-visible {outline:2px solid var(--blue);outline-offset:2px}
+  svg {width:100%;height:auto;display:block}
+  .legend {font-size:.9rem;color:var(--muted)}
+  .legend b {color:var(--blue)} .legend b:first-child {color:var(--green)}
+  .table-wrap {overflow-x:auto}
+  table {border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+  th,td {padding:9px;border-bottom:1px solid var(--line);text-align:left}
+  td:first-child {min-width:210px;overflow-wrap:anywhere}
+  .num {text-align:right;white-space:nowrap}
+  small {font-size:.87rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>WebABC search performance</h1>
+  <p>Google Web search · Nov 1–28 vs Oct 4–31, 2026 · Pacific Time</p>
+</header>
+<section class="overview" aria-label="Property metrics">
+  <div class="card">Clicks<strong>40</strong><span>40 previous · unchanged</span></div>
+  <div class="card">Impressions<strong>5,242</strong><span class="up">3,818 previous · +37.3%</span></div>
+  <div class="card">CTR<strong>0.76%</strong><span class="down">1.05% previous · −0.28 pp</span></div>
+  <div class="card">Average position<strong>20.66</strong><span class="up">27.44 previous · improved 6.78</span></div>
+</section>
+<section class="panel" aria-labelledby="trend">
+  <h2 id="trend">Compare daily performance</h2>
+  <div class="toolbar"><label for="metric">Metric</label><select id="metric"><option value="2">Impressions</option><option value="1">Clicks</option></select></div>
+  <svg id="chart" viewBox="0 0 720 235" role="img"></svg>
+  <p class="legend"><b>● Nov 1–28</b> &nbsp; <b>● Oct 4–31</b> · Horizontal axis shows day within each window.</p>
+</section>
+<section class="panel" aria-labelledby="details">
+  <h2 id="details">Explore November results</h2>
+  <div id="tabs" class="toolbar" role="group" aria-label="Data view"></div>
+  <div class="toolbar">
+    <label for="filter">Filter</label><input id="filter" type="search" placeholder="Query, URL or code">
+    <label for="sort">Sort</label><select id="sort"><option value="impressions">Most impressions</option><option value="clicks">Most clicks</option><option value="ctr">Highest CTR</option><option value="position">Best position</option></select>
+  </div>
+  <p id="matches" class="note" aria-live="polite"></p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th id="dimension" scope="col">Page</th><th scope="col" class="num">Clicks</th><th scope="col" class="num">Impressions</th><th scope="col" class="num">CTR</th><th scope="col" class="num">Position</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</section>
+<footer>
+  <p class="note">Latest returned day was November 28. Recent figures may revise. Query and page views have different aggregation from property totals. Search Console can omit query rows.</p>
+  <p><a href="GSC-DATA-2026-11-29.json">Download data and live checks</a> · <a href="GROWTH-PLAN-2026-11-29.md">Read the growth plan</a></p>
+</footer>
+</main>
+<script type="application/json" id="data">{"daily":[["2026-10-04",2,117],["2026-10-05",0,100],["2026-10-06",0,125],["2026-10-07",2,116],["2026-10-08",0,102],["2026-10-09",1,97],["2026-10-10",2,121],["2026-10-11",1,165],["2026-10-12",1,123],["2026-10-13",3,117],["2026-10-14",2,119],["2026-10-15",1,151],["2026-10-16",2,132],["2026-10-17",0,129],["2026-10-18",1,131],["2026-10-19",1,148],["2026-10-20",0,146],["2026-10-21",3,130],["2026-10-22",4,127],["2026-10-23",0,130],["2026-10-24",2,137],["2026-10-25",0,115],["2026-10-26",2,165],["2026-10-27",4,200],["2026-10-28",2,190],["2026-10-29",1,137],["2026-10-30",1,182],["2026-10-31",2,166],["2026-11-01",3,144],["2026-11-02",0,197],["2026-11-03",3,274],["2026-11-04",1,195],["2026-11-05",0,171],["2026-11-06",3,193],["2026-11-07",1,232],["2026-11-08",5,198],["2026-11-09",1,297],["2026-11-10",0,337],["2026-11-11",1,311],["2026-11-12",3,267],["2026-11-13",0,251],["2026-11-14",1,193],["2026-11-15",3,173],["2026-11-16",2,203],["2026-11-17",1,222],["2026-11-18",2,183],["2026-11-19",1,107],["2026-11-20",0,199],["2026-11-21",0,172],["2026-11-22",1,134],["2026-11-23",2,111],["2026-11-24",1,134],["2026-11-25",0,103],["2026-11-26",2,100],["2026-11-27",1,80],["2026-11-28",2,61]],"details":{"Pages":[{"keys":["https://webabc.ir/en/blog/seo-best-practices/"],"clicks":5,"impressions":2175,"ctr":0.23,"position":11.3},{"keys":["https://webabc.ir/fa/portfolio/soheil-accessory/"],"clicks":1,"impressions":389,"ctr":0.26,"position":7.6},{"keys":["https://webabc.ir/en/tools/utm-builder/"],"clicks":0,"impressions":359,"ctr":0,"position":37.5},{"keys":["https://webabc.ir/en/tools/headline-analyzer/"],"clicks":1,"impressions":281,"ctr":0.36,"position":49},{"keys":["https://webabc.ir/fa/tools/cost-calculator/"],"clicks":1,"impressions":247,"ctr":0.4,"position":25.8},{"keys":["https://webabc.ir/en/blog/keyword-density-analyzer-script/"],"clicks":0,"impressions":187,"ctr":0,"position":7.3},{"keys":["https://webabc.ir/en/blog/web-development-guide-2026/"],"clicks":0,"impressions":150,"ctr":0,"position":5.5},{"keys":["https://webabc.ir/ar/"],"clicks":0,"impressions":130,"ctr":0,"position":5.4},{"keys":["https://webabc.ir/fa/service-areas/qazvin/"],"clicks":0,"impressions":114,"ctr":0,"position":58.8},{"keys":["https://webabc.ir/fa/service-areas/tehran/"],"clicks":0,"impressions":106,"ctr":0,"position":65.2},{"keys":["https://webabc.ir/en/"],"clicks":20,"impressions":93,"ctr":21.51,"position":1.8},{"keys":["https://webabc.ir/en/services/web-design/"],"clicks":0,"impressions":74,"ctr":0,"position":52.2},{"keys":["https://webabc.ir/fa/portfolio/ramzarz-negaran/"],"clicks":1,"impressions":69,"ctr":1.45,"position":8},{"keys":["https://webabc.ir/fa/blog/seo-checklist-2026/"],"clicks":0,"impressions":52,"ctr":0,"position":63.7},{"keys":["https://webabc.ir/en/tools/faq-generator/"],"clicks":0,"impressions":47,"ctr":0,"position":45.3},{"keys":["https://webabc.ir/fa/services/web-design/"],"clicks":2,"impressions":45,"ctr":4.44,"position":38.9},{"keys":["https://webabc.ir/en/tools/seo-title-checker"],"clicks":0,"impressions":45,"ctr":0,"position":49.2},{"keys":["https://webabc.ir/en/about/"],"clicks":0,"impressions":44,"ctr":0,"position":3},{"keys":["https://webabc.ir/fa/services/local-seo/"],"clicks":0,"impressions":43,"ctr":0,"position":56.8},{"keys":["https://webabc.ir/fa/services/speed-optimization/"],"clicks":0,"impressions":43,"ctr":0,"position":70.4},{"keys":["https://webabc.ir/fa/blog/best-seo-tools/"],"clicks":0,"impressions":38,"ctr":0,"position":63.5},{"keys":["https://webabc.ir/fa/about/ali-bakhtiari/"],"clicks":0,"impressions":34,"ctr":0,"position":4.2},{"keys":["https://webabc.ir/fa/blog/website-speed-optimization-pricing-guide-2026/"],"clicks":1,"impressions":32,"ctr":3.13,"position":17.3},{"keys":["https://webabc.ir/en/blog/best-seo-tools/"],"clicks":0,"impressions":32,"ctr":0,"position":9},{"keys":["https://webabc.ir/en/service-areas/muscat/"],"clicks":0,"impressions":31,"ctr":0,"position":20.8},{"keys":["https://webabc.ir/en/portfolio/"],"clicks":0,"impressions":30,"ctr":0,"position":10.4},{"keys":["https://webabc.ir/en/service-areas/"],"clicks":0,"impressions":27,"ctr":0,"position":3.7},{"keys":["https://webabc.ir/en/service-areas/tehran/"],"clicks":0,"impressions":26,"ctr":0,"position":5.2},{"keys":["https://webabc.ir/en/contact/"],"clicks":0,"impressions":25,"ctr":0,"position":4.9},{"keys":["https://webabc.ir/fa/portfolio/zeytoun-masoud/"],"clicks":0,"impressions":23,"ctr":0,"position":4.5},{"keys":["https://webabc.ir/fa/tools/keyword-density-analyzer/"],"clicks":0,"impressions":23,"ctr":0,"position":45.6},{"keys":["https://webabc.ir/en/blog/utm-builder-campaign-tracking-guide-2026/"],"clicks":0,"impressions":22,"ctr":0,"position":12.3},{"keys":["https://webabc.ir/en/services/"],"clicks":0,"impressions":21,"ctr":0,"position":4.1},{"keys":["https://webabc.ir/en/services/local-seo/"],"clicks":0,"impressions":21,"ctr":0,"position":26.5},{"keys":["https://webabc.ir/fa/portfolio/rostateb/"],"clicks":0,"impressions":21,"ctr":0,"position":7.1}],"Queries":[{"keys":["سهیل اکسسوری"],"clicks":0,"impressions":213,"ctr":0,"position":7.4},{"keys":["url builder"],"clicks":0,"impressions":194,"ctr":0,"position":39.7},{"keys":["seo check page title"],"clicks":0,"impressions":149,"ctr":0,"position":50.5},{"keys":["محاسبه آنلاین هزینه طراحی سایت وردپرس"],"clicks":1,"impressions":108,"ctr":0.93,"position":16.3},{"keys":["ويب سي"],"clicks":0,"impressions":96,"ctr":0,"position":4.9},{"keys":["طراحی سایت در قزوین"],"clicks":0,"impressions":90,"ctr":0,"position":61.1},{"keys":["محاسبه آنلاین هزینه طراحی سایت"],"clicks":0,"impressions":59,"ctr":0,"position":24.6},{"keys":["url link builder"],"clicks":0,"impressions":57,"ctr":0,"position":24.2},{"keys":["web design dubai"],"clicks":0,"impressions":52,"ctr":0,"position":54.9},{"keys":["چک لیست سئو 2026"],"clicks":0,"impressions":50,"ctr":0,"position":65.5},{"keys":["seo report 2026"],"clicks":0,"impressions":49,"ctr":0,"position":27.5},{"keys":["سهیل اکسسوری قزوین"],"clicks":0,"impressions":49,"ctr":0,"position":7.6},{"keys":["محاسبه هزینه طراحی سایت"],"clicks":0,"impressions":48,"ctr":0,"position":43.1},{"keys":["technical seo 2026"],"clicks":0,"impressions":47,"ctr":0,"position":26.2},{"keys":["webabc"],"clicks":21,"impressions":39,"ctr":53.85,"position":1.9},{"keys":["طراحی سایت در تهران"],"clicks":0,"impressions":36,"ctr":0,"position":68.8},{"keys":["soheil accessory"],"clicks":0,"impressions":35,"ctr":0,"position":6.5},{"keys":["url builder online"],"clicks":0,"impressions":34,"ctr":0,"position":25.3},{"keys":["خدمات سئو محلی"],"clicks":0,"impressions":32,"ctr":0,"position":60.7},{"keys":["طراحی سایت تهران"],"clicks":0,"impressions":32,"ctr":0,"position":74.4},{"keys":["best seo tips 2026"],"clicks":0,"impressions":30,"ctr":0,"position":31.9},{"keys":["seo analysis guide - diagnostics & metrics for 2026"],"clicks":0,"impressions":25,"ctr":0,"position":10.4},{"keys":["قیمت بهینه سازی سرعت"],"clicks":0,"impressions":25,"ctr":0,"position":16.2},{"keys":["seo best practices 2025"],"clicks":0,"impressions":24,"ctr":0,"position":49.5},{"keys":["faq schema generator"],"clicks":0,"impressions":23,"ctr":0,"position":42.5},{"keys":["seo standards"],"clicks":0,"impressions":22,"ctr":0,"position":26.1},{"keys":["title tag checker"],"clicks":0,"impressions":22,"ctr":0,"position":48.1},{"keys":["what are the best practices for on-page seo in 2026?"],"clicks":2,"impressions":20,"ctr":10,"position":7.9},{"keys":["2026 seo best practices"],"clicks":0,"impressions":20,"ctr":0,"position":23.8},{"keys":["seo title check"],"clicks":0,"impressions":20,"ctr":0,"position":61.3},{"keys":["2026 best seo practices"],"clicks":0,"impressions":19,"ctr":0,"position":23.1},{"keys":["seo page content best practices 2026"],"clicks":0,"impressions":19,"ctr":0,"position":26.9},{"keys":["webabc.ir"],"clicks":0,"impressions":19,"ctr":0,"position":1.2},{"keys":["seo best practices 2022"],"clicks":0,"impressions":18,"ctr":0,"position":12},{"keys":["seo conduct"],"clicks":0,"impressions":18,"ctr":0,"position":13.4}],"Query ↔ page":[{"keys":["سهیل اکسسوری","https://webabc.ir/fa/portfolio/soheil-accessory/"],"clicks":0,"impressions":213,"ctr":0,"position":7.4},{"keys":["url builder","https://webabc.ir/en/tools/utm-builder/"],"clicks":0,"impressions":194,"ctr":0,"position":39.7},{"keys":["seo check page title","https://webabc.ir/en/tools/headline-analyzer/"],"clicks":0,"impressions":148,"ctr":0,"position":50.4},{"keys":["محاسبه آنلاین هزینه طراحی سایت وردپرس","https://webabc.ir/fa/tools/cost-calculator/"],"clicks":1,"impressions":108,"ctr":0.93,"position":16.3},{"keys":["ويب سي","https://webabc.ir/ar/"],"clicks":0,"impressions":96,"ctr":0,"position":4.9},{"keys":["طراحی سایت در قزوین","https://webabc.ir/fa/service-areas/qazvin/"],"clicks":0,"impressions":90,"ctr":0,"position":61.1},{"keys":["محاسبه آنلاین هزینه طراحی سایت","https://webabc.ir/fa/tools/cost-calculator/"],"clicks":0,"impressions":58,"ctr":0,"position":24.6},{"keys":["url link builder","https://webabc.ir/en/tools/utm-builder/"],"clicks":0,"impressions":57,"ctr":0,"position":24.2},{"keys":["web design dubai","https://webabc.ir/en/services/web-design/"],"clicks":0,"impressions":52,"ctr":0,"position":54.9},{"keys":["چک لیست سئو 2026","https://webabc.ir/fa/blog/seo-checklist-2026/"],"clicks":0,"impressions":50,"ctr":0,"position":65.5},{"keys":["seo report 2026","https://webabc.ir/en/blog/seo-best-practices/"],"clicks":0,"impressions":49,"ctr":0,"position":27.5},{"keys":["سهیل اکسسوری قزوین","https://webabc.ir/fa/portfolio/soheil-accessory/"],"clicks":0,"impressions":49,"ctr":0,"position":7.6},{"keys":["technical seo 2026","https://webabc.ir/en/blog/seo-best-practices/"],"clicks":0,"impressions":47,"ctr":0,"position":26.2},{"keys":["محاسبه هزینه طراحی سایت","https://webabc.ir/fa/tools/cost-calculator/"],"clicks":0,"impressions":47,"ctr":0,"position":42},{"keys":["webabc","https://webabc.ir/en/"],"clicks":19,"impressions":38,"ctr":50,"position":1.9},{"keys":["soheil accessory","https://webabc.ir/fa/portfolio/soheil-accessory/"],"clicks":0,"impressions":35,"ctr":0,"position":6.5},{"keys":["طراحی سایت در تهران","https://webabc.ir/fa/service-areas/tehran/"],"clicks":0,"impressions":35,"ctr":0,"position":70.3},{"keys":["url builder online","https://webabc.ir/en/tools/utm-builder/"],"clicks":0,"impressions":34,"ctr":0,"position":25.3},{"keys":["خدمات سئو محلی","https://webabc.ir/fa/services/local-seo/"],"clicks":0,"impressions":32,"ctr":0,"position":60.7},{"keys":["best seo tips 2026","https://webabc.ir/en/blog/seo-best-practices/"],"clicks":0,"impressions":30,"ctr":0,"position":31.9},{"keys":["seo analysis guide - diagnostics & metrics for 2026","https://webabc.ir/en/blog/seo-best-practices/"],"clicks":0,"impressions":25,"ctr":0,"position":10.4},{"keys":["طراحی سایت تهران","https://webabc.ir/fa/service-areas/tehran/"],"clicks":0,"impressions":25,"ctr":0,"position":75.3},{"keys":["seo best practices 2025","https://webabc.ir/en/blog/seo-best-practices/"],"clicks":0,"impressions":24,"ctr":0,"position":49.5},{"keys":["faq schema generator","https://webabc.ir/en/tools/faq-generator/"],"clicks":0,"impressions":23,"ctr":0,"position":42.5},{"keys":["قیمت بهینه سازی سرعت","https://webabc.ir/fa/blog/website-speed-optimization-pricing-guide-2026/"],"clicks":0,"impressions":23,"ctr":0,"position":19.5},{"keys":["seo standards","https://webabc.ir/en/blog/seo-best-practices/"],"clicks":0,"impressions":22,"ctr":0,"position":26.1},{"keys":["what are the best practices for on-page seo in 2026?","https://webabc.ir/en/blog/seo-best-practices/"],"clicks":2,"impressions":20,"ctr":10,"position":7.9},{"keys":["2026 seo best practices","https://webabc.ir/en/blog/seo-best-practices/"],"clicks":0,"impressions":20,"ctr":0,"position":23.8},{"keys":["seo title check","https://webabc.ir/en/tools/headline-analyzer/"],"clicks":0,"impressions":20,"ctr":0,"position":61.3},{"keys":["2026 best seo practices","https://webabc.ir/en/blog/seo-best-practices/"],"clicks":0,"impressions":19,"ctr":0,"position":23.1},{"keys":["seo page content best practices 2026","https://webabc.ir/en/blog/seo-best-practices/"],"clicks":0,"impressions":19,"ctr":0,"position":26.9},{"keys":["webabc","https://webabc.ir/en/about/"],"clicks":0,"impressions":19,"ctr":0,"position":3.1},{"keys":["seo best practices 2022","https://webabc.ir/en/blog/seo-best-practices/"],"clicks":0,"impressions":18,"ctr":0,"position":12},{"keys":["seo conduct","https://webabc.ir/en/blog/seo-best-practices/"],"clicks":0,"impressions":18,"ctr":0,"position":13.4},{"keys":["webabc.ir","https://webabc.ir/en/"],"clicks":0,"impressions":18,"ctr":0,"position":1.2},{"keys":["seo best practices 2026","https://webabc.ir/en/blog/seo-best-practices/"],"clicks":0,"impressions":17,"ctr":0,"position":24.1},{"keys":["title tag checker","https://webabc.ir/en/tools/seo-title-checker"],"clicks":0,"impressions":17,"ctr":0,"position":47.4},{"keys":["ويبcee","https://webabc.ir/ar/"],"clicks":0,"impressions":17,"ctr":0,"position":7.9},{"keys":["check seo title","https://webabc.ir/en/tools/headline-analyzer/"],"clicks":0,"impressions":16,"ctr":0,"position":60.7},{"keys":["seo guide 2026","https://webabc.ir/en/blog/seo-best-practices/"],"clicks":0,"impressions":16,"ctr":0,"position":17.3},{"keys":["webabc.ir","https://webabc.ir/en/about/"],"clicks":0,"impressions":16,"ctr":0,"position":2.8},{"keys":["a simple 2026 guide to website seo analysis","https://webabc.ir/en/blog/seo-best-practices/"],"clicks":0,"impressions":15,"ctr":0,"position":16.7},{"keys":["webabc.ir","https://webabc.ir/en/portfolio/"],"clicks":0,"impressions":14,"ctr":0,"position":5.9},{"keys":["رمز ارز نگاران","https://webabc.ir/fa/portfolio/ramzarz-negaran/"],"clicks":0,"impressions":14,"ctr":0,"position":9.6},{"keys":["title tag tester","https://webabc.ir/en/tools/headline-analyzer/"],"clicks":0,"impressions":13,"ctr":0,"position":14.8},{"keys":["webabc","https://webabc.ir/en/service-areas/"],"clicks":0,"impressions":13,"ctr":0,"position":1.8},{"keys":["حزم سيو المحلية الرياض","https://webabc.ir/ar/service-areas/riyadh/"],"clicks":0,"impressions":13,"ctr":0,"position":7.9},{"keys":["خدمات بهینه سازی سرعت","https://webabc.ir/fa/services/speed-optimization/"],"clicks":0,"impressions":13,"ctr":0,"position":88.4},{"keys":["online seo analysis in 2026 the business owner's complete guide","https://webabc.ir/en/blog/seo-best-practices/"],"clicks":0,"impressions":12,"ctr":0,"position":16.2},{"keys":["simple 2026 guide to website seo analysis","https://webabc.ir/en/blog/seo-best-practices/"],"clicks":0,"impressions":12,"ctr":0,"position":14.8},{"keys":["title tag preview","https://webabc.ir/en/tools/headline-analyzer/"],"clicks":0,"impressions":12,"ctr":0,"position":12.3},{"keys":["webabc","https://webabc.ir/en/contact/"],"clicks":0,"impressions":12,"ctr":0,"position":4},{"keys":["webabc.ir","https://webabc.ir/en/service-areas/"],"clicks":0,"impressions":12,"ctr":0,"position":5.6},{"keys":["webabc.ir","https://webabc.ir/en/services/"],"clicks":0,"impressions":12,"ctr":0,"position":4.3},{"keys":["سئو سایت عربی","https://webabc.ir/fa/service-areas/riyadh/"],"clicks":0,"impressions":12,"ctr":0,"position":64.7}],"Devices":[{"keys":["DESKTOP"],"clicks":21,"impressions":3972,"ctr":0.53,"position":21},{"keys":["MOBILE"],"clicks":19,"impressions":1248,"ctr":1.52,"position":19.5},{"keys":["TABLET"],"clicks":0,"impressions":22,"ctr":0,"position":17.4}],"Markets":[{"keys":["irn"],"clicks":15,"impressions":1378,"ctr":1.09,"position":27.4},{"keys":["usa"],"clicks":16,"impressions":894,"ctr":1.79,"position":25.6},{"keys":["bra"],"clicks":0,"impressions":714,"ctr":0,"position":10.9},{"keys":["rus"],"clicks":3,"impressions":291,"ctr":1.03,"position":12.9},{"keys":["are"],"clicks":0,"impressions":244,"ctr":0,"position":22.1},{"keys":["gbr"],"clicks":0,"impressions":177,"ctr":0,"position":35.1},{"keys":["bgd"],"clicks":0,"impressions":109,"ctr":0,"position":8.3},{"keys":["ind"],"clicks":0,"impressions":76,"ctr":0,"position":28.3},{"keys":["sau"],"clicks":0,"impressions":63,"ctr":0,"position":22.8},{"keys":["pak"],"clicks":1,"impressions":55,"ctr":1.82,"position":13.5},{"keys":["pol"],"clicks":0,"impressions":52,"ctr":0,"position":26.8},{"keys":["arg"],"clicks":0,"impressions":49,"ctr":0,"position":6.5},{"keys":["deu"],"clicks":0,"impressions":47,"ctr":0,"position":31.9},{"keys":["fra"],"clicks":0,"impressions":45,"ctr":0,"position":20},{"keys":["irq"],"clicks":0,"impressions":43,"ctr":0,"position":17.7},{"keys":["omn"],"clicks":0,"impressions":43,"ctr":0,"position":17.7},{"keys":["hkg"],"clicks":0,"impressions":41,"ctr":0,"position":7.6},{"keys":["esp"],"clicks":0,"impressions":40,"ctr":0,"position":28.7},{"keys":["ukr"],"clicks":0,"impressions":40,"ctr":0,"position":5.4},{"keys":["nld"],"clicks":0,"impressions":39,"ctr":0,"position":23},{"keys":["ita"],"clicks":0,"impressions":38,"ctr":0,"position":14.6},{"keys":["yem"],"clicks":0,"impressions":35,"ctr":0,"position":6},{"keys":["can"],"clicks":1,"impressions":31,"ctr":3.23,"position":25.5},{"keys":["aus"],"clicks":0,"impressions":31,"ctr":0,"position":29.3},{"keys":["egy"],"clicks":0,"impressions":31,"ctr":0,"position":12.3}]}}</script>
+<script>
+const { daily, details } = JSON.parse(document.getElementById('data').textContent);
+const number = new Intl.NumberFormat('en');
+const filter = document.getElementById('filter');
+const sort = document.getElementById('sort');
+const metric = document.getElementById('metric');
+const tabs = document.getElementById('tabs');
+const body = document.getElementById('rows');
+let view = 'Pages';
+
+function drawChart() {
+  const index = Number(metric.value);
+  const chart = document.getElementById('chart');
+  const maximum = Math.max(...daily.map(row => row[index]));
+  const step = index === 1 ? 1 : 50;
+  const ceiling = Math.ceil(maximum / step) * step;
+  const x = day => 48 + day * 640 / 27;
+  const y = value => 195 - value * 178 / ceiling;
+  const guide = [0, ceiling / 2, ceiling].map(value =>
+    '<line x1="48" x2="688" y1="' + y(value) + '" y2="' + y(value) + '" stroke="#d8e0da"/>' +
+    '<text x="39" y="' + (y(value) + 4) + '" text-anchor="end" fill="#52635f" font-size="13">' + value + '</text>'
+  );
+  const labels = [0, 6, 13, 20, 27].map(day =>
+    '<text x="' + x(day) + '" y="220" text-anchor="middle" fill="#52635f" font-size="13">' + (day + 1) + '</text>'
+  );
+  const series = [daily.slice(0, 28), daily.slice(28)].map((window, indexInChart) => {
+    const color = indexInChart === 0 ? '#375685' : '#13634c';
+    const points = window.map((row, day) => x(day) + ',' + y(row[index])).join(' ');
+    const markers = window.map((row, day) =>
+      '<circle cx="' + x(day) + '" cy="' + y(row[index]) + '" r="3" fill="' + color + '"><title>' + row[0] + ' · ' + row[index] + '</title></circle>'
+    ).join('');
+    return '<polyline fill="none" stroke="' + color + '" stroke-width="2.5" points="' + points + '"/>' + markers;
+  });
+  chart.setAttribute('aria-label', 'Daily ' + metric.selectedOptions[0].text.toLowerCase() + ' for both 28-day windows');
+  chart.innerHTML = [...guide, ...labels, ...series].join('');
+}
+
+function drawRows() {
+  const needle = filter.value.trim().toLocaleLowerCase();
+  const field = sort.value;
+  const list = details[view].filter(row => row.keys.join(' ').toLocaleLowerCase().includes(needle));
+  list.sort((a, b) => field === 'position' ? a[field] - b[field] : b[field] - a[field]);
+  document.getElementById('dimension').textContent = view;
+  document.getElementById('matches').textContent = list.length + ' of ' + details[view].length + ' rows shown in this view.';
+  body.replaceChildren(...list.map(row => {
+    const tr = document.createElement('tr');
+    const primary = document.createElement('td');
+    row.keys.forEach((value, index) => {
+      if (index) primary.append(document.createElement('br'));
+      if (value.startsWith('https://webabc.ir/')) {
+        const link = document.createElement('a');
+        link.href = value;
+        link.textContent = value.slice('https://webabc.ir'.length);
+        primary.append(link);
+      } else {
+        const label = document.createElement('bdi');
+        label.textContent = value;
+        primary.append(label);
+      }
+    });
+    tr.append(primary);
+    [number.format(row.clicks), number.format(row.impressions), row.ctr.toFixed(2) + '%', row.position.toFixed(1)].forEach(value => {
+      const cell = document.createElement('td');
+      cell.className = 'num';
+      cell.textContent = value;
+      tr.append(cell);
+    });
+    return tr;
+  }));
+}
+
+for (const name of Object.keys(details)) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = name;
+  button.setAttribute('aria-pressed', String(name === view));
+  button.addEventListener('click', () => {
+    view = name;
+    for (const item of tabs.children) item.setAttribute('aria-pressed', String(item === button));
+    drawRows();
+  });
+  tabs.append(button);
+}
+metric.addEventListener('change', drawChart);
+filter.addEventListener('input', drawRows);
+sort.addEventListener('change', drawRows);
+drawChart();
+drawRows();
+</script>
+</body>
+</html>

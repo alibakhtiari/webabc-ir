@@ -1,9 +1,6 @@
 # Blog Rewrite Contract — webabc.ir
 
-**Scope:** deep rewrite of all 36 EN posts, mirrored to `fa` and `ar` (108 files).
-**Target:** blog-skill quality thresholds. Origin: content-blog audit (median 571 words, 23/36 EN posts under 900 words under "Guide" titles).
-
-Every rewrite agent — human or subagent — must follow this document exactly. It is the single source of truth for the job.
+Applies to new posts and substantive rewrites in English, Persian and Arabic. Follow the [editorial queue](editorial/README.md) for release dates.
 
 ---
 
@@ -30,7 +27,7 @@ From `src/content.config.ts`. Fields marked **required** must be present and non
 title         string   REQUIRED
 description   string   REQUIRED
 date          string   REQUIRED   ← DO NOT CHANGE (publish date; changing it backdates/misleads)
-updatedDate   string   optional   ← SET TO 2026-09-23 (a real rewrite is a real edit)
+updatedDate   string   optional   ← actual modification date for substantive edits
 category      string   REQUIRED   ← unchanged
 tags          string[] optional
 author        string   optional   ← unchanged
@@ -41,7 +38,7 @@ keyTakeaways  string[] optional   ← MUST remain present, 4-5 items
 faq           {question,answer}[] optional  ← MUST remain present, 3-5 items
 ```
 
-**Never remove `keyTakeaways` or `faq`.** They are 100% coverage today across all 108 posts and they back the `speakable` and `FAQPage` schema. Losing them is a regression.
+Keep `keyTakeaways` and `faq`. They supply visible summaries and FAQ content and support the associated structured data.
 
 ### Title and description limits
 
@@ -50,7 +47,7 @@ faq           {question,answer}[] optional  ← MUST remain present, 3-5 items
 | `title` | **≤ 60 characters** | ≤ 60 chars (judge by pixel width, RTL truncates earlier) | Truncation with `…` cuts the value proposition |
 | `description` | **150–160 characters** | 150–160 | Below 120 Google pads badly; above 160 it truncates |
 
-Currently over limit: **en 4, fa 8, ar 6** titles. Fix every one you touch.
+Check title and description lengths for every changed locale.
 
 ---
 
@@ -58,8 +55,8 @@ Currently over limit: **en 4, fa 8, ar 6** titles. Fix every one you touch.
 
 | Current EN word count | Target for the rewrite |
 |---|---|
-| **< 1,400 words** (31 posts) | **1,500–2,400 words.** This is a genuine expansion. |
-| **≥ 1,400 words** (5 posts) | **Do NOT pad.** Restructure for answer-first formatting, fix title/meta, expand only sections that are genuinely thin. Target band 1,500–2,500. |
+| **< 1,400 words** | **1,500–2,400 words.** This is a genuine expansion. |
+| **≥ 1,400 words** | **Do NOT pad.** Restructure for answer-first formatting, fix title/meta, expand only sections that are genuinely thin. Target band 1,500–2,400. |
 
 **Hard minimum: 1,500 words for any post currently under 1,400.**
 
@@ -121,7 +118,7 @@ For a post at ~400 words aiming at 1,800, add depth in this order — all of it 
 |---|---|
 | 1 | **Fabricate zero statistics.** Do not introduce any new percentage, study, survey, "X% of marketers…", revenue figure or benchmark unless it already exists in the post you are editing. Expand with structure and explanation instead. If you cannot write a section without a number you cannot verify, write a different section. |
 | 2 | **Do not invent client results.** Real case studies already in the posts (Behrad DC, Mehromah, Ramzarz Negaran, London Rug Cleaning, Behrad Dental) may be kept. Never create new ones. |
-| 3 | **Do not change `date`.** Only `updatedDate` moves, to `2026-09-23`. |
+| 3 | **Do not change `date`.** Set `updatedDate` to the actual date of a substantive edit. |
 | 4 | **Do not change the filename.** |
 | 5 | **Do not drop `faq` or `keyTakeaways`.** |
 | 6 | **Do not emit an H1** in the body. |
@@ -157,53 +154,16 @@ The `fa` and `ar` files are **translations of the rewritten EN file**, not indep
 Agents working **in parallel must NOT run `npm run build` or `npm test`** — concurrent
 builds collide on `dist/`. The coordinator runs both once, after every agent has landed.
 
-What each agent validates on its own files:
+Run the blog spec against its baseline manifest and inspect the parity output for every changed locale.
 
 ```bash
-cd /Users/alib/webabc-ir
-python3 - <<'EOF'
-import re,glob,sys
-bad=[]
-for f in sys.argv[1:]:
-    raw=open(f,encoding='utf-8').read()
-    e=raw.find('\n---',3); fm=raw[:e]; b=raw[e+4:] if e>0 else ''
-    t=re.search(r"^title:\s*(.+)$",fm,re.M)
-    d=re.search(r"^description:\s*(.+)$",fm,re.M)
-    t=t.group(1).strip().strip("'\"") if t else ''
-    d=d.group(1).strip().strip("'\"") if d else ''
-    body=re.sub(r'```.*?```','',b,flags=re.S); body=re.sub(r'<[^>]+>','',body)
-    body=re.sub(r'\[([^\]]*)\]\([^)]*\)',r'\1',body); body=re.sub(r'[#*`\-]>','',body)
-    w=len(body.split())
-    if w<1500 and 'DO_NOT_PAD' not in f: bad.append(f'{f}: {w} words (<1500)')
-    if len(t)>60: bad.append(f'{f}: title {len(t)}ch (>60)')
-    if not (150<=len(d)<=160): bad.append(f'{f}: desc {len(d)}ch (want 150-160)')
-    if not re.search(r'^updatedDate:\s*2026-09-23',fm,re.M): bad.append(f'{f}: updatedDate not 2026-09-23')
-    if 'keyTakeaways:' not in fm: bad.append(f'{f}: keyTakeaways MISSING')
-    if re.search(r'^faq:',fm,re.M) is None: bad.append(f'{f}: faq MISSING')
-    if re.search(r'^image:',fm,re.M) is None: bad.append(f'{f}: image MISSING')
-    if re.search(r'^category:',fm,re.M) is None: bad.append(f'{f}: category MISSING')
-    if re.search(r'^date:',fm,re.M) is None: bad.append(f'{f}: date MISSING')
-    # H1 check must ignore code fences (robots.txt comments look like "# ")
-    nofence=re.sub(r'```.*?```','',b,flags=re.S)
-    if re.search(r'^# ',nofence,re.M): bad.append(f'{f}: stray H1 in body')
-print('\n'.join(bad) if bad else 'ALL CHECKS PASS')
-EOF
+python3 scripts/verify-blog-spec.py
+python3 scripts/verify-blog-parity.py src/content/blog/{en,fa,ar}/seo-best-practices.mdx
+npm run build
+npm test
 ```
 
-**Posts already ≥1,400 words are PAD-EXEMPT** — do not inflate them to hit 1,500. Six of them:
-`ai-search-optimization-guide-2026`, `wordpress-seo-optimization-guide-2026`,
-`how-much-does-a-website-cost-2026`, `best-title-tag-checker-tools-2026`,
-`wordpress-website-cost-guide-2026`, `local-seo-services-guide-2026`.
-For these, apply §4 answer-first formatting + §2 title/description limits and report the
-word count you left them at instead of padding.
-
-Then the coordinator runs:
-
-```bash
-cd /Users/alib/webabc-ir && npm run build && npm test
-```
-
-**A rewrite that does not build is not a rewrite.**
+Check body length, H2 openings, metadata, takeaways, FAQs, reading time, existing links and link parity. Confirm the cover and any downloads resolve in the build. For future drafts, validate the draft dates separately and keep the files outside the live collection. Run both manual checks again at release.
 
 ---
 
@@ -223,4 +183,4 @@ Write like the practitioner who has actually run the procedure being described. 
 
 ---
 
-**Back to:** `docs/audit/ACTION-PLAN.md` (Phase 2.2 — now recorded under Completed)
+[Open work and completed ledger](audit/ACTION-PLAN.md)

@@ -5,7 +5,7 @@
 **Rules of engagement:**
 - Never edit a page under an unexpired falsifiability clock.
 - Record all shipped items in the Completed ledger with exact commit hashes.
-- Do not write new blog posts (existing inventory covers search demand; authority and conversion are the constraints).
+- Publish new posts only for distinct intents with a useful example or reusable asset. Stagger releases using actual publication dates.
 
 ---
 
@@ -105,119 +105,59 @@ Web Search, domain property `sc-domain:webabc.ir`. Dates are inclusive and follo
 | Oct 7–Nov 3 | 44 | 4,091 | 1.08% | 25.88 |
 | Sep 9–Oct 6 | 68 | 9,884 | 0.69% | 17.85 |
 
-## 2. Active Falsifiability Clocks & Scheduled Roadmap
+## 2. Open Work
 
-All remaining code tasks are sequenced behind explicit falsifiability clocks. **Do not modify these pages before their due date**, as premature edits destroy measurement integrity.
+Dates depend on when a change first went live. Wait for the full observation window and three days of Search Console reporting lag before reading it. See the [November baseline](GROWTH-PLAN-2026-11-29.md) for figures and the [editorial queue](../editorial/README.md) for release dates and draft status.
 
-```
-2026-10-19 ─► Remido brand query CTR read (T3 / §3.2b: evaluate whether CTR > 0%)
-          ─► /ar/ mobile LCP lab re-verification (T12: currently 2.3s / 97 score)
-2026-10-27 ─► Headline-analyzer CTR & position read (§1.3 / T4)
-post-10-27 ─► SpeakableSpecification on tool layouts
-2026-11-05 ─► fa cost-calculator retarget 30d evaluation & visible price table
-          ─► fa speed-optimization H2 align with «قیمت بهینه سازی سرعت»
-2026-11-10 ─► /fa/ and /ar/ brand SERP read on «(ويب سي)» (pos ≤ 2 target)
-          ─► /fa/ homepage body depth rewrite
-2026-11-16 ─► Pricing-intent post 8-week evaluation (§2.6)
-2026-11-24 ─► Buried pages 8-week evaluation (§3.1: web-design, tehran, qazvin)
-          ─► Qazvin pillar build execution (U-2)
-          ─► Area page openers enhancement (fa/ar)
-```
+| Priority | Remaining work | When to act |
+|---|---|---|
+| 1 | Release the November 29 batch. Record the deployed commit and timestamp. Verify the reporting article and CSV, Qazvin copy, calculator handoff and both FAQ exports on production in en/fa/ar. | At release. The report builds locally and returned HTTP 404 on November 29. |
+| 2 | Inspect Google-selected canonicals and indexing for the EN SEO guide, Persian calculator, Qazvin, the November schema/hreflang guides and new articles. Verify the WebABC sitemap in Search Console. | As soon as property-level URL Inspection access is available. Public HTTP checks confirm serving behavior. |
+| 3 | Verify contact measurement for quotation starts, successful forms, phone and WhatsApp clicks, and confirmed inquiries. Record the device, locale and landing page. | Establish the baseline before reporting lead growth. Use authorized test traffic for end-to-end inbox checks. |
+| 4 | Re-read the Persian speed-pricing and EN UTM refresh. Track exact page-query pairs. Retain the speed threshold of position ≤15 and one click per week, and the UTM trigger of more than 200 exact-query impressions per 28 days. | Full 28-day windows after confirmed deployment. Live guides show November 7 modification dates. The deployment timestamp remains unverified. |
+| 5 | Measure the November 29 batch and staged blog releases. Review blog indexing, tool-query ownership and qualified leads. Qazvin keeps its separate 8-week check. | Start each clock on actual deployment. See batch baselines below. |
+| 6 | Capture search generative AI impressions and the five prompt observations below. Check Arabic brand presentation and investigate the distinct Dubai-versus-generic web design intent before proposing copy changes. | Establish a dated baseline. Treat low-volume rows as inconclusive. |
+| 7 | Verify regional follow-ups. Review Tehran, Dubai and Muscat openers for scope, cost and timeline. Check whether the Qazvin page needs contextual links from the homepage and web-development service. Recheck mobile Lighthouse LCP for the Arabic homepage. | Check the live version and its measurement window before editing. Label performance results as lab data. |
 
-### Calendar Detail
+### November 29 growth batch
 
-#### Due 2026-10-19
-- **T3 `/en/portfolio/remido/` Brand CTR Evaluation:**
-  - *Context:* Shipped 2026-10-05 (title trimmed 65→58ch; description front-loaded with +340% sales / 93 speed).
-  - *Falsifiability Check:* Evaluate CTR on query `remido` (224 impr @ pos 4.3); target CTR > 0%.
-- **T12 `/ar/` Mobile LCP Status:**
-  - *Context:* Live PSI Mobile API run on 2026-10-05 measured **2.3s LCP** (score 0.94), Performance **97/100**, TBT 0ms, CLS 0.
-  - *Action:* Re-verify mobile lab LCP remains ≤ 2.5s.
+Implementation prepared locally. Record the deployed commit and timestamp here once the batch goes live. Read each test across 28 full days after deployment plus three days of Search Console reporting lag, except for the existing eight-week Qazvin test.
 
-#### Due 2026-10-27
-- **§1.3 Headline Analyzer Performance Evaluation (T4):**
-  - *Context:* Shipped 2026-09-29.
-  - *Action:* Read Search Console API for `/en/tools/headline-analyzer/`.
-  - *Evaluation Rules:* If daily impressions remain ~4/day following the 09-21 competitor collapse, diagnose distribution; do not label "title failed" into a volume vacuum. If impressions recover to >100/day, evaluate whether CTR moved off 0.12%.
-- **Post-10-27 Tool Layout Schema:**
-  - *Action:* Add `SpeakableSpecification` JSON-LD to `headline-analyzer` and `cost-calculator` tool layouts across all 3 locales (shared layout cannot be touched mid-clock).
+| Item | Change | Evidence and review |
+|---|---|---|
+| G-01 · SEO Best Practices | Revised title, description and intro in en/fa/ar. Added a worked measurement procedure and a link to the reporting template. | Nov 1–28 EN URL: 5 clicks and 2,175 impressions. Exact on-page question: 2 clicks and 20 impressions. Compare the same on-page query set, impressions, position and device mix. With fewer than 100 relevant impressions, leave the CTR verdict open. |
+| G-02 · Technical SEO Audit | Added a repeatable declared-versus-Google canonical check. Replaced the unsupported outcome in the Zeytoun Masoud example with documented site scope and a sampling procedure. | Check the case-study source, URL Inspection link and alternate pages at launch. Compare index coverage and relevant audit-intent queries in the first complete window. |
+| G-03 · FAQ generator | Localized the starter examples and corrected the metadata, visible answer and FAQPage JSON-LD about Google’s discontinued FAQ rich result. | Google ended FAQ rich results on May 7, 2026. Test both generated formats in each locale on release. Baseline EN exact query `faq schema generator`: 0 clicks, 23 impressions and position 42.5. Read query fit and tool use after 28 days. [Google Search documentation updates](https://developers.google.com/search/updates#may-2026). |
+| G-04 · Qazvin and cost calculator | Added local scoping guidance and portfolio evidence to Qazvin. Clarified the calculator estimate and quote handoff. | Qazvin exact query `طراحی سایت در قزوین`: 0 clicks, 90 impressions and position 61.1. Re-read after eight weeks, retaining the ≤20 stretch target. Persian calculator’s WordPress query: 1 click, 108 impressions and position 16.3. Check the quote handoff at release and report confirmed leads separately. |
+| G-05 · Monthly SEO report | Added a trilingual reporting template with a dated WebABC example. | Related query `seo report 2026` recorded 0 clicks, 49 impressions and position 27.5 on the best-practices guide. Verify all canonical variants are discoverable, then track reporting/template queries and worksheet use alongside the guide. |
 
-#### Due ~2026-11-05
-- **`/fa/tools/cost-calculator/` Enhancement:**
-  - *Action:* Evaluate the 2026-10-05 retargeting at WordPress queries (`محاسبه آنلاین هزینه طراحی سایت وردپرس`). Add visible price comparison table and FAQ block matching commercial search intents.
-  - *Falsifiability Check:* Any of the 3 calculator queries reaches pos ≤ 20.
-- **`/fa/services/speed-optimization/` Alignment:**
-  - *Action:* Align one H2 in the speed post/service with `قیمت بهینه سازی سرعت` (102 impressions, pos 26.9).
-  - *Falsifiability Check:* Query reaches pos ≤ 15 with ≥ 1 click/week.
+Use the [November 29 baseline](GSC-DATA-2026-11-29.json) for the pre-release read. Keep the UTM and speed-pricing refresh windows intact.
 
-#### Due 2026-11-10
-- **§3.5 Persian Brand SERP Read:**
-  - *Action:* Read position and clicks for `(ويب سي)` on `/fa/`.
-  - *Evaluation Rule:* If position ≤ 2, successful. If position sits at ~5 with 0 clicks, external brand competition confirmed; escalate to directory listings and brand PR, not further on-page edits.
-- **`/fa/` Homepage Body Depth Rewrite:**
-  - *Action:* Rework first 100 words to explicitly declare agency offerings, Qazvin physical presence, Gulf coverage, and commercial CTAs.
+The [catch-up release queue](../editorial/README.md) records the three missed Tuesday/Friday slots after the November 17 live article. The new WordPress quote brief and Google title-link troubleshooting article complement their respective tools. Use 28 complete days after each actual publication, plus reporting lag, to read each article on its own intent and check whether the calculator and headline analyzer still own their tool-intent queries.
 
-#### Due 2026-11-16
-- **§2.6 Pricing-Intent Post Evaluation:**
-  - *Context:* `seo-services-pricing-guide-2026` shipped 2026-09-21 in en/fa/ar.
-  - *Action:* Check whether any pricing query reaches position ≤ 20. If all sit > 40, market lacks that search demand; cease producing pricing content.
-- **Moz Title Checker Alternatives Review:**
-  - *Action:* Review supporting performance of `moz-title-checker-alternatives` alongside the canonical tool page.
+## 3. Previous Decisions
 
-#### Due 2026-11-24
-- **§3.1 Buried Pages Evaluation:**
-  - *Action:* Evaluate `/en/services/web-design/` (was pos 87.9), `/fa/service-areas/tehran/` (was 76.7), and `/fa/service-areas/qazvin/` (was 60.4).
-  - *Falsifiability Check:* Position must move ≥ 20 places. If flat, query intent is beyond page relevance.
-- **U-2 Qazvin Pillar Build Execution:**
-  - *Context:* Strategic decision made to build Qazvin into a primary Pillar asset (own home market, 254 impressions on `طراحی سایت در قزوین`, PSI 100).
-  - *Action:* Build out local pricing table, localized case studies (Mehromah, Caspian industrial parks), dedicated local FAQ block, and inbound link equity from `/fa/` and `/fa/services/web-development/`.
-  - *Falsifiability Check:* Pos ≤ 20 on `طراحی سایت در قزوین` within 8 weeks post-launch.
-- **Service Area Openers (fa/ar):**
-  - *Action:* Enhance openers for Qazvin, Tehran, Dubai, and Muscat to answer cost and timeline queries in 40–60 words per spec §3.
+- **Calculator:** Persian WordPress cost query reached position 16.3 on 108 impressions, meeting the ≤20 threshold. The calculator owns estimate intent.
+- **Headline analyzer and Moz alternatives:** The EN tool averaged about 10 impressions per day. The historical >100/day CTR threshold was unmet. Keep the headline analyzer as the tool destination and the Moz article as supporting education.
+- **Remido brand and SEO pricing:** No exact Remido or SEO pricing guide page/query rows returned in the focused cuts. Keep the verdict open at this volume and defer generic pricing expansion.
+- **Commercial pages:** November Qazvin and Tehran reads did not reach the 20-position improvement threshold. EN web design moved from 29.0 to 52.2 in adjacent windows, despite improvement against the old 87.9 checkpoint. See the [baseline](GROWTH-PLAN-2026-11-29.md) for the full comparison.
+- **Agency profiles:** Agency LinkedIn, X and Instagram are already wired into the rendered Organization schema. See the completed ledger for the original change.
 
----
+## 4. Access and Evidence
 
-## 3. Resolved Strategic Decisions & Baselines
-
-1. **MU-1: UTM Builder Query Fate (`url builder` 81 impr @ pos 41.2) — RESOLVED:**
-   - *Decision:* **Accepted positions 30–50 long-tail trickle.** Snippet, exact title, and 23 inbound links are already spent; SERP is dominated by dedicated builders (`utmbuilder.net`, Google Campaign URL Builder). No further code/content changes unless demand exceeds 200 impr/28d.
-2. **MU-2: Moz Title Checker Query Attribution — RESOLVED:**
-   - *Decision:* **Accepted `headline-analyzer` tool page as canonical target.** `moz title checker` (113i @ 10.3) and `moz title tag checker` (144i @ 15.4) serve the tool page; retained `moz-title-checker-alternatives` blog post as supporting educational coverage.
-3. **MU-3: 28-Day Money Page Drift Baseline Captured:**
-   - *Data:* Captured live via GSC API into [`DRIFT-BASELINE-2026-10-05.json`](./DRIFT-BASELINE-2026-10-05.json) across the 5 core money assets:
-     - Headline Analyzer: 20c / 8,266i / CTR 0.24% (up from 0.12%) / Pos 13.7
-     - Persian Speed Pricing: 12c / 121i / CTR 9.92% / Pos 17.4
-     - Ramzarz Negaran Portfolio: 1c / 71i / CTR 1.41% / Pos 6.8
-     - Persian Homepage `/fa/`: 1c / 17i / CTR 5.88% / Pos 37.2 (up from 41.0)
-     - English Web Design: 0c / 111i / CTR 0.0% / Pos 83.9 (up from 87.9)
-
----
-
-## 4. Owner-Gated Tasks (Human Dependencies)
-
-These tasks cannot be executed via automated code changes and await owner delivery:
-
-1. **Agency Social Profiles for Entity Corroboration (§3.3):**
-   - Deliver agency-level LinkedIn company and X profiles distinct from personal handles.
-   - *Action on delivery:* Wire URLs into `Organization.sameAs` across all locales.
-2. **5 Frozen GEO Test Prompts Baseline (§0.3 / §4.11):**
-   - Manually query the 5 frozen prompts in ChatGPT Search, Perplexity, Google AI Overviews, and Gemini:
-     1. `best free seo title checker 2026`
-     2. `how much does a website cost in 2026`
-     3. `technical seo audit checklist`
-     4. `web design agency qazvin` / `طراحی سایت در قزوین`
-     5. `best headline analyzer tool`
-   - Record: Mentioned? Linked? Which URL? Position in answer?
-3. **Portfolio Metric Reconciliation Nuances (MET):**
-   - Provide business context on conflicting figures across legacy marketing copy: Remido, Odyps, and Samake (+320% vs +260% vs 140%).
-4. **Google Analytics 4 Property ID (T14):**
-   - Supply `ga4_property_id` to activate organic traffic and AI-Assistant referral tracking in GSC/GA4 tooling.
-
----
+- **GA4:** Provide property access or a configured `ga4_property_id` for organic and AI referral reporting.
+- **Portfolio metrics:** Reconcile conflicting Remido, Odyps and Samake result figures against project evidence before using them in copy.
+- **Search Console:** Confirm the connector can inspect URLs and read sitemaps for `sc-domain:webabc.ir`. The November connector returned a different property for sitemaps and did not grant URL Inspection.
+- **GEO baseline:** Run the same prompts across ChatGPT Search, Perplexity, Google AI Overviews and Gemini. Record timestamp, locale, platform, whether the feature appeared, brand mention and linked canonical URL. Keep prompt observations separate from Google’s generative AI impression data.
+  1. `best free seo title checker 2026`
+  2. `how much does a website cost in 2026`
+  3. `technical seo audit checklist`
+  4. `web design agency qazvin` / `طراحی سایت در قزوین`
+  5. `best headline analyzer tool`
 
 ## 5. Rules of Engagement & Invariants
 
-1. **No New Blog Posts:** 108 existing posts fully cover query demand. Constraint is commercial conversion and authority, not post count.
+1. **New Blog Posts:** Address distinct search intent and add original, verifiable value. Release locales together with matching slugs and actual publication dates.
 2. **Never Edit Mid-Clock:** Respect all scheduled falsifiability clocks. Editing a page mid-clock invalidates search measurement.
 3. **No Prohibited Schema:** Do not add `SearchAction`, `BreadcrumbList` on homepages, `QAPage`, `HowTo`, or fabricated ratings. Keep `FAQPage` for entity context without claiming SERP rich results.
 4. **Permanent Root 302:** Never change root `/` geo-redirect to 301.
