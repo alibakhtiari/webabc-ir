@@ -76,13 +76,13 @@ const quickAnswer =
       ? 'خدمات افزایش سرعت سایت و بهینه‌سازی Core Web Vitals وب اِی‌بی‌سی با ثبت خط مبنای آزمایشگاهی و میدانی، منشأ دقیق کندی در LCP، INP و CLS را در وردپرس، ووکامرس یا وب‌اپلیکیشن‌های اختصاصی برطرف کرده و قیمت بهینه سازی سرعت سایت را به‌صورت شفاف بر اساس صفحات و گلوگاه‌های واقعی تعیین می‌کند.'
       : lang === 'ar'
         ? 'تعمل خدمة تحسين سرعة الموقع ومؤشرات Core Web Vitals في ويب إيه بي سي على قياس خط الأساس الميداني والمختبري، ومعالجة اختناقات LCP وINP وCLS في مواقع ووردبريس والمتاجر والمنصات المخصصة، مع تسعير شفاف وإعادة فحص موثقة بعد النشر.'
-        : 'WebABC website speed optimization diagnoses and fixes Largest Contentful Paint (LCP), Interaction to Next Paint (INP), and Cumulative Layout Shift (CLS) bottlenecks across WordPress, WooCommerce, and custom web apps—benchmarking affected templates before and after deployment against Google Core Web Vitals thresholds.'
+        : 'WebABC website speed optimization diagnoses and fixes Largest Contentful Paint (LCP), Interaction to Next Paint (INP), and Cumulative Layout Shift (CLS) bottlenecks across WordPress, WooCommerce, and custom web apps, benchmarking affected templates before and after deployment against Google Core Web Vitals thresholds.'
     : slug === 'ui-ux-audit'
       ? lang === 'fa'
         ? 'ممیزی تخصصی UI/UX وب اِی‌بی‌سی یک ارزیابی ساختاریافته از قیف خرید، سلسله‌مراتب بصری، تجربه موبایل و استانداردهای دسترس‌پذیری WCAG 2.2 است که گلوگاه‌های افت نرخ تبدیل را شناسایی کرده و فهرست اولویت‌بندی‌شده اصلاحات طراحی و فنی را تحویل می‌دهد.'
         : lang === 'ar'
           ? 'يقدّم تدقيق UI/UX التخصصي من ويب إيه بي سي فحصاً منهجياً لمسار الشراء والتسلسل البصري وتجربة الجوال ومعايير الوصول WCAG 2.2، لاكتشاف نقاط تسرب العملاء وتقديم خارطة إصلاحات مرتبة حسب الأثر على معدل التحويل.'
-          : 'WebABC UI/UX diagnostic audits evaluate conversion funnels, mobile touch ergonomics, visual hierarchy, and WCAG 2.2 accessibility compliance on your live product—delivering a prioritized engineering and design backlog that removes checkout and signup friction.'
+          : 'WebABC UI/UX diagnostic audits evaluate conversion funnels, mobile touch ergonomics, visual hierarchy, and WCAG 2.2 accessibility compliance on your live product, delivering a prioritized engineering and design backlog that removes checkout and signup friction.'
       : lang === 'fa'
         ? 'خدمات پشتیبانی، نگهداری و امنیت وب‌سایت وب اِی‌بی‌سی شامل بکاپ‌گیری خودکار ابری خارج از سرور، پایش ۲۴/۷ دسترس‌پذیری، به‌روزرسانی آزمایش‌شده هسته و افزونه‌ها در محیط استیجینگ، فایروال لبه و رفع فوری خطاهای فنی برای حفظ پایداری مداوم کسب‌وکار شماست.'
         : lang === 'ar'
@@ -150,7 +150,7 @@ const benchmarkTable =
     </div>
 
     <!-- AEO Quick Answer Capsule -->
-    <aside class="aeo-quick-answer mx-auto max-w-4xl rounded-2xl border-s-4 border-primary bg-primary/5 p-6 sm:p-8 dark:bg-slate-900/80">
+    <aside class="aeo-quick-answer mx-auto max-w-4xl rounded-2xl border border-primary/20 dark:border-primary/30 bg-primary/5 p-6 sm:p-8 dark:bg-slate-900/80">
       <div class="mb-2 text-xs font-bold uppercase tracking-wider text-primary">
         {lang === 'fa' ? 'خلاصه اجرایی و پاسخ مستقیم (AEO)' : lang === 'ar' ? 'الإجابة المباشرة وخلاصة الخدمة (AEO)' : 'Quick Answer: Service Scope (AEO)'}
       </div>
@@ -227,7 +227,7 @@ const benchmarkTable =
             <div class="flex items-center gap-3 rounded-xl p-3 transition-colors hover:bg-gray-50/50 dark:hover:bg-slate-800">
               <svg
                 aria-hidden="true"
-                class="h-5 w-5 shrink-0 text-emerald-600"
+                class="h-5 w-5 shrink-0 text-emerald-700"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="2.5"

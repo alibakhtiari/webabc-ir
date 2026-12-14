@@ -94,7 +94,7 @@ const servicesList = [
     slug: 'ecommerce',
     title: t('ecommerce.title', { fallback: 'E-commerce Development' }),
     desc: t('ecommerce.subtitle', { fallback: '' }),
-    color: 'bg-emerald-50 text-emerald-600 border-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-400 dark:border-emerald-900',
+    color: 'bg-emerald-50 text-emerald-700 border-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-400 dark:border-emerald-900',
     icon: 'ecommerce',
     features: [
       t('ecommerce.feature.productPages', { fallback: 'SEO Product & Offer Schema' }),
@@ -340,7 +340,7 @@ const faqList = [
     <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="aeo-quick-answer mx-auto max-w-4xl rounded-2xl border border-primary/25 bg-linear-to-br from-primary/5 via-primary/[0.02] to-transparent p-6 sm:p-7 shadow-xs dark:border-primary/30 dark:bg-slate-900/60">
         <div class="mb-2.5 flex items-center gap-2">
-          <span class="flex h-2 w-2 rounded-full bg-primary animate-pulse"></span>
+          <span class="flex h-2 w-2 rounded-full bg-primary"></span>
           <span class="text-xs font-bold uppercase tracking-wider text-primary">
             {supportedLang === 'fa'
               ? 'خلاصه خدمات و تخصص مهندسی وب اِی‌بی‌سی (AEO)'
@@ -354,7 +354,7 @@ const faqList = [
             ? 'وب اِی‌بی‌سی (ويب سي) ۱۱ خدمت تخصصی طراحی و مهندسی وب (Astro، Next.js، وردپرس اختصاصی و فروشگاه اینترنتی)، سئو تکنیکال، سئو محلی (گوگل مپ، نشان و بلد)، بهینه‌سازی سرعت Core Web Vitals و بهینه‌سازی موتورهای هوش مصنوعی (AEO/GEO) را به همراه ۳ راهکار سازمانی B2B، صادراتی و اتوماسیون ERP/CRM با قرارداد شفاف و بدون قفل بلندمدت ارائه می‌دهد.'
             : supportedLang === 'ar'
               ? 'تقدم وكالة ويب إيه بي سي (ويب سي) 11 خدمة رقمية متكاملة تشمل هندسة المواقع المخصصة (Astro وNext.js وووردبريس)، المتاجر الإلكترونية، السيو التقني والمحلي، تسريع مؤشرات Core Web Vitals، وتحسين محركات الإجابة الذكية (AEO/GEO)، إضافة إلى 3 مسارات مؤسسية للمصانع والتصدير وأتمتة أنظمة ERP/CRM.'
-              : 'WebABC delivers 11 core web engineering and search growth services — spanning custom Astro/React development, bespoke WordPress & WooCommerce builds, technical SEO, Local 3-Pack optimization, Core Web Vitals remediation, UI/UX audits, and AEO/GEO citation architecture — alongside 3 enterprise B2B, multilingual export, and ERP/CRM automation tracks.'}
+              : 'WebABC delivers 11 core web engineering and search growth services (spanning custom Astro/React development, bespoke WordPress & WooCommerce builds, technical SEO, Local 3-Pack optimization, Core Web Vitals remediation, UI/UX audits, and AEO/GEO citation architecture) alongside 3 enterprise B2B, multilingual export, and ERP/CRM automation tracks.'}
         </p>
       </div>
     </div>
@@ -366,7 +366,7 @@ const faqList = [
       <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
         {
           servicesList.map((service) => (
-            <div class="group flex flex-col justify-between space-y-6 rounded-2xl border border-gray-100 bg-white p-8 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
+            <div class="group flex flex-col justify-between space-y-6 rounded-2xl border border-gray-100 bg-white p-8 shadow-xs transition-[transform,color,background-color,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
               <div class="space-y-4">
                 <div
                   class={`flex h-12 w-12 items-center justify-center rounded-xl border shadow-xs transition-transform duration-300 group-hover:scale-105 ${service.color}`}
@@ -495,7 +495,7 @@ const faqList = [
     <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mx-auto mb-12 max-w-3xl text-center">
         <span class="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-bold text-primary">
-          <span class="h-1.5 w-1.5 rounded-full bg-primary animate-pulse"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
           {supportedLang === 'fa'
             ? 'راهکارهای سازمانی و صنعتی B2B'
             : supportedLang === 'ar'
@@ -516,7 +516,7 @@ const faqList = [
           enterpriseSolutions.map((ent) => (
             <a
               href={ent.href}
-              class="group flex flex-col justify-between rounded-2xl border border-gray-200/80 bg-white p-7 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
+              class="group flex flex-col justify-between rounded-2xl border border-gray-200/80 bg-white p-7 shadow-xs transition-[transform,color,background-color,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
             >
               <div class="space-y-3">
                 <span class="inline-flex rounded-full border border-primary/20 bg-primary/5 px-3 py-0.5 text-xs font-bold text-primary">

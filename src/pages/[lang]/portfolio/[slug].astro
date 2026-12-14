@@ -51,7 +51,7 @@ const market = project.data.market || meta.market;
 const timeline = project.data.timeline || meta.timeline;
 
 // Structural cross-linking (3.4): link the market badge/widget to the matching
-// service-area page when — and only when — the existing market string names a
+// service-area page when (and only when) the existing market string names a
 // city we actually serve. Matching is substring against the localized area
 // names already in the dictionary, so no market/area association is invented:
 // Tehran/Qazvin-market projects link out; London/Toronto/Stockholm/Istanbul
@@ -473,7 +473,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
             </span>
             <span class="h-3 w-px bg-gray-200 dark:bg-slate-700"></span>
             <span
-              class="inline-flex items-center gap-1 font-semibold text-emerald-600 dark:text-emerald-400"
+              class="inline-flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-400"
             >
               <svg
                 aria-hidden="true"
@@ -500,7 +500,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
               id="copy-case-study-btn"
               data-copied-text={t('portfolio.detail.copied', { fallback: 'Copied! ✓' })}
               data-original-text={t('portfolio.detail.copyLink', { fallback: 'Copy Link' })}
-              class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-semibold text-gray-700 shadow-xs transition-all hover:border-primary hover:text-primary dark:border-slate-700 dark:bg-slate-800 dark:text-gray-300 dark:hover:border-primary"
+              class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-semibold text-gray-700 shadow-xs transition-[transform,color,background-color,border-color,box-shadow] hover:border-primary hover:text-primary dark:border-slate-700 dark:bg-slate-800 dark:text-gray-300 dark:hover:border-primary"
             >
               <svg
                 aria-hidden="true"
@@ -569,7 +569,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
               href={project.data.projectUrl}
               target="_blank"
               rel="noopener noreferrer nofollow external"
-              class="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground shadow-xs transition-all hover:bg-primary/90"
+              class="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground shadow-xs transition-[transform,color,background-color,border-color,box-shadow] hover:bg-primary/90"
             >
               <span>{t('portfolio.detail.visitLive', { fallback: 'Visit Live Site' })}</span>
               <svg
@@ -762,7 +762,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
             <a
               href="#overview"
               data-nav-pill
-              class="rounded-full border border-primary bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground shadow-2xs transition-all"
+              class="rounded-full border border-primary bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground shadow-2xs transition-[transform,color,background-color,border-color,box-shadow]"
             >
               {t('portfolio.detail.navOverview', { fallback: 'Overview' })}
             </a>
@@ -771,7 +771,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
                 <a
                   href="#results"
                   data-nav-pill
-                  class="rounded-full border border-transparent px-3 py-1 text-xs font-semibold text-gray-600 transition-all hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-slate-800"
+                  class="rounded-full border border-transparent px-3 py-1 text-xs font-semibold text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-slate-800"
                 >
                   {t('portfolio.detail.navResults', { fallback: 'Key Results' })}
                 </a>
@@ -780,7 +780,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
             <a
               href="#narrative"
               data-nav-pill
-              class="rounded-full border border-transparent px-3 py-1 text-xs font-semibold text-gray-600 transition-all hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-slate-800"
+              class="rounded-full border border-transparent px-3 py-1 text-xs font-semibold text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-slate-800"
             >
               {t('portfolio.detail.navNarrative', { fallback: 'Case Study' })}
             </a>
@@ -789,7 +789,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
                 <a
                   href="#faq"
                   data-nav-pill
-                  class="rounded-full border border-transparent px-3 py-1 text-xs font-semibold text-gray-600 transition-all hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-slate-800"
+                  class="rounded-full border border-transparent px-3 py-1 text-xs font-semibold text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-slate-800"
                 >
                   {t('portfolio.detail.navFaq', { fallback: 'FAQs' })}
                 </a>
@@ -800,7 +800,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
                 <a
                   href="#related"
                   data-nav-pill
-                  class="rounded-full border border-transparent px-3 py-1 text-xs font-semibold text-gray-600 transition-all hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-slate-800"
+                  class="rounded-full border border-transparent px-3 py-1 text-xs font-semibold text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-slate-800"
                 >
                   {t('portfolio.detail.navRelated', { fallback: 'Related' })}
                 </a>
@@ -825,7 +825,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
               <h2 class="text-xl font-bold text-gray-900 md:text-2xl dark:text-white">
                 {t('portfolio.keyResults', { fallback: 'Key Results' })}
               </h2>
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                 <svg
                   aria-hidden="true"
                   class="h-3.5 w-3.5"
@@ -846,7 +846,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
 
             <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
               {project.data.results.map((result) => (
-                <div class="relative overflow-hidden rounded-2xl border border-gray-200/80 bg-white p-5 shadow-xs transition-all hover:border-primary/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
+                <div class="relative overflow-hidden rounded-2xl border border-gray-200/80 bg-white p-5 shadow-xs transition-[transform,color,background-color,border-color,box-shadow] hover:border-primary/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
                   <div class="flex items-center justify-between">
                     <span class="font-mono text-2xl font-extrabold text-primary md:text-3xl">
                       {result.value}
@@ -918,7 +918,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
                 <span class="truncate">https://{cleanDomain}</span>
                 <svg
                   aria-hidden="true"
-                  class="ms-auto h-3 w-3 shrink-0 text-gray-400"
+                  class="ms-auto h-3 w-3 shrink-0 text-gray-600"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="2"
@@ -933,7 +933,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
               </a>
 
               <!-- Action Indicator -->
-              <div class="text-[11px] font-bold text-gray-400">
+              <div class="text-[11px] font-bold text-gray-600">
                 {pillarLabel}
               </div>
             </div>
@@ -967,12 +967,12 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
                 <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
                   {t('portfolio.testimonial', { fallback: 'Client Testimonial' })}
                 </h2>
-                <blockquote class="rounded-2xl border-s-4 border-primary bg-primary/5 p-6 dark:bg-primary/10">
+                <blockquote class="rounded-2xl border border-primary/20 dark:border-primary/30 bg-primary/5 p-6 dark:bg-primary/10">
                   <p class="text-base leading-relaxed text-gray-700 italic dark:text-gray-300">
                     “{entryReviews[0].text}”
                   </p>
                   <footer class="mt-3 text-sm font-bold text-gray-900 dark:text-white">
-                    — {entryReviews[0].author}
+                    {entryReviews[0].author}
                   </footer>
                 </blockquote>
               </div>
@@ -997,7 +997,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
 
                 <div class="space-y-3">
                   {faqs.map((faq) => (
-                    <details class="group rounded-2xl border border-gray-200/80 bg-white p-5 shadow-xs transition-all open:border-primary/40 open:shadow-md dark:border-slate-800 dark:bg-slate-900">
+                    <details class="group rounded-2xl border border-gray-200/80 bg-white p-5 shadow-xs transition-[transform,color,background-color,border-color,box-shadow] open:border-primary/40 open:shadow-md dark:border-slate-800 dark:bg-slate-900">
                       <summary class="flex cursor-pointer list-none items-center justify-between font-bold text-gray-900 transition-colors group-hover:text-primary dark:text-white">
                         <span class="pe-4 text-sm leading-snug md:text-base">{faq.question}</span>
                         <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500 transition-transform duration-200 group-open:rotate-180 group-open:bg-primary/10 group-open:text-primary dark:bg-slate-800 dark:text-gray-400">
@@ -1131,7 +1131,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
                 href={project.data.projectUrl}
                 target="_blank"
                 rel="noopener noreferrer nofollow external"
-                class="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary font-bold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:outline-none"
+                class="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary font-bold text-primary-foreground shadow-sm transition-[transform,color,background-color,border-color,box-shadow] hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 <span>{t('portfolio.detail.visitLive', { fallback: 'Visit Live Website' })}</span>
                 <svg
@@ -1189,7 +1189,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
               <div class="space-y-2.5 text-xs">
                 <a
                   href={pillarResource.serviceUrl}
-                  class="group flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50/70 p-3 transition-all hover:border-primary/40 hover:bg-primary/5 dark:border-slate-800 dark:bg-slate-800/60"
+                  class="group flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50/70 p-3 transition-colors hover:border-primary/40 hover:bg-primary/5 dark:border-slate-800 dark:bg-slate-800/60"
                 >
                   <div
                     class="font-semibold text-gray-800 group-hover:text-primary dark:text-gray-200"
@@ -1204,7 +1204,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
                 </a>
                 <a
                   href={pillarResource.guideUrl}
-                  class="group flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50/70 p-3 transition-all hover:border-primary/40 hover:bg-primary/5 dark:border-slate-800 dark:bg-slate-800/60"
+                  class="group flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50/70 p-3 transition-colors hover:border-primary/40 hover:bg-primary/5 dark:border-slate-800 dark:bg-slate-800/60"
                 >
                   <div
                     class="font-semibold text-gray-800 group-hover:text-primary dark:text-gray-200"
@@ -1219,14 +1219,14 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
                 </a>
                 <a
                   href={pillarResource.toolUrl}
-                  class="group flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50/70 p-3 transition-all hover:border-primary/40 hover:bg-primary/5 dark:border-slate-800 dark:bg-slate-800/60"
+                  class="group flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50/70 p-3 transition-colors hover:border-primary/40 hover:bg-primary/5 dark:border-slate-800 dark:bg-slate-800/60"
                 >
                   <div
                     class="font-semibold text-gray-800 group-hover:text-primary dark:text-gray-200"
                   >
                     {pillarResource.toolTitle}
                   </div>
-                  <span class="text-[10px] font-bold text-primary">🛠️</span>
+                  <svg class="h-3.5 w-3.5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 0 0 4.486-6.336l-3.276 3.277a3.004 3.004 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437 1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008Z" /></svg>
                 </a>
               </div>
             </div>
@@ -1248,7 +1248,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
               </p>
               <a
                 href={`/${supportedLang}/contact/`}
-                class="mt-4 inline-flex w-full items-center justify-center rounded-xl bg-gray-900 py-3 text-xs font-bold text-white transition-all hover:bg-gray-800 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100"
+                class="mt-4 inline-flex w-full items-center justify-center rounded-xl bg-gray-900 py-3 text-xs font-bold text-white transition-colors hover:bg-gray-800 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100"
               >
                 {t('common.freeConsultation', { fallback: 'Request Consultation' })}
               </a>
@@ -1263,7 +1263,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
           prevProject && (
             <a
               href={`/${supportedLang}/portfolio/${prevProject.slug}/`}
-              class="group flex flex-col rounded-2xl border border-gray-200/80 bg-white p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+              class="group flex flex-col rounded-2xl border border-gray-200/80 bg-white p-6 shadow-xs transition-[transform,color,background-color,border-color,box-shadow] hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
             >
               <div class="mb-2 flex items-center gap-2 text-xs font-bold text-gray-500 uppercase dark:text-gray-400">
                 <span class="transition-transform group-hover:-translate-x-1 rtl:group-hover:translate-x-1">
@@ -1283,7 +1283,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
           nextProject && (
             <a
               href={`/${supportedLang}/portfolio/${nextProject.slug}/`}
-              class="group flex flex-col items-end rounded-2xl border border-gray-200/80 bg-white p-6 text-end shadow-xs transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+              class="group flex flex-col items-end rounded-2xl border border-gray-200/80 bg-white p-6 text-end shadow-xs transition-[transform,color,background-color,border-color,box-shadow] hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
             >
               <div class="mb-2 flex items-center gap-2 text-xs font-bold text-gray-500 uppercase dark:text-gray-400">
                 <span>{t('portfolio.detail.nextProject', { fallback: 'Next Project' })}</span>
@@ -1320,7 +1320,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
               {relatedProjects.map((rel) => (
                 <a
                   href={`/${supportedLang}/portfolio/${rel.slug}/`}
-                  class="group flex flex-col overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-xs transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+                  class="group flex flex-col overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-xs transition-[transform,color,background-color,border-color,box-shadow] hover:-translate-y-1 hover:border-primary/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
                 >
                   <div class="relative aspect-video overflow-hidden bg-gray-100 dark:bg-slate-800">
                     <OptimizedImage
@@ -1332,7 +1332,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
                       class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div class="absolute start-2.5 top-2.5">
-                      <span class="rounded-full bg-black/60 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md">
+                      <span class="rounded-full bg-black/60 px-2.5 py-0.5 text-xs font-semibold text-white backdrop-blur-md">
                         {rel.pillarLabel}
                       </span>
                     </div>
@@ -1393,14 +1393,14 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
             copyLabel.textContent = copiedText;
             copyBtn.classList.add(
               'border-emerald-500',
-              'text-emerald-600',
+              'text-emerald-700',
               'dark:text-emerald-400'
             );
             setTimeout(() => {
               copyLabel.textContent = originalText;
               copyBtn.classList.remove(
                 'border-emerald-500',
-                'text-emerald-600',
+                'text-emerald-700',
                 'dark:text-emerald-400'
               );
             }, 2500);
@@ -1418,9 +1418,9 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
       if (!navPills.length) return;
 
       const activeClass =
-        'rounded-full px-3 py-1 text-xs font-semibold transition-all border border-primary bg-primary text-primary-foreground shadow-2xs';
+        'rounded-full px-3 py-1 text-xs font-semibold transition-colors border border-primary bg-primary text-primary-foreground shadow-2xs';
       const inactiveClass =
-        'rounded-full px-3 py-1 text-xs font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 border border-transparent transition-all';
+        'rounded-full px-3 py-1 text-xs font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 border border-transparent transition-colors';
 
       const sectionIds = Array.from(navPills)
         .map((p) => p.getAttribute('href')?.replace('#', ''))

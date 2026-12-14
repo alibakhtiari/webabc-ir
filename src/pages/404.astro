@@ -106,7 +106,7 @@ const quickLinks = [
               quickLinks.slice(0, 4).map((link) => (
                 <a
                   href={link.url}
-                  class="rounded-xl border border-gray-100 bg-gray-50 p-3 text-sm font-bold text-gray-700 shadow-xs transition-all hover:bg-primary hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  class="rounded-xl border border-gray-100 bg-gray-50 p-3 text-sm font-bold text-gray-700 shadow-xs transition-[transform,color,background-color,border-color,box-shadow] hover:bg-primary hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
                   {link.label} {lang === 'en' ? '→' : '←'}
                 </a>
@@ -117,7 +117,7 @@ const quickLinks = [
 
         <!-- Machine-Readable Agent Recovery Links -->
         <nav aria-label="Agent recovery links" class="border-t border-gray-100 pt-5 text-xs text-gray-500">
-          <p class="font-mono font-semibold tracking-wider text-gray-400 uppercase">
+          <p class="font-mono font-semibold tracking-wider text-gray-600 uppercase">
             {
               lang === 'fa'
                 ? 'راهنمای ربات‌ها و لینک‌های بازیابی'

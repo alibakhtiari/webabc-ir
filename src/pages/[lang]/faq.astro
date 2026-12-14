@@ -62,7 +62,7 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
         {
           faqKeys.map((item) => (
             <details class="group rounded-xl border border-gray-100 px-6 py-4 dark:border-slate-800 [&_summary::-webkit-details-marker]:hidden">
-              <summary class="flex cursor-pointer list-none items-center justify-between rounded-lg font-persian text-lg font-medium text-gray-900 transition-colors hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:text-white dark:hover:text-primary">
+              <summary class="flex cursor-pointer list-none items-center justify-between rounded-lg text-lg font-medium text-gray-900 transition-colors hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:text-white dark:hover:text-primary">
                 <span>{t(item.q)}</span>
                 <span class="transition-transform duration-300 group-open:-rotate-180">
                   <svg
@@ -77,7 +77,7 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
                   </svg>
                 </span>
               </summary>
-              <div class="mt-4 font-persian text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+              <div class="mt-4 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
                 {t(item.a)}
               </div>
             </details>
@@ -86,7 +86,7 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
       </div>
 
       <div
-        class="mt-12 rounded-2xl border border-blue-100 bg-blue-50/50 p-8 text-center font-persian dark:border-slate-800 dark:bg-slate-900"
+        class="mt-12 rounded-2xl border border-blue-100 bg-blue-50/50 p-8 text-center dark:border-slate-800 dark:bg-slate-900"
       >
         <h2 class="mb-4 text-2xl font-bold text-gray-900 dark:text-white">
           {t('faq.stillHaveQuestions', { fallback: 'Still have questions?' })}
@@ -101,7 +101,7 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
         </p>
         <a
           href={`/${supportedLang}/contact/`}
-          class="inline-flex items-center justify-center rounded-lg border border-transparent bg-primary px-6 py-3 text-base font-bold text-primary-foreground shadow-xs transition-all hover:bg-primary/95 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          class="inline-flex items-center justify-center rounded-lg border border-transparent bg-primary px-6 py-3 text-base font-bold text-primary-foreground shadow-xs transition-[transform,color,background-color,border-color,box-shadow] hover:bg-primary/95 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
         >
           {t('common.contactUs', { fallback: 'Contact Us' })}
         </a>

@@ -25,19 +25,19 @@ const faqList = [1, 2, 3, 4]
 
 const contentCreationFeatures = [
   { key: 'blogging', icon: 'FileText', color: 'text-blue-600' },
-  { key: 'copywriting', icon: 'PenTool', color: 'text-emerald-600' },
+  { key: 'copywriting', icon: 'PenTool', color: 'text-emerald-700' },
   { key: 'strategy', icon: 'BarChart', color: 'text-purple-600' },
   { key: 'social', icon: 'Share2', color: 'text-pink-600' },
-  { key: 'email', icon: 'Mail', color: 'text-amber-600' },
+  { key: 'email', icon: 'Mail', color: 'text-amber-800' },
   { key: 'editing', icon: 'Edit3', color: 'text-indigo-600' },
 ];
 
 const linkBuildingFeatures = [
   { key: 'guestPosting', icon: 'Users', color: 'text-blue-600' },
   { key: 'brokenLink', icon: 'Link2', color: 'text-rose-600' },
-  { key: 'outreach', icon: 'Share2', color: 'text-emerald-600' },
+  { key: 'outreach', icon: 'Share2', color: 'text-emerald-700' },
   { key: 'unlinkedMentions', icon: 'Search', color: 'text-purple-600' },
-  { key: 'authority', icon: 'TrendingUp', color: 'text-amber-600' },
+  { key: 'authority', icon: 'TrendingUp', color: 'text-amber-800' },
   { key: 'audit', icon: 'Shield', color: 'text-indigo-600' },
 ];
 
@@ -49,12 +49,12 @@ const quickAnswer =
       ? 'خدمات تولید محتوای سئوشده و استراتژی محتوایی وب اِی‌بی‌سی شامل طراحی خوشه‌های موضوعی (Topic Clusters)، نگارش راهنماهای تخصصی پاسخ‌محور (Answer-First) و کپی‌رایتینگ صفحات فرود به سه زبان فارسی، عربی و انگلیسی است تا صفحات شما هم در نتایج ارگانیک گوگل رتبه بگیرند و هم در پاسخ‌های ChatGPT و Perplexity استناد شوند.'
       : lang === 'ar'
         ? 'تجمع خدمات كتابة المحتوى الاستراتيجي في ويب إيه بي سي بين هندسة العناقيد الموضوعية (Topic Clusters) وصياغة الأدلة المبنية على الإجابة المباشرة (GEO) وكتابة صفحات الهبوط باللغات العربية والإنجليزية والفارسية، لتصدر نتائج جوجل وكسب الاقتباس المباشر في ChatGPT وPerplexity.'
-        : 'WebABC SEO content strategy and GEO writing engineers topical authority clusters, answer-first pillar guides, and conversion landing copy across English, Arabic, and Persian—structuring self-contained data passages and FAQ schemas that rank on Google and earn citations in ChatGPT, Perplexity, and AI Overviews.'
+        : 'WebABC SEO content strategy and GEO writing engineers topical authority clusters, answer-first pillar guides, and conversion landing copy across English, Arabic, and Persian, structuring self-contained data passages and FAQ schemas that rank on Google and earn citations in ChatGPT, Perplexity, and AI Overviews.'
     : lang === 'fa'
       ? 'خدمات لینک‌سازی کلاه‌سفید و روابط عمومی دیجیتال وب اِی‌بی‌سی با ممیزی پروفایل بک‌لینک، انتشار مقالات مهمان و رپورتاژهای تحریریه در رسانه‌های مرتبط، بازیابی اشاره‌های بدون لینک به برند و توزیع طبیعی انکورتکست، اعتبار دامنه شما را بدون ریسک جریمه الگوریتمی گوگل تقویت می‌کند.'
       : lang === 'ar'
         ? 'تعتمد خدمات بناء الروابط الخلفية (White-Hat Link Building) في ويب إيه بي سي على تدقيق ملف الروابط، ونشر المقالات التحريرية في مواقع موثوقة ذات صلة، واسترداد إشارات العلامة التجارية، وتوزيع النص الرابط طبيعياً لرفع سلطة النطاق بأمان دون مخاطر عقوبات جوجل.'
-        : 'WebABC white-hat link building and digital PR acquires editorial backlinks on topically relevant publications, reclaims unlinked brand mentions, repairs broken authority links, and audits anchor-text ratios—strengthening domain authority safely without PBNs or spam-policy risk.';
+        : 'WebABC white-hat link building and digital PR acquires editorial backlinks on topically relevant publications, reclaims unlinked brand mentions, repairs broken authority links, and audits anchor-text ratios to strengthen domain authority safely without PBNs or spam-policy risk.';
 
 const deliverables =
   slug === 'content-creation'
@@ -109,7 +109,7 @@ const deliverables =
 
   <!-- AEO Quick Answer Capsule -->
   <section class="mx-auto max-w-4xl px-4">
-    <aside class="aeo-quick-answer rounded-2xl border-s-4 border-primary bg-primary/5 p-6 sm:p-8 dark:bg-slate-900/80">
+    <aside class="aeo-quick-answer rounded-2xl border border-primary/20 dark:border-primary/30 bg-primary/5 p-6 sm:p-8 dark:bg-slate-900/80">
       <div class="mb-2 text-xs font-bold uppercase tracking-wider text-primary">
         {lang === 'fa' ? 'خلاصه اجرایی خدمت (AEO)' : lang === 'ar' ? 'خلاصة الخدمة المباشرة (AEO)' : 'Quick Answer: Service Scope (AEO)'}
       </div>

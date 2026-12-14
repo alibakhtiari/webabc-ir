@@ -149,8 +149,8 @@ const consultationSchema = {
 
       <!-- SLA Badge -->
       <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
-        <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-          <span class="inline-block h-2 w-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
+        <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+          <span class="inline-block h-2 w-2 rounded-full bg-emerald-700 dark:bg-emerald-400" aria-hidden="true"></span>
           {t('consultation.slaBadge')}
         </span>
       </div>
@@ -173,7 +173,7 @@ const consultationSchema = {
         <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
           <a
             href="tel:+989125811880"
-            class="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-bold text-primary-foreground shadow-md transition-all hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary"
+            class="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-bold text-primary-foreground shadow-md transition-[transform,color,background-color,border-color,box-shadow] hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary"
           >
             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -191,9 +191,9 @@ const consultationSchema = {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-5 text-sm font-semibold text-gray-700 transition-all hover:bg-gray-50 dark:border-slate-700 dark:bg-slate-800 dark:text-gray-200 dark:hover:bg-slate-700"
+            class="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-5 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50 dark:border-slate-700 dark:bg-slate-800 dark:text-gray-200 dark:hover:bg-slate-700"
           >
-            <svg class="h-4 w-4 text-[#25D366]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="h-4 w-4 text-emerald-700 dark:text-emerald-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.698.077-2.21-.548-1.745-.722-2.887-2.483-2.977-2.6-.088-.119-.711-.947-.711-1.808 0-.86.449-1.284.609-1.459.16-.176.352-.22.469-.22.12 0 .24 0 .346.005.111.006.26-.042.406.31.15.364.513 1.25.558 1.341.045.091.075.197.015.317-.06.12-.09.196-.179.301-.09.106-.188.236-.269.317-.09.09-.185.188-.08.368.106.18.47 1.776 1.01 2.257.697.62 1.286.812 1.468.902.182.09.289.076.395-.046.106-.12.456-.531.577-.713.121-.182.242-.151.406-.09.164.06 1.042.492 1.221.581.18.09.299.135.344.212.044.076.044.441-.1.846z"/>
             </svg>
             <span>{t('consultation.whatsappChat')}</span>
@@ -215,7 +215,7 @@ const consultationSchema = {
               {t('consultation.formSubtitle')}
             </p>
           </div>
-          <span class="inline-flex rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+          <span class="inline-flex rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
             {supportedLang === 'fa' ? 'پاسخ زیر ۲ ساعت' : supportedLang === 'ar' ? 'اتصال خلال ساعتين' : 'SLA < 2H'}
           </span>
         </div>
@@ -269,7 +269,7 @@ const consultationSchema = {
               maxlength="100"
               autocomplete="name"
               placeholder={t('consultation.fullNamePlaceholder')}
-              class="h-11 w-full rounded-lg border border-gray-200 bg-white px-3.5 text-sm text-gray-900 transition-colors focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              class="h-11 w-full rounded-lg border border-gray-200 bg-white px-3.5 text-base sm:text-sm text-gray-900 transition-colors focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             />
             <p id="consult-name-err" class="mt-1 hidden text-start text-xs text-rose-500"></p>
           </div>
@@ -291,7 +291,7 @@ const consultationSchema = {
                 required
                 dir="ltr"
                 placeholder={t('consultation.phonePlaceholder')}
-                class="ltr-isolate h-11 w-full rounded-lg border border-gray-200 bg-white px-3.5 text-sm text-gray-900 transition-colors focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                class="ltr-isolate h-11 w-full rounded-lg border border-gray-200 bg-white px-3.5 text-base sm:text-sm text-gray-900 transition-colors focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
               <p id="consult-phone-err" class="mt-1 hidden text-start text-xs text-rose-500"></p>
             </div>
@@ -309,7 +309,7 @@ const consultationSchema = {
                 type="text"
                 dir="ltr"
                 placeholder={t('consultation.websitePlaceholder')}
-                class="ltr-isolate h-11 w-full rounded-lg border border-gray-200 bg-white px-3.5 text-sm text-gray-900 transition-colors focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                class="ltr-isolate h-11 w-full rounded-lg border border-gray-200 bg-white px-3.5 text-base sm:text-sm text-gray-900 transition-colors focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
           </div>
@@ -328,7 +328,7 @@ const consultationSchema = {
               rows="3"
               maxlength="3000"
               placeholder={t('consultation.messagePlaceholder')}
-              class="w-full resize-none rounded-lg border border-gray-200 bg-white p-3.5 text-sm text-gray-900 transition-colors focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              class="w-full resize-none rounded-lg border border-gray-200 bg-white p-3.5 text-base sm:text-sm text-gray-900 transition-colors focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             ></textarea>
           </div>
 
@@ -336,7 +336,7 @@ const consultationSchema = {
           <button
             type="submit"
             id="consult-submit-btn"
-            class="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary text-sm font-bold text-primary-foreground shadow-md transition-all hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-70"
+            class="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary text-sm font-bold text-primary-foreground shadow-md transition-[transform,color,background-color,border-color,box-shadow] hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-70"
           >
             <svg
               id="consult-spinner"
@@ -376,7 +376,7 @@ const consultationSchema = {
             <span class="text-xs font-semibold text-primary uppercase">
               {supportedLang === 'fa' ? 'تماس فوری و مستقیم' : supportedLang === 'ar' ? 'اتصال مباشر فوري' : 'Direct Engineering Line'}
             </span>
-            <span class="inline-flex rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+            <span class="inline-flex rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
               {supportedLang === 'fa' ? 'پاسخگو' : supportedLang === 'ar' ? 'متاح الآن' : 'Available'}
             </span>
           </div>
@@ -425,8 +425,8 @@ const consultationSchema = {
             <span class="text-xs font-semibold text-primary uppercase">
               {supportedLang === 'fa' ? 'شواهد عملکرد' : supportedLang === 'ar' ? 'مؤشرات الأداء' : 'Verified Benchmarks'}
             </span>
-            <span class="inline-flex rounded-full bg-blue-500/10 px-2.5 py-0.5 text-xs font-semibold text-blue-600 dark:text-blue-400">
-              100% Proven
+            <span class="inline-flex rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary dark:text-blue-400">
+              {supportedLang === 'fa' ? 'نتایج مستند' : supportedLang === 'ar' ? 'نتائج موثقة' : 'Verified'}
             </span>
           </div>
           <div class="pt-4">
@@ -435,25 +435,25 @@ const consultationSchema = {
             </h3>
             <div class="mt-4 grid grid-cols-2 gap-3">
               <div class="rounded-xl border border-gray-100 bg-gray-50/70 p-3 dark:border-slate-800 dark:bg-slate-800/40">
-                <div class="text-xl font-bold text-emerald-600 dark:text-emerald-400">+۱۷۵٪</div>
+                <div class="text-xl font-bold text-emerald-700 dark:text-emerald-400">{supportedLang === 'fa' ? '+۱۷۵٪' : '+175%'}</div>
                 <div class="mt-1 text-xs text-gray-600 dark:text-gray-400">
                   {supportedLang === 'fa' ? 'رشد استعلام صنعتی B2B' : supportedLang === 'ar' ? 'نمو طلبات B2B' : 'B2B RFQ Growth'}
                 </div>
               </div>
               <div class="rounded-xl border border-gray-100 bg-gray-50/70 p-3 dark:border-slate-800 dark:bg-slate-800/40">
-                <div class="text-xl font-bold text-blue-600 dark:text-blue-400">۰.۴ ثانیه</div>
+                <div class="text-xl font-bold text-primary dark:text-blue-400">{supportedLang === 'fa' ? '۰.۴ ثانیه' : supportedLang === 'ar' ? '0.4 ثانية' : '0.4s'}</div>
                 <div class="mt-1 text-xs text-gray-600 dark:text-gray-400">
                   {supportedLang === 'fa' ? 'سرعت لود در انگلستان' : supportedLang === 'ar' ? 'سرعة التحميل الدولية' : 'Global Load Speed'}
                 </div>
               </div>
               <div class="rounded-xl border border-gray-100 bg-gray-50/70 p-3 dark:border-slate-800 dark:bg-slate-800/40">
-                <div class="text-xl font-bold text-purple-600 dark:text-purple-400">۹۹/۱۰۰</div>
+                <div class="text-xl font-bold text-purple-700 dark:text-purple-400">{supportedLang === 'fa' ? '۹۹/۱۰۰' : '99/100'}</div>
                 <div class="mt-1 text-xs text-gray-600 dark:text-gray-400">
                   {supportedLang === 'fa' ? 'امتیاز PageSpeed' : supportedLang === 'ar' ? 'مؤشر PageSpeed' : 'PageSpeed Score'}
                 </div>
               </div>
               <div class="rounded-xl border border-gray-100 bg-gray-50/70 p-3 dark:border-slate-800 dark:bg-slate-800/40">
-                <div class="text-xl font-bold text-emerald-600 dark:text-emerald-400">+۱۶۰٪</div>
+                <div class="text-xl font-bold text-emerald-700 dark:text-emerald-400">{supportedLang === 'fa' ? '+۱۶۰٪' : '+160%'}</div>
                 <div class="mt-1 text-xs text-gray-600 dark:text-gray-400">
                   {supportedLang === 'fa' ? 'جذب لید اتوماسیون' : supportedLang === 'ar' ? 'نمو ليد أتمتة' : 'Automation Leads'}
                 </div>
@@ -476,7 +476,7 @@ const consultationSchema = {
       </div>
 
       <div class="mt-8 grid gap-6 md:grid-cols-3">
-        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-xs transition-all hover:border-primary/50 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
+        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-xs transition-[transform,color,background-color,border-color,box-shadow] hover:border-primary/50 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
           <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-sm font-bold text-primary">
             01
           </div>
@@ -488,7 +488,7 @@ const consultationSchema = {
           </p>
         </div>
 
-        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-xs transition-all hover:border-primary/50 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
+        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-xs transition-[transform,color,background-color,border-color,box-shadow] hover:border-primary/50 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
           <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-sm font-bold text-primary">
             02
           </div>
@@ -500,7 +500,7 @@ const consultationSchema = {
           </p>
         </div>
 
-        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-xs transition-all hover:border-primary/50 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
+        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-xs transition-[transform,color,background-color,border-color,box-shadow] hover:border-primary/50 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
           <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-sm font-bold text-primary">
             03
           </div>

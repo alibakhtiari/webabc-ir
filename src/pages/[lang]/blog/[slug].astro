@@ -928,13 +928,13 @@ const activeServiceTool =
           <div class="flex flex-wrap sm:flex-nowrap gap-3 shrink-0">
             <a
               href={activeServiceTool.serviceUrl}
-              class="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              class="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-sm transition-[transform,color,background-color,border-color,box-shadow] hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               <span>{supportedLang === 'fa' ? 'مشاهده جزئیات خدمات' : supportedLang === 'ar' ? 'تفاصيل الخدمة' : 'Explore Service'}</span>
             </a>
             <a
               href={activeServiceTool.toolUrl}
-              class="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-5 py-2.5 text-sm font-bold text-gray-800 shadow-xs transition-all hover:bg-gray-50 dark:border-slate-700 dark:bg-slate-800 dark:text-gray-200 dark:hover:bg-slate-700"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-5 py-2.5 text-sm font-bold text-gray-800 shadow-xs transition-[transform,color,background-color,border-color,box-shadow] hover:bg-gray-50 dark:border-slate-700 dark:bg-slate-800 dark:text-gray-200 dark:hover:bg-slate-700"
             >
               <svg aria-hidden="true" class="h-4 w-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
@@ -952,7 +952,7 @@ const activeServiceTool =
             {prevPost && (
               <a
                 href={`/${supportedLang}/blog/${prevPost.slug}/`}
-                class="group flex flex-col rounded-2xl border border-gray-200/80 bg-white p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+                class="group flex flex-col rounded-2xl border border-gray-200/80 bg-white p-5 shadow-xs transition-[transform,color,background-color,border-color,box-shadow] hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
               >
                 <div class="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-gray-500 uppercase dark:text-gray-400">
                   <span>{isRtl ? '→' : '←'}</span>
@@ -975,7 +975,7 @@ const activeServiceTool =
             {nextPost && (
               <a
                 href={`/${supportedLang}/blog/${nextPost.slug}/`}
-                class="group flex flex-col items-end rounded-2xl border border-gray-200/80 bg-white p-5 text-end shadow-xs transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+                class="group flex flex-col items-end rounded-2xl border border-gray-200/80 bg-white p-5 text-end shadow-xs transition-[transform,color,background-color,border-color,box-shadow] hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
               >
                 <div class="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-gray-500 uppercase dark:text-gray-400">
                   <span>
@@ -1027,7 +1027,7 @@ const activeServiceTool =
               {relatedPosts.map((rel) => (
                 <a
                   href={`/${supportedLang}/blog/${rel.slug}/`}
-                  class="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
+                  class="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xs transition-[transform,color,background-color,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
                 >
                   <div class="relative aspect-video overflow-hidden bg-gray-100 dark:bg-slate-950">
                     <OptimizedImage
@@ -1041,7 +1041,7 @@ const activeServiceTool =
                     {(() => {
                       const relLabel = getCategoryLabel(rel.category, supportedLang);
                       return relLabel ? (
-                        <span class="absolute top-2.5 start-2.5 rounded-md bg-black/60 backdrop-blur-xs px-2 py-0.5 text-[10px] font-bold text-white uppercase">
+                        <span class="absolute top-2.5 start-2.5 rounded-md bg-black/60 backdrop-blur-xs px-2 py-0.5 text-xs font-bold text-white uppercase">
                           {relLabel}
                         </span>
                       ) : null;

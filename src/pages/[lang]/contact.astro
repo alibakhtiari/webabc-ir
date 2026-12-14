@@ -276,7 +276,7 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
                   stroke-width="1.8"
                   stroke="currentColor"
                   class="h-5 w-5"
-                >
+                 aria-hidden="true">
                   <path
                     stroke-linecap="round"
                     stroke-linejoin="round"
@@ -328,7 +328,7 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
                   stroke-width="1.8"
                   stroke="currentColor"
                   class="h-5 w-5"
-                >
+                 aria-hidden="true">
                   <path
                     stroke-linecap="round"
                     stroke-linejoin="round"
@@ -365,7 +365,7 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
                   stroke-width="1.8"
                   stroke="currentColor"
                   class="h-5 w-5"
-                >
+                 aria-hidden="true">
                   <path
                     stroke-linecap="round"
                     stroke-linejoin="round"
@@ -399,7 +399,7 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
                   stroke-width="1.8"
                   stroke="currentColor"
                   class="h-5 w-5"
-                >
+                 aria-hidden="true">
                   <path
                     stroke-linecap="round"
                     stroke-linejoin="round"
@@ -434,7 +434,7 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="flex h-11 items-center justify-center gap-1.5 rounded-xl bg-[#25D366]/10 text-sm font-semibold text-[#128C4B] transition-colors hover:bg-[#25D366]/20 dark:text-[#25D366]"
+              class="flex h-11 items-center justify-center gap-1.5 rounded-xl bg-emerald-700 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
             >
               {t('contact.whatsappChat', { fallback: 'Chat on WhatsApp' })}
             </a>
@@ -451,7 +451,7 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
             <li class="flex gap-3">
               <span
                 aria-hidden="true"
-                class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-white"
+                class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground"
                 >1</span
               >
               <p class="pt-0.5 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
@@ -461,7 +461,7 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
             <li class="flex gap-3">
               <span
                 aria-hidden="true"
-                class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-white"
+                class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground"
                 >2</span
               >
               <p class="pt-0.5 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
@@ -471,7 +471,7 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
             <li class="flex gap-3">
               <span
                 aria-hidden="true"
-                class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-white"
+                class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground"
                 >3</span
               >
               <p class="pt-0.5 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
@@ -487,7 +487,7 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
               {
                 t('contact.serviceAreasValue', {
                   fallback:
-                    'Headquartered in Qazvin, Iran — working remotely with clients in Tehran, Dubai, Muscat, Riyadh, London, and Toronto.',
+                    'Headquartered in Qazvin, Iran, working remotely with clients in Tehran, Dubai, Muscat, Riyadh, London, and Toronto.',
                 })
               }
             </p>
@@ -587,6 +587,7 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
 
       const setLoading = (loading) => {
         submitBtn.disabled = loading;
+        submitBtn.setAttribute('aria-busy', loading ? 'true' : 'false');
         submitSpinner.classList.toggle('hidden', !loading);
         submitBtnLabel.textContent = loading ? msg('sending', 'Sending...') : msg('submitLabel', 'Send Message');
       };
@@ -630,10 +631,11 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
           return;
         }
 
-        // Optimistic UI: show immediate confirmation feedback while submitting in background;
-        // roll back with preserved inputs and field-adjacent error if backend rejects or times out.
+        // Honest pending state: show sending feedback and only confirm after server acceptance.
         setLoading(true);
-        showStatus(msg('success', 'Message sent successfully!'), true);
+        responseMsg.textContent = msg('sending', 'Sending...');
+        responseMsg.className =
+          'rounded-xl px-4 py-3 text-center text-sm font-medium bg-gray-100 text-gray-700 block dark:bg-slate-800 dark:text-gray-200';
 
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 15000);
