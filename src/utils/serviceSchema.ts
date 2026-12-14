@@ -5,8 +5,8 @@ export function createServiceSchema(
   langVal: string,
   titleVal: string,
   descVal: string,
-  homeLabel: string = 'Home',
-  servicesLabel: string = 'Services'
+  _homeLabel: string = 'Home',
+  _servicesLabel: string = 'Services'
 ) {
   const inLang = langVal === 'en' ? 'en-US' : langVal === 'ar' ? 'ar-SA' : 'fa-IR';
   const canonicalUrl = `https://webabc.ir/${langVal}/services/${slugVal}/`;

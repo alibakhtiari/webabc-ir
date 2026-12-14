@@ -9,7 +9,6 @@ interface Props {
 }
 
 const { lang, dictionary } = Astro.props;
-const isRtl = lang === 'fa' || lang === 'ar';
 const fontClass = lang === 'fa' ? 'font-persian' : lang === 'ar' ? 'font-arabic' : 'font-sans';
 
 const t = createTranslator(dictionary);

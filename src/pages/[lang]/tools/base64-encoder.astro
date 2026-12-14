@@ -307,7 +307,7 @@ const faqSchema = {
       if (!text) return;
       try {
         const encoded = btoa(
-          encodeURIComponent(text).replace(/%([0-9A-F]{2})/g, (match, p1) =>
+          encodeURIComponent(text).replace(/%([0-9A-F]{2})/g, (_match, p1) =>
             String.fromCharCode('0x' + p1)
           )
         );

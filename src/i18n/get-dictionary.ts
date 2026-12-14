@@ -62,8 +62,6 @@ const namespaces = {
   privacyPolicy: 'privacy',
 } as const;
 
-type NamespaceKey = keyof typeof namespaces;
-
 // Helper to load all namespaces for a specific locale
 const loadLocaleDictionary = async (locale: string) => {
   const entries = await Promise.all(

@@ -3,7 +3,7 @@ import Layout from '@/layouts/Layout.astro';
 import Hero from '@/components/astro/Hero.astro';
 import ServicesSection from '@/components/astro/ServicesSection.astro';
 import CTA from '@/components/astro/CTA.astro';
-import { getLanguageStaticPaths, languages, type SupportedLanguage } from '@/types/language';
+import { getLanguageStaticPaths, type SupportedLanguage } from '@/types/language';
 import { getDictionary } from '@/i18n/get-dictionary';
 import { createTranslator } from '@/i18n/translate';
 
@@ -14,7 +14,6 @@ const supportedLang = lang as SupportedLanguage;
 const dictionary = await getDictionary(supportedLang);
 
 const t = createTranslator(dictionary);
-const isRtl = languages[supportedLang]?.direction === 'rtl';
 
 const title = `${t('common.notFound.title', { fallback: '404 - Page Not Found' })} | WebABC`;
 const description = t('common.notFound.subtitle', {

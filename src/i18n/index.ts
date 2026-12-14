@@ -20,7 +20,7 @@ export const translations: TranslationsType = {
 /**
  * @deprecated Use server-side dictionary or client-side context instead.
  */
-export const getTranslation = (lang: SupportedLanguage, key: string): any => {
+export const getTranslation = (_lang: SupportedLanguage, key: string): any => {
   console.warn('getTranslation is deprecated. Use dictionary pattern.');
   return key;
 };
