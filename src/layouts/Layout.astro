@@ -96,7 +96,7 @@ function createOrganizationSchema(
     // GitHub is the account this site's source is published from (see Footer).
     // The founder's personal LinkedIn, X and aliib.ir used to sit here instead,
     // making Organisation.sameAs 4/4 personal; they belong on the Person schema
-    // at src/pages/[lang]/about/ali-bakhtiari.astro — ACTION-PLAN §3.4.
+    // at src/pages/[lang]/about/ali-bakhtiari.astro (ACTION-PLAN §3.4).
     sameAs: [
       'https://www.linkedin.com/company/webabc-ir',
       'https://x.com/webabc_ir',
@@ -140,7 +140,7 @@ const {
   description,
   lang,
   slug = '',
-  mainClass = 'grow w-full overflow-x-hidden bg-gray-50/50 dark:bg-slate-950 pt-0 pb-20',
+  mainClass = 'grow w-full overflow-x-clip bg-gray-50/50 dark:bg-slate-950 pt-0 pb-20',
   noindex = false,
   ogImage,
   ogType = 'website',
@@ -215,14 +215,14 @@ const websiteSchema = createWebsiteSchema(siteUrl, supportedLang);
 <html lang={lang} dir={languageMeta.direction} class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
     {
       lang === 'ar' ? (
         <>
           {/* Self-hosted (scripts/hoist-ar-fonts.mjs): the two Google preconnects
               and the render-blocking third-party stylesheet used to live here. Same
-              faces, weights and unicode-range — only the origin moved. */}
+              faces, weights and unicode-range; only the origin moved. */}
           <link
             rel="preload"
             as="font"
@@ -354,7 +354,7 @@ const websiteSchema = createWebsiteSchema(siteUrl, supportedLang);
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
   </head>
   <body
-    class={`bg-background text-foreground min-h-screen flex flex-col font-${lang === 'en' ? 'sans' : lang === 'ar' ? 'arabic' : 'persian'}`}
+    class={`bg-background text-foreground min-h-screen min-h-dvh flex flex-col font-${lang === 'en' ? 'sans' : lang === 'ar' ? 'arabic' : 'persian'}`}
   >
     <a
       href="#main-content"

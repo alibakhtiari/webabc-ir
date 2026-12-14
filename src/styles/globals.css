@@ -3,116 +3,6 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* TailwindCSS Animate Utilities */
-@utility animate-in {
-  animation-name: enter;
-  animation-duration: 150ms;
-  --tw-enter-opacity: initial;
-  --tw-enter-scale: initial;
-  --tw-enter-translate-x: initial;
-  --tw-enter-translate-y: initial;
-  --tw-enter-rotate: initial;
-}
-
-@utility animate-out {
-  animation-name: exit;
-  animation-duration: 150ms;
-  --tw-exit-opacity: initial;
-  --tw-exit-scale: initial;
-  --tw-exit-translate-x: initial;
-  --tw-exit-translate-y: initial;
-  --tw-exit-rotate: initial;
-}
-
-@utility fade-in-* {
-  --tw-enter-opacity: --value(--opacity-*);
-}
-
-@utility fade-in {
-  --tw-enter-opacity: 0;
-}
-
-@utility fade-out-* {
-  --tw-exit-opacity: --value(--opacity-*);
-}
-
-@utility fade-out {
-  --tw-exit-opacity: 0;
-}
-
-@utility zoom-in-* {
-  --tw-enter-scale: calc(--value(integer) / 100);
-}
-
-@utility zoom-out-* {
-  --tw-exit-scale: calc(--value(integer) / 100);
-}
-
-@utility slide-in-from-top-* {
-  --tw-enter-translate-y: calc(var(--spacing) * -1 * --value(integer));
-}
-
-@utility slide-in-from-bottom-* {
-  --tw-enter-translate-y: calc(var(--spacing) * --value(integer));
-}
-
-@utility slide-in-from-left-* {
-  --tw-enter-translate-x: calc(var(--spacing) * -1 * --value(integer));
-}
-
-@utility slide-in-from-right-* {
-  --tw-enter-translate-x: calc(var(--spacing) * --value(integer));
-}
-
-@utility slide-out-to-top-* {
-  --tw-exit-translate-y: calc(var(--spacing) * -1 * --value(integer));
-}
-
-@utility slide-out-to-bottom-* {
-  --tw-exit-translate-y: calc(var(--spacing) * --value(integer));
-}
-
-@utility slide-out-to-left-* {
-  --tw-exit-translate-x: calc(var(--spacing) * -1 * --value(integer));
-}
-
-@utility slide-out-to-right-* {
-  --tw-exit-translate-x: calc(var(--spacing) * --value(integer));
-}
-
-/* Base slide utilities */
-@utility slide-in-from-top {
-  --tw-enter-translate-y: -100%;
-}
-
-@utility slide-in-from-bottom {
-  --tw-enter-translate-y: 100%;
-}
-
-@utility slide-in-from-left {
-  --tw-enter-translate-x: -100%;
-}
-
-@utility slide-in-from-right {
-  --tw-enter-translate-x: 100%;
-}
-
-@utility slide-out-to-top {
-  --tw-exit-translate-y: -100%;
-}
-
-@utility slide-out-to-bottom {
-  --tw-exit-translate-y: 100%;
-}
-
-@utility slide-out-to-left {
-  --tw-exit-translate-x: -100%;
-}
-
-@utility slide-out-to-right {
-  --tw-exit-translate-x: 100%;
-}
-
 @utility container {
   margin-inline: auto;
   padding-inline: 2rem;
@@ -182,22 +72,11 @@
   --color-card: hsl(var(--card));
   --color-card-foreground: hsl(var(--card-foreground));
 
-  --color-sidebar: hsl(var(--sidebar-background));
-  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
-  --color-sidebar-primary: hsl(var(--sidebar-primary));
-  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
-  --color-sidebar-accent: hsl(var(--sidebar-accent));
-  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
-  --color-sidebar-border: hsl(var(--sidebar-border));
-  --color-sidebar-ring: hsl(var(--sidebar-ring));
-
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
 
   --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
-  --animate-accordion-down: accordion-down 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-  --animate-accordion-up: accordion-up 0.16s cubic-bezier(0.22, 1, 0.36, 1);
   --animate-fade-in: fade-in 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   --animate-fade-up: fade-up 0.38s cubic-bezier(0.22, 1, 0.36, 1);
   --animate-fade-down: fade-down 0.38s cubic-bezier(0.22, 1, 0.36, 1);
@@ -211,26 +90,6 @@
   --font-arabic:
     'IBM Plex Sans Arabic', 'Cairo', 'Tajawal', 'Noto Kufi Arabic', system-ui, -apple-system,
     BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-
-  @keyframes accordion-down {
-    from {
-      height: 0;
-    }
-
-    to {
-      height: var(--radix-accordion-content-height);
-    }
-  }
-
-  @keyframes accordion-up {
-    from {
-      height: var(--radix-accordion-content-height);
-    }
-
-    to {
-      height: 0;
-    }
-  }
 
   @keyframes fade-in {
     from {
@@ -308,34 +167,10 @@
       opacity: 1;
     }
   }
-
-  /* TailwindCSS Animate Keyframes */
-  @keyframes enter {
-    from {
-      opacity: var(--tw-enter-opacity, 1);
-      transform: translate3d(var(--tw-enter-translate-x, 0), var(--tw-enter-translate-y, 0), 0)
-        scale3d(var(--tw-enter-scale, 1), var(--tw-enter-scale, 1), 1)
-        rotate(var(--tw-enter-rotate, 0));
-    }
-  }
-
-  @keyframes exit {
-    to {
-      opacity: var(--tw-exit-opacity, 1);
-      transform: translate3d(var(--tw-exit-translate-x, 0), var(--tw-exit-translate-y, 0), 0)
-        scale3d(var(--tw-exit-scale, 1), var(--tw-exit-scale, 1), 1)
-        rotate(var(--tw-exit-rotate, 0));
-    }
-  }
 }
 
 /*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
+  Tailwind CSS v4 border-color compatibility layer.
 */
 @layer base {
   *,
@@ -355,6 +190,9 @@
   }
 
   :root {
+    color-scheme: light;
+    interpolate-size: allow-keywords;
+
     --background: 0 0% 100%;
     --foreground: 222 47% 11.2%;
 
@@ -364,7 +202,8 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11.2%;
 
-    --primary: 210 100% 40%;
+    /* Unified brand primary: #2d59c3 (6.31:1 on white) */
+    --primary: 222 63% 47%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 210 40% 96.1%;
@@ -376,12 +215,13 @@
     --accent: 210 40% 96.1%;
     --accent-foreground: 222 47.4% 11.2%;
 
-    --destructive: 0 84.2% 60.2%;
+    /* WCAG AA accessible destructive red: #cb2020 (5.6:1 with light foreground) */
+    --destructive: 0 72% 46%;
     --destructive-foreground: 210 40% 98%;
 
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 222 84% 4.9%;
+    --ring: 222 63% 47%;
 
     --radius: 0.75rem;
   }
@@ -417,10 +257,55 @@
     --ring: 217 91% 60%;
   }
 
-  .dark html,
+  html.dark,
   .dark body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
+  }
+
+  a,
+  button,
+  summary,
+  [role='tab'] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  dialog {
+    overscroll-behavior: contain;
+  }
+
+  dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition:
+      opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      overlay 0.2s allow-discrete,
+      display 0.2s allow-discrete;
+  }
+
+  dialog[open]::backdrop {
+    opacity: 1;
+    transition:
+      opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      overlay 0.2s allow-discrete,
+      display 0.2s allow-discrete;
+  }
+
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+      transform: translateY(6px) scale(0.98);
+    }
+
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
   }
 
   .dark
@@ -456,35 +341,15 @@
   text-wrap: balance;
 }
 
-@utility glass-morphism {
-  @apply rounded-xl border border-white/20 bg-white/80 shadow-lg backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-900/80 dark:shadow-black/40;
-}
-
-@utility neo-morphism {
-  @apply border border-gray-100/80 bg-white dark:border-slate-800/80 dark:bg-slate-900;
-  box-shadow: 0 8px 30px rgb(0 0 0 / 0.06);
-}
-
-.dark .neo-morphism {
-  box-shadow: 0 8px 30px rgb(0 0 0 / 0.35);
-}
-
 @utility content-transition {
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @utility cv-auto {
   content-visibility: auto;
   contain-intrinsic-size: auto 480px;
-}
-
-@utility snap-container {
-  scroll-snap-type: y mandatory;
-}
-
-@utility snap-section {
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 
 @layer utilities {
@@ -555,11 +420,17 @@
   }
 }
 
-#logoh {
+.webabc-logo-mark {
   fill: #2d59c3;
   stroke: #2d59c3;
   fill-opacity: 1;
   stroke-width: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
