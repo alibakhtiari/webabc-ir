@@ -10,8 +10,23 @@ November 17, 2026 was the last publication before this catch-up batch. A Tuesday
 | Next Tuesday/Friday slot | Article | Release condition |
 |---|---|---|
 | Dec 8 | [Website Redesign SEO Migration Checklist](website-redesign-seo-migration-checklist/en.mdx) | Local draft and worksheet checks passed. Verify the public download and all three pages at release. |
-| Dec 11 | [How to Measure AI Search Visibility](ai-search-visibility-measurement/en.mdx) | Verified Google’s report dimensions and search types on Nov 29. Verify the prompt sample before release. [Google Search Console Help](https://support.google.com/webmasters/answer/16984139). |
+| Dec 11 | [How to Measure AI Search Visibility](ai-search-visibility-measurement/en.mdx) | Refreshed 2026-12-14 with Google Search Console's Dec 1, 2026 AI Overviews & AI Mode clicks/CTR, query groups, and impression-share reporting plus 3-layer measurement matrix. Verify the prompt sample before release. |
 | Dec 15 | [Track WhatsApp Leads With GA4 and a Lead Log](whatsapp-lead-tracking-ga4/en.mdx) | Confirm the website-to-inbox measurement flow and absence of personal data in analytics. |
+| Dec 18 | [WebMCP and Agent-Ready Websites: Engineering Guide](webmcp-agent-ready-websites-guide/en.mdx) | Trilingual draft staged 2026-12-14 + Nano Banana 3 cover (`webmcp-agent-ready-websites-guide.webp`/`.avif`) saved in `public/images/blog/`. Verify `/.well-known/ai-catalog.json` live at release. |
+
+## Q1 2027 Staggered Editorial Roadmap (Trending Niche Topics — All 8 Trilingual Drafts & Covers Staged 2026-12-14)
+
+All 8 trending late-2026 / 2027 topics are drafted in `en`/`fa`/`ar`, verified with `verify-blog-parity.py`, and paired with Nano Banana 3 `.webp` + `.avif` covers in `public/images/blog/`. Keep releases on the Tuesday/Friday Tehran cadence and bump `date` / `updatedDate` on release day:
+
+| Target Slot | Staged Draft (`en`/`fa`/`ar`) | Primary Intent | Required Internal Links |
+|---|---|---|---|
+| Dec 22 | [google-december-2026-core-update-recovery](google-december-2026-core-update-recovery/en.mdx) | Technical recovery & editorial proof after Google's Nov/Dec 2026 Core & Spam Updates | `/services/seo/`, `/blog/technical-seo-audit-guide-2026/`, `/blog/seo-checklist-2026/`, `/tools/headline-analyzer/`, `/consultation/` |
+| Dec 25 | [llms-txt-v2-markdown-negotiation-guide](llms-txt-v2-markdown-negotiation-guide/en.mdx) | Implementing `llms.txt` v2, `.md` mirrors, `X-Robots-Tag: noindex`, and canonical `Link` headers | `/services/web-development/`, `/enterprise-automation/`, `/tools/robots-generator/`, `/tools/json-formatter/`, `/blog/ai-search-optimization-guide-2026/` |
+| Dec 29 | [chatgpt-business-hub-local-ai-seo-mena](chatgpt-business-hub-local-ai-seo-mena/en.mdx) | Local entity visibility across ChatGPT Business Hub, GBP, Apple Maps, and Neshan/Balad | `/services/local-seo/`, `/service-areas/`, `/service-areas/dubai/`, `/service-areas/riyadh/`, `/service-areas/tehran/`, `/blog/local-seo-middle-east/` |
+| Jan 1 | [astro-vs-nextjs-wordpress-performance-2027](astro-vs-nextjs-wordpress-performance-2027/en.mdx) | Static-first Astro 7 (Vite 8 + Rolldown) vs Next.js vs WordPress architecture and Core Web Vitals | `/services/web-development/`, `/services/wordpress-development/`, `/services/speed-optimization/`, `/blog/wordpress-vs-custom-development-guide-2026/`, `/tools/cost-calculator/` |
+| Jan 5 | [ai-commerce-product-feeds-mena-2027](ai-commerce-product-feeds-mena-2027/en.mdx) | Structured `Product` JSON-LD, Merchant Center feeds, and GCC/Iran checkout speed for AI shopping | `/services/ecommerce/`, `/services/seo/`, `/blog/ecommerce-web-design-guide-2026/`, `/tools/schema-generator/`, `/service-areas/dubai/` |
+| Jan 8 | [ads-in-ai-mode-organic-ctr-strategy](ads-in-ai-mode-organic-ctr-strategy/en.mdx) | Protecting non-branded organic CTR and conversion funnels as ads expand in Google AI Mode | `/services/seo/`, `/services/ui-ux-audit/`, `/blog/seo-title-optimization-guide-2026/`, `/blog/digital-marketing-roi-guide-2026/`, `/tools/headline-analyzer/` |
+| Jan 12 | [industrial-b2b-export-rfq-website-architecture](industrial-b2b-export-rfq-website-architecture/en.mdx) | Multilingual RFQ portals, HTML + PDF datasheet indexing, and GCC/export SEO for manufacturers | `/industrial-web-design/`, `/export-web-design/`, `/service-areas/qazvin/`, `/portfolio/samake-alpha/`, `/portfolio/tehran-enamel/`, `/consultation/` |
 
 Release slots use Tehran dates. Publish English, Persian and Arabic together. The [Monthly SEO Report Template](https://webabc.ir/en/blog/monthly-seo-report-template/) filled the November 27 editorial slot and went live November 29. All three versions and the worksheet passed production checks. Future drafts stay here until release. Set `date` and the initial `updatedDate` to the actual first publication day if a release moves.
 
