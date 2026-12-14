@@ -2,7 +2,7 @@
 title: "Core Web Vitals Guide 2026: Master INP, LCP & CLS"
 description: "Complete 2026 guide to Google Core Web Vitals. Master Interaction to Next Paint (INP), eliminate LCP delays, prevent CLS layout shifts, and boost SEO rankings."
 date: "2026-10-14"
-updatedDate: '2026-11-17'
+updatedDate: '2026-12-14'
 category: "Speed Optimization"
 author: "WebABC Team"
 image: "/images/blog/core-web-vitals-inp-guide-2026.webp"
@@ -82,7 +82,7 @@ Lighthouse performance audits now segment LCP into four measurable phases, enabl
 [-- TTFB <= 800ms --][-- Load Delay <= 250ms --][-- Load Duration <= 1000ms --][-- Render Delay <= 450ms --]
 ```
 
-1. **Time to First Byte (TTFB)**: Server processing, database query resolution, and edge network routing. If TTFB exceeds 800 milliseconds, downstream rendering cannot recover. Utilizing edge workers, static site generators like Astro, and global CDN caching keeps initial byte delivery under 100 milliseconds.
+1. **Time to First Byte (TTFB)**: Server processing, database query resolution, and edge network routing. If TTFB exceeds 800 milliseconds, downstream rendering cannot recover. Using edge workers, static site generators like Astro, and global CDN caching keeps initial byte delivery under 100 milliseconds.
 2. **Resource Load Delay**: The elapsed interval between HTML arrival and when the browser begins downloading the LCP asset. For hero images, this delay must be zero. Eliminating load delay requires declaring `<link rel="preload" as="image">` or applying `fetchpriority="high"` directly on your primary hero element.
 3. **Resource Load Duration**: The time consumed downloading the LCP media file across the network. Converting high-resolution graphics into AVIF and WebP formats, serving tailored `srcset` dimensions, and enabling Brotli compression drops asset transfer sizes below 50 kilobytes.
 4. **Element Render Delay**: The lag between the moment the LCP file finishes downloading and when the browser paints it onto the screen. This delay is driven by render-blocking stylesheets, unoptimized web fonts, and synchronous script evaluation.
@@ -124,7 +124,7 @@ Third-party marketing banners and programmatic advertisements must never push ex
 
 Achieving sustained green Core Web Vitals across complex web applications requires systematic architectural refactoring, including splitting monolithic JavaScript bundles, yielding the main thread using modern browser scheduling APIs, self-hosting critical assets behind strict caching headers, and adopting lightweight island-based component rendering architectures.
 
-Heavy client-side JavaScript frameworks often monopolize the CPU during user interaction. When event handlers perform complex data validation, DOM restructuring, or analytics logging synchronously, the user experiences noticeable input lag. Developers can leverage modern browser scheduling primitives to yield control back to the rendering pipeline:
+Heavy client-side JavaScript frameworks often monopolize the CPU during user interaction. When event handlers perform complex data validation, DOM restructuring, or analytics logging synchronously, the user experiences noticeable input lag. Developers can use modern browser scheduling primitives to yield control back to the rendering pipeline:
 
 ```javascript
 // Remediating Long Tasks for INP Optimization

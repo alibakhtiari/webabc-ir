@@ -2,7 +2,7 @@
 title: 'Mobile-First Web Design Guide 2026: Usability & Performance'
 description: 'Master mobile-first web design in 2026. Learn touch-target sizing, fluid typography, responsive layout breakpoints, and mobile SEO optimization strategies.'
 date: '2026-08-07'
-updatedDate: 2026-09-23
+updatedDate: '2026-12-14'
 category: 'Web Design'
 author: 'Ali Bakhtiari'
 image: '/images/blog/mobile-first-web-design.webp'
@@ -38,7 +38,7 @@ To deliver an exceptional smartphone experience while maintaining desktop scalab
 
 ### Fluid Typography & Elastic CSS Layouts
 
-Utilizing modern CSS viewport units (`clamp()`, `rem`, `vw`) to automatically scale typography smoothly across smartphone, tablet, and widescreen desktop monitors without horizontal scrollbars. The point is that type stops having a breakpoint: instead of one font size for phones and another for desktops with a jump between them, a single clamp expression interpolates across the whole range.
+Using modern CSS viewport units (`clamp()`, `rem`, `vw`) to automatically scale typography smoothly across smartphone, tablet, and widescreen desktop monitors without horizontal scrollbars. The point is that type stops having a breakpoint: instead of one font size for phones and another for desktops with a jump between them, a single clamp expression interpolates across the whole range.
 
 ### Thumb-Zone Usability & Touch Target Padding
 
@@ -200,5 +200,5 @@ Explore our dedicated [Web Design Services](/en/services/web-design/) or discove
 6. **Check for horizontal overflow**: Drag the page sideways on a phone — any scroll means a fixed-width child is still in the stylesheet.
 7. **Verify `sizes` and intrinsic dimensions**: Every responsive image declares both, and the hero is not lazy-loaded.
 8. **Audit the critical path**: Scripts are `defer`/`async`, fonts use `font-display: swap`, and the LCP element preloads.
-9. **Test on a throttled, mid-range device**: Complete the primary journey one-handed on a real phone, not an emulator on a desktop connection.
+9. **Test on a throttled, mid-range device**: Complete the primary flow one-handed on a real phone, not an emulator on a desktop connection.
 10. **Re-run after every release**: Core Web Vitals and the mobile usability report are regression tests, not launch checks.
