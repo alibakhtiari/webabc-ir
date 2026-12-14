@@ -1,22 +1,22 @@
 ---
 title: 'How to Measure AI Search Visibility'
-description: 'Measure AI search visibility with Search Console, repeatable prompt samples and a citation log. Compare impressions, links and referral visits separately.'
+description: 'Measure AI search visibility with Search Console AI clicks, CTR, repeatable prompt samples, and a citation log. Compare Google data and referrals separately.'
 date: '2026-12-11'
-updatedDate: '2026-12-11'
+updatedDate: '2026-12-14'
 category: 'SEO'
 author: 'Ali Bakhtiari'
 image: '/images/blog/ai-search-visibility-measurement.webp'
 imageAlt: 'Three panels use an eye, a link and an entry arrow to represent impressions, citations and referral visits'
 tags: ['AI Search', 'GEO', 'Google Search Console', 'Citation Measurement']
-readTime: 9
+readTime: 10
 keyTakeaways:
-  - 'Use Google Search Console to measure impressions in supported Google AI search features.'
+  - 'Use Google Search Console to track AI Overviews and AI Mode impressions, clicks, CTR, and AI query groups launched in December 2026.'
   - 'Keep a fixed, dated prompt sample to observe mentions and links under repeatable conditions.'
   - 'Verify the cited destination and count it separately from unlinked mentions and referral visits.'
   - 'Treat unavailable reports, unavailable features and observed zeros as distinct outcomes.'
 faq:
-  - question: 'Can Search Console identify the prompts that earned an AI citation?'
-    answer: 'The dedicated Search Generative AI report provides impressions grouped by pages, countries, devices and dates. A fixed prompt sample is a separate observation and cannot be joined to individual reported impressions.'
+  - question: 'Can Search Console identify the exact prompts that earned an AI citation?'
+    answer: 'Following the December 2026 Search Console update, the AI performance report adds clicks, CTR, and AI query groups (top, trending up, and trending down) plus AI impression share ranges, available via manual export rather than the Search Analytics API. It groups themes rather than individual verbatim conversations, so a fixed prompt sample remains a separate observation.'
   - question: 'Does a brand mention count as a citation?'
     answer: 'Log an unlinked mention in its own field. Count a linked citation when a visible source points to a verified URL on the site you are measuring.'
   - question: 'What if the AI report is missing?'
@@ -31,13 +31,19 @@ Use Google Search Console impressions to find URLs already appearing in supporte
 
 Agree on units before you start. An impression belongs to Google's report. A mention is an observed brand or site name in an answer. A linked citation points to a source URL on the measured site. A referral is a visit recorded by analytics and classified with your documented rule. For a service business, a verified inquiry is another event and should have its own review process. Pick a small question set that fits the pages you can improve. For page structure and technical eligibility, start with the [guide to AI search optimization](/en/blog/ai-search-optimization-guide-2026/).
 
-## How do you export Google's AI search impressions?
+## How do you export Google's AI search clicks and impressions?
 
-Open the Search Generative AI performance report for the same property each time. Select matching dates and search type, save the property total, and export the pages you want to review. Keep country and device filters with the export so another person can reproduce the view before interpreting any change.
+Open the Search Generative AI performance report for the same property each time. Select matching dates and search type, save the property totals for impressions, clicks, and CTR, and export the pages and query groups you want to review. Keep country and device filters with the export so anyone can reproduce it.
 
-Google's report covers impressions in AI Overviews and AI Mode. It exposes page, country, device and date groupings. Its text-based Web and multimodal filters let you observe different inputs, when relevant. Choose a fixed window such as 28 days and save the latest included date. If your report overlaps the most recent days, label any preliminary figures. Use the Search report for this comparison and record Discover separately if it matters to your site. [Search Console reporting documentation](https://support.google.com/webmasters/answer/16984139).
+As of December 1, 2026, Google expanded this report beyond impressions to include **clicks and CTR** across AI Overviews and AI Mode, alongside rolling **AI query groups** (top, trending up, and trending down) and **AI impression share ranges** (`0-20%` through `80-100%` for groups above 100 impressions), reported via manual UI export while API support remains pending ([Search Engine Journal coverage](https://www.searchenginejournal.com/google-search-console-ai-overviews-ai-mode-clicks/599547/) and [Semrush breakdown](https://www.semrush.com/blog/google-search-console-reports-ai-search-clicks/)). Pair those exports with [Google Search Console documentation](https://support.google.com/webmasters/answer/16984139) and choose a fixed 28-day window.
 
-The charts and page rows use different aggregation. A property total counts an appearance for the site under Google's rules, while rows grouped by page can attribute appearances to more than one URL. Use the total for the site trend and page rows to prioritize individual URLs. Those impressions also appear in the main Search results report. Adding figures from the two reports double counts appearances. [Google's report announcement](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports).
+| Measurement Layer | Primary Source | Metrics Captured | Known Limitation |
+|---|---|---|---|
+| **Google AI Features** | GSC Search Generative AI report | Impressions, clicks, CTR, AI query groups, impression share ranges | Manual UI export only; no verbatim prompt logs |
+| **Repeatable Prompt Sample** | Fixed dated test set across engines | Brand mention, linked citation URL, claim accuracy | Reflects observed sample conditions, not all users |
+| **Measurable Visits & Leads** | GA4 / Server analytics + CRM | Detectable assistant referrals, verified inquiries | Privacy rules and apps strip some referral headers |
+
+The charts and page rows use different aggregation. A property total counts an appearance for the site under Google's rules, while rows grouped by page can attribute appearances to more than one URL. Use the total for the site trend and page rows to prioritize individual URLs. Those impressions and clicks also appear in the main Search results report. Adding figures from the two reports double counts performance. [Google's report announcement](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports).
 
 If you cannot access the report, record “unavailable,” then check the property and Search generative AI settings. Google says insufficient impressions may also prevent the report from appearing. A blank export, an unavailable report and an observed zero need different labels. Check [Google's data anomalies log](https://support.google.com/webmasters/answer/6211453) before explaining a sharp move, and compare the timing with your own release register.
 
