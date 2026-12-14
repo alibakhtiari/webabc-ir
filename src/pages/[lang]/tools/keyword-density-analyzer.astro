@@ -165,7 +165,7 @@ const faqSchema = {
 
           <div class="p-6">
             <div class="max-h-96 overflow-x-auto">
-              <table class="w-full border-collapse text-left text-sm">
+              <table class="w-full border-collapse text-start text-sm">
                 <thead>
                   <tr
                     class="border-b border-gray-100 font-medium text-gray-500 dark:border-slate-800 dark:text-gray-400"
@@ -416,7 +416,13 @@ const faqSchema = {
       wordCountSpan.textContent = words.length;
 
       if (words.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="3" class="py-8 text-center text-gray-500 dark:text-gray-400">${emptyText}</td></tr>`;
+        const emptyRow = document.createElement('tr');
+        const emptyCell = document.createElement('td');
+        emptyCell.colSpan = 3;
+        emptyCell.className = 'py-8 text-center text-gray-500 dark:text-gray-400';
+        emptyCell.textContent = emptyText;
+        emptyRow.appendChild(emptyCell);
+        tbody.replaceChildren(emptyRow);
         return;
       }
 
@@ -445,21 +451,36 @@ const faqSchema = {
         .sort((a, b) => b[1] - a[1])
         .slice(0, 15); // Show top 15 results
 
+      tbody.replaceChildren();
       if (sorted.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="3" class="py-8 text-center text-gray-500 dark:text-gray-400">${noContentText}</td></tr>`;
+        const emptyRow = document.createElement('tr');
+        const emptyCell = document.createElement('td');
+        emptyCell.colSpan = 3;
+        emptyCell.className = 'py-8 text-center text-gray-500 dark:text-gray-400';
+        emptyCell.textContent = noContentText;
+        emptyRow.appendChild(emptyCell);
+        tbody.appendChild(emptyRow);
         return;
       }
 
-      tbody.innerHTML = '';
       sorted.forEach(([phrase, count]) => {
         const density = ((count / totalTokens) * 100).toFixed(2);
         const row = document.createElement('tr');
         row.className = 'hover:bg-gray-50/50 dark:hover:bg-slate-800/50';
-        row.innerHTML = `
-        <td class="py-3 text-gray-700 dark:text-gray-200 font-medium">${phrase}</td>
-        <td class="py-3 text-center text-gray-600 dark:text-gray-300 font-mono">${count}</td>
-        <td class="py-3 text-end font-bold text-primary font-mono">${density}%</td>
-      `;
+
+        const tdPhrase = document.createElement('td');
+        tdPhrase.className = 'py-3 text-gray-700 dark:text-gray-200 font-medium';
+        tdPhrase.textContent = phrase;
+
+        const tdCount = document.createElement('td');
+        tdCount.className = 'py-3 text-center text-gray-600 dark:text-gray-300 font-mono';
+        tdCount.textContent = String(count);
+
+        const tdDensity = document.createElement('td');
+        tdDensity.className = 'py-3 text-end font-bold text-primary font-mono';
+        tdDensity.textContent = `${density}%`;
+
+        row.append(tdPhrase, tdCount, tdDensity);
         tbody.appendChild(row);
       });
     }

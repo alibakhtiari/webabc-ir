@@ -72,7 +72,7 @@ const guide = guideDict ? {
     <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 lg:grid-cols-2">
       <!-- Settings Panel -->
       <div
-        class="space-y-6 rounded-2xl border border-gray-100 bg-white p-6 font-persian shadow-sm dark:border-slate-800 dark:bg-slate-900"
+        class="space-y-6 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
       >
         <h2 class="text-sm font-bold text-gray-800 dark:text-gray-100">
           {t('glassGen.settings', { fallback: 'Effect Settings' })}
@@ -155,7 +155,7 @@ const guide = guideDict ? {
         <div
           class="space-y-4 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
         >
-          <h2 class="font-persian text-sm font-bold text-gray-800 dark:text-gray-100">
+          <h2 class="text-sm font-bold text-gray-800 dark:text-gray-100">
             {t('glassGen.preview', { fallback: 'Live Preview' })}
           </h2>
           <div
@@ -166,7 +166,7 @@ const guide = guideDict ? {
             </div>
             <div
               id="glass-preview"
-              class="relative z-10 flex h-full w-full items-center justify-center rounded-xl p-4 text-center font-persian font-medium text-white"
+              class="relative z-10 flex h-full w-full items-center justify-center rounded-xl p-4 text-center font-medium text-white"
             >
               {t('glassGen.previewText', { fallback: 'Glassmorphism Effect' })}
             </div>
@@ -177,13 +177,13 @@ const guide = guideDict ? {
           class="space-y-3 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
         >
           <div class="flex items-center justify-between">
-            <h2 class="font-persian text-sm font-bold text-gray-800 dark:text-gray-100">
+            <h2 class="text-sm font-bold text-gray-800 dark:text-gray-100">
               {t('glassGen.cssOutput', { fallback: 'CSS Code' })}
             </h2>
             <button
               type="button"
               id="copy-btn"
-              class="font-persian text-xs font-semibold text-primary hover:underline focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              class="text-xs font-semibold text-primary hover:underline focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               {t('glassGen.copy', { fallback: 'Copy CSS' })}
             </button>
@@ -197,7 +197,7 @@ const guide = guideDict ? {
             role="status"
             aria-live="polite"
             id="copy-feedback"
-            class="font-persian text-xs font-semibold text-green-600 opacity-0 transition-opacity"
+            class="text-xs font-semibold text-green-600 opacity-0 transition-opacity"
           >
             {t('glassGen.copied', { fallback: 'CSS copied to clipboard!' })}
           </p>

@@ -170,7 +170,7 @@ const quoteTemplate =
 >
   <!-- AEO Quick Answer Capsule -->
   <section class={`container mx-auto mt-8 px-4 ${fontClass}`}>
-    <aside class="aeo-quick-answer mx-auto max-w-5xl rounded-2xl border-s-4 border-primary bg-primary/5 p-5 sm:p-6 dark:bg-slate-900/80">
+    <aside class="aeo-quick-answer mx-auto max-w-5xl rounded-2xl border border-primary/20 dark:border-primary/30 bg-primary/5 p-5 sm:p-6 dark:bg-slate-900/80">
       <p class="text-sm leading-relaxed font-medium text-gray-800 sm:text-base dark:text-gray-100">
         {t('costCalculator.quickAnswer')}
       </p>
@@ -670,7 +670,7 @@ const quoteTemplate =
         const tpl =
           (summaryCard && summaryCard.dataset.quoteTemplate) ||
           'Platform: {type} | Pages: {pages} | Add-ons: {addons} | Estimated Budget: {total}';
-        const addonsStr = currentState.addons.length ? currentState.addons.join(', ') : '—';
+        const addonsStr = currentState.addons.length ? currentState.addons.join(', ') : '-';
         if (msgInput) {
           msgInput.value = tpl
             .replace('{type}', currentState.typeLabel)

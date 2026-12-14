@@ -57,7 +57,7 @@ const faqSchema = {
       <div class="grid grid-cols-1 items-start gap-8 md:grid-cols-2">
         <!-- Controls -->
         <div
-          class="space-y-4 rounded-2xl border border-gray-100 bg-white p-6 font-persian shadow-sm dark:border-slate-800 dark:bg-slate-900"
+          class="space-y-4 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
         >
           <h2
             class="border-b border-gray-100 pb-2 text-base font-bold text-gray-800 dark:border-slate-800 dark:text-gray-100"
@@ -73,7 +73,7 @@ const faqSchema = {
               type="text"
               id="qr-text"
               value="https://webabc.ir"
-              class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+              class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-base sm:text-sm text-gray-900 focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-slate-700 dark:bg-slate-900 dark:text-white"
             />
           </div>
 
@@ -108,7 +108,7 @@ const faqSchema = {
             >
             <select
               id="qr-size"
-              class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+              class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-base sm:text-sm text-gray-900 focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
             >
               <option value="200">200 x 200</option>
               <option value="300" selected>300 x 300</option>
@@ -119,14 +119,14 @@ const faqSchema = {
 
         <!-- QR Code Output -->
         <div
-          class="space-y-6 rounded-2xl border border-gray-100 bg-white p-8 text-center font-persian shadow-sm dark:border-slate-800 dark:bg-slate-900"
+          class="space-y-6 rounded-2xl border border-gray-100 bg-white p-8 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900"
         >
           <div
             class="flex min-h-65 items-center justify-center rounded-2xl border border-gray-100 bg-gray-50 p-4 dark:border-slate-700 dark:bg-slate-800"
           >
             <canvas
               id="qr-canvas"
-              class="rounded-lg shadow-xs transition-all duration-300"
+              class="rounded-lg shadow-xs transition-[transform,color,background-color,border-color,box-shadow] duration-300"
               role="img"
               aria-label={t('qrGenerator.altText', { fallback: 'Generated QR Code' })}></canvas>
           </div>
@@ -135,7 +135,7 @@ const faqSchema = {
             id="qr-download"
             download="qrcode.png"
             href="#"
-            class="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-2.5 text-sm font-bold text-primary-foreground shadow-md transition-all hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-2.5 text-sm font-bold text-primary-foreground shadow-md transition-[transform,color,background-color,border-color,box-shadow] hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             <svg
               aria-hidden="true"

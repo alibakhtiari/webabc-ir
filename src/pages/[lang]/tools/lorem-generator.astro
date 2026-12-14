@@ -56,7 +56,7 @@ const faqSchema = {
     <div class="mx-auto max-w-7xl space-y-8">
       <!-- Controls -->
       <div
-        class="space-y-4 rounded-2xl border border-gray-100 bg-white p-6 font-persian shadow-sm dark:border-slate-800 dark:bg-slate-900"
+        class="space-y-4 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
       >
         <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
           <div>
@@ -65,7 +65,7 @@ const faqSchema = {
             >
             <select
               id="lorem-lang"
-              class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+              class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-base sm:text-sm text-gray-900 focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
             >
               <option value="latin"
                 >{t('loremGenerator.themeClassic', { fallback: 'Classic Lorem Ipsum' })}</option
@@ -85,14 +85,14 @@ const faqSchema = {
               min="1"
               max="20"
               value="3"
-              class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+              class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-base sm:text-sm text-gray-900 focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-slate-700 dark:bg-slate-900 dark:text-white"
             />
           </div>
           <div class="flex items-end">
             <button
               type="button"
               id="generate-lorem-btn"
-              class="w-full rounded-lg bg-primary py-2 text-sm font-bold text-primary-foreground transition-all hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              class="w-full rounded-lg bg-primary py-2 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >{t('loremGenerator.generate', { fallback: 'Generate Text' })}</button
             >
           </div>
@@ -101,7 +101,7 @@ const faqSchema = {
 
       <!-- Generated Output -->
       <div
-        class="space-y-4 rounded-2xl border border-gray-100 bg-white p-6 font-persian shadow-sm dark:border-slate-800 dark:bg-slate-900"
+        class="space-y-4 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
       >
         <div
           class="flex items-center justify-between border-b border-gray-100 pb-3 dark:border-slate-800"
@@ -112,7 +112,7 @@ const faqSchema = {
           <button
             type="button"
             id="copy-lorem-btn"
-            class="rounded-lg bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground transition-all hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            class="rounded-lg bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >{t('loremGenerator.copy', { fallback: 'Copy Text' })}</button
           >
         </div>
@@ -167,12 +167,13 @@ const faqSchema = {
         ? 'p-6 bg-gray-50 dark:bg-slate-800 rounded-xl text-gray-800 dark:text-gray-100 text-sm leading-relaxed space-y-4 min-h-45 font-persian'
         : 'p-6 bg-gray-50 dark:bg-slate-800 rounded-xl text-gray-800 dark:text-gray-100 text-sm leading-relaxed space-y-4 min-h-45 font-sans';
 
-      let html = '';
+      const nodes = [];
       for (let i = 0; i < count; i++) {
-        const p = source[i % source.length];
-        html += `<p>${p}</p>`;
+        const pEl = document.createElement('p');
+        pEl.textContent = source[i % source.length];
+        nodes.push(pEl);
       }
-      output.innerHTML = html;
+      output.replaceChildren(...nodes);
     }
 
     genBtn.addEventListener('click', generateLorem);

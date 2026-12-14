@@ -134,7 +134,7 @@ const faqSchema = {
               type="url"
               value="https://webabc.ir/sitemap-index.xml"
               placeholder="https://example.com/sitemap.xml"
-              class="h-11 w-full rounded-lg border border-gray-200 bg-white px-4 text-gray-900 focus:border-primary focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+              class="h-11 w-full rounded-lg border border-gray-200 bg-white px-4 text-gray-900 focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-slate-700 dark:bg-slate-900 dark:text-white"
             />
           </div>
 
@@ -150,7 +150,7 @@ const faqSchema = {
                 id="disallow-input"
                 type="text"
                 placeholder={ui.disallowPlaceholder}
-                class="h-11 grow rounded-lg border border-gray-200 bg-white px-4 text-gray-900 focus:border-primary focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                class="h-11 grow rounded-lg border border-gray-200 bg-white px-4 text-gray-900 focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-slate-700 dark:bg-slate-900 dark:text-white"
               />
               <button
                 type="button"
@@ -212,26 +212,26 @@ const faqSchema = {
     let disallowPaths = ['/admin', '/_backup', '/api'];
 
     function renderPaths() {
-      pathsList.innerHTML = '';
+      pathsList.replaceChildren();
       disallowPaths.forEach((path, idx) => {
         const li = document.createElement('li');
         li.className =
-          'flex justify-between items-center bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-100';
-        li.innerHTML = `
-        <span>${path}</span>
-        <button type="button" data-remove-idx="${idx}" class="text-red-500 hover:text-red-700 font-bold focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">×</button>
-      `;
-        pathsList.appendChild(li);
-      });
-
-      // Bind remove actions
-      document.querySelectorAll('[data-remove-idx]').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          const removeIdx = parseInt(e.target.getAttribute('data-remove-idx'));
-          disallowPaths.splice(removeIdx, 1);
+          'flex justify-between items-center bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-100 dark:bg-slate-800 dark:border-slate-700';
+        const span = document.createElement('span');
+        span.textContent = path;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('data-remove-idx', String(idx));
+        btn.className =
+          'text-red-600 hover:text-red-700 font-bold focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:text-red-400';
+        btn.textContent = '×';
+        btn.addEventListener('click', () => {
+          disallowPaths.splice(idx, 1);
           renderPaths();
           updateRobotsText();
         });
+        li.append(span, btn);
+        pathsList.appendChild(li);
       });
     }
 

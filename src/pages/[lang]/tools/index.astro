@@ -101,11 +101,11 @@ const toolsHubSchema = {
       <div class="mx-auto max-w-3xl text-center">
         <Breadcrumbs items={breadcrumbs} lang={supportedLang} />
         <h1
-          class="mb-6 font-persian text-3xl leading-normal font-bold text-gray-900 md:text-5xl dark:text-white"
+          class="mb-6 text-3xl leading-normal font-bold text-gray-900 md:text-5xl dark:text-white"
         >
           {titleText}
         </h1>
-        <p class="font-persian text-lg leading-relaxed text-gray-600 md:text-xl dark:text-gray-300">
+        <p class="text-lg leading-relaxed text-gray-600 md:text-xl dark:text-gray-300">
           {descriptionText}
         </p>
       </div>
@@ -115,7 +115,7 @@ const toolsHubSchema = {
   <!-- SEO Marketers Tools Grid -->
   <section class="bg-white py-16 dark:bg-slate-950">
     <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mb-12 text-center font-persian">
+      <div class="mb-12 text-center">
         <h2 class="mb-4 text-3xl font-bold text-primary">
           {t('tools.seoMarketersTitle', { fallback: 'SEO & Search Utilities' })}
         </h2>
@@ -133,7 +133,7 @@ const toolsHubSchema = {
           seoTools.map(({ key, route }) => (
             <a
               href={`/${supportedLang}/tools/${route}/`}
-              class="group flex flex-col justify-between rounded-2xl border border-gray-100 bg-white p-8 font-persian shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-primary/30"
+              class="group flex flex-col justify-between rounded-2xl border border-gray-100 bg-white p-8 shadow-xs transition-[transform,color,background-color,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-primary/30"
             >
               <div>
                 <h3 class="mb-4 text-2xl font-bold text-gray-900 transition-colors group-hover:text-primary dark:text-white">
@@ -145,7 +145,7 @@ const toolsHubSchema = {
                   })}
                 </p>
               </div>
-              <div class="inline-flex items-center gap-1 text-sm font-bold text-primary transition-all group-hover:gap-2">
+              <div class="inline-flex items-center gap-1 text-sm font-bold text-primary transition-colors group-hover:gap-2">
                 {t('common.readMore', { fallback: 'Launch Tool' })} {isRtl ? '←' : '→'}
               </div>
             </a>
@@ -158,7 +158,7 @@ const toolsHubSchema = {
   <!-- Content Creators Tools Grid -->
   <section class="bg-gray-50 py-16 dark:bg-slate-900/50">
     <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 font-sans">
-      <div class="mb-12 text-center font-persian">
+      <div class="mb-12 text-center">
         <h2 class="mb-4 text-3xl font-bold text-green-600 dark:text-green-400">
           {t('tools.contentCreatorsTitle', { fallback: 'Developer & Layout Utilities' })}
         </h2>
@@ -176,7 +176,7 @@ const toolsHubSchema = {
           contentTools.map(({ key, route }) => (
             <a
               href={`/${supportedLang}/tools/${route}/`}
-              class="group flex flex-col justify-between rounded-2xl border border-gray-100 bg-white p-8 font-persian shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-primary/30"
+              class="group flex flex-col justify-between rounded-2xl border border-gray-100 bg-white p-8 shadow-xs transition-[transform,color,background-color,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-primary/30"
             >
               <div>
                 <h3 class="mb-4 text-2xl font-bold text-gray-900 transition-colors group-hover:text-primary dark:text-white">
@@ -188,7 +188,7 @@ const toolsHubSchema = {
                   })}
                 </p>
               </div>
-              <div class="inline-flex items-center gap-1 text-sm font-bold text-primary transition-all group-hover:gap-2">
+              <div class="inline-flex items-center gap-1 text-sm font-bold text-primary transition-colors group-hover:gap-2">
                 {t('common.readMore', { fallback: 'Launch Tool' })} {isRtl ? '←' : '→'}
               </div>
             </a>
@@ -201,7 +201,7 @@ const toolsHubSchema = {
   <!-- Developer & Technical SEO Tools -->
   <section class="bg-white py-16 dark:bg-slate-950">
     <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 font-sans">
-      <div class="mb-12 text-center font-persian">
+      <div class="mb-12 text-center">
         <h2 class="mb-4 text-3xl font-bold text-primary">
           {t('tools.technicalTitle', { fallback: 'Technical SEO Utilities' })}
         </h2>
@@ -219,7 +219,7 @@ const toolsHubSchema = {
           devTools.map(({ key, route }) => (
             <a
               href={`/${supportedLang}/tools/${route}/`}
-              class="group flex flex-col justify-between rounded-2xl border border-gray-100 bg-white p-8 font-persian shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-primary/30"
+              class="group flex flex-col justify-between rounded-2xl border border-gray-100 bg-white p-8 shadow-xs transition-[transform,color,background-color,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-primary/30"
             >
               <div>
                 <h3 class="mb-4 text-2xl font-bold text-gray-900 transition-colors group-hover:text-primary dark:text-white">
@@ -231,7 +231,7 @@ const toolsHubSchema = {
                   })}
                 </p>
               </div>
-              <div class="inline-flex items-center gap-1 text-sm font-bold text-primary transition-all group-hover:gap-2">
+              <div class="inline-flex items-center gap-1 text-sm font-bold text-primary transition-colors group-hover:gap-2">
                 {t('common.readMore', { fallback: 'Launch Tool' })} {isRtl ? '←' : '→'}
               </div>
             </a>
