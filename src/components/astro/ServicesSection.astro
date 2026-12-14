@@ -28,13 +28,18 @@ const services = [
   {
     id: 'seo',
     image: seoImg,
-    tag: lang === 'fa' ? 'سئو تخصصی و رشد رتبه' : lang === 'ar' ? 'سيو وتصدر نتائج البحث' : 'SEO & Search Optimization',
+    tag:
+      lang === 'fa'
+        ? 'سئو تخصصی و رشد رتبه'
+        : lang === 'ar'
+          ? 'سيو وتصدر نتائج البحث'
+          : 'SEO & Search Optimization',
     badge:
       lang === 'fa'
-        ? 'سئو تخصصی · رتبه ۱ گوگل'
+        ? 'سئو تخصصی، سئو تکنیکال و CWV'
         : lang === 'ar'
-          ? 'سيو متخصص · تصدر نتائج البحث'
-          : 'SERP · Organic · CWV',
+          ? 'سيو متخصص وتقني وCWV'
+          : 'SERP, Technical SEO & CWV',
     href: '/services/seo',
     title: t('services.seo.title', { fallback: 'SEO & Specialized Optimization' }),
     description: t('services.seo.description', {
@@ -52,13 +57,18 @@ const services = [
   {
     id: 'web-design',
     image: webDesignImg,
-    tag: lang === 'fa' ? 'طراحی سایت اختصاصی' : lang === 'ar' ? 'تصميم مواقع احترافي' : 'Custom Web Design',
+    tag:
+      lang === 'fa'
+        ? 'طراحی سایت اختصاصی'
+        : lang === 'ar'
+          ? 'تصميم مواقع احترافي'
+          : 'Custom Web Design',
     badge:
       lang === 'fa'
-        ? 'طراحی اختصاصی · واکنش‌گرا'
+        ? 'طراحی اختصاصی و واکنش‌گرا'
         : lang === 'ar'
-          ? 'تصميم مواقع مخصص · متجاوب'
-          : 'Astro · React · High-Speed',
+          ? 'تصميم مواقع مخصص ومتجاوب'
+          : 'Astro, React & High-Speed',
     href: '/services/web-design',
     title: t('services.webDesign.title', { fallback: 'Custom Website Design' }),
     description: t('services.webDesign.description', {
@@ -76,13 +86,18 @@ const services = [
   {
     id: 'content',
     image: contentCreationImg,
-    tag: lang === 'fa' ? 'تولید محتوای تخصصی' : lang === 'ar' ? 'صناعة المحتوى التخصصي' : 'Specialized Content',
+    tag:
+      lang === 'fa'
+        ? 'تولید محتوای تخصصی'
+        : lang === 'ar'
+          ? 'صناعة المحتوى التخصصي'
+          : 'Specialized Content',
     badge:
       lang === 'fa'
-        ? 'محتوای تخصصی · سئو معنایی'
+        ? 'محتوای تخصصی و سئو معنایی'
         : lang === 'ar'
-          ? 'محتوى متخصص · سيو دلالي'
-          : 'Semantic · AEO · Copy',
+          ? 'محتوى متخصص وسيو دلالي'
+          : 'Semantic, AEO & Copy',
     href: '/services/content-creation',
     title: t('services.contentCreation.title', { fallback: 'Specialized Content Creation' }),
     description: t('services.contentCreation.description', {
@@ -105,10 +120,10 @@ const supportPillars = [
     icon: 'speed',
     badge:
       lang === 'fa'
-        ? 'سرعت زیر ۱ ثانیه · قبولی کامل CWV'
+        ? 'سرعت زیر ۱ ثانیه، قبولی CWV'
         : lang === 'ar'
-          ? 'تحميل أقل من ثانية · اجتياز CWV'
-          : 'LCP < 0.9s · INP · CLS 0.00',
+          ? 'تحميل أقل من ثانية، اجتياز CWV'
+          : 'LCP < 0.9s, INP, CLS 0.00',
     title: t('speedOptimization.title', { fallback: 'Core Web Vitals & Speed Optimization' }),
     desc: t('speedOptimization.subtitle', {
       fallback:
@@ -121,10 +136,10 @@ const supportPillars = [
     icon: 'cro',
     badge:
       lang === 'fa'
-        ? 'افزایش نرخ تبدیل · هیت‌مپ'
+        ? 'افزایش نرخ تبدیل، ممیزی UX'
         : lang === 'ar'
-          ? 'زيادة معدل التحويل · تدقيق UX'
-          : 'CRO · Heatmap · WCAG AA',
+          ? 'زيادة معدل التحويل، تدقيق UX'
+          : 'CRO, UX Audit, WCAG AA',
     title: t('uiUxAudit.title', { fallback: 'Professional UI/UX Audit' }),
     desc: t('uiUxAudit.subtitle', {
       fallback:
@@ -137,10 +152,10 @@ const supportPillars = [
     icon: 'maintenance',
     badge:
       lang === 'fa'
-        ? 'آپ‌تایم ۹۹.۹۹٪ · امنیت و بکاپ'
+        ? 'پایش آپ‌تایم، امنیت و بکاپ'
         : lang === 'ar'
-          ? 'جاهزية 99.99% · أمان ونسخ احتياطي'
-          : '99.99% Uptime · WAF · Backup',
+          ? 'مراقبة التوفر، أمان ونسخ احتياطي'
+          : 'Uptime Monitoring, WAF, Backup',
     title: t('maintenance.title', { fallback: 'Website Maintenance & Care Plans' }),
     desc: t('maintenance.subtitle', {
       fallback:
@@ -194,24 +209,31 @@ const processSteps = [
     step: '04',
     tag:
       lang === 'fa'
-        ? 'نرخ تبدیل و سودآوری'
+        ? 'نرخ تبدیل و فروش'
         : lang === 'ar'
-          ? 'التحويل ومضاعفة الأرباح'
-          : 'CRO & 3× Revenue',
+          ? 'التحويل ونمو المبيعات'
+          : 'CRO & Measurable ROI',
     title:
       lang === 'fa'
         ? 'رشد فروش و نرخ تبدیل'
         : lang === 'ar'
-          ? 'مضاعفة الأرباح والتحويل'
-          : 'Revenue & Conversion ROI',
+          ? 'نمو المبيعات ومعدل التحويل'
+          : 'Conversion & Revenue Tracking',
     desc:
       lang === 'fa'
-        ? 'تبدیل ترافیک ارگانیک به فروش نهایی و بازگشت سرمایه ۳ برابری پایدار'
+        ? 'تبدیل ترافیک ارگانیک به لیدهای هدفمند و فروش قابل اندازه‌گیری با پایش مستمر نرخ تبدیل'
         : lang === 'ar'
-          ? 'تحويل الزيارات إلى مبيعات فعلية وتحقيق عوائد استثمارية مضاعفة'
-          : 'Converting organic search traffic into high-value leads and 3× compounding sales revenue',
+          ? 'تحويل الزيارات العضوية إلى عملاء مؤهلين ومبيعات قابلة للقياس مع تحسين مستمر للتحويل'
+          : 'Converting organic search traffic into qualified leads and trackable commercial sales',
   },
 ];
+
+const tablistLabel =
+  lang === 'fa'
+    ? 'دسته‌بندی خدمات اصلی'
+    : lang === 'ar'
+      ? 'فئات الخدمات الرئيسية'
+      : 'Core service categories';
 ---
 
 <section
@@ -223,14 +245,13 @@ const processSteps = [
     <!-- Section Header -->
     <div class="mx-auto mb-14 max-w-4xl text-center">
       <div class="mb-3 flex justify-center">
-        <span class="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-bold text-primary">
-          <span class="h-1.5 w-1.5 rounded-full bg-primary animate-pulse"></span>
+        <span class="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-bold text-primary">
           {
             lang === 'fa'
-              ? 'خدمات تخصصی دیجیتال · ۱۲ راهکار مهندسی'
+              ? 'خدمات تخصصی دیجیتال | ۱۲ راهکار مهندسی'
               : lang === 'ar'
-                ? 'الخدمات المتخصصة · 12 حلاً هندسياً متكاملاً'
-                : 'Specialized Digital Services · 12 Engineering Solutions'
+                ? 'الخدمات المتخصصة | 12 حلاً هندسياً متكاملاً'
+                : 'Specialized Digital Services | 12 Engineering Solutions'
           }
         </span>
       </div>
@@ -253,18 +274,26 @@ const processSteps = [
       </p>
     </div>
 
-    <!-- Interactive Tabs Header -->
-    <div class="mb-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+    <!-- Interactive ARIA Tablist -->
+    <div
+      role="tablist"
+      aria-label={tablistLabel}
+      class="mb-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3"
+    >
       {
         services.map((service, idx) => (
           <button
             type="button"
+            role="tab"
+            id={`service-tab-${service.id}`}
             data-tab-btn={service.id}
-            aria-pressed={idx === 0 ? 'true' : 'false'}
-            class={`tab-btn cursor-pointer rounded-full px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-bold transition-all duration-300 ${
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            aria-controls={`service-panel-${service.id}`}
+            tabindex={idx === 0 ? '0' : '-1'}
+            class={`tab-btn min-h-11 cursor-pointer rounded-full px-5 py-2.5 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:px-6 sm:py-3 sm:text-sm ${
               idx === 0
                 ? 'active-tab bg-primary text-primary-foreground shadow-md'
-                : 'border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 dark:border-slate-800 dark:bg-slate-900 dark:text-gray-300 dark:hover:bg-slate-800 shadow-xs'
+                : 'border border-gray-200 bg-white text-gray-700 shadow-xs hover:bg-gray-50 dark:border-slate-800 dark:bg-slate-900 dark:text-gray-300 dark:hover:bg-slate-800'
             }`}
           >
             {service.tag}
@@ -278,16 +307,18 @@ const processSteps = [
       {
         services.map((service, idx) => (
           <div
+            role="tabpanel"
+            id={`service-panel-${service.id}`}
+            aria-labelledby={`service-tab-${service.id}`}
             data-tab-content={service.id}
-            class={`tab-pane rounded-3xl border border-gray-200/80 bg-white p-7 sm:p-9 lg:p-12 shadow-xl dark:border-slate-800 dark:bg-slate-900 transition-all duration-300 ${
+            class={`tab-pane rounded-3xl border border-gray-200/80 bg-white p-7 shadow-xl sm:p-9 lg:p-12 dark:border-slate-800 dark:bg-slate-900 ${
               idx === 0 ? '' : 'hidden'
             }`}
           >
             <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
               <!-- Left Column: Details & Deliverables -->
               <div class="space-y-6 lg:col-span-7">
-                <div class="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-bold text-primary">
-                  <span class="h-1.5 w-1.5 rounded-full bg-primary animate-pulse"></span>
+                <div class="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-bold text-primary">
                   <span>{service.badge}</span>
                 </div>
 
@@ -295,13 +326,13 @@ const processSteps = [
                   {service.title}
                 </h3>
 
-                <p class="text-base leading-relaxed text-gray-600 dark:text-gray-300 md:text-lg">
+                <p class="text-base leading-relaxed text-gray-600 md:text-lg dark:text-gray-300">
                   {service.description}
                 </p>
 
                 <!-- Deliverable Checklist -->
                 <div class="border-t border-gray-100 pt-6 dark:border-slate-800">
-                  <h4 class="mb-4 text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                  <h4 class="mb-4 text-xs font-bold tracking-wider text-gray-600 uppercase dark:text-gray-400">
                     {lang === 'fa'
                       ? 'استانداردها و دستاوردهای اجرایی'
                       : lang === 'ar'
@@ -311,8 +342,13 @@ const processSteps = [
                   <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {service.features.map((feature) => (
                       <div class="flex items-center gap-2.5 text-sm font-semibold text-gray-800 dark:text-gray-200">
-                        <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
-                          <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
+                        <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">
+                          <svg
+                            aria-hidden="true"
+                            class="h-3.5 w-3.5"
+                            viewBox="0 0 20 20"
+                            fill="currentColor"
+                          >
                             <path
                               fill-rule="evenodd"
                               d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
@@ -331,7 +367,7 @@ const processSteps = [
                   <button
                     type="button"
                     data-open-consultation
-                    class="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-bold text-primary-foreground shadow-md transition-all duration-300 hover:bg-primary/90 hover:shadow-lg hover:-translate-y-0.5"
+                    class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-md transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                   >
                     <span>
                       {lang === 'fa'
@@ -345,7 +381,7 @@ const processSteps = [
 
                   <a
                     href={linkPath(service.href)}
-                    class="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-gray-50 px-5 py-3.5 text-sm font-semibold text-gray-700 transition-all hover:bg-gray-100 hover:text-primary dark:border-slate-800 dark:bg-slate-800 dark:text-gray-200 dark:hover:bg-slate-700"
+                    class="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-gray-200 bg-gray-50 px-5 py-3 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-100 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-slate-800 dark:bg-slate-800 dark:text-gray-200 dark:hover:bg-slate-700"
                   >
                     <span>{t('common.viewDetails', { fallback: 'View Details' })}</span>
                     <span aria-hidden="true">{isRtl ? '←' : '→'}</span>
@@ -410,29 +446,67 @@ const processSteps = [
           supportPillars.map((pillar) => (
             <a
               href={pillar.href}
-              class="group flex flex-col justify-between rounded-2xl border border-gray-200/80 bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
+              class="group flex flex-col justify-between rounded-2xl border border-gray-200/80 bg-white p-6 shadow-xs transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-slate-800 dark:bg-slate-900"
             >
               <div>
-                <div class="mb-4 flex items-center justify-between">
-                  <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <div class="mb-4 flex items-center justify-between gap-2">
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     {pillar.icon === 'speed' && (
-                      <svg class="h-5 w-5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                      <svg
+                        aria-hidden="true"
+                        class="h-5 w-5 text-amber-700 dark:text-amber-400"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M13 10V3L4 14h7v7l9-11h-7z"
+                        />
                       </svg>
                     )}
                     {pillar.icon === 'cro' && (
-                      <svg class="h-5 w-5 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      <svg
+                        aria-hidden="true"
+                        class="h-5 w-5 text-purple-700 dark:text-purple-400"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                        />
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                        />
                       </svg>
                     )}
                     {pillar.icon === 'maintenance' && (
-                      <svg class="h-5 w-5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                      <svg
+                        aria-hidden="true"
+                        class="h-5 w-5 text-emerald-700 dark:text-emerald-400"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                        />
                       </svg>
                     )}
                   </div>
-                  <span class="rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 text-[11px] font-bold text-gray-700 dark:border-slate-700 dark:bg-slate-800 dark:text-gray-300">
+                  <span class="rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 text-xs font-bold text-gray-700 dark:border-slate-700 dark:bg-slate-800 dark:text-gray-300">
                     {pillar.badge}
                   </span>
                 </div>
@@ -440,7 +514,7 @@ const processSteps = [
                 <h4 class="mb-2 text-base font-bold text-gray-900 transition-colors group-hover:text-primary dark:text-white">
                   {pillar.title}
                 </h4>
-                <p class="text-xs leading-relaxed text-gray-600 dark:text-gray-300 sm:text-sm">
+                <p class="text-xs leading-relaxed text-gray-600 sm:text-sm dark:text-gray-300">
                   {pillar.desc}
                 </p>
               </div>
@@ -456,10 +530,16 @@ const processSteps = [
     </div>
 
     <!-- 4-Stage Execution Methodology -->
-    <div class="rounded-3xl border border-gray-200/80 bg-gradient-to-br from-gray-50/80 to-white p-8 md:p-10 dark:border-slate-800 dark:from-slate-900/80 dark:to-slate-900">
+    <div class="rounded-3xl border border-gray-200/80 bg-linear-to-br from-gray-50/80 to-white p-8 md:p-10 dark:border-slate-800 dark:from-slate-900/80 dark:to-slate-900">
       <div class="mx-auto mb-8 max-w-2xl text-center">
         <span class="mb-2 inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
-          {lang === 'fa' ? 'فرآیند اجرای ۴ مرحله‌ای' : lang === 'ar' ? 'مسار التنفيذ في 4 مراحل' : '4-Stage Pipeline'}
+          {
+            lang === 'fa'
+              ? 'فرآیند اجرای ۴ مرحله‌ای'
+              : lang === 'ar'
+                ? 'مسار التنفيذ في 4 مراحل'
+                : '4-Stage Pipeline'
+          }
         </span>
         <h3 class="text-xl font-extrabold text-gray-900 sm:text-2xl dark:text-white">
           {
@@ -486,11 +566,11 @@ const processSteps = [
           processSteps.map((step) => (
             <div class="relative flex flex-col justify-between rounded-2xl border border-gray-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
               <div>
-                <div class="mb-3 flex items-center justify-between">
-                  <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-xs font-extrabold text-primary-foreground shadow-xs">
+                <div class="mb-3 flex items-center justify-between gap-2">
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary text-xs font-extrabold text-primary-foreground shadow-xs">
                     {step.step}
                   </span>
-                  <span class="rounded-md bg-gray-100 px-2 py-0.5 text-[10px] font-bold text-gray-600 dark:bg-slate-800 dark:text-gray-400">
+                  <span class="rounded-md bg-gray-100 px-2 py-0.5 text-xs font-bold text-gray-700 dark:bg-slate-800 dark:text-gray-300">
                     {step.tag}
                   </span>
                 </div>
@@ -508,8 +588,8 @@ const processSteps = [
 <script is:inline>
   (() => {
     function initServicesTabs() {
-      const tabBtns = document.querySelectorAll('#services [data-tab-btn]');
-      const tabPanes = document.querySelectorAll('#services [data-tab-content]');
+      const tabBtns = Array.from(document.querySelectorAll('#services [data-tab-btn]'));
+      const tabPanes = Array.from(document.querySelectorAll('#services [data-tab-content]'));
 
       if (!tabBtns.length || !tabPanes.length) return;
 
@@ -527,22 +607,45 @@ const processSteps = [
         'shadow-xs',
       ];
 
-      tabBtns.forEach((btn) => {
-        btn.onclick = () => {
-          tabBtns.forEach((b) => {
-            b.classList.remove(...activeClasses);
-            b.classList.add(...inactiveClasses);
-            b.setAttribute('aria-pressed', 'false');
-          });
-          tabPanes.forEach((pane) => pane.classList.add('hidden'));
+      function activateTab(btn, shouldFocus = false) {
+        tabBtns.forEach((b) => {
+          b.classList.remove(...activeClasses);
+          b.classList.add(...inactiveClasses);
+          b.setAttribute('aria-selected', 'false');
+          b.setAttribute('tabindex', '-1');
+        });
+        tabPanes.forEach((pane) => pane.classList.add('hidden'));
 
-          btn.classList.add(...activeClasses);
-          btn.classList.remove(...inactiveClasses);
-          btn.setAttribute('aria-pressed', 'true');
+        btn.classList.add(...activeClasses);
+        btn.classList.remove(...inactiveClasses);
+        btn.setAttribute('aria-selected', 'true');
+        btn.setAttribute('tabindex', '0');
 
-          const targetId = btn.getAttribute('data-tab-btn');
-          const targetPane = document.querySelector(`#services [data-tab-content="${targetId}"]`);
-          if (targetPane) targetPane.classList.remove('hidden');
+        const targetId = btn.getAttribute('data-tab-btn');
+        const targetPane = document.querySelector(`#services [data-tab-content="${targetId}"]`);
+        if (targetPane) targetPane.classList.remove('hidden');
+        if (shouldFocus) btn.focus();
+      }
+
+      tabBtns.forEach((btn, idx) => {
+        btn.onclick = () => activateTab(btn, false);
+        btn.onkeydown = (e) => {
+          const isRtl = document.documentElement.dir === 'rtl';
+          const nextKey = isRtl ? 'ArrowLeft' : 'ArrowRight';
+          const prevKey = isRtl ? 'ArrowRight' : 'ArrowLeft';
+          if (e.key === nextKey) {
+            e.preventDefault();
+            activateTab(tabBtns[(idx + 1) % tabBtns.length], true);
+          } else if (e.key === prevKey) {
+            e.preventDefault();
+            activateTab(tabBtns[(idx - 1 + tabBtns.length) % tabBtns.length], true);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            activateTab(tabBtns[0], true);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            activateTab(tabBtns[tabBtns.length - 1], true);
+          }
         };
       });
     }

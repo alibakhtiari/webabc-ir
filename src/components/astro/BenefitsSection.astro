@@ -21,10 +21,10 @@ const benefits = [
     idx: '01',
     metric:
       lang === 'fa'
-        ? 'اعتبار · E-E-A-T'
+        ? 'اعتبار و E-E-A-T'
         : lang === 'ar'
-          ? 'الموثوقية · E-E-A-T'
-          : 'TRUST · E-E-A-T',
+          ? 'الموثوقية وE-E-A-T'
+          : 'TRUST & E-E-A-T',
     title: t('benefits.brandCredibility.title', { fallback: 'Increase Brand Credibility' }),
     description: t('benefits.brandCredibility.description', {
       fallback: "Boost your brand's credibility with a strong presence in search results.",
@@ -34,10 +34,10 @@ const benefits = [
     idx: '02',
     metric:
       lang === 'fa'
-        ? 'نرخ تبدیل · رشد درآمد'
+        ? 'نرخ تبدیل و فروش'
         : lang === 'ar'
-          ? 'معدل التحويل · نمو الإيرادات'
-          : 'CRO · REVENUE',
+          ? 'معدل التحويل والمبيعات'
+          : 'CRO & REVENUE',
     title: t('benefits.increaseSales.title', { fallback: 'Increase Sales and Revenue' }),
     description: t('benefits.increaseSales.description', {
       fallback: 'Attract targeted traffic to improve conversion rates and sales.',
@@ -47,10 +47,10 @@ const benefits = [
     idx: '03',
     metric:
       lang === 'fa'
-        ? 'کاهش ۴۸٪ هزینه جذب'
+        ? 'ترافیک ارگانیک پایدار'
         : lang === 'ar'
-          ? 'خفض 48% تكلفة الاكتساب'
-          : 'CAC -48% · ORGANIC',
+          ? 'نمو عضوي مستدام'
+          : 'ORGANIC ACQUISITION',
     title: t('benefits.reduceCosts.title', { fallback: 'Reduce Advertising Costs' }),
     description: t('benefits.reduceCosts.description', {
       fallback: 'Lower your pay-per-click advertising costs by improving organic rankings.',
@@ -60,10 +60,10 @@ const benefits = [
     idx: '04',
     metric:
       lang === 'fa'
-        ? 'سنگر سئو · رتبه‌های ۱ تا ۳'
+        ? 'برتری در جستجو'
         : lang === 'ar'
-          ? 'حصن السيو · المراتب 1-3'
-          : 'SERP MOAT · TOP-3',
+          ? 'صدارة نتائج البحث'
+          : 'SEARCH VISIBILITY',
     title: t('benefits.competitiveAdvantage.title', { fallback: 'Gain Competitive Advantage' }),
     description: t('benefits.competitiveAdvantage.description', {
       fallback: 'Get ahead of your competitors with advanced SEO strategies.',
@@ -79,7 +79,7 @@ const guaranteeList = [
     fallback: 'Complete transparency throughout the collaboration',
   }),
   t('benefits.guaranteeFeatures.2', {
-    fallback: 'Guaranteed improvement in target keyword rankings',
+    fallback: 'Measurable progress tracked against target keywords',
   }),
   t('benefits.guaranteeFeatures.3', {
     fallback: 'Flexible contracts with no long-term commitment',
@@ -87,19 +87,15 @@ const guaranteeList = [
 ];
 ---
 
-<section class={`relative overflow-hidden bg-background py-16 md:py-24 ${fontClass}`} dir={isRtl ? 'rtl' : 'ltr'}>
-  <!-- Background subtle glows -->
-  <div class="pointer-events-none absolute inset-0 overflow-hidden">
-    <div class="absolute top-40 -left-20 h-96 w-96 rounded-full bg-primary/5 blur-3xl"></div>
-    <div class="absolute bottom-20 -right-20 h-96 w-96 rounded-full bg-primary/8 blur-3xl"></div>
-  </div>
-
+<section
+  class={`relative overflow-hidden bg-background py-16 md:py-24 ${fontClass}`}
+  dir={isRtl ? 'rtl' : 'ltr'}
+>
   <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <!-- Header -->
     <div class="mx-auto mb-14 max-w-4xl text-center">
       <div class="mb-3 flex justify-center">
-        <span class="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-bold text-primary">
-          <span class="h-1.5 w-1.5 rounded-full bg-primary animate-pulse"></span>
+        <span class="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-bold text-primary">
           {t('benefits.sectionTag', { fallback: 'Why WebABC' })}
         </span>
       </div>
@@ -122,31 +118,48 @@ const guaranteeList = [
       </p>
     </div>
 
-    <!-- 4 Benefits Cards with Verified ROI Metrics -->
+    <!-- 4 Benefits Cards -->
     <div class="mb-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {
         benefits.map((benefit) => (
-          <div class="group relative flex flex-col justify-between rounded-2xl border border-gray-200/80 bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
+          <div class="group relative flex flex-col justify-between rounded-2xl border border-gray-200/80 bg-white p-6 shadow-xs transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
             <div>
-              <div class="mb-4 flex items-center justify-between">
-                <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 font-mono text-xs font-bold text-primary">
+              <div class="mb-4 flex items-center justify-between gap-2">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-primary/10 font-mono text-xs font-bold text-primary">
                   {benefit.idx}
                 </span>
-                <span class="rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                <span class="rounded-md border border-emerald-600/20 bg-emerald-500/10 px-2 py-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">
                   {benefit.metric}
                 </span>
               </div>
               <h3 class="mb-2 text-lg font-bold text-gray-900 transition-colors group-hover:text-primary dark:text-white">
                 {benefit.title}
               </h3>
-              <p class="text-xs leading-relaxed text-gray-600 dark:text-gray-400 sm:text-sm">
+              <p class="text-xs leading-relaxed text-gray-600 sm:text-sm dark:text-gray-400">
                 {benefit.description}
               </p>
             </div>
             <div class="mt-4 flex items-center pt-2 text-xs font-semibold text-primary">
-              <span class="flex h-5 w-5 items-center justify-center rounded-full bg-primary/10">✓</span>
+              <span
+                aria-hidden="true"
+                class="flex h-5 w-5 items-center justify-center rounded-full bg-primary/10"
+              >
+                <svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path
+                    fill-rule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </span>
               <span class="ms-2">
-                {lang === 'fa' ? 'تضمین اثربخشی' : lang === 'ar' ? 'فعالية مضمونة' : 'Proven Impact'}
+                {
+                  lang === 'fa'
+                    ? 'گزارش‌دهی شفاف و قابل سنجش'
+                    : lang === 'ar'
+                      ? 'نتائج شفافة وقابلة للقياس'
+                      : 'Measurable Execution'
+                }
               </span>
             </div>
           </div>
@@ -154,26 +167,31 @@ const guaranteeList = [
       }
     </div>
 
-    <!-- Guarantee & Proof Banner -->
-    <div class="overflow-hidden rounded-3xl border border-gray-200/80 bg-gradient-to-br from-white via-blue-50/20 to-white shadow-xl dark:border-slate-800 dark:from-slate-900 dark:via-slate-900/80 dark:to-slate-900">
+    <!-- Engineering Accountability Banner -->
+    <div class="overflow-hidden rounded-3xl border border-gray-200/80 bg-linear-to-br from-white via-blue-50/20 to-white shadow-xl dark:border-slate-800 dark:from-slate-900 dark:via-slate-900/80 dark:to-slate-900">
       <div class="grid grid-cols-1 items-center lg:grid-cols-12">
-        <!-- Left: Guarantee Checklist & CTA -->
+        <!-- Left: Checklist & CTA -->
         <div class="flex flex-col justify-center p-8 sm:p-10 lg:col-span-6 lg:p-12">
           <div class="mb-3 flex items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-600 dark:text-emerald-400">
-              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-              {t('benefits.guaranteeTag', { fallback: 'Results Guaranteed' })}
+            <span class="inline-flex items-center rounded-full border border-emerald-600/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+              {
+                lang === 'fa'
+                  ? 'شفافیت کامل در اجرا و گزارش‌دهی'
+                  : lang === 'ar'
+                    ? 'شفافية كاملة في التنفيذ والتقارير'
+                    : 'Transparent Milestones & Reporting'
+              }
             </span>
           </div>
 
-          <h3 class="mb-4 text-2xl font-extrabold text-gray-900 dark:text-white sm:text-3xl">
+          <h3 class="mb-4 text-2xl font-extrabold text-gray-900 sm:text-3xl dark:text-white">
             {t('benefits.guaranteeTitle.prefix', { fallback: 'Tangible Results with ' })}
             <span class="text-primary">
               {t('benefits.guaranteeTitle.highlight', { fallback: 'Proven Methods' })}
             </span>
           </h3>
 
-          <p class="mb-6 text-sm leading-relaxed text-gray-600 dark:text-gray-300 sm:text-base">
+          <p class="mb-6 text-sm leading-relaxed text-gray-600 sm:text-base dark:text-gray-300">
             {
               t('benefits.guaranteeDescription', {
                 fallback:
@@ -187,7 +205,14 @@ const guaranteeList = [
               guaranteeList.map((item) => (
                 <li class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-200">
                   <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <svg
+                      aria-hidden="true"
+                      class="h-3.5 w-3.5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                    >
                       <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   </span>
@@ -201,24 +226,32 @@ const guaranteeList = [
             <button
               type="button"
               data-open-consultation
-              class="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-bold text-primary-foreground shadow-md transition-all duration-300 hover:bg-primary/90 hover:shadow-lg hover:-translate-y-0.5"
+              class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-md transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               <span>{t('benefits.ctaButton', { fallback: 'Get Free Consultation' })}</span>
               <span aria-hidden="true">{isRtl ? '←' : '→'}</span>
             </button>
-            <span class="text-xs text-gray-500 dark:text-gray-400">
-              {lang === 'fa' ? 'بدون پیش‌پرداخت برای جلسه اول' : lang === 'ar' ? 'جلسة أولى مجانية بالكامل' : '100% Free Initial Strategy Session'}
+            <span class="text-xs text-gray-600 dark:text-gray-400">
+              {
+                lang === 'fa'
+                  ? 'بدون پیش‌پرداخت برای جلسه اول'
+                  : lang === 'ar'
+                    ? 'جلسة أولى مجانية بالكامل'
+                    : 'Free Initial Strategy Session'
+              }
             </span>
           </div>
         </div>
 
-        <!-- Right: Real Performance Chart Image with Glass Frame -->
+        <!-- Right: Performance Chart Image -->
         <div class="relative flex items-center justify-center p-6 lg:col-span-6 lg:p-8">
           <div class="overflow-hidden rounded-2xl border border-gray-200/80 bg-gray-50 shadow-inner dark:border-slate-800 dark:bg-slate-950">
             <Picture
               src={seoResultsImg}
               formats={['avif', 'webp']}
-              alt={t('benefits.imageAlt', { fallback: 'SEO performance and Core Web Vitals growth chart' })}
+              alt={t('benefits.imageAlt', {
+                fallback: 'SEO performance and Core Web Vitals growth chart',
+              })}
               width={640}
               height={420}
               loading="lazy"

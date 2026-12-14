@@ -24,31 +24,26 @@ const linkPath = (path: string) => {
 <section id="contact" class={`relative overflow-hidden py-20 ${fontClass} md:py-24`}>
   <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="relative overflow-hidden rounded-3xl bg-primary p-8 md:p-12 lg:p-16">
-      <div class="absolute inset-0 overflow-hidden">
-        <div class="absolute top-0 end-0 h-64 w-64 rounded-full bg-white/10 blur-3xl"></div>
-        <div class="absolute bottom-0 start-0 h-80 w-80 rounded-full bg-white/5 blur-3xl"></div>
-      </div>
-
       <div class="relative z-10 text-center">
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-4 text-balance">
+        <h2 class="mb-4 text-3xl font-extrabold tracking-tight text-balance text-primary-foreground sm:text-4xl lg:text-5xl">
           {t('cta.title')}
         </h2>
 
-        <p class="text-white/90 text-base sm:text-lg mb-8 max-w-3xl mx-auto leading-relaxed text-balance">
+        <p class="mx-auto mb-8 max-w-3xl text-base leading-relaxed text-balance text-primary-foreground/90 sm:text-lg">
           {t('cta.description')}
         </p>
 
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <button
             type="button"
             id="cta-consultation-btn"
-            class={`min-h-12 cursor-pointer px-6 py-3 rounded-full bg-white text-primary font-bold transition-colors shadow-md hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary flex items-center gap-2 ${isRtl ? 'flex-row-reverse' : ''}`}
+            class={`flex min-h-12 cursor-pointer items-center gap-2 rounded-full bg-white px-6 py-3 font-bold text-[#2d59c3] shadow-md transition-colors hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary dark:bg-slate-950 dark:text-white dark:hover:bg-slate-900 ${isRtl ? 'flex-row-reverse' : ''}`}
           >
             <span>{t('cta.primaryButton')}</span>
           </button>
           <a
             href={linkPath('/contact')}
-            class="inline-flex min-h-12 items-center justify-center rounded-full border border-white/40 bg-transparent px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+            class="inline-flex min-h-12 items-center justify-center rounded-full border border-primary-foreground/40 bg-transparent px-6 py-3 font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
           >
             <span>{t('cta.secondaryButton')}</span>
           </a>

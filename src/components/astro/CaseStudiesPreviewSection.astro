@@ -22,69 +22,64 @@ const linkPath = (path: string) => {
 };
 
 const allProjects = await getCollection('portfolio');
-const localeProjects = allProjects
-  .filter((proj) => proj.id.startsWith(`${lang}/`))
-  .slice(0, 3)
-  .map((p) => {
-    const slug = p.id.replace(`${lang}/`, '').replace(/\.mdx?$/, '');
-    const pillar = getProjectPillar(slug, p.data.category);
-    return {
-      slug,
-      title: p.data.title,
-      client: p.data.client,
-      description: p.data.description,
-      pillarLabel: PILLAR_LABELS[lang]?.[pillar] || p.data.category,
-      results: (p.data.results || []).slice(0, 2),
-      technologies: (p.data.technologies || []).slice(0, 3),
-    };
-  });
+const allLocaleProjects = allProjects.filter((proj) => proj.id.startsWith(`${lang}/`));
+const totalProjectsCount = allLocaleProjects.length || 17;
+const localeProjects = allLocaleProjects.slice(0, 3).map((p) => {
+  const slug = p.id.replace(`${lang}/`, '').replace(/\.mdx?$/, '');
+  const pillar = getProjectPillar(slug, p.data.category);
+  return {
+    slug,
+    title: p.data.title,
+    client: p.data.client,
+    description: p.data.description,
+    pillarLabel: PILLAR_LABELS[lang]?.[pillar] || p.data.category,
+    results: (p.data.results || []).slice(0, 2),
+    technologies: (p.data.technologies || []).slice(0, 3),
+  };
+});
 
 const sectionSubtitle =
   lang === 'fa'
-    ? 'بیش از ۱۶ پروژه موفق با رشد چندبرابری ترافیک ارگانیک، سرعت لود زیر ۱ ثانیه و افزایش مستقیم فروش.'
+    ? `${totalProjectsCount} مطالعه موردی منتشرشده با رشد ترافیک ارگانیک، سرعت لود بالا و افزایش مستقیم فروش.`
     : lang === 'ar'
-      ? 'أكثر من 16 دراسة حالة موثقة بمضاعفة الزيارات العضوية وتحسين معدل التحويل والمبيعات.'
-      : 'See how our custom web engineering and technical SEO campaigns have multiplied organic traffic and sales for real businesses.';
+      ? `${totalProjectsCount} دراسة حالة موثقة لنمو الزيارات العضوية وتحسين معدل التحويل والمبيعات.`
+      : `${totalProjectsCount} published case studies showing how custom web engineering and technical SEO drive organic traffic and sales.`;
 ---
 
 {
   localeProjects.length > 0 && (
-    <section class={`relative overflow-hidden bg-background py-16 md:py-24 ${fontClass}`} dir={isRtl ? 'rtl' : 'ltr'}>
+    <section
+      class={`relative overflow-hidden bg-background py-16 md:py-24 ${fontClass}`}
+      dir={isRtl ? 'rtl' : 'ltr'}
+    >
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <!-- Section Header -->
         <div class="mx-auto mb-14 max-w-4xl text-center">
           <div class="mb-3 flex justify-center">
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-bold text-primary">
-              <span class="h-1.5 w-1.5 rounded-full bg-primary animate-pulse"></span>
-              {
-                lang === 'fa'
-                  ? 'نمونه‌کارهای موفق · نتایج اثبات‌شده و بازگشت سرمایه'
-                  : lang === 'ar'
-                    ? 'دراسات الحالة الموثقة · نتائج مثبتة وعائد الاستثمار'
-                    : 'Proven Case Studies · Verified ROI & Measurable Results'
-              }
+            <span class="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-bold text-primary">
+              {lang === 'fa'
+                ? 'نمونه‌کارهای موفق | نتایج واقعی پروژه‌ها'
+                : lang === 'ar'
+                  ? 'دراسات الحالة الموثقة | نتائج فعلية'
+                  : 'Published Case Studies | Verified Client Outcomes'}
             </span>
           </div>
 
           <h2 class="mb-4 text-3xl font-extrabold tracking-tight text-balance text-gray-900 sm:text-4xl lg:text-5xl dark:text-white">
-            {
-              lang === 'fa' ? (
-                <>
-                  نمونه‌کارها و نتایج واقعی{' '}
-                  <span class="text-primary">مشتریان وب اِی‌بی‌سی</span>
-                </>
-              ) : lang === 'ar' ? (
-                <>
-                  نتائج حقيقية ودراسات حالة{' '}
-                  <span class="text-primary">لعملاء WebABC</span>
-                </>
-              ) : (
-                <>
-                  Verified Client Case Studies &{' '}
-                  <span class="text-primary">Measurable ROI</span>
-                </>
-              )
-            }
+            {lang === 'fa' ? (
+              <>
+                نمونه‌کارها و نتایج واقعی{' '}
+                <span class="text-primary">مشتریان وب اِی‌بی‌سی</span>
+              </>
+            ) : lang === 'ar' ? (
+              <>
+                نتائج حقيقية ودراسات حالة <span class="text-primary">لعملاء WebABC</span>
+              </>
+            ) : (
+              <>
+                Verified Client Case Studies & <span class="text-primary">Measurable ROI</span>
+              </>
+            )}
           </h2>
 
           <p class="mx-auto max-w-3xl text-base leading-relaxed text-gray-600 sm:text-lg dark:text-gray-300">
@@ -95,26 +90,31 @@ const sectionSubtitle =
         <!-- 3 Verified Case Study Cards -->
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
           {localeProjects.map((item, idx) => (
-            <article class="group flex flex-col justify-between rounded-3xl border border-gray-100 bg-white p-7 shadow-lg transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+            <article class="group flex flex-col justify-between rounded-3xl border border-gray-100 bg-white p-7 shadow-lg transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900">
               <div>
-                <div class="mb-5 flex items-center justify-between border-b border-gray-100 pb-4 dark:border-slate-800">
+                <div class="mb-5 flex items-center justify-between gap-2 border-b border-gray-100 pb-4 dark:border-slate-800">
                   <span class="flex items-center gap-2 text-xs font-bold text-primary">
-                    <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-primary/10 text-[11px]">
+                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-xs">
                       0{idx + 1}
                     </span>
-                    <span class="truncate max-w-[140px]">{item.client}</span>
+                    <span class="max-w-[140px] truncate">{item.client}</span>
                   </span>
-                  <span class="rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 text-[10px] font-semibold text-gray-600 dark:border-slate-700 dark:bg-slate-800 dark:text-gray-300">
+                  <span class="rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 text-xs font-semibold text-gray-700 dark:border-slate-700 dark:bg-slate-800 dark:text-gray-300">
                     {item.pillarLabel}
                   </span>
                 </div>
 
                 <div class="space-y-4">
                   <h3 class="text-lg font-bold text-gray-900 transition-colors group-hover:text-primary dark:text-white">
-                    <a href={linkPath(`/portfolio/${item.slug}`)}>{item.title}</a>
+                    <a
+                      href={linkPath(`/portfolio/${item.slug}`)}
+                      class="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    >
+                      {item.title}
+                    </a>
                   </h3>
 
-                  <p class="line-clamp-2 text-xs leading-relaxed text-gray-600 dark:text-gray-300 sm:text-sm">
+                  <p class="line-clamp-2 text-xs leading-relaxed text-gray-600 sm:text-sm dark:text-gray-300">
                     {item.description}
                   </p>
 
@@ -122,10 +122,10 @@ const sectionSubtitle =
                     <div class="grid grid-cols-2 gap-3 pt-2">
                       {item.results.map((res: any) => (
                         <div class="rounded-2xl border border-gray-100 bg-gray-50/70 p-3 text-center dark:border-slate-800 dark:bg-slate-800/40">
-                          <div class="text-base font-extrabold text-emerald-600 dark:text-emerald-400">
+                          <div class="text-base font-extrabold text-emerald-700 tabular-nums dark:text-emerald-400">
                             {res.value}
                           </div>
-                          <div class="mt-0.5 truncate text-[11px] text-gray-500 dark:text-gray-400">
+                          <div class="mt-0.5 truncate text-xs text-gray-600 dark:text-gray-400">
                             {res.label}
                           </div>
                         </div>
@@ -136,7 +136,7 @@ const sectionSubtitle =
                   {item.technologies.length > 0 && (
                     <div class="flex flex-wrap gap-1.5 pt-2" dir="ltr">
                       {item.technologies.map((tech: string) => (
-                        <span class="rounded-md border border-gray-200/80 bg-gray-50 px-2 py-0.5 text-[10px] font-medium text-gray-600 dark:border-slate-700 dark:bg-slate-800 dark:text-gray-300">
+                        <span class="rounded-md border border-gray-200/80 bg-gray-50 px-2 py-0.5 text-xs font-medium text-gray-700 dark:border-slate-700 dark:bg-slate-800 dark:text-gray-300">
                           {tech}
                         </span>
                       ))}
@@ -149,17 +149,20 @@ const sectionSubtitle =
                 <button
                   type="button"
                   data-open-consultation
-                  class="cursor-pointer text-xs font-bold text-primary hover:underline"
+                  class="inline-flex min-h-10 cursor-pointer items-center gap-1 text-xs font-bold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
-                  {lang === 'fa'
-                    ? 'مشاوره پروژه مشابه ←'
-                    : lang === 'ar'
-                      ? 'طلب استشارة لمشروع مشابه ←'
-                      : 'Request Similar Results →'}
+                  <span>
+                    {lang === 'fa'
+                      ? 'مشاوره پروژه مشابه'
+                      : lang === 'ar'
+                        ? 'طلب استشارة لمشروع مشابه'
+                        : 'Request Similar Results'}
+                  </span>
+                  <span aria-hidden="true">{isRtl ? '←' : '→'}</span>
                 </button>
                 <a
                   href={linkPath(`/portfolio/${item.slug}`)}
-                  class="inline-flex items-center gap-1 text-xs font-semibold text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+                  class="inline-flex min-h-10 items-center gap-1 text-xs font-semibold text-gray-600 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:text-gray-300 dark:hover:text-white"
                 >
                   <span>{t('portfolio.card.viewCaseStudy', { fallback: 'Case Study' })}</span>
                   <span aria-hidden="true">{isRtl ? '←' : '→'}</span>
@@ -173,14 +176,14 @@ const sectionSubtitle =
         <div class="mt-12 text-center">
           <a
             href={linkPath('/portfolio')}
-            class="inline-flex items-center gap-2 rounded-xl bg-primary/10 px-6 py-3 text-sm font-bold text-primary transition-all hover:bg-primary hover:text-primary-foreground shadow-xs"
+            class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary/10 px-6 py-3 text-sm font-bold text-primary shadow-xs transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             <span>
               {lang === 'fa'
-                ? 'مشاهده همه ۱۶+ نمونه‌کار و نتایج پروژه‌ها'
+                ? `مشاهده همه ${totalProjectsCount} نمونه‌کار و نتایج پروژه‌ها`
                 : lang === 'ar'
-                  ? 'عرض جميع دراسات الحالة والأعمال (16+)'
-                  : 'Explore All 16+ Verified Case Studies'}
+                  ? `عرض جميع دراسات الحالة والأعمال (${totalProjectsCount})`
+                  : `Explore All ${totalProjectsCount} Published Case Studies`}
             </span>
             <span aria-hidden="true">{isRtl ? '←' : '→'}</span>
           </a>

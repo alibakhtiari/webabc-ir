@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import { getDictionary } from '@/i18n/get-dictionary';
 import { languages, type SupportedLanguage } from '@/types/language';
 import { createTranslator } from '@/i18n/translate';
@@ -15,6 +16,9 @@ const isRtl = languages[lang]?.direction === 'rtl';
 const t = createTranslator(dictionary);
 const fontClass = lang === 'en' ? 'font-sans' : lang === 'ar' ? 'font-arabic' : 'font-persian';
 
+const allPortfolio = await getCollection('portfolio');
+const portfolioCount = allPortfolio.filter((p) => p.id.startsWith(`${lang}/`)).length || 17;
+
 const linkPath = (path: string) => {
   if (!path || path === '/') return `/${lang}/`;
   const cleanPath = path.startsWith('/') ? path : `/${path}`;
@@ -23,10 +27,25 @@ const linkPath = (path: string) => {
 
 const trustStats =
   lang === 'fa'
-    ? ['✓ مشاوره و ممیزی اولیه رایگان', '✓ پاسخگویی زیر ۲ ساعت', '✓ بهینه‌سازی Core Web Vitals و AEO', '✓ بدون قراردادهای قفل‌کننده']
+    ? [
+        'مشاوره و ممیزی اولیه رایگان',
+        'پاسخگویی زیر ۲ ساعت',
+        'بهینه‌سازی Core Web Vitals و AEO',
+        'بدون قراردادهای قفل‌کننده',
+      ]
     : lang === 'ar'
-      ? ['✓ تدقيق واستشارة مجانية', '✓ رد خلال ساعتين', '✓ تحسين Core Web Vitals وAEO', '✓ عقود مرنة بدون التزام طويل']
-      : ['✓ Free Technical Scoping Call', '✓ Reply Under 2 Hours', '✓ Core Web Vitals & AEO Built-In', '✓ No Long-Term Lock-In'];
+      ? [
+          'تدقيق واستشارة مجانية',
+          'رد خلال ساعتين',
+          'تحسين Core Web Vitals وAEO',
+          'عقود مرنة بدون التزام طويل',
+        ]
+      : [
+          'Free Technical Scoping Call',
+          'Reply Under 2 Hours',
+          'Core Web Vitals & AEO Built-In',
+          'No Long-Term Lock-In',
+        ];
 
 const auditPlaceholder =
   lang === 'fa'
@@ -53,24 +72,27 @@ const auditBtnText =
       <div class="col-span-1 space-y-6 text-center lg:col-span-5 lg:text-start">
         <div class="inline-flex flex-wrap items-center justify-center gap-2 lg:justify-start">
           <span class="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
-            {lang === 'fa'
-              ? 'سئو و طراحی اختصاصی سایت · وب اِی‌بی‌سی'
-              : lang === 'ar'
-                ? 'سيو وتصميم المواقع الاحترافية · ويب سي WebABC'
-                : 'Web Engineering & Technical SEO · WebABC'}
+            {
+              lang === 'fa'
+                ? 'سئو و طراحی اختصاصی سایت | وب اِی‌بی‌سی'
+                : lang === 'ar'
+                  ? 'سيو وتصميم المواقع الاحترافية | ويب سي WebABC'
+                  : 'Web Engineering & Technical SEO | WebABC'
+            }
           </span>
-          <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
-            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-            {lang === 'fa'
-              ? '۱۰+ سال تجربه · ۲۱ ابزار رایگان سئو'
-              : lang === 'ar'
-                ? '+10 سنوات خبرة · 21 أداة سيو مجانية'
-                : '10+ Years Experience · 21 Free Tools'}
+          <span class="inline-flex items-center rounded-full border border-emerald-600/20 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+            {
+              lang === 'fa'
+                ? '۱۰+ سال تجربه، ۲۱ ابزار رایگان سئو'
+                : lang === 'ar'
+                  ? '+10 سنوات خبرة، 21 أداة سيو مجانية'
+                  : '10+ Years Experience, 21 Free Tools'
+            }
           </span>
         </div>
 
         <h1
-          class={`text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold leading-tight tracking-tight text-gray-900 dark:text-white ${fontClass}`}
+          class={`text-3xl leading-tight font-extrabold tracking-tight text-gray-900 sm:text-4xl lg:text-[2.6rem] dark:text-white ${fontClass}`}
         >
           {
             t('home.hero.title', {
@@ -80,7 +102,7 @@ const auditBtnText =
         </h1>
 
         <p
-          class={`text-base sm:text-lg leading-relaxed text-gray-600 dark:text-gray-300 max-w-xl mx-auto lg:mx-0 ${fontClass}`}
+          class={`mx-auto max-w-xl text-base leading-relaxed text-gray-600 sm:text-lg lg:mx-0 dark:text-gray-300 ${fontClass}`}
         >
           {
             t('home.hero.description', {
@@ -100,7 +122,7 @@ const auditBtnText =
                 ? 'يرجى تدقيق موقعي ({url}) وإرسال خارطة طريق تحسين السيو ومعدل التحويل.'
                 : 'Please audit my website ({url}) and share an SEO & conversion roadmap.'
           }
-          class="mx-auto flex max-w-xl flex-col gap-2 rounded-2xl border border-gray-200 bg-white/90 p-2 shadow-lg backdrop-blur-md sm:flex-row dark:border-slate-800 dark:bg-slate-900/90 lg:mx-0"
+          class="mx-auto flex max-w-xl flex-col gap-2 rounded-2xl border border-gray-200 bg-white/95 p-2 shadow-lg backdrop-blur-md sm:flex-row lg:mx-0 dark:border-slate-800 dark:bg-slate-900/95"
         >
           <label for="hero-audit-url" class="sr-only">{auditPlaceholder}</label>
           <input
@@ -108,12 +130,12 @@ const auditBtnText =
             type="text"
             required
             placeholder={auditPlaceholder}
-            class="h-11 w-full grow rounded-xl border-0 bg-transparent px-3 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-0 dark:text-white dark:placeholder:text-gray-500"
+            class="h-11 w-full grow rounded-xl border-0 bg-transparent px-3 text-base text-gray-900 placeholder:text-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-sm dark:text-white dark:placeholder:text-gray-400"
             dir="ltr"
           />
           <button
             type="submit"
-            class="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground shadow-md transition-colors hover:bg-primary/95 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            class="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground shadow-sm transition-colors hover:bg-primary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             <span>{auditBtnText}</span>
             <span aria-hidden="true">{isRtl ? '←' : '→'}</span>
@@ -121,11 +143,13 @@ const auditBtnText =
         </form>
 
         <!-- Secondary Action Links -->
-        <div class={`flex flex-wrap items-center justify-center gap-3 lg:justify-start ${fontClass}`}>
+        <div
+          class={`flex flex-wrap items-center justify-center gap-3 lg:justify-start ${fontClass}`}
+        >
           <button
             type="button"
             data-open-consultation
-            class="inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-xl border border-primary/20 bg-primary/10 px-4 text-xs font-bold text-primary transition-colors hover:bg-primary hover:text-primary-foreground shadow-xs"
+            class="inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-xl border border-primary/20 bg-primary/10 px-4 text-xs font-bold text-primary shadow-xs transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             <span>{t('common.freeConsultation', { fallback: 'Free Consultation' })}</span>
             <span aria-hidden="true">{isRtl ? '←' : '→'}</span>
@@ -133,10 +157,17 @@ const auditBtnText =
 
           <a
             href={linkPath('/tools/cost-calculator')}
-            class="inline-flex h-11 items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-4 text-xs font-semibold text-gray-700 shadow-xs transition-colors hover:border-primary/40 hover:text-primary dark:border-slate-800 dark:bg-slate-800 dark:text-gray-200"
+            class="inline-flex h-11 items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-4 text-xs font-semibold text-gray-700 shadow-xs transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-slate-800 dark:bg-slate-800 dark:text-gray-200"
           >
-            <svg aria-hidden="true" class="h-4 w-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            <svg
+              aria-hidden="true"
+              class="h-4 w-4 text-primary"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
             </svg>
             <span>
               {
@@ -151,24 +182,36 @@ const auditBtnText =
 
           <a
             href={linkPath('/portfolio')}
-            class="inline-flex h-11 items-center gap-1 rounded-xl border border-transparent px-3.5 text-xs font-semibold text-gray-600 transition-colors hover:text-primary dark:text-gray-300 dark:hover:text-primary"
+            class="inline-flex h-11 items-center gap-1 rounded-xl border border-transparent px-3.5 text-xs font-semibold text-gray-700 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:text-gray-300 dark:hover:text-primary"
           >
-            <span>{t('home.hero.secondaryCta', { fallback: 'View Portfolio' })} (15)</span>
+            <span>{t('home.hero.secondaryCta', { fallback: 'View Portfolio' })} ({portfolioCount})</span>
             <span aria-hidden="true">{isRtl ? '←' : '→'}</span>
           </a>
         </div>
 
-        <!-- Risk-Reversal & SLA Guarantees -->
+        <!-- Engineering Commitments -->
         <div class="flex flex-wrap items-center justify-center gap-2 pt-1 lg:justify-start">
           {
             trustStats.map((stat, idx) => (
               <span
-                class={`inline-flex items-center rounded-lg border px-2.5 py-1 text-xs font-medium ${
+                class={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium ${
                   idx === 0
-                    ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-bold'
-                    : 'border-gray-100 bg-gray-50/80 text-gray-600 dark:border-slate-800 dark:bg-slate-800/50 dark:text-gray-300'
+                    ? 'border-emerald-600/20 bg-emerald-500/10 font-bold text-emerald-700 dark:text-emerald-400'
+                    : 'border-gray-200/80 bg-gray-50/90 text-gray-700 dark:border-slate-800 dark:bg-slate-800/50 dark:text-gray-300'
                 }`}
               >
+                <svg
+                  aria-hidden="true"
+                  class="h-3.5 w-3.5 shrink-0 text-emerald-700 dark:text-emerald-400"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
                 {stat}
               </span>
             ))
@@ -176,7 +219,7 @@ const auditBtnText =
         </div>
       </div>
 
-      <!-- Right Column: Interactive Client Conversion & ROI Dashboard -->
+      <!-- Right Column: Verified Client Proof & Architecture Panel -->
       <div class="col-span-1 w-full lg:col-span-7">
         <HeroConversionDashboard lang={lang} />
       </div>
