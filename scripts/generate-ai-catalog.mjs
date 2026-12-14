@@ -102,8 +102,8 @@ const catalog = {
     description: 'Agentic catalogue of WebABC interactive tools and core services for AI crawlers, agents, and LLMs.',
     version: '1.0.0',
     homepage: `${ORIGIN}/`,
-    canonical: `${ORIGIN}/ai-catalog.json`,
-    updated: '2026-10-05',
+    canonical: `${ORIGIN}/.well-known/ai-catalog.json`,
+    updated: '2026-12-14',
     locales: LOCALES,
     toolsCount: 21,
     servicesCount: 12,
@@ -112,13 +112,22 @@ const catalog = {
   services: catalogServices,
 };
 
+const serialized = JSON.stringify(catalog, null, 2) + '\n';
 const outPath = path.join(root, 'public/ai-catalog.json');
-fs.writeFileSync(outPath, JSON.stringify(catalog, null, 2) + '\n', 'utf8');
-console.log(`Generated ${outPath} (21 tools, 12 services across en/fa/ar)`);
+fs.writeFileSync(outPath, serialized, 'utf8');
+
+const wellKnownDir = path.join(root, 'public/.well-known');
+fs.mkdirSync(wellKnownDir, { recursive: true });
+const wellKnownOutPath = path.join(wellKnownDir, 'ai-catalog.json');
+fs.writeFileSync(wellKnownOutPath, serialized, 'utf8');
+console.log(`Generated ${outPath} and ${wellKnownOutPath} (21 tools, 12 services across en/fa/ar)`);
 
 // If dist/ directory already exists, also keep it in sync
 const distPath = path.join(root, 'dist/ai-catalog.json');
 if (fs.existsSync(path.join(root, 'dist'))) {
-  fs.writeFileSync(distPath, JSON.stringify(catalog, null, 2) + '\n', 'utf8');
-  console.log(`Synced ${distPath}`);
+  fs.writeFileSync(distPath, serialized, 'utf8');
+  const distWellKnownDir = path.join(root, 'dist/.well-known');
+  fs.mkdirSync(distWellKnownDir, { recursive: true });
+  fs.writeFileSync(path.join(distWellKnownDir, 'ai-catalog.json'), serialized, 'utf8');
+  console.log(`Synced ${distPath} and ${path.join(distWellKnownDir, 'ai-catalog.json')}`);
 }
