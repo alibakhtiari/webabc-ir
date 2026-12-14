@@ -35,6 +35,15 @@ const isActive = (href: string) =>
 
 const fontClass = lang === 'en' ? 'font-sans' : lang === 'ar' ? 'font-arabic' : 'font-persian';
 
+const navA11y = {
+  mainNav: lang === 'fa' ? 'منوی اصلی' : lang === 'ar' ? 'القائمة الرئيسية' : 'Main Navigation',
+  toggleMenu: lang === 'fa' ? 'باز کردن منو' : lang === 'ar' ? 'فتح القائمة' : 'Open Menu',
+  mobileNav: lang === 'fa' ? 'منوی موبایل' : lang === 'ar' ? 'قائمة الجوال' : 'Mobile Navigation',
+  closeMenu: lang === 'fa' ? 'بستن منو' : lang === 'ar' ? 'إغلاق القائمة' : 'Close Menu',
+  selectLanguage:
+    lang === 'fa' ? 'انتخاب زبان' : lang === 'ar' ? 'اختر اللغة' : 'Select Language',
+};
+
 const whatsappMessages: Record<string, string> = {
   fa: 'سلام، مایل به دریافت مشاوره رایگان طراحی سایت و سئو هستم.',
   ar: 'مرحباً، أود الحصول على استشارة مجانية لتصميم المواقع والسيو.',
@@ -50,6 +59,8 @@ const waDirectLabel =
       : 'Or Chat Directly on WhatsApp';
 
 const formFeedback = {
+  sending:
+    lang === 'fa' ? 'در حال ارسال...' : lang === 'ar' ? 'جارٍ الإرسال...' : 'Sending request...',
   success:
     lang === 'fa'
       ? 'درخواست شما با موفقیت ثبت شد! کارشناسان ما به‌زودی با شما تماس می‌گیرند.'
@@ -77,15 +88,24 @@ const formFeedback = {
 >
   <div class="mx-auto max-w-7xl">
     <div
-      class="flex items-center justify-between rounded-full border border-white/20 bg-white/75 px-6 py-3 shadow-lg backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-900/85"
+      class="flex items-center justify-between rounded-full border border-white/20 bg-white/80 px-5 py-2.5 shadow-lg backdrop-blur-xl sm:px-6 sm:py-3 dark:border-slate-800/80 dark:bg-slate-900/90"
     >
       <!-- Brand Logo -->
-      <a href={linkPath('')} class="flex items-center gap-2 shrink-0" aria-label={t('common.home')}>
-        <Logo class="h-8 w-auto min-w-[140px] sm:min-w-[160px] md:min-w-[180px] sm:h-9 xl:h-10 shrink-0" />
+      <a
+        href={linkPath('')}
+        class="flex shrink-0 items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+        aria-label={t('common.home')}
+      >
+        <Logo
+          class="h-8 w-auto min-w-[140px] shrink-0 sm:h-9 sm:min-w-[160px] md:min-w-[180px] xl:h-10"
+        />
       </a>
 
       <!-- Desktop Navigation Menu -->
-      <nav class="mx-4 hidden grow items-center justify-center gap-3.5 xl:gap-5 lg:flex">
+      <nav
+        aria-label={navA11y.mainNav}
+        class="mx-4 hidden grow items-center justify-center gap-3.5 lg:flex xl:gap-5"
+      >
         <!-- Services Mega Menu -->
         <div class="group relative">
           <button
@@ -94,7 +114,7 @@ const formFeedback = {
             aria-expanded="false"
             aria-haspopup="true"
             aria-controls="desktop-services-panel"
-            class={`flex cursor-pointer items-center gap-1 text-sm font-medium text-foreground/80 hover:text-primary transition-colors ${fontClass}`}
+            class={`flex cursor-pointer items-center gap-1 rounded-md px-1 py-1 text-sm font-medium text-foreground/80 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${fontClass}`}
           >
             {t('common.services')}
             <svg
@@ -114,7 +134,7 @@ const formFeedback = {
           <!-- Mega Menu dropdown content -->
           <div
             id="desktop-services-panel"
-            class={`absolute top-full ${isRtl ? '-right-25' : '-left-25'} mt-2 w-185 origin-top scale-95 opacity-0 invisible group-hover:scale-100 group-hover:opacity-100 group-hover:visible group-focus-within:scale-100 group-focus-within:opacity-100 group-focus-within:visible transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] z-50 ${fontClass}`}
+            class={`invisible absolute top-full ${isRtl ? '-right-25' : '-left-25'} z-50 mt-2 w-185 origin-top scale-95 opacity-0 transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-within:visible group-focus-within:scale-100 group-focus-within:opacity-100 group-hover:visible group-hover:scale-100 group-hover:opacity-100 ${fontClass}`}
           >
             <div
               class="rounded-2xl border border-gray-100 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900"
@@ -151,7 +171,7 @@ const formFeedback = {
                         <span class="block font-semibold"
                           >{t('services.seoTitle', { fallback: 'SEO Optimization' })}</span
                         >
-                        <span class="line-clamp-1 text-[11px] text-gray-500 dark:text-gray-400"
+                        <span class="line-clamp-1 text-xs text-gray-600 dark:text-gray-400"
                           >{
                             t('services.seoDescription', { fallback: 'Search ranking growth' })
                           }</span
@@ -166,7 +186,7 @@ const formFeedback = {
                         <span class="block font-semibold"
                           >{t('services.localSeoTitle', { fallback: 'Local SEO' })}</span
                         >
-                        <span class="line-clamp-1 text-[11px] text-gray-500 dark:text-gray-400"
+                        <span class="line-clamp-1 text-xs text-gray-600 dark:text-gray-400"
                           >{
                             t('services.localSeoDescription', { fallback: 'Google Maps marketing' })
                           }</span
@@ -181,7 +201,7 @@ const formFeedback = {
                         <span class="block font-semibold"
                           >{t('services.linkBuildingTitle', { fallback: 'Link Building' })}</span
                         >
-                        <span class="line-clamp-1 text-[11px] text-gray-500 dark:text-gray-400"
+                        <span class="line-clamp-1 text-xs text-gray-600 dark:text-gray-400"
                           >{
                             t('services.linkBuildingDescription', {
                               fallback: 'Authority enhancement',
@@ -200,7 +220,7 @@ const formFeedback = {
                             t('services.contentCreationTitle', { fallback: 'Content Strategy' })
                           }</span
                         >
-                        <span class="line-clamp-1 text-[11px] text-gray-500 dark:text-gray-400"
+                        <span class="line-clamp-1 text-xs text-gray-600 dark:text-gray-400"
                           >{
                             t('services.contentCreationDescription', {
                               fallback: 'SEO articles writing',
@@ -242,7 +262,7 @@ const formFeedback = {
                         <span class="block font-semibold"
                           >{t('services.webDevTitle', { fallback: 'Web Development' })}</span
                         >
-                        <span class="line-clamp-1 text-[11px] text-gray-500 dark:text-gray-400"
+                        <span class="line-clamp-1 text-xs text-gray-600 dark:text-gray-400"
                           >{
                             t('services.webDevDescription', {
                               fallback: 'Custom web projects coding',
@@ -261,7 +281,7 @@ const formFeedback = {
                             t('wordpress.wordpressAndWoocommerce', { fallback: 'WordPress & Shop' })
                           }</span
                         >
-                        <span class="line-clamp-1 text-[11px] text-gray-500 dark:text-gray-400"
+                        <span class="line-clamp-1 text-xs text-gray-600 dark:text-gray-400"
                           >{t('wordpress.subtitle', { fallback: 'CMS sites development' })}</span
                         >
                       </a>
@@ -274,7 +294,7 @@ const formFeedback = {
                         <span class="block font-semibold"
                           >{t('common.webDesignAndDevelopment', { fallback: 'Web Design' })}</span
                         >
-                        <span class="line-clamp-1 text-[11px] text-gray-500 dark:text-gray-400"
+                        <span class="line-clamp-1 text-xs text-gray-600 dark:text-gray-400"
                           >{
                             t('services.webDevDescription', {
                               fallback: 'UI/UX layouts & prototypes',
@@ -291,7 +311,7 @@ const formFeedback = {
                         <span class="block font-semibold"
                           >{t('ecommerce.title', { fallback: 'E-commerce' })}</span
                         >
-                        <span class="line-clamp-1 text-[11px] text-gray-500 dark:text-gray-400"
+                        <span class="line-clamp-1 text-xs text-gray-600 dark:text-gray-400"
                           >{
                             t('ecommerce.storeSetup', { fallback: 'Shopify & WooCommerce stores' })
                           }</span
@@ -330,9 +350,15 @@ const formFeedback = {
                         class="block text-sm text-gray-700 transition-colors hover:text-primary dark:text-gray-200 dark:hover:text-primary"
                       >
                         <span class="block font-semibold"
-                          >{lang === 'fa' ? 'افزایش سرعت سایت' : lang === 'ar' ? 'تحسين سرعة الموقع' : 'Speed Optimization'}</span
+                          >{
+                            lang === 'fa'
+                              ? 'افزایش سرعت سایت'
+                              : lang === 'ar'
+                                ? 'تحسين سرعة الموقع'
+                                : 'Speed Optimization'
+                          }</span
                         >
-                        <span class="line-clamp-1 text-[11px] text-gray-500 dark:text-gray-400"
+                        <span class="line-clamp-1 text-xs text-gray-600 dark:text-gray-400"
                           >Core Web Vitals (LCP, INP)</span
                         >
                       </a>
@@ -343,10 +369,22 @@ const formFeedback = {
                         class="block text-sm text-gray-700 transition-colors hover:text-primary dark:text-gray-200 dark:hover:text-primary"
                       >
                         <span class="block font-semibold"
-                          >{lang === 'fa' ? 'ممیزی UI/UX و CRO' : lang === 'ar' ? 'تدقيق UI/UX والتحويل' : 'UI/UX & CRO Audit'}</span
+                          >{
+                            lang === 'fa'
+                              ? 'ممیزی UI/UX و CRO'
+                              : lang === 'ar'
+                                ? 'تدقيق UI/UX والتحويل'
+                                : 'UI/UX & CRO Audit'
+                          }</span
                         >
-                        <span class="line-clamp-1 text-[11px] text-gray-500 dark:text-gray-400"
-                          >{lang === 'fa' ? 'رفع گلوگاه‌های تبدیل' : lang === 'ar' ? 'تحسين مسار المبيعات' : 'Usability & funnel fixes'}</span
+                        <span class="line-clamp-1 text-xs text-gray-600 dark:text-gray-400"
+                          >{
+                            lang === 'fa'
+                              ? 'رفع گلوگاه‌های تبدیل'
+                              : lang === 'ar'
+                                ? 'تحسين مسار المبيعات'
+                                : 'Usability & funnel fixes'
+                          }</span
                         >
                       </a>
                     </li>
@@ -356,10 +394,22 @@ const formFeedback = {
                         class="block text-sm text-gray-700 transition-colors hover:text-primary dark:text-gray-200 dark:hover:text-primary"
                       >
                         <span class="block font-semibold"
-                          >{lang === 'fa' ? 'پشتیبانی و امنیت سایت' : lang === 'ar' ? 'صيانة وأمان المواقع' : 'Maintenance & Security'}</span
+                          >{
+                            lang === 'fa'
+                              ? 'پشتیبانی و امنیت سایت'
+                              : lang === 'ar'
+                                ? 'صيانة وأمان المواقع'
+                                : 'Maintenance & Security'
+                          }</span
                         >
-                        <span class="line-clamp-1 text-[11px] text-gray-500 dark:text-gray-400"
-                          >{lang === 'fa' ? 'بکاپ، آپتایم و به‌روزرسانی' : lang === 'ar' ? 'نسخ احتياطي وحماية مستمرة' : 'Backups, WAF & 24/7 uptime'}</span
+                        <span class="line-clamp-1 text-xs text-gray-600 dark:text-gray-400"
+                          >{
+                            lang === 'fa'
+                              ? 'بکاپ، آپتایم و به‌روزرسانی'
+                              : lang === 'ar'
+                                ? 'نسخ احتياطي وحماية مستمرة'
+                                : 'Backups, WAF & 24/7 uptime'
+                          }</span
                         >
                       </a>
                     </li>
@@ -372,24 +422,42 @@ const formFeedback = {
                 class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4 text-xs dark:border-slate-800"
               >
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-bold text-gray-400 uppercase">B2B:</span>
+                  <span class="font-bold text-gray-600 uppercase dark:text-gray-400">B2B:</span>
                   <a
                     href={linkPath('/industrial-web-design')}
-                    class="rounded-md bg-gray-50 px-2.5 py-1 font-semibold text-gray-700 transition-colors hover:bg-primary/10 hover:text-primary dark:bg-slate-800 dark:text-gray-200"
+                    class="rounded-md bg-gray-50 px-2.5 py-1.5 font-semibold text-gray-700 transition-colors hover:bg-primary/10 hover:text-primary dark:bg-slate-800 dark:text-gray-200"
                   >
-                    {lang === 'fa' ? 'طراحی سایت صنعتی' : lang === 'ar' ? 'المواقع الصناعية' : 'Industrial B2B'}
+                    {
+                      lang === 'fa'
+                        ? 'طراحی سایت صنعتی'
+                        : lang === 'ar'
+                          ? 'المواقع الصناعية'
+                          : 'Industrial B2B'
+                    }
                   </a>
                   <a
                     href={linkPath('/export-web-design')}
-                    class="rounded-md bg-gray-50 px-2.5 py-1 font-semibold text-gray-700 transition-colors hover:bg-primary/10 hover:text-primary dark:bg-slate-800 dark:text-gray-200"
+                    class="rounded-md bg-gray-50 px-2.5 py-1.5 font-semibold text-gray-700 transition-colors hover:bg-primary/10 hover:text-primary dark:bg-slate-800 dark:text-gray-200"
                   >
-                    {lang === 'fa' ? 'طراحی سایت صادراتی' : lang === 'ar' ? 'مواقع التصدير' : 'Export & Multilingual'}
+                    {
+                      lang === 'fa'
+                        ? 'طراحی سایت صادراتی'
+                        : lang === 'ar'
+                          ? 'مواقع التصدير'
+                          : 'Export & Multilingual'
+                    }
                   </a>
                   <a
                     href={linkPath('/enterprise-automation')}
-                    class="rounded-md bg-gray-50 px-2.5 py-1 font-semibold text-gray-700 transition-colors hover:bg-primary/10 hover:text-primary dark:bg-slate-800 dark:text-gray-200"
+                    class="rounded-md bg-gray-50 px-2.5 py-1.5 font-semibold text-gray-700 transition-colors hover:bg-primary/10 hover:text-primary dark:bg-slate-800 dark:text-gray-200"
                   >
-                    {lang === 'fa' ? 'اتوماسیون ERP/CRM' : lang === 'ar' ? 'أتمتة ERP/CRM' : 'ERP/CRM Automation'}
+                    {
+                      lang === 'fa'
+                        ? 'اتوماسیون ERP/CRM'
+                        : lang === 'ar'
+                          ? 'أتمتة ERP/CRM'
+                          : 'ERP/CRM Automation'
+                    }
                   </a>
                 </div>
 
@@ -410,7 +478,7 @@ const formFeedback = {
             <a
               href={linkPath(item.href)}
               aria-current={isActive(item.href) ? 'page' : undefined}
-              class={`rounded-md px-1 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${fontClass} ${isActive(item.href) ? 'font-semibold text-primary' : 'text-foreground/80 hover:text-primary'}`}
+              class={`rounded-md px-1 py-1 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${fontClass} ${isActive(item.href) ? 'font-semibold text-primary' : 'text-foreground/80 hover:text-primary'}`}
             >
               {t(item.label)}
             </a>
@@ -419,16 +487,17 @@ const formFeedback = {
       </nav>
 
       <!-- Desktop Right-Side Actions -->
-      <div class="hidden items-center gap-3 xl:gap-4 lg:flex">
+      <div class="hidden items-center gap-3 lg:flex xl:gap-4">
         <!-- Language Select -->
         <div class="group relative">
           <button
             type="button"
             id="desktop-lang-btn"
+            aria-label={navA11y.selectLanguage}
             aria-expanded="false"
             aria-haspopup="true"
             aria-controls="desktop-lang-panel"
-            class="flex cursor-pointer items-center gap-1 text-sm font-medium text-foreground/80 transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            class="flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-1 text-sm font-medium text-foreground/80 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             <svg
               aria-hidden="true"
@@ -447,7 +516,7 @@ const formFeedback = {
           </button>
           <div
             id="desktop-lang-panel"
-            class="invisible absolute top-full end-0 z-50 mt-2 w-28 origin-top-right scale-95 rounded-md border border-gray-100 bg-white py-1 opacity-0 shadow-lg transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-within:visible group-focus-within:scale-100 group-focus-within:opacity-100 group-hover:visible group-hover:scale-100 group-hover:opacity-100 dark:border-slate-800 dark:bg-slate-900"
+            class={`invisible absolute top-full end-0 z-50 mt-2 w-28 ${isRtl ? 'origin-top-left' : 'origin-top-right'} scale-95 rounded-md border border-gray-100 bg-white py-1 opacity-0 shadow-lg transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-within:visible group-focus-within:scale-100 group-focus-within:opacity-100 group-hover:visible group-hover:scale-100 group-hover:opacity-100 dark:border-slate-800 dark:bg-slate-900`}
           >
             {
               Object.keys(languages).map((l) => (
@@ -468,7 +537,7 @@ const formFeedback = {
           id="theme-toggle"
           data-label-dark={t('common.switchToDark', { fallback: 'Switch to dark mode' })}
           data-label-light={t('common.switchToLight', { fallback: 'Switch to light mode' })}
-          class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:text-gray-300 dark:hover:bg-slate-800 dark:hover:text-white"
+          class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:text-gray-300 dark:hover:bg-slate-800 dark:hover:text-white"
           aria-label={t('common.switchToDark', { fallback: 'Switch to dark mode' })}
         >
           <svg
@@ -503,7 +572,7 @@ const formFeedback = {
         <button
           type="button"
           id="open-consultation-btn"
-          class={`cursor-pointer rounded-xl bg-primary px-4 py-2 text-sm font-bold text-primary-foreground transition-[background-color,transform] duration-150 hover:bg-primary/95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${fontClass}`}
+          class={`cursor-pointer rounded-xl bg-primary px-4 py-2 text-sm font-bold text-primary-foreground transition-[background-color,transform] duration-150 hover:bg-primary/95 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${fontClass}`}
         >
           {t('common.freeConsultation')}
         </button>
@@ -515,13 +584,14 @@ const formFeedback = {
           <button
             type="button"
             id="mobile-lang-btn"
+            aria-label={navA11y.selectLanguage}
             aria-expanded="false"
             aria-controls="mobile-lang-dropdown"
-            class="flex min-h-11 items-center gap-1.5 rounded-full border border-gray-100 bg-white/80 px-3 py-1.5 text-sm font-semibold text-gray-700 shadow-xs transition-colors hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-800/80 dark:text-gray-200 dark:hover:bg-slate-700"
+            class="flex min-h-11 items-center gap-1.5 rounded-full border border-gray-200 bg-white/90 px-3 py-1.5 text-sm font-semibold text-gray-700 shadow-xs transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-800/80 dark:text-gray-200 dark:hover:bg-slate-700"
           >
             <svg
               aria-hidden="true"
-              class="h-4 w-4 text-gray-500 dark:text-gray-400"
+              class="h-4 w-4 text-gray-600 dark:text-gray-400"
               fill="none"
               stroke="currentColor"
               stroke-width="2"
@@ -543,7 +613,7 @@ const formFeedback = {
                 <a
                   href={`/${code}${currentPathWithoutLang}`}
                   aria-current={lang === code ? 'true' : undefined}
-                  class="block px-4 py-2.5 text-center text-sm font-medium text-gray-700 hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:text-gray-200 dark:hover:bg-slate-800"
+                  class="flex min-h-11 items-center justify-center px-4 text-sm font-medium text-gray-700 hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:text-gray-200 dark:hover:bg-slate-800"
                 >
                   {meta.nativeName}
                 </a>
@@ -555,8 +625,8 @@ const formFeedback = {
         <button
           type="button"
           id="mobile-menu-btn"
-          class="flex h-11 w-11 items-center justify-center rounded-lg text-foreground/80 hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-          aria-label="Toggle Menu"
+          class="flex h-11 w-11 items-center justify-center rounded-lg text-foreground/80 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          aria-label={navA11y.toggleMenu}
           aria-expanded="false"
           aria-controls="mobile-drawer"
         >
@@ -576,212 +646,276 @@ const formFeedback = {
       </div>
     </div>
   </div>
-
-  <!-- Mobile Dropdown drawer Menu -->
-  <div
-    id="mobile-drawer"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Mobile Navigation"
-    class="fixed inset-0 z-[60] hidden bg-black/60 backdrop-blur-xs transition-opacity duration-300"
-  >
-    <div
-      class={`fixed top-0 bottom-0 ${isRtl ? 'left-0' : 'right-0'} w-[85%] max-w-sm bg-white dark:bg-slate-900 text-foreground shadow-2xl p-6 flex flex-col h-full overflow-y-auto z-50 border-s border-transparent dark:border-slate-800`}
-    >
-      <div class={`flex flex-col space-y-6 ${fontClass} h-full justify-between`}>
-        <div class="space-y-6">
-          <!-- Header -->
-          <div
-            class="flex items-center justify-between border-b border-gray-100 pb-4 dark:border-slate-800"
-          >
-            <a href={linkPath('')} class="flex items-center gap-2">
-              <Logo class="h-8 w-auto min-w-[130px] shrink-0" />
-            </a>
-            <button
-              type="button"
-              id="mobile-drawer-close"
-              aria-label="Close Menu"
-              class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-gray-500 hover:text-gray-700 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:text-gray-400 dark:hover:text-gray-200"
-            >
-              <svg
-                aria-hidden="true"
-                class="h-6 w-6"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                viewBox="0 0 24 24"
-                ><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"
-                ></path></svg
-              >
-            </button>
-          </div>
-
-          <!-- Links List -->
-          <div class="space-y-4">
-            <a
-              href={linkPath('')}
-              aria-current={currentPathWithoutLang === '/' ? 'page' : undefined}
-              class={`block text-lg font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm ${currentPathWithoutLang === '/' ? 'text-primary' : 'text-gray-900 dark:text-gray-100 hover:text-primary'}`}
-              >{t('common.home')}</a
-            >
-
-            <!-- Services Nested Menu -->
-            <div class="my-2 space-y-4 border-y border-gray-100 py-4 dark:border-slate-800">
-              <div class="text-lg font-bold text-gray-900 dark:text-white">
-                {t('common.services')}
-              </div>
-              <a
-                href={linkPath('/services')}
-                aria-current={isActive('/services') ? 'page' : undefined}
-                class={`block ps-3 border-s-2 transition-colors font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm ${isActive('/services') ? 'border-primary text-primary' : 'border-primary/40 text-foreground/80 hover:text-primary'}`}
-                >{t('common.allServices')}</a
-              >
-
-              <!-- SEO Services Subgroup -->
-              <div class="space-y-2 ps-3">
-                <p class="text-xs font-bold tracking-wider text-muted-foreground uppercase">
-                  {t('common.seoServices')}
-                </p>
-                <div
-                  class="grid grid-cols-2 gap-2 border-s border-gray-100 ps-3 dark:border-slate-800"
-                >
-                  <a href={linkPath('/services/seo')} class="py-1.5 text-sm text-foreground/80 hover:text-primary">{t('services.seoTitle')}</a>
-                  <a href={linkPath('/services/local-seo')} class="py-1.5 text-sm text-foreground/80 hover:text-primary">{t('services.localSeoTitle')}</a>
-                  <a href={linkPath('/services/link-building')} class="py-1.5 text-sm text-foreground/80 hover:text-primary">{t('services.linkBuildingTitle')}</a>
-                  <a href={linkPath('/services/content-creation')} class="py-1.5 text-sm text-foreground/80 hover:text-primary">{t('services.contentCreationTitle')}</a>
-                </div>
-              </div>
-
-              <!-- Development Services Subgroup -->
-              <div class="space-y-2 ps-3">
-                <p class="text-xs font-bold tracking-wider text-muted-foreground uppercase">
-                  {t('common.developmentServices')}
-                </p>
-                <div
-                  class="grid grid-cols-2 gap-2 border-s border-gray-100 ps-3 dark:border-slate-800"
-                >
-                  <a href={linkPath('/services/web-development')} class="py-1.5 text-sm text-foreground/80 hover:text-primary">{t('services.webDevTitle')}</a>
-                  <a href={linkPath('/services/wordpress-development')} class="py-1.5 text-sm text-foreground/80 hover:text-primary">{t('wordpress.wordpressAndWoocommerce')}</a>
-                  <a href={linkPath('/services/web-design')} class="py-1.5 text-sm text-foreground/80 hover:text-primary">{t('common.webDesignAndDevelopment')}</a>
-                  <a href={linkPath('/services/ecommerce')} class="py-1.5 text-sm text-foreground/80 hover:text-primary">{t('ecommerce.title', { fallback: 'E-commerce' })}</a>
-                </div>
-              </div>
-
-              <!-- Support & B2B Subgroup -->
-              <div class="space-y-2 ps-3">
-                <p class="text-xs font-bold tracking-wider text-muted-foreground uppercase">
-                  {t('common.supportServices', { fallback: 'Support & Enterprise B2B' })}
-                </p>
-                <div
-                  class="grid grid-cols-2 gap-2 border-s border-gray-100 ps-3 dark:border-slate-800"
-                >
-                  <a href={linkPath('/services/speed-optimization')} class="py-1.5 text-sm text-foreground/80 hover:text-primary">{lang === 'fa' ? 'افزایش سرعت' : lang === 'ar' ? 'تسريع الموقع' : 'Speed Optimization'}</a>
-                  <a href={linkPath('/services/ui-ux-audit')} class="py-1.5 text-sm text-foreground/80 hover:text-primary">{lang === 'fa' ? 'ممیزی UI/UX' : lang === 'ar' ? 'تدقيق UI/UX' : 'UI/UX Audit'}</a>
-                  <a href={linkPath('/services/website-maintenance')} class="py-1.5 text-sm text-foreground/80 hover:text-primary">{lang === 'fa' ? 'پشتیبانی سایت' : lang === 'ar' ? 'صيانة المواقع' : 'Maintenance'}</a>
-                  <a href={linkPath('/industrial-web-design')} class="py-1.5 text-sm text-foreground/80 hover:text-primary">{lang === 'fa' ? 'سایت صنعتی' : lang === 'ar' ? 'مواقع صناعية' : 'Industrial B2B'}</a>
-                  <a href={linkPath('/export-web-design')} class="py-1.5 text-sm text-foreground/80 hover:text-primary">{lang === 'fa' ? 'سایت صادراتی' : lang === 'ar' ? 'مواقع التصدير' : 'Export Portals'}</a>
-                  <a href={linkPath('/enterprise-automation')} class="py-1.5 text-sm text-foreground/80 hover:text-primary">{lang === 'fa' ? 'اتوماسیون ERP' : lang === 'ar' ? 'أتمتة ERP' : 'ERP Automation'}</a>
-                </div>
-              </div>
-            </div>
-
-            {
-              navItems.map((item) => (
-                <a
-                  href={linkPath(item.href)}
-                  aria-current={isActive(item.href) ? 'page' : undefined}
-                  class={`block text-lg font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm ${isActive(item.href) ? 'text-primary' : 'text-gray-900 dark:text-gray-100 hover:text-primary'}`}
-                >
-                  {t(item.label)}
-                </a>
-              ))
-            }
-          </div>
-        </div>
-
-        <div>
-          <!-- Language buttons Inline -->
-          <div
-            class="flex justify-center gap-2 border-t border-gray-100 py-4 dark:border-slate-800"
-          >
-            {
-              Object.entries(languages).map(([code, meta]) => (
-                <a
-                  href={`/${code}${currentPathWithoutLang}`}
-                  aria-current={lang === code ? 'true' : undefined}
-                  class={`rounded-lg border px-4 py-2 text-xs font-bold transition-colors ${lang === code ? 'border-primary bg-primary text-primary-foreground' : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50 dark:border-slate-700 dark:bg-slate-800 dark:text-gray-300 dark:hover:bg-slate-700'}`}
-                >
-                  {meta.nativeName}
-                </a>
-              ))
-            }
-          </div>
-
-          <!-- Button -->
-          <button
-            type="button"
-            id="open-consultation-btn-mobile"
-            class="w-full cursor-pointer rounded-xl bg-primary py-3 text-center font-bold text-primary-foreground shadow-md focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-          >
-            {t('common.freeConsultation')}
-          </button>
-
-          <!-- Theme Toggle -->
-          <button
-            type="button"
-            id="theme-toggle-mobile"
-            data-label-dark={t('common.switchToDark', { fallback: 'Switch to dark mode' })}
-            data-label-light={t('common.switchToLight', { fallback: 'Switch to light mode' })}
-            class="mt-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gray-100 py-3 text-center font-bold text-gray-700 shadow-md transition-colors hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:bg-slate-800 dark:text-gray-200 dark:hover:bg-slate-700"
-            aria-label={t('common.switchToDark', { fallback: 'Switch to dark mode' })}
-          >
-            <svg
-              data-icon="sun"
-              aria-hidden="true"
-              class="hidden h-5 w-5 text-yellow-400"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              viewBox="0 0 24 24"
-              ><circle cx="12" cy="12" r="4"></circle><path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
-              ></path></svg
-            >
-            <svg
-              data-icon="moon"
-              aria-hidden="true"
-              class="h-5 w-5 text-gray-600 dark:text-gray-300"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              viewBox="0 0 24 24"
-              ><path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg
-            >
-            <span data-theme-label
-              >{t('common.switchToDark', { fallback: 'Switch to dark mode' })}</span
-            >
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
 </header>
 
-<!-- Native HTML5 Dialog for Consultation Form -->
+<!-- Native HTML5 Dialog Mobile Navigation Drawer (closedby="any" + progressive fallback) -->
+<dialog
+  id="mobile-drawer"
+  closedby="any"
+  aria-labelledby="mobile-drawer-title"
+  class={`fixed inset-y-0 ${isRtl ? 'left-0 right-auto' : 'right-0 left-auto'} m-0 h-dvh max-h-dvh w-[85%] max-w-sm overflow-y-auto overscroll-y-contain border-s border-gray-200 bg-white p-6 text-foreground shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-xs dark:border-slate-800 dark:bg-slate-900 ${fontClass}`}
+>
+  <h2 id="mobile-drawer-title" class="sr-only">{navA11y.mobileNav}</h2>
+  <div class="flex min-h-full flex-col justify-between space-y-6">
+    <div class="space-y-5">
+      <!-- Header -->
+      <div
+        class="flex items-center justify-between border-b border-gray-100 pb-4 dark:border-slate-800"
+      >
+        <a
+          href={linkPath('')}
+          aria-label={t('common.home')}
+          class="flex items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          <Logo class="h-8 w-auto min-w-[130px] shrink-0" />
+        </a>
+        <button
+          type="button"
+          id="mobile-drawer-close"
+          aria-label={navA11y.closeMenu}
+          class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:text-gray-300 dark:hover:bg-slate-800 dark:hover:text-white"
+        >
+          <svg
+            aria-hidden="true"
+            class="h-6 w-6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            ><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"
+            ></path></svg
+          >
+        </button>
+      </div>
+
+      <!-- Links List -->
+      <nav aria-label={navA11y.mobileNav} class="space-y-1">
+        <a
+          href={linkPath('')}
+          aria-current={currentPathWithoutLang === '/' ? 'page' : undefined}
+          class={`flex min-h-11 items-center rounded-md text-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${currentPathWithoutLang === '/' ? 'text-primary' : 'text-gray-900 hover:text-primary dark:text-gray-100'}`}
+          >{t('common.home')}</a
+        >
+
+        <!-- Services Nested Menu -->
+        <div class="my-2 space-y-4 border-y border-gray-100 py-4 dark:border-slate-800">
+          <div class="text-lg font-bold text-gray-900 dark:text-white">
+            {t('common.services')}
+          </div>
+          <a
+            href={linkPath('/services')}
+            aria-current={isActive('/services') ? 'page' : undefined}
+            class={`flex min-h-11 items-center rounded-sm border-s-2 ps-3 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${isActive('/services') ? 'border-primary text-primary' : 'border-primary/40 text-foreground/80 hover:text-primary'}`}
+            >{t('common.allServices')}</a
+          >
+
+          <!-- SEO Services Subgroup -->
+          <div class="space-y-2 ps-3">
+            <p class="text-xs font-bold tracking-wider text-muted-foreground uppercase">
+              {t('common.seoServices')}
+            </p>
+            <div class="grid grid-cols-2 gap-1.5 border-s border-gray-100 ps-3 dark:border-slate-800">
+              <a
+                href={linkPath('/services/seo')}
+                class="flex min-h-11 items-center text-sm text-foreground/80 hover:text-primary"
+                >{t('services.seoTitle')}</a
+              >
+              <a
+                href={linkPath('/services/local-seo')}
+                class="flex min-h-11 items-center text-sm text-foreground/80 hover:text-primary"
+                >{t('services.localSeoTitle')}</a
+              >
+              <a
+                href={linkPath('/services/link-building')}
+                class="flex min-h-11 items-center text-sm text-foreground/80 hover:text-primary"
+                >{t('services.linkBuildingTitle')}</a
+              >
+              <a
+                href={linkPath('/services/content-creation')}
+                class="flex min-h-11 items-center text-sm text-foreground/80 hover:text-primary"
+                >{t('services.contentCreationTitle')}</a
+              >
+            </div>
+          </div>
+
+          <!-- Development Services Subgroup -->
+          <div class="space-y-2 ps-3">
+            <p class="text-xs font-bold tracking-wider text-muted-foreground uppercase">
+              {t('common.developmentServices')}
+            </p>
+            <div class="grid grid-cols-2 gap-1.5 border-s border-gray-100 ps-3 dark:border-slate-800">
+              <a
+                href={linkPath('/services/web-development')}
+                class="flex min-h-11 items-center text-sm text-foreground/80 hover:text-primary"
+                >{t('services.webDevTitle')}</a
+              >
+              <a
+                href={linkPath('/services/wordpress-development')}
+                class="flex min-h-11 items-center text-sm text-foreground/80 hover:text-primary"
+                >{t('wordpress.wordpressAndWoocommerce')}</a
+              >
+              <a
+                href={linkPath('/services/web-design')}
+                class="flex min-h-11 items-center text-sm text-foreground/80 hover:text-primary"
+                >{t('common.webDesignAndDevelopment')}</a
+              >
+              <a
+                href={linkPath('/services/ecommerce')}
+                class="flex min-h-11 items-center text-sm text-foreground/80 hover:text-primary"
+                >{t('ecommerce.title', { fallback: 'E-commerce' })}</a
+              >
+            </div>
+          </div>
+
+          <!-- Support & B2B Subgroup -->
+          <div class="space-y-2 ps-3">
+            <p class="text-xs font-bold tracking-wider text-muted-foreground uppercase">
+              {t('common.supportServices', { fallback: 'Support & Enterprise B2B' })}
+            </p>
+            <div class="grid grid-cols-2 gap-1.5 border-s border-gray-100 ps-3 dark:border-slate-800">
+              <a
+                href={linkPath('/services/speed-optimization')}
+                class="flex min-h-11 items-center text-sm text-foreground/80 hover:text-primary"
+                >{
+                  lang === 'fa'
+                    ? 'افزایش سرعت'
+                    : lang === 'ar'
+                      ? 'تسريع الموقع'
+                      : 'Speed Optimization'
+                }</a
+              >
+              <a
+                href={linkPath('/services/ui-ux-audit')}
+                class="flex min-h-11 items-center text-sm text-foreground/80 hover:text-primary"
+                >{lang === 'fa' ? 'ممیزی UI/UX' : lang === 'ar' ? 'تدقيق UI/UX' : 'UI/UX Audit'}</a
+              >
+              <a
+                href={linkPath('/services/website-maintenance')}
+                class="flex min-h-11 items-center text-sm text-foreground/80 hover:text-primary"
+                >{
+                  lang === 'fa' ? 'پشتیبانی سایت' : lang === 'ar' ? 'صيانة المواقع' : 'Maintenance'
+                }</a
+              >
+              <a
+                href={linkPath('/industrial-web-design')}
+                class="flex min-h-11 items-center text-sm text-foreground/80 hover:text-primary"
+                >{
+                  lang === 'fa' ? 'سایت صنعتی' : lang === 'ar' ? 'مواقع صناعية' : 'Industrial B2B'
+                }</a
+              >
+              <a
+                href={linkPath('/export-web-design')}
+                class="flex min-h-11 items-center text-sm text-foreground/80 hover:text-primary"
+                >{
+                  lang === 'fa' ? 'سایت صادراتی' : lang === 'ar' ? 'مواقع التصدير' : 'Export Portals'
+                }</a
+              >
+              <a
+                href={linkPath('/enterprise-automation')}
+                class="flex min-h-11 items-center text-sm text-foreground/80 hover:text-primary"
+                >{
+                  lang === 'fa' ? 'اتوماسیون ERP' : lang === 'ar' ? 'أتمتة ERP' : 'ERP Automation'
+                }</a
+              >
+            </div>
+          </div>
+        </div>
+
+        {
+          navItems.map((item) => (
+            <a
+              href={linkPath(item.href)}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              class={`flex min-h-11 items-center rounded-md text-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${isActive(item.href) ? 'text-primary' : 'text-gray-900 hover:text-primary dark:text-gray-100'}`}
+            >
+              {t(item.label)}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+
+    <div class="pb-[env(safe-area-inset-bottom)]">
+      <!-- Language buttons Inline -->
+      <div class="flex justify-center gap-2 border-t border-gray-100 py-4 dark:border-slate-800">
+        {
+          Object.entries(languages).map(([code, meta]) => (
+            <a
+              href={`/${code}${currentPathWithoutLang}`}
+              aria-current={lang === code ? 'true' : undefined}
+              class={`flex min-h-11 items-center justify-center rounded-lg border px-4 text-xs font-bold transition-colors ${lang === code ? 'border-primary bg-primary text-primary-foreground' : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50 dark:border-slate-700 dark:bg-slate-800 dark:text-gray-300 dark:hover:bg-slate-700'}`}
+            >
+              {meta.nativeName}
+            </a>
+          ))
+        }
+      </div>
+
+      <!-- Consultation Button -->
+      <button
+        type="button"
+        id="open-consultation-btn-mobile"
+        class="min-h-11 w-full cursor-pointer rounded-xl bg-primary py-3 text-center font-bold text-primary-foreground shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+      >
+        {t('common.freeConsultation')}
+      </button>
+
+      <!-- Theme Toggle -->
+      <button
+        type="button"
+        id="theme-toggle-mobile"
+        data-label-dark={t('common.switchToDark', { fallback: 'Switch to dark mode' })}
+        data-label-light={t('common.switchToLight', { fallback: 'Switch to light mode' })}
+        class="mt-3 flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gray-100 py-3 text-center font-bold text-gray-700 shadow-xs transition-colors hover:bg-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:bg-slate-800 dark:text-gray-200 dark:hover:bg-slate-700"
+        aria-label={t('common.switchToDark', { fallback: 'Switch to dark mode' })}
+      >
+        <svg
+          data-icon="sun"
+          aria-hidden="true"
+          class="hidden h-5 w-5 text-yellow-400"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          ><circle cx="12" cy="12" r="4"></circle><path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+          ></path></svg
+        >
+        <svg
+          data-icon="moon"
+          aria-hidden="true"
+          class="h-5 w-5 text-gray-600 dark:text-gray-300"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          ><path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg
+        >
+        <span data-theme-label
+          >{t('common.switchToDark', { fallback: 'Switch to dark mode' })}</span
+        >
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Native HTML5 Dialog for Consultation Form (closedby="any" + progressive fallback) -->
 <dialog
   id="consultation-modal"
-  class={`fixed inset-0 m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-3xl border border-gray-100 bg-white p-0 ${fontClass} shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-xs dark:border-slate-800 dark:bg-slate-900`}
+  closedby="any"
+  aria-labelledby="consultation-modal-title"
+  class={`fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto overscroll-y-contain rounded-3xl border border-gray-100 bg-white p-0 ${fontClass} shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-xs dark:border-slate-800 dark:bg-slate-900`}
 >
   <div class="relative p-6 text-foreground sm:p-8">
     <button
       type="button"
       id="close-modal-btn"
-      class="absolute top-4 end-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-700 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:text-gray-400 dark:hover:bg-slate-800 dark:hover:text-gray-200"
+      class="absolute top-4 end-4 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-gray-600 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:text-gray-300 dark:hover:bg-slate-800 dark:hover:text-white"
       aria-label={t('consultation.cancel', { fallback: 'Close' })}
     >
       <svg aria-hidden="true" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
@@ -793,9 +927,9 @@ const formFeedback = {
       >
     </button>
     <div class="mb-6 text-center">
-      <div class="text-2xl font-bold text-gray-900 dark:text-white">
+      <h2 id="consultation-modal-title" class="text-2xl font-bold text-gray-900 dark:text-white">
         {t('consultation.title', { fallback: 'Free Consultation' })}
-      </div>
+      </h2>
       <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
         {
           t('consultation.description', {
@@ -806,6 +940,7 @@ const formFeedback = {
     </div>
     <form
       id="consultation-form"
+      data-msg-sending={formFeedback.sending}
       data-msg-success={formFeedback.success}
       data-msg-error={formFeedback.error}
       data-msg-network={formFeedback.network}
@@ -824,7 +959,7 @@ const formFeedback = {
           name="name"
           required
           autocomplete="name"
-          class="h-11 w-full rounded-xl border border-gray-200 bg-white px-4 text-sm text-gray-900 focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+          class="h-11 w-full rounded-xl border border-gray-200 bg-white px-4 text-base text-gray-900 focus:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
         />
       </div>
       <div>
@@ -840,7 +975,7 @@ const formFeedback = {
           name="phone"
           required
           autocomplete="tel"
-          class="h-11 w-full rounded-xl border border-gray-200 bg-white px-4 text-sm text-gray-900 focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+          class="h-11 w-full rounded-xl border border-gray-200 bg-white px-4 text-base text-gray-900 focus:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
           dir="ltr"
         />
       </div>
@@ -856,7 +991,7 @@ const formFeedback = {
           type="email"
           name="email"
           autocomplete="email"
-          class="h-11 w-full rounded-xl border border-gray-200 bg-white px-4 text-sm text-gray-900 focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+          class="h-11 w-full rounded-xl border border-gray-200 bg-white px-4 text-base text-gray-900 focus:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
           dir="ltr"
         />
       </div>
@@ -872,34 +1007,45 @@ const formFeedback = {
           name="message"
           rows="3"
           required
-          class="w-full resize-none rounded-xl border border-gray-200 bg-white p-3 text-sm text-gray-900 focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+          class="w-full resize-none rounded-xl border border-gray-200 bg-white p-3 text-base text-gray-900 focus:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
         ></textarea>
       </div>
 
       <!-- Honeypot -->
-      <input type="text" name="company" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+      <input
+        type="text"
+        name="company"
+        tabindex="-1"
+        autocomplete="off"
+        class="hidden"
+        aria-hidden="true"
+      />
 
       <button
         type="submit"
         id="consultation-submit-btn"
-        class="h-11 w-full cursor-pointer rounded-xl bg-primary font-bold text-primary-foreground shadow-md transition-colors hover:bg-primary/95 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-60"
+        class="h-11 w-full cursor-pointer rounded-xl bg-primary font-bold text-primary-foreground shadow-md transition-colors hover:bg-primary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-60"
       >
         {t('consultation.sendRequest', { fallback: 'Send Request' })}
       </button>
 
       <div class="relative flex items-center justify-center py-1">
-        <div class="border-t border-gray-200 dark:border-slate-800 w-full"></div>
-        <span class="bg-white dark:bg-slate-900 px-3 text-xs text-gray-400 font-medium">{lang === 'fa' ? 'یا' : lang === 'ar' ? 'أو' : 'OR'}</span>
+        <div class="w-full border-t border-gray-200 dark:border-slate-800"></div>
+        <span class="bg-white px-3 text-xs font-medium text-gray-600 dark:bg-slate-900 dark:text-gray-400"
+          >{lang === 'fa' ? 'یا' : lang === 'ar' ? 'أو' : 'OR'}</span
+        >
       </div>
 
       <a
         href={navWhatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-sm font-bold text-emerald-700 transition-colors hover:bg-emerald-500 hover:text-white dark:text-emerald-400 dark:hover:text-white"
+        class="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-emerald-600/30 bg-emerald-500/10 text-sm font-bold text-emerald-700 transition-colors hover:bg-emerald-700 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 dark:text-emerald-400 dark:hover:text-white"
       >
         <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-1.002 3.66 3.745-.993zm11.233-6.793c-.274-.137-1.625-.802-1.876-.893-.252-.092-.435-.137-.618.137-.183.274-.709.893-.869 1.076-.16.183-.32.206-.594.069-.274-.137-1.157-.426-2.204-1.36-.816-.728-1.367-1.628-1.527-1.902-.16-.274-.017-.422.12-.558.123-.122.274-.32.411-.48.137-.16.183-.274.274-.457.091-.183.046-.343-.023-.48-.069-.137-.618-1.486-.847-2.036-.223-.536-.45-.463-.618-.472-.16-.008-.343-.01-.526-.01-.183 0-.48.069-.731.343-.251.274-.96.938-.96 2.288 0 1.35.983 2.653 1.12 2.836.137.184 1.935 2.955 4.689 4.144.655.283 1.166.452 1.564.578.658.209 1.258.179 1.732.108.529-.079 1.625-.664 1.854-1.303.229-.639.229-1.187.16-1.303-.069-.115-.252-.183-.526-.32z"/>
+          <path
+            d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-1.002 3.66 3.745-.993zm11.233-6.793c-.274-.137-1.625-.802-1.876-.893-.252-.092-.435-.137-.618.137-.183.274-.709.893-.869 1.076-.16.183-.32.206-.594.069-.274-.137-1.157-.426-2.204-1.36-.816-.728-1.367-1.628-1.527-1.902-.16-.274-.017-.422.12-.558.123-.122.274-.32.411-.48.137-.16.183-.274.274-.457.091-.183.046-.343-.023-.48-.069-.137-.618-1.486-.847-2.036-.223-.536-.45-.463-.618-.472-.16-.008-.343-.01-.526-.01-.183 0-.48.069-.731.343-.251.274-.96.938-.96 2.288 0 1.35.983 2.653 1.12 2.836.137.184 1.935 2.955 4.689 4.144.655.283 1.166.452 1.564.578.658.209 1.258.179 1.732.108.529-.079 1.625-.664 1.854-1.303.229-.639.229-1.187.16-1.303-.069-.115-.252-.183-.526-.32z"
+          ></path>
         </svg>
         {waDirectLabel}
       </a>
@@ -919,45 +1065,36 @@ const formFeedback = {
   (() => {
     let documentListenersBound = false;
 
+    function addLightDismissFallback(dialogEl) {
+      if (!dialogEl || 'closedBy' in HTMLDialogElement.prototype) return;
+      if (dialogEl.dataset.fallbackBound === 'true') return;
+      dialogEl.dataset.fallbackBound = 'true';
+      let pointerDownOutside = false;
+      dialogEl.addEventListener('pointerdown', (e) => {
+        pointerDownOutside = e.target === dialogEl;
+      });
+      dialogEl.addEventListener('click', (e) => {
+        if (pointerDownOutside && e.target === dialogEl) {
+          dialogEl.close();
+        }
+        pointerDownOutside = false;
+      });
+    }
+
     function setupNavbar() {
       const mobileBtn = document.getElementById('mobile-menu-btn');
       const drawer = document.getElementById('mobile-drawer');
       const drawerCloseBtn = document.getElementById('mobile-drawer-close');
 
       function openDrawer() {
-        if (!drawer) return;
-        drawer.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
+        if (!drawer || drawer.open) return;
+        drawer.showModal();
         if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'true');
-        if (drawerCloseBtn) drawerCloseBtn.focus();
       }
 
       function closeDrawer() {
-        if (!drawer) return;
-        drawer.classList.add('hidden');
-        document.body.style.overflow = '';
-        if (mobileBtn) {
-          mobileBtn.setAttribute('aria-expanded', 'false');
-          mobileBtn.focus();
-        }
-      }
-
-      function trapDrawerFocus(e) {
-        if (!drawer || drawer.classList.contains('hidden')) return;
-        if (e.key !== 'Tab') return;
-        const focusables = drawer.querySelectorAll(
-          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
-        );
-        if (!focusables.length) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          if (last && typeof last.focus === 'function') last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          if (first && typeof first.focus === 'function') first.focus();
-        }
+        if (!drawer || !drawer.open) return;
+        drawer.close();
       }
 
       if (mobileBtn && drawer) {
@@ -965,15 +1102,19 @@ const formFeedback = {
         if (drawerCloseBtn) {
           drawerCloseBtn.onclick = closeDrawer;
         }
-        drawer.onclick = (e) => {
-          if (e.target === drawer) closeDrawer();
-        };
-        drawer.addEventListener('keydown', trapDrawerFocus);
+        addLightDismissFallback(drawer);
+        if (drawer.dataset.closeSyncBound !== 'true') {
+          drawer.dataset.closeSyncBound = 'true';
+          drawer.addEventListener('close', () => {
+            if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+          });
+        }
       }
 
       document.querySelectorAll('#desktop-services-btn, #desktop-lang-btn').forEach((btn) => {
         const group = btn.closest('.group');
-        if (!group) return;
+        if (!group || group.dataset.syncBound === 'true') return;
+        group.dataset.syncBound = 'true';
         const sync = () =>
           btn.setAttribute('aria-expanded', String(group.matches(':hover, :focus-within')));
         group.addEventListener('mouseenter', sync);
@@ -1060,16 +1201,13 @@ const formFeedback = {
         };
       }
       if (closeBtn && dialog) closeBtn.onclick = () => dialog.close();
-      if (dialog) {
-        dialog.onclick = (e) => {
-          if (e.target === dialog) dialog.close();
-        };
-      }
+      if (dialog) addLightDismissFallback(dialog);
 
       if (consultForm && consultSubmitBtn && consultResponseMsg) {
         consultForm.onsubmit = async (e) => {
           e.preventDefault();
           const origText = consultSubmitBtn.textContent;
+          const msgSending = consultForm.dataset.msgSending || 'Sending...';
           const msgSuccess = consultForm.dataset.msgSuccess || 'Request submitted!';
           const msgError = consultForm.dataset.msgError || 'Could not send request.';
           const msgNetwork = consultForm.dataset.msgNetwork || 'Network error. Please try again.';
@@ -1083,13 +1221,12 @@ const formFeedback = {
             company: String(fd.get('company') || ''),
           };
 
-          // Optimistic UI: immediately confirm receipt to the user while syncing in background;
-          // roll back cleanly with preserved inputs if the server rejects or network fails.
           consultSubmitBtn.disabled = true;
-          consultSubmitBtn.textContent = '✓ ' + origText;
-          consultResponseMsg.textContent = msgSuccess;
+          consultSubmitBtn.setAttribute('aria-busy', 'true');
+          consultSubmitBtn.textContent = msgSending;
+          consultResponseMsg.textContent = msgSending;
           consultResponseMsg.className =
-            'rounded-xl bg-emerald-50 px-4 py-2.5 text-center text-sm font-medium text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 block';
+            'rounded-xl bg-gray-100 px-4 py-2.5 text-center text-sm font-medium text-gray-700 dark:bg-slate-800 dark:text-gray-200 block';
 
           const controller = new AbortController();
           const timeout = setTimeout(() => controller.abort(), 12000);
@@ -1104,25 +1241,31 @@ const formFeedback = {
 
             if (res.ok) {
               consultForm.reset();
+              consultResponseMsg.textContent = msgSuccess;
+              consultResponseMsg.className =
+                'rounded-xl bg-emerald-50 px-4 py-2.5 text-center text-sm font-medium text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 block';
               setTimeout(() => {
                 if (dialog && dialog.open) dialog.close();
                 consultResponseMsg.classList.add('hidden');
                 consultSubmitBtn.disabled = false;
+                consultSubmitBtn.removeAttribute('aria-busy');
                 consultSubmitBtn.textContent = origText;
               }, 1600);
             } else {
               const data = await res.json().catch(() => ({}));
               consultResponseMsg.textContent = data.error || msgError;
               consultResponseMsg.className =
-                'rounded-xl bg-rose-50 px-4 py-2.5 text-center text-sm font-medium text-rose-600 dark:bg-rose-950/60 dark:text-rose-300 block';
+                'rounded-xl bg-rose-50 px-4 py-2.5 text-center text-sm font-medium text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 block';
               consultSubmitBtn.disabled = false;
+              consultSubmitBtn.removeAttribute('aria-busy');
               consultSubmitBtn.textContent = origText;
             }
           } catch (err) {
             consultResponseMsg.textContent = msgNetwork;
             consultResponseMsg.className =
-              'rounded-xl bg-rose-50 px-4 py-2.5 text-center text-sm font-medium text-rose-600 dark:bg-rose-950/60 dark:text-rose-300 block';
+              'rounded-xl bg-rose-50 px-4 py-2.5 text-center text-sm font-medium text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 block';
             consultSubmitBtn.disabled = false;
+            consultSubmitBtn.removeAttribute('aria-busy');
             consultSubmitBtn.textContent = origText;
           } finally {
             clearTimeout(timeout);
@@ -1142,15 +1285,20 @@ const formFeedback = {
         });
         document.addEventListener('keydown', (e) => {
           if (e.key !== 'Escape') return;
-          const d = document.getElementById('mobile-drawer');
-          if (d && !d.classList.contains('hidden')) {
-            d.classList.add('hidden');
-            document.body.style.overflow = '';
-            const mb = document.getElementById('mobile-menu-btn');
-            if (mb) {
-              mb.setAttribute('aria-expanded', 'false');
-              mb.focus();
-            }
+          const langBtn = document.getElementById('mobile-lang-btn');
+          const langDd = document.getElementById('mobile-lang-dropdown');
+          if (langBtn && langDd && !langDd.classList.contains('hidden')) {
+            langDd.classList.add('hidden');
+            langBtn.setAttribute('aria-expanded', 'false');
+            langBtn.focus();
+          }
+          const active = document.activeElement;
+          if (
+            active &&
+            active.closest &&
+            active.closest('#desktop-services-panel, #desktop-lang-panel')
+          ) {
+            active.blur();
           }
         });
       }

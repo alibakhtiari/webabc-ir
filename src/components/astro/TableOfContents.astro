@@ -9,8 +9,11 @@ interface Props {
 
 const { headings, lang } = Astro.props;
 const dictionary = await getDictionary(lang);
+const fontClass = lang === 'en' ? 'font-sans' : lang === 'ar' ? 'font-arabic' : 'font-persian';
 
-const titleText = dictionary.blog?.tableOfContents || 'فهرست مطالب';
+const titleText =
+  dictionary.blog?.tableOfContents ||
+  (lang === 'fa' ? 'فهرست مطالب' : lang === 'ar' ? 'جدول المحتويات' : 'Table of Contents');
 
 // Filter for h2 and h3
 const filteredHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
@@ -18,15 +21,11 @@ const filteredHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 if (filteredHeadings.length === 0) return null;
 ---
 
-<div
-  class="mb-8 overflow-hidden rounded-2xl border border-primary/15 bg-linear-to-br from-primary/5 to-white font-persian shadow-xs dark:border-slate-800 dark:to-slate-900"
+<details
+  class={`group mb-8 overflow-hidden rounded-2xl border border-primary/15 bg-linear-to-br from-primary/5 to-white shadow-xs dark:border-slate-800 dark:to-slate-900 ${fontClass}`}
 >
-  <button
-    type="button"
-    id="toc-toggle"
-    class="flex w-full cursor-pointer items-center justify-between rounded-md p-5 transition-all hover:bg-primary/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-    aria-expanded="false"
-    aria-controls="toc-content"
+  <summary
+    class="flex min-h-12 w-full cursor-pointer list-none items-center justify-between rounded-md p-5 transition-colors hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
   >
     <span class="flex items-center gap-2 text-lg font-bold text-gray-900 dark:text-white">
       <svg
@@ -43,28 +42,27 @@ if (filteredHeadings.length === 0) return null;
     </span>
     <svg
       aria-hidden="true"
-      id="toc-arrow"
-      class="h-5 w-5 text-gray-500 transition-transform duration-300 dark:text-gray-400"
+      class="h-5 w-5 text-gray-500 transition-transform duration-200 group-open:rotate-180 dark:text-gray-400"
       fill="none"
       stroke="currentColor"
       stroke-width="2"
       viewBox="0 0 24 24"
       ><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg
     >
-  </button>
+  </summary>
   <nav
-    id="toc-content"
-    class="hidden border-t border-gray-100/55 px-6 pt-4 pb-6 dark:border-slate-800"
+    aria-label={titleText}
+    class="border-t border-gray-100/55 px-6 pt-4 pb-6 dark:border-slate-800"
   >
     <ul class="space-y-1.5">
       {
         filteredHeadings.map((item) => (
-          <li class={item.depth === 3 ? 'pl-4 opacity-90' : ''}>
+          <li class={item.depth === 3 ? 'ps-4 opacity-90' : ''}>
             <a
               href={`#${item.slug}`}
-              class={`block rounded-md border-s-2 border-transparent px-3 py-1.5 text-sm transition-all hover:border-primary hover:bg-primary/5 hover:text-primary ${
+              class={`block rounded-md border-s-2 border-transparent px-3 py-2 text-sm transition-colors hover:border-primary hover:bg-primary/5 hover:text-primary ${
                 item.depth === 3
-                  ? 'font-normal text-gray-500 dark:text-gray-400'
+                  ? 'font-normal text-gray-600 dark:text-gray-400'
                   : 'font-semibold text-gray-700 dark:text-gray-200'
               }`}
             >
@@ -75,27 +73,4 @@ if (filteredHeadings.length === 0) return null;
       }
     </ul>
   </nav>
-</div>
-
-<script is:inline>
-  (() => {
-    function initToc() {
-      const tocToggle = document.getElementById('toc-toggle');
-      const tocContent = document.getElementById('toc-content');
-      const tocArrow = document.getElementById('toc-arrow');
-
-      if (tocToggle && tocContent && tocArrow) {
-        tocToggle.onclick = () => {
-          const isHidden = tocContent.classList.toggle('hidden');
-          tocArrow.classList.toggle('rotate-180', !isHidden);
-          tocToggle.setAttribute('aria-expanded', String(!isHidden));
-        };
-      }
-    }
-
-    document.addEventListener('astro:page-load', initToc);
-    if (document.readyState === 'complete' || document.readyState === 'interactive') {
-      initToc();
-    }
-  })();
-</script>
+</details>
