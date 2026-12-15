@@ -69,7 +69,7 @@ The three components of INP represent distinct architectural bottlenecks:
 - **Processing Time**: The total computation time consumed by your application's JavaScript event handlers. Synchronous calculations, DOM queries, and state management updates inflate this phase.
 - **Presentation Delay**: The duration required by the browser to recalculate styles, recalculate layout geometry, paint altered pixels, and composite the resulting frame to the display buffer.
 
-To maintain an INP score under the 200-millisecond threshold, developers must aggressively reduce main-thread blocking tasks exceeding 50 milliseconds. When an event fires, the browser must deliver immediate visual acknowledgment—such as an active button state, a lightweight spinner, or an optimistic UI update—before computing expensive downstream operations.
+To maintain an INP score under the 200-millisecond threshold, developers must aggressively reduce main-thread blocking tasks exceeding 50 milliseconds. When an event fires, the browser must deliver immediate visual acknowledgment, such as an active button state, a lightweight spinner, or an optimistic UI update, before computing expensive downstream operations.
 
 ## 3. LCP Breakdown: Optimizing the Four Critical Subparts
 
@@ -152,7 +152,7 @@ When evaluating your full stack, integrate automated continuous testing into you
 
 Core Web Vitals directly determine search crawler efficiency, indexation velocity, and citation selection in generative AI engines. Autonomous AI agents and answer engines penalize high-latency websites to optimize their compute budgets, favoring lightning-fast resources that deliver clean structured content in milliseconds.
 
-The rapid rise of AI search engines—including Google AI Overviews, Perplexity, and conversational chatbots—has transformed the relationship between site speed and organic visibility. AI retrieval systems rely on distributed headless scrapers and LLM context crawlers that operate under strict compute resource limits and real-time timeout windows.
+The rapid rise of AI search engines, including Google AI Overviews, Perplexity, and conversational chatbots, has transformed the relationship between site speed and organic visibility. AI retrieval systems rely on distributed headless scrapers and LLM context crawlers that operate under strict compute resource limits and real-time timeout windows.
 
 ```
 +-------------------------------------------------------------------------+

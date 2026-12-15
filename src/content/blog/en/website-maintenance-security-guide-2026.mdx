@@ -31,11 +31,11 @@ Whether you manage a custom web application or an enterprise WooCommerce platfor
 
 Website maintenance is the scheduled work that keeps a site secure, available, fast, and legally current after launch. It spans four operational areas: automated backups with tested restores, security patching and malware scanning, database and performance tuning, and content hygiene such as privacy policies, broken links, and working forms.
 
-Each area fails on its own schedule, and each failure surfaces differently — as a hack, an outage, a slow page, or a legal complaint. Treating maintenance as "updating the CMS once in a while" is how sites drift into trouble. The four areas below are the scope; the later sections of this guide define the cadence.
+Each area fails on its own schedule, and each failure surfaces differently: as a hack, an outage, a slow page, or a legal complaint. Treating maintenance as "updating the CMS once in a while" is how sites drift into trouble. The four areas below are the scope; the later sections of this guide define the cadence.
 
 ### Automated Backups & Disaster Recovery
 
-Configuring automated daily or weekly off-site backups stored securely on cloud storage (S3/Google Cloud) with 1-click restore protocols. A backup that only exists on the same server as the site is a copy, not a recovery plan — a disk failure or ransomware event takes both with it.
+Configuring automated daily or weekly off-site backups stored securely on cloud storage (S3/Google Cloud) with 1-click restore protocols. A backup that only exists on the same server as the site is a copy, not a recovery plan: a disk failure or ransomware event takes both with it.
 
 ### Security Patches & Vulnerability Scanning
 
@@ -43,7 +43,7 @@ Conducting automated weekly malware scans, enforcing Web Application Firewalls (
 
 ### Database Cleaning & Performance Tuning
 
-Optimizing SQL database tables, clearing overhead logs and expired sessions, removing spam comments and orphaned revisions, and verifying clean HTML and privacy policies with our [Privacy Policy Generator](/en/tools/privacy-policy-generator/). Databases accumulate junk silently — the symptom appears first as sluggish admin screens, then as slow public pages.
+Optimizing SQL database tables, clearing overhead logs and expired sessions, removing spam comments and orphaned revisions, and verifying clean HTML and privacy policies with our [Privacy Policy Generator](/en/tools/privacy-policy-generator/). Databases accumulate junk silently: the symptom appears first as sluggish admin screens, then as slow public pages.
 
 ### Content & Compliance Hygiene
 
@@ -51,7 +51,7 @@ Rotating stale content, repairing broken internal links, confirming contact form
 
 ## 2. Technical Uptime & Server Health Monitoring
 
-Preventing unexpected downtime requires 24/7 automated server monitoring — continuous observation of response time, certificate validity, and the transaction paths that generate revenue. You cannot watch a server manually, and you should never learn about an outage from a customer. The checks below run on a schedule and alert a human the moment a threshold breaks.
+Preventing unexpected downtime requires 24/7 automated server monitoring: continuous observation of response time, certificate validity, and the transaction paths that generate revenue. You cannot watch a server manually, and you should never learn about an outage from a customer. The checks below run on a schedule and alert a human the moment a threshold breaks.
 
 - **Uptime Alerts**: Immediate SMS/Slack notifications if server response times exceed acceptable limits.
 - **SSL/TLS Expiration Audits**: Preventing security browser warnings by renewing certificates 30 days prior to expiration.
@@ -63,7 +63,7 @@ Monitoring without an assigned responder is decoration. Every alert needs an own
 
 ## 3. The Maintenance Cadence: Daily, Weekly, Monthly, Quarterly
 
-A maintenance cadence assigns every task to a fixed interval so nothing depends on remembering it. Work not on a calendar does not happen — it is deferred through one busy week, then another, until the site is months behind on patches and backups nobody has verified. Use this schedule as the default, adjusted for traffic and risk.
+A maintenance cadence assigns every task to a fixed interval so nothing depends on remembering it. Work not on a calendar does not happen: it is deferred through one busy week, then another, until the site is months behind on patches and backups nobody has verified. Use this schedule as the default, adjusted for traffic and risk.
 
 | Interval   | Tasks                                                                                                                                    |
 | :--------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
@@ -102,16 +102,16 @@ The discipline is keeping copies off the production server, under separate crede
 
 Build the strategy around four decisions:
 
-1. **What to capture** — application files, the database, and configuration (environment files, DNS zones, TLS certificates). Missing config turns a restore into an archaeology project.
-2. **Where it lives** — off-site cloud storage, in a separate account or bucket the web server cannot write to, so ransomware cannot follow the backup job.
-3. **How long it stays** — retention long enough to catch corruption that is discovered late, since a bad deploy noticed a week later needs a copy from before it.
-4. **Whether it restores** — a quarterly restore into staging, timed and observed. Untested backups fail in exactly the ways you would least want to discover.
+1. **What to capture**: application files, the database, and configuration (environment files, DNS zones, TLS certificates). Missing config turns a restore into an archaeology project.
+2. **Where it lives**: off-site cloud storage, in a separate account or bucket the web server cannot write to, so ransomware cannot follow the backup job.
+3. **How long it stays**: retention long enough to catch corruption that is discovered late, since a bad deploy noticed a week later needs a copy from before it.
+4. **Whether it restores**: a quarterly restore into staging, timed and observed. Untested backups fail in exactly the ways you would least want to discover.
 
-Define your recovery targets in plain language before you need them: how much data the business can afford to lose, and how long the site can stay offline. Those two answers set the cadence — which is why the e-commerce and portal sites in the cadence table back up daily or continuously, while a brochure site can run weekly.
+Define your recovery targets in plain language before you need them: how much data the business can afford to lose, and how long the site can stay offline. Those two answers set the cadence: which is why the e-commerce and portal sites in the cadence table back up daily or continuously, while a brochure site can run weekly.
 
 ## 6. Database Cleaning & Performance Tuning
 
-Database maintenance is the scheduled removal of accumulated junk and verifying queries still run fast as tables grow. Every visit, form submission, revision, and failed login writes rows; over months those rows bloat tables, inflate indexes, and slow the public site and the admin panel. The work is preventive — monthly it is routine, yearly it is a migration.
+Database maintenance is the scheduled removal of accumulated junk and verifying queries still run fast as tables grow. Every visit, form submission, revision, and failed login writes rows; over months those rows bloat tables, inflate indexes, and slow the public site and the admin panel. The work is preventive: monthly it is routine, yearly it is a migration.
 
 The procedure:
 
@@ -119,7 +119,7 @@ The procedure:
 2. **Clear overhead**: expired sessions, spam and trashed comments, orphaned postmeta, and logs that outlived their usefulness.
 3. **Rebuild and reindex**: tables accumulate fragmentation as rows are updated and deleted; rebuilding reclaims space and restores index efficiency.
 4. **Review the slow queries**: enable slow-query logging, take the top offenders, and fix them with indexing or query changes rather than adding cache layers over the top.
-5. **Archive instead of delete** where data has reporting value — move old rows out of the hot tables rather than discarding them.
+5. **Archive instead of delete** where data has reporting value: move old rows out of the hot tables rather than discarding them.
 6. **Verify on staging**: run the same cleanup against a copy, measure before and after, then apply the confirmed script to production.
 
 If admin screens feel slow but public pages do not, the database is the first suspect; if public pages are slow and the database is clean, look at caching and front-end assets instead.
@@ -128,7 +128,7 @@ If admin screens feel slow but public pages do not, the database is the first su
 
 This case study covers our ongoing website maintenance and security management for [Behrad DC](/en/portfolio/behrad-dc/), a major digital agency portal. Implementing proactive WAF protection, disciplined patching, and database optimization achieved **99.99% server uptime** and zero security breaches over 36 consecutive months.
 
-The engagement follows the protocol described above: daily backup and uptime verification, weekly scans and patch cycles, monthly database and account reviews, and quarterly restore tests. What the numbers reflect is not a one-off cleanup but a cadence that never lapsed — the portal absorbed traffic growth and attempted attacks without an incident because the boring, recurring work stayed boring.
+The engagement follows the protocol described above: daily backup and uptime verification, weekly scans and patch cycles, monthly database and account reviews, and quarterly restore tests. What the numbers reflect is not a one-off cleanup but a cadence that never lapsed: the portal absorbed traffic growth and attempted attacks without an incident because the boring, recurring work stayed boring.
 
 Discover our dedicated [Website Maintenance Services](/en/services/website-maintenance/) or explore our complete [Web Development Solutions](/en/services/web-development/).
 
@@ -146,4 +146,4 @@ A maintenance checklist converts the sections above into tasks you can assign an
 8. **Audit Technical SEO**: Verify clean 404 exclusions and XML sitemap health using our [Developer Tools](/en/tools/).
 9. **Watch the alerts**: assign an owner to every uptime and backup alert, and review misses daily.
 
-Maintenance is not a project with an end date — it is the operating cost of running a site that people trust. Put the tasks on a calendar, give each one an owner, and rehearse the recovery once a quarter, and the emergencies simply stop happening.
+Maintenance is not a project with an end date: it is the operating cost of running a site that people trust. Put the tasks on a calendar, give each one an owner, and rehearse the recovery once a quarter, and the emergencies simply stop happening.

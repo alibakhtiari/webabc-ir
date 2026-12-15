@@ -55,7 +55,7 @@ Accessibility findings usually double as usability findings: text that fails con
 
 ### Funnel Friction & Conversion Leaks
 
-Walking the primary conversion paths end to end — signup, checkout, enquiry — and recording every field, decision, and dead end the user must pass through. Each extra step is a place the funnel leaks, and each unclear label is a place users hesitate. This is the objective that ties the audit to revenue: navigation flaws and accessibility gaps matter most when they sit directly on the path to a completed conversion.
+Walking the primary conversion paths end to end, signup, checkout, enquiry, and recording every field, decision, and dead end the user must pass through. Each extra step is a place the funnel leaks, and each unclear label is a place users hesitate. This is the objective that ties the audit to revenue: navigation flaws and accessibility gaps matter most when they sit directly on the path to a completed conversion.
 
 ## 2. Quantitative & Qualitative Data Analysis
 
@@ -67,9 +67,9 @@ Analytics without recordings guesses intent; recordings without analytics overwe
 - **Readability & Content Hierarchy**: Verifying font sizing and scanability with our [Readability Checker](/en/tools/readability-checker/).
 - **User Flow Benchmarking**: Mapping the exact number of clicks required to reach key conversion goals.
 
-**Triangulate before you conclude.** When a heatmap, a funnel chart, and a set of recordings all point at the same element, the finding is safe to prioritise. When only one source implicates it, keep looking — a misfiring analytics event can fabricate a drop-off that exists in the dashboard and nowhere else, so verify event instrumentation before you write the fix.
+**Triangulate before you conclude.** When a heatmap, a funnel chart, and a set of recordings all point at the same element, the finding is safe to prioritise. When only one source implicates it, keep looking: a misfiring analytics event can fabricate a drop-off that exists in the dashboard and nowhere else, so verify event instrumentation before you write the fix.
 
-**Let recordings explain the chart.** Funnel analytics show the step where users leave; session recordings show the hesitation immediately before it — the error message they re-read, the fee they discover late, the field they abandon. That sequence is what separates a finding ("users drop at step three") from a diagnosis ("users drop because the delivery cost is invisible until payment").
+**Let recordings explain the chart.** Funnel analytics show the step where users leave; session recordings show the hesitation immediately before it: the error message they re-read, the fee they discover late, the field they abandon. That sequence is what separates a finding ("users drop at step three") from a diagnosis ("users drop because the delivery cost is invisible until payment").
 
 **Bring the qualitative voice in directly.** Support tickets, sales call notes, and short on-site surveys surface friction nobody has hit in the sample yet. None of it needs statistical treatment to be useful: recurring complaints in the customer's own words are a prioritisation input, not a hypothesis waiting for significance testing.
 
@@ -79,11 +79,11 @@ Run a UI/UX audit as a fixed five-stage procedure: collect analytics and session
 
 A defined sequence is what keeps the audit evidence-led instead of opinion-led.
 
-1. **Scope the audit to real user goals.** Name the two or three actions the interface exists to produce — purchase, qualified signup, booked call — and audit every screen that contributes to one of them. Screens outside those paths get a light pass, not equal attention.
+1. **Scope the audit to real user goals.** Name the two or three actions the interface exists to produce, purchase, qualified signup, booked call, and audit every screen that contributes to one of them. Screens outside those paths get a light pass, not equal attention.
 2. **Instrument and collect.** Confirm events fire correctly, then gather funnel data, heatmaps, and recordings from a representative stretch of live traffic. Bad instrumentation produces authoritative-looking findings about a problem that does not exist.
 3. **Run the heuristic and accessibility passes.** Score page types against Nielsen's principles and WCAG checkpoints, checking contrast, touch targets, focus order, and error recovery with the tools linked in section 1.
 4. **Walk the flows yourself.** Complete every primary conversion on a mid-range phone over a throttled connection, then in a screen reader. Fresh eyes catch what regular users have learned to work around.
-5. **Rank and specify the findings.** Attach evidence — screenshot, recording timestamp, funnel step — to each issue, then write the fix as a concrete change ("show delivery cost at cart", not "improve transparency").
+5. **Rank and specify the findings.** Attach evidence, screenshot, recording timestamp, funnel step, to each issue, then write the fix as a concrete change ("show delivery cost at cart", not "improve transparency").
 
 A structured audit of this scope typically takes between 3 to 7 business days, depending on how many templates and user states the product has. The report that comes out should let a developer start work without a follow-up meeting to decode it.
 
@@ -95,15 +95,15 @@ That ranking is what stops a redesign from spending its budget on the screens st
 
 Classify every finding into one of three severity levels before you rank it:
 
-- **Blockers**: The user cannot complete the task — a broken field validation, a hidden control, a payment step that fails on a specific device. Blockers ship first, even when the surrounding redesign is months away.
-- **Friction**: The task completes but costs extra effort or trust — a nine-field form, unclear error copy, totals that appear too late. Friction items are where conversion lift concentrates, so rank them by how far up the funnel they sit.
-- **Polish**: Inconsistencies and aesthetic debt with no observed behavioural cost. Schedule these behind blockers and friction, or drop them — a redesign composed only of polish is a new coat of paint over the same funnel.
+- **Blockers**: The user cannot complete the task: a broken field validation, a hidden control, a payment step that fails on a specific device. Blockers ship first, even when the surrounding redesign is months away.
+- **Friction**: The task completes but costs extra effort or trust: a nine-field form, unclear error copy, totals that appear too late. Friction items are where conversion lift concentrates, so rank them by how far up the funnel they sit.
+- **Polish**: Inconsistencies and aesthetic debt with no observed behavioural cost. Schedule these behind blockers and friction, or drop them: a redesign composed only of polish is a new coat of paint over the same funnel.
 
 Then split by effort. High-impact, low-effort fixes are quick wins you can ship while the larger redesign is still being designed. High-impact, high-effort items define the redesign scope itself and deserve wireframes, testing, and staged rollout. Anything low-impact in both directions goes on a list nobody has to feel guilty about ignoring.
 
 ## 5. Real-World Case Study: Complete UI/UX Overhaul
 
-Our full redesign of [Behrad DC](/en/portfolio/behrad-dc/), a digital agency portal, shows the pattern: clean visual hierarchy, streamlined user paths, and a shortened conversion form delivered a **180% increase in lead inquiries** and a 35% reduction in bounce rate. None of that came from a new colour palette — it came from removing the friction the audit had already identified.
+Our full redesign of [Behrad DC](/en/portfolio/behrad-dc/), a digital agency portal, shows the pattern: clean visual hierarchy, streamlined user paths, and a shortened conversion form delivered a **180% increase in lead inquiries** and a 35% reduction in bounce rate. None of that came from a new colour palette: it came from removing the friction the audit had already identified.
 
 Three decisions transferred directly from audit to implementation. Navigation collapsed from a deep tree into three clear routes, so visitors reached service pages without guessing which branch held their answer. The enquiry form dropped every field the sales team did not actually use, which removed the largest single hesitation on the conversion path. And visual hierarchy was rebuilt so one action per screen was unmistakable, which is what made the lead flow readable on first visit rather than on third.
 
@@ -122,4 +122,4 @@ Run this checklist before signing off a redesign: navigation audited on mobile, 
 7. **Test on a Mid-Range Phone**: Complete each conversion path on the device most of your traffic actually uses.
 8. **Rank Findings Before Designing**: Order the audit backlog by impact and effort so the redesign queue defends itself.
 
-An audit earns its fee when its findings survive into shipped code. Keep the ranked list visible, close items in order, and re-measure the same funnel afterwards — that loop, repeated, is what turns interface work into a conversion asset.
+An audit earns its fee when its findings survive into shipped code. Keep the ranked list visible, close items in order, and re-measure the same funnel afterwards: that loop, repeated, is what turns interface work into a conversion asset.

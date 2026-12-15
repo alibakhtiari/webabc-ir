@@ -28,13 +28,13 @@ faq:
     answer: 'Content production, third-party subscriptions, internal review time, and post-launch change requests usually sit outside the calculation. Those omissions are why the build number and the year-two budget differ, and why total cost of ownership should be estimated as a separate, annual formula.'
 ---
 
-A cost calculator sits between a vague brief and a formal quote: you enter what you know about the project, and it returns a market-rate band you can hold against agency proposals. This guide covers the mechanics — what the tool actually computes, the formulas behind each term, the inputs you must gather first, and the checks that catch an estimate built on bad assumptions.
+A cost calculator sits between a vague brief and a formal quote: you enter what you know about the project, and it returns a market-rate band you can hold against agency proposals. This guide covers the mechanics: what the tool actually computes, the formulas behind each term, the inputs you must gather first, and the checks that catch an estimate built on bad assumptions.
 
 For price bands by site type, see the head guide on [website cost in 2026](/en/blog/how-much-does-a-website-cost-2026/). For what each line of a quote buys in engineering effort, see [website cost drivers](/en/blog/website-development-cost-guide-2026/). This page is about calculating the number yourself, before anyone quotes you.
 
 ## 1. What Does a Website Cost Calculator Actually Calculate?
 
-A website cost calculator converts four inputs — platform choice, unique template count, design depth, and feature list — into a price band. It does not guess a number: it estimates the effort those inputs require, prices that effort at market rates for the scope, then adds the recurring costs that start after launch.
+A website cost calculator converts four inputs, platform choice, unique template count, design depth, and feature list, into a price band. It does not guess a number: it estimates the effort those inputs require, prices that effort at market rates for the scope, then adds the recurring costs that start after launch.
 
 Underneath, a calculator is an opinionated model of how development work accumulates. Each input maps to design, engineering, content entry, and QA effort, and each kind of effort carries a rate appropriate to the type of firm doing it. Change one input and the band moves by a predictable amount, which is why the tool compares scopes well even though it cannot predict your final invoice.
 
@@ -44,19 +44,19 @@ What it cannot do is price a brief you have not written. "A small business site"
 
 The formula behind a credible calculator is additive: base build, plus design depth, plus per-layout work, plus feature add-ons, plus language lines, plus first-year running costs. Every term corresponds to a line on the eventual invoice, which is why a formula you can inspect beats a single number you cannot.
 
-1. **Base build.** Platform setup — theme installation and configuration for a CMS project, or scaffolding, content model, and deployment for a custom build. This term sets the floor and rarely moves once the platform is chosen.
-2. **Design depth.** Template adaptation adds a small term. Custom UI/UX adds wireframes, a Figma prototype, a design system, and review rounds — the largest single swing in most estimates.
+1. **Base build.** Platform setup: theme installation and configuration for a CMS project, or scaffolding, content model, and deployment for a custom build. This term sets the floor and rarely moves once the platform is chosen.
+2. **Design depth.** Template adaptation adds a small term. Custom UI/UX adds wireframes, a Figma prototype, a design system, and review rounds: the largest single swing in most estimates.
 3. **Per-layout work.** Unique templates multiplied by build and QA effort. Pages that reuse a template add content entry; pages that need a new layout add design and engineering.
-4. **Feature add-ons.** Each integration — payments, booking, membership login, CRM sync, SMS, shipping — priced on its own line, because each carries implementation and testing effort independent of page count.
+4. **Feature add-ons.** Each integration, payments, booking, membership login, CRM sync, SMS, shipping, priced on its own line, because each carries implementation and testing effort independent of page count.
 5. **Language and region lines.** hreflang, sitemaps per language, RTL and LTR layout QA, translated slugs, and localized schema. Every additional language repeats part of the review pass.
 6. **Performance and SEO.** Core Web Vitals work, image pipeline, caching, structured data, and search architecture. Cheap to include during the build, expensive to retrofit.
-7. **Year-one running costs.** Hosting and CDN, license renewals, maintenance, and content support — the term most calculators omit and most buyers discover second.
+7. **Year-one running costs.** Hosting and CDN, license renewals, maintenance, and content support: the term most calculators omit and most buyers discover second.
 
 ## 3. The Inputs to Gather Before You Calculate
 
 Gather seven inputs before you calculate: site type, unique template count, design depth decision, ranked feature list, languages and currencies, content ownership, and launch window. A calculator run on a vague brief returns a vague band, because the accuracy of the number cannot exceed the accuracy of what you typed in.
 
-1. **Site type and platform.** Brochure, corporate, ecommerce, or application — then WordPress, Shopify, or custom. This fixes the base build term.
+1. **Site type and platform.** Brochure, corporate, ecommerce, or application: then WordPress, Shopify, or custom. This fixes the base build term.
 2. **Unique template count.** Group pages that share a structure and count the groups. Getting this wrong shifts the estimate more than any other input.
 3. **Design depth.** Decide honestly between template adaptation and custom UI/UX. If you want a design system and prototypes, select custom; do not price custom and then ask for it in round three.
 4. **Ranked feature list.** Must-have against nice-to-have for payments, booking, CRM, ERP, SMS, shipping, and membership. Unranked lists force the calculator to assume everything.
@@ -82,16 +82,16 @@ Read each row as scope plus schedule, not as a menu price. The GCC column quotes
 
 A five-page service business with template design and one booking integration lands in the corporate brochure row, near the middle of $750–$1,800. A twenty-template multilingual retailer with carrier shipping APIs and a headless storefront lands in the enterprise ecommerce row, near $4,500–$12,000+. The formula accounts for the gap term by term.
 
-**Scenario A — local service company, five pages.** Platform is a configured CMS, so the base build term is small. Design depth is template adaptation, and the five pages share two layouts, so per-layout work stays light. The single booking integration adds one feature line, and there are no languages to add. Nothing else moves the number, which is why this row sits at the bottom of the table.
+**Scenario A: local service company, five pages.** Platform is a configured CMS, so the base build term is small. Design depth is template adaptation, and the five pages share two layouts, so per-layout work stays light. The single booking integration adds one feature line, and there are no languages to add. Nothing else moves the number, which is why this row sits at the bottom of the table.
 
-**Scenario B — regional retailer, twenty templates.** The base build switches to a headless storefront with a custom content model. Custom design depth applies, and twenty templates each need build and QA passes. Carrier shipping APIs, payment gateways, and inventory sync add several feature lines; two languages and two currencies add localization and review passes; large catalogs add performance work. Illustrative scenarios, not client results — but every term above is one you can point at in a scope document.
+**Scenario B, regional retailer, twenty templates.** The base build switches to a headless storefront with a custom content model. Custom design depth applies, and twenty templates each need build and QA passes. Carrier shipping APIs, payment gateways, and inventory sync add several feature lines; two languages and two currencies add localization and review passes; large catalogs add performance work. Illustrative scenarios, not client results, but every term above is one you can point at in a scope document.
 
 ## 6. Total Cost of Ownership: The Second Formula
 
 The second formula runs annually after launch: hosting and CDN, license renewals, maintenance and security patches, then content and SEO work. A calculator that stops at the build price gives you the smallest number on the page and the largest surprise in year two, so evaluate every estimate against this line as well.
 
 1. **Cloud hosting and CDN delivery:** $50 – $300/year for fast, secure edge servers.
-2. **Maintenance and security patches:** proactive core, theme, and plugin updates — explore our [Website Maintenance Services](/en/services/website-maintenance/).
+2. **Maintenance and security patches:** proactive core, theme, and plugin updates: explore our [Website Maintenance Services](/en/services/website-maintenance/).
 3. **Copywriting and visual assets:** professional SEO content creation and branding photography, needed again every time the offer changes.
 4. **Ongoing SEO strategy:** building topical authority and earning links, which is how a launched site keeps earning its traffic.
 
@@ -99,15 +99,15 @@ Add these four lines to the build band, then compare proposals on two-year total
 
 ## 7. Why a Calculator and an Agency Quote Differ
 
-A gap between your calculated band and a written quote is normal and usually traces to one of three causes: different assumptions about template count, different inclusions such as copywriting or performance work, or a different rate applied to the same scope. Ask which input the agency assumed — the answer usually explains the gap in one sentence.
+A gap between your calculated band and a written quote is normal and usually traces to one of three causes: different assumptions about template count, different inclusions such as copywriting or performance work, or a different rate applied to the same scope. Ask which input the agency assumed: the answer usually explains the gap in one sentence.
 
-Reconcile the two the way an auditor would. Put your inputs next to the quote's stated assumptions and compare them line by line: templates, revision rounds, integrations, languages, content pages. Where the quote includes something your calculation excluded — photography, schema work, a second language — the higher number is correct and your inputs were incomplete. Where the quote includes nothing extra but still sits well above the band, the difference is rate or contingency, and it is negotiable.
+Reconcile the two the way an auditor would. Put your inputs next to the quote's stated assumptions and compare them line by line: templates, revision rounds, integrations, languages, content pages. Where the quote includes something your calculation excluded, photography, schema work, a second language, the higher number is correct and your inputs were incomplete. Where the quote includes nothing extra but still sits well above the band, the difference is rate or contingency, and it is negotiable.
 
 Quote below the band deserves the same scrutiny. A proposal far under the market rate for a defined scope usually means an unstated exclusion, optimistic hours, or work that will be renegotiated mid-project. Ask what the number assumes rather than celebrating it.
 
 ## 8. How to Sanity-Check the Output
 
-Check any estimate against the benchmark band for its site type, the itemization behind it, and the assumptions stated as counts. A result delivered as one number with no breakdown is a price, not a calculation — and a price without stated assumptions is the one that moves halfway through the project.
+Check any estimate against the benchmark band for its site type, the itemization behind it, and the assumptions stated as counts. A result delivered as one number with no breakdown is a price, not a calculation: and a price without stated assumptions is the one that moves halfway through the project.
 
 Red flags worth stopping for:
 
@@ -120,11 +120,11 @@ Red flags worth stopping for:
 
 ## 9. Run Your Own Numbers
 
-Open the free [Website Cost Calculator](/en/tools/cost-calculator/), choose the site architecture, set page and template counts, configure features and languages, and read an itemized band immediately — no discovery call and no wait inside a sales cycle. Take that band and your input list into every agency conversation that follows.
+Open the free [Website Cost Calculator](/en/tools/cost-calculator/), choose the site architecture, set page and template counts, configure features and languages, and read an itemized band immediately: no discovery call and no wait inside a sales cycle. Take that band and your input list into every agency conversation that follows.
 
 Two tools support the drafting stage:
 
 - Draft headline and meta text with the [SEO Title Checker](/en/tools/headline-analyzer/) and confirm how the result renders in search with the [SERP Preview](/en/tools/headline-analyzer/) view, so content review does not become the bottleneck after the build starts.
-- Scope the performance and SEO line properly with our [web development](/en/services/web-development/) team — it is the term most often omitted and the most expensive to retrofit.
+- Scope the performance and SEO line properly with our [web development](/en/services/web-development/) team: it is the term most often omitted and the most expensive to retrofit.
 
 When your band is set and your inputs are written down, [contact WebABC](/en/contact/) for an itemized proposal that quotes your scope line by line instead of re-estimating it from scratch.

@@ -41,13 +41,13 @@ Google scores real-user experience with three metrics: Largest Contentful Paint 
 
 - **Target Threshold**: Under 200 milliseconds.
 - **Optimization Strategy**: Minimizing heavy JavaScript main-thread execution, deferring non-essential scripts, and refactoring third-party tracking pixels.
-- **How to verify**: Lab runs rarely reproduce INP. Test by clicking real controls — menus, filters, cart buttons — and watch the responsiveness report for the interaction that scores worst.
+- **How to verify**: Lab runs rarely reproduce INP. Test by clicking real controls, menus, filters, cart buttons, and watch the responsiveness report for the interaction that scores worst.
 
 ### Cumulative Layout Shift (CLS)
 
 - **Target Threshold**: Under 0.1.
 - **Optimization Strategy**: Reserving explicit width and height dimensions for all image and video containers to eliminate unexpected visual layout shifts during page loading.
-- **How to verify**: Scroll a page on a throttled connection. Anything that jumps while loading — banners, cookie bars, injected ads — is a shift you can point at.
+- **How to verify**: Scroll a page on a throttled connection. Anything that jumps while loading, banners, cookie bars, injected ads, is a shift you can point at.
 
 ## 2. Measure First: Build a Speed Baseline
 
@@ -74,13 +74,13 @@ Common failure mode: an image plugin that converts uploads but leaves the old fi
 
 ## 4. Control JavaScript and Third-Party Scripts
 
-Render-blocking JavaScript delays the first paint, so ship less of it to the main thread: defer what is not needed at load, split bundles by route, and move tracking pixels to asynchronous tags. Third-party scripts — analytics, chat widgets, A/B tools — are usually the biggest offenders on business sites.
+Render-blocking JavaScript delays the first paint, so ship less of it to the main thread: defer what is not needed at load, split bundles by route, and move tracking pixels to asynchronous tags. Third-party scripts, analytics, chat widgets, A/B tools, are usually the biggest offenders on business sites.
 
 1. **Find the blocking scripts.** The coverage panel or the opportunities list shows what executes before first paint and what never gets used at all.
 2. **Defer and async correctly.** Defer for scripts that must run in order after parsing; async for independent ones. A blanket async on a dependency breaks the page in subtler ways than a slow score.
 3. **Split and tree-shake.** Code-splitting by route and dropping dead CSS keeps each page's bundle proportional to what it renders.
 4. **Tame third parties.** Load chat, heatmaps, and A/B tools after interaction or on consent, and audit them quarterly: one vendor's tag update can undo a month of tuning.
-5. **Validate your data payloads.** Broken or bloated JSON fed to the front end costs parse time on the main thread — check payloads with our [JSON Formatter & Validator](/en/tools/json-formatter/).
+5. **Validate your data payloads.** Broken or bloated JSON fed to the front end costs parse time on the main thread: check payloads with our [JSON Formatter & Validator](/en/tools/json-formatter/).
 
 INP lives here. Every handler that runs on the main thread delays the next paint after a tap, so responsiveness improves when you reduce work per interaction, not when you add animation to mask it.
 
@@ -103,7 +103,7 @@ Explore our dedicated [Website Speed Optimization Services](/en/services/speed-o
 
 ## 7. Actionable 2026 Speed Checklist
 
-Run this checklist top to bottom after every significant redesign or plugin change. It covers the four layers this guide walked through — images, scripts, layout dimensions, and markup — and it is short enough to complete in a single working session on a staging copy.
+Run this checklist top to bottom after every significant redesign or plugin change. It covers the four layers this guide walked through, images, scripts, layout dimensions, and markup, and it is short enough to complete in a single working session on a staging copy.
 
 1. **Convert Legacy Images**: upgrade all site media to next-gen WebP or AVIF assets.
 2. **Eliminate Render-Blocking Scripts**: move tracking pixels and third-party tags to deferred asynchronous loading.
@@ -118,7 +118,7 @@ Run this checklist top to bottom after every significant redesign or plugin chan
 
 ## 8. Maintaining Speed After Launch
 
-Speed decays through ordinary use, not one catastrophic event: an unoptimized banner upload, one more tracking script, one plugin update that adds a stylesheet. Prevent that with publishing rules — compress before upload, vet scripts before install, re-measure on a schedule — and re-run the baseline after every template change.
+Speed decays through ordinary use, not one catastrophic event: an unoptimized banner upload, one more tracking script, one plugin update that adds a stylesheet. Prevent that with publishing rules, compress before upload, vet scripts before install, re-measure on a schedule, and re-run the baseline after every template change.
 
 - **Compress before upload.** A media library rule beats any later optimization pass, because originals are never re-encoded twice.
 - **Vet scripts at install time.** Every tag manager addition is a permanent tax on the main thread; require a reason and a review date.
