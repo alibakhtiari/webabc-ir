@@ -44,7 +44,7 @@ const fontClass = `font-${lang === 'en' ? 'sans' : lang === 'ar' ? 'arabic' : 'p
   <button
     type="button"
     aria-label={labels.backToTop}
-    class="back-to-top-trigger group pointer-events-none invisible relative flex h-11 w-11 shrink-0 translate-y-3 cursor-pointer items-center justify-center rounded-full border border-slate-200/90 bg-white/95 text-slate-700 opacity-0 shadow-md backdrop-blur-md transition-[opacity,transform,colors] duration-200 hover:border-primary/40 hover:bg-white hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-95 dark:border-slate-700/90 dark:bg-slate-800/95 dark:text-slate-200 dark:hover:border-primary/50 dark:hover:bg-slate-700 dark:hover:text-primary"
+    class="back-to-top-trigger group pointer-events-none invisible relative flex h-11 w-11 shrink-0 translate-y-3 cursor-pointer items-center justify-center rounded-full border border-slate-200/90 bg-white/95 text-slate-700 opacity-0 shadow-md backdrop-blur-md transition-[opacity,transform,color,background-color,border-color] duration-200 hover:border-primary/40 hover:bg-white hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-95 dark:border-slate-700/90 dark:bg-slate-800/95 dark:text-slate-200 dark:hover:border-primary/50 dark:hover:bg-slate-700 dark:hover:text-primary"
   >
     <svg
       aria-hidden="true"
@@ -224,7 +224,7 @@ const fontClass = `font-${lang === 'en' ? 'sans' : lang === 'ar' ? 'arabic' : 'p
       }
       window.__webabcFloatingScroll = onScroll;
       window.addEventListener('scroll', onScroll, { passive: true });
-      updateVisibility();
+      window.requestAnimationFrame(updateVisibility);
     }
 
     if (document.readyState === 'loading') {
@@ -233,6 +233,5 @@ const fontClass = `font-${lang === 'en' ? 'sans' : lang === 'ar' ? 'arabic' : 'p
       setupFloatingActions();
     }
     document.addEventListener('astro:page-load', setupFloatingActions);
-    setupFloatingActions();
   })();
 </script>

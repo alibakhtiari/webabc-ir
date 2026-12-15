@@ -88,7 +88,7 @@ const guaranteeList = [
 ---
 
 <section
-  class={`relative overflow-hidden bg-background py-16 md:py-24 ${fontClass}`}
+  class={`cv-auto relative overflow-hidden bg-background py-16 md:py-24 ${fontClass}`}
   dir={isRtl ? 'rtl' : 'ltr'}
 >
   <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -249,6 +249,9 @@ const guaranteeList = [
             <Picture
               src={seoResultsImg}
               formats={['avif', 'webp']}
+              fallbackFormat="webp"
+              widths={[400, 640, 800]}
+              sizes="(max-width: 768px) 100vw, 640px"
               alt={t('benefits.imageAlt', {
                 fallback: 'SEO performance and Core Web Vitals growth chart',
               })}
