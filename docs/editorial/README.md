@@ -4,7 +4,7 @@ November 17, 2026 was the last publication before this catch-up batch. A Tuesday
 
 | Missed slot | Proposed release | Catch-up article | Search Console signal, Nov 1–28 |
 |---|---|---|---|
-| Nov 20 | Dec 1 | [WordPress Website Quote Brief and Checklist](wordpress-website-quote-brief/en.mdx) | The exact Persian WordPress cost query had 108 impressions and 1 click on the calculator at position 16.3. The brief helps buyers turn an estimate into comparable written proposals. |
+| Nov 20 | Published Dec 16 | [WordPress Website Quote Brief and Checklist](wordpress-website-quote-brief/en.mdx) | Published 2026-12-16 across `en`/`fa`/`ar` with worksheet `/downloads/wordpress-website-quote-brief.csv`. Exact Persian WordPress cost query had 108 impressions and 1 click on the calculator at position 16.3. |
 | Nov 24 | Dec 4 | [Why Google Rewrites Your Title Tag](why-google-rewrites-title-tags/en.mdx) | `seo check page title` had 148 impressions on the EN headline analyzer. The article covers troubleshooting after publication. The tool remains the destination for checking and previewing. |
 
 | Next Tuesday/Friday slot | Article | Release condition |

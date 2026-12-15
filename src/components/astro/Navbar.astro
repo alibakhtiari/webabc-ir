@@ -940,6 +940,9 @@ const formFeedback = {
     </div>
     <form
       id="consultation-form"
+      toolname="request_quick_consultation"
+      tooldescription="Request a free web engineering or SEO consultation callback from WebABC"
+      toolautosubmit="false"
       data-msg-sending={formFeedback.sending}
       data-msg-success={formFeedback.success}
       data-msg-error={formFeedback.error}
@@ -1193,10 +1196,20 @@ const formFeedback = {
       const consultSubmitBtn = document.getElementById('consultation-submit-btn');
       const consultResponseMsg = document.getElementById('consultation-response-msg');
 
-      if (openBtn && dialog) openBtn.onclick = () => dialog.showModal();
+      if (openBtn && dialog) {
+        openBtn.onclick = () => {
+          if (window.__webabcTrack) {
+            window.__webabcTrack('consultation_modal_open', { placement: 'navbar' });
+          }
+          dialog.showModal();
+        };
+      }
       if (openMobileBtn && dialog) {
         openMobileBtn.onclick = () => {
           closeDrawer();
+          if (window.__webabcTrack) {
+            window.__webabcTrack('consultation_modal_open', { placement: 'navbar_mobile' });
+          }
           dialog.showModal();
         };
       }
@@ -1241,6 +1254,9 @@ const formFeedback = {
 
             if (res.ok) {
               consultForm.reset();
+              if (window.__webabcTrack) {
+                window.__webabcTrack('generate_lead', { form_type: 'consultation_modal' });
+              }
               consultResponseMsg.textContent = msgSuccess;
               consultResponseMsg.className =
                 'rounded-xl bg-emerald-50 px-4 py-2.5 text-center text-sm font-medium text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 block';

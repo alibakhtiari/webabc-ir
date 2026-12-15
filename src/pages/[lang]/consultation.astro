@@ -244,7 +244,62 @@ const consultationSchema = {
           </div>
         </div>
 
-        <form id="consultation-page-form" class="mt-6 space-y-4" novalidate>
+        <form
+          id="consultation-page-form"
+          class="mt-6 space-y-4"
+          novalidate
+          toolname="request_technical_consultation"
+          tooldescription="Request a direct technical web engineering or SEO consultation callback from WebABC"
+          toolautosubmit="false"
+          data-err-name={
+            supportedLang === 'fa'
+              ? 'لطفاً نام خود را کامل وارد کنید (حداقل ۲ کاراکتر).'
+              : supportedLang === 'ar'
+                ? 'يرجى إدخال اسمك الكامل (حرفين على الأقل).'
+                : 'Please enter your full name (at least 2 characters).'
+          }
+          data-err-phone={
+            supportedLang === 'fa'
+              ? 'لطفاً یک شماره تماس معتبر وارد کنید.'
+              : supportedLang === 'ar'
+                ? 'يرجى إدخال رقم هاتف صالح.'
+                : 'Please enter a valid phone number.'
+          }
+          data-msg-submitting={t('consultation.submitting', { fallback: 'Submitting Request...' })}
+          data-msg-success={`${t('consultation.formSubmitted')} ${t('consultation.formSubmittedDesc')}`}
+          data-msg-error={
+            supportedLang === 'fa'
+              ? 'خطا در ثبت درخواست. لطفاً مجدداً تلاش نمایید یا مستقیماً تماس بگیرید.'
+              : supportedLang === 'ar'
+                ? 'تعذر إرسال الطلب. يرجى المحاولة مرة أخرى أو الاتصال بنا مباشرة.'
+                : 'Could not submit your request. Please try again or call us directly.'
+          }
+          data-msg-network={
+            supportedLang === 'fa'
+              ? 'خطا در برقراری ارتباط با سرور. لطفاً مستقیماً تماس بگیرید.'
+              : supportedLang === 'ar'
+                ? 'خطأ في الاتصال بالخادم. يرجى المحاولة لاحقاً أو الاتصال مباشرة.'
+                : 'Network error while reaching the server. Please call or message us directly.'
+          }
+          data-submit-label={t('consultation.submitConsultation', { fallback: 'Request Consultation Call' })}
+          data-msg-prefix={
+            supportedLang === 'fa'
+              ? 'درخواست مشاوره تلفنی فوری'
+              : supportedLang === 'ar'
+                ? 'طلب استشارة هاتفية مباشرة'
+                : 'Direct Consultation Request'
+          }
+          data-label-topic={t('consultation.serviceTopic', { fallback: 'Topic' })}
+          data-label-website={t('consultation.website', { fallback: 'Website' })}
+          data-label-notes={t('consultation.message', { fallback: 'Notes' })}
+          data-default-note={
+            supportedLang === 'fa'
+              ? 'درخواست بررسی و تماس تلفنی'
+              : supportedLang === 'ar'
+                ? 'طلب مراجعة فنية واتصال مباشر'
+                : 'Requesting technical review and callback'
+          }
+        >
           <!-- Honeypot -->
           <div class="hidden" aria-hidden="true">
             <label for="consult-company">Company</label>
@@ -362,8 +417,19 @@ const consultationSchema = {
           </div>
 
           <!-- Privacy Guarantee Note -->
-          <p class="text-start text-xs leading-relaxed text-gray-500 dark:text-gray-400">
-            🔒 {t('consultation.privacyGuarantee')}
+          <p class="flex items-start gap-2 text-start text-xs leading-relaxed text-gray-500 dark:text-gray-400">
+            <svg
+              aria-hidden="true"
+              class="mt-0.5 h-4 w-4 shrink-0 text-primary"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 11V7a5 5 0 0110 0v4" />
+            </svg>
+            <span>{t('consultation.privacyGuarantee')}</span>
           </p>
         </form>
       </div>
@@ -434,30 +500,42 @@ const consultationSchema = {
               {supportedLang === 'fa' ? 'نتایج واقعی پروژه‌های مستند WebABC' : supportedLang === 'ar' ? 'نتائج مثبتة لمشاريع WebABC' : 'Documented Benchmark Proof'}
             </h3>
             <div class="mt-4 grid grid-cols-2 gap-3">
-              <div class="rounded-xl border border-gray-100 bg-gray-50/70 p-3 dark:border-slate-800 dark:bg-slate-800/40">
+              <a
+                href={`/${supportedLang}/portfolio/tehran-enamel/`}
+                class="block rounded-xl border border-gray-100 bg-gray-50/70 p-3 transition-colors hover:border-primary/40 dark:border-slate-800 dark:bg-slate-800/40"
+              >
                 <div class="text-xl font-bold text-emerald-700 dark:text-emerald-400">{supportedLang === 'fa' ? '+۱۷۵٪' : '+175%'}</div>
                 <div class="mt-1 text-xs text-gray-600 dark:text-gray-400">
                   {supportedLang === 'fa' ? 'رشد استعلام صنعتی B2B' : supportedLang === 'ar' ? 'نمو طلبات B2B' : 'B2B RFQ Growth'}
                 </div>
-              </div>
-              <div class="rounded-xl border border-gray-100 bg-gray-50/70 p-3 dark:border-slate-800 dark:bg-slate-800/40">
+              </a>
+              <a
+                href={`/${supportedLang}/portfolio/london-rug-cleaning/`}
+                class="block rounded-xl border border-gray-100 bg-gray-50/70 p-3 transition-colors hover:border-primary/40 dark:border-slate-800 dark:bg-slate-800/40"
+              >
                 <div class="text-xl font-bold text-primary dark:text-blue-400">{supportedLang === 'fa' ? '۰.۴ ثانیه' : supportedLang === 'ar' ? '0.4 ثانية' : '0.4s'}</div>
                 <div class="mt-1 text-xs text-gray-600 dark:text-gray-400">
                   {supportedLang === 'fa' ? 'سرعت لود در انگلستان' : supportedLang === 'ar' ? 'سرعة التحميل الدولية' : 'Global Load Speed'}
                 </div>
-              </div>
-              <div class="rounded-xl border border-gray-100 bg-gray-50/70 p-3 dark:border-slate-800 dark:bg-slate-800/40">
+              </a>
+              <a
+                href={`/${supportedLang}/portfolio/london-rug-cleaning/`}
+                class="block rounded-xl border border-gray-100 bg-gray-50/70 p-3 transition-colors hover:border-primary/40 dark:border-slate-800 dark:bg-slate-800/40"
+              >
                 <div class="text-xl font-bold text-purple-700 dark:text-purple-400">{supportedLang === 'fa' ? '۹۹/۱۰۰' : '99/100'}</div>
                 <div class="mt-1 text-xs text-gray-600 dark:text-gray-400">
                   {supportedLang === 'fa' ? 'امتیاز PageSpeed' : supportedLang === 'ar' ? 'مؤشر PageSpeed' : 'PageSpeed Score'}
                 </div>
-              </div>
-              <div class="rounded-xl border border-gray-100 bg-gray-50/70 p-3 dark:border-slate-800 dark:bg-slate-800/40">
+              </a>
+              <a
+                href={`/${supportedLang}/portfolio/mapfan/`}
+                class="block rounded-xl border border-gray-100 bg-gray-50/70 p-3 transition-colors hover:border-primary/40 dark:border-slate-800 dark:bg-slate-800/40"
+              >
                 <div class="text-xl font-bold text-emerald-700 dark:text-emerald-400">{supportedLang === 'fa' ? '+۱۶۰٪' : '+160%'}</div>
                 <div class="mt-1 text-xs text-gray-600 dark:text-gray-400">
                   {supportedLang === 'fa' ? 'جذب لید اتوماسیون' : supportedLang === 'ar' ? 'نمو ليد أتمتة' : 'Automation Leads'}
                 </div>
-              </div>
+              </a>
             </div>
           </div>
         </div>
@@ -574,7 +652,7 @@ const consultationSchema = {
       const statusMsg = document.getElementById('consult-status-msg');
       const chipsContainer = document.getElementById('topic-chips-container');
 
-      // Chip selection logic
+      // Chip selection logic (preserve dark-mode styling)
       if (chipsContainer && topicInput) {
         chipsContainer.addEventListener('click', (e) => {
           const btn = e.target.closest('button[data-topic]');
@@ -584,12 +662,40 @@ const consultationSchema = {
 
           chipsContainer.querySelectorAll('button[data-topic]').forEach((b) => {
             b.classList.remove('border-primary', 'bg-primary/10', 'text-primary');
-            b.classList.add('border-gray-200', 'bg-gray-50', 'text-gray-700');
+            b.classList.add(
+              'border-gray-200',
+              'bg-gray-50',
+              'text-gray-700',
+              'dark:border-slate-700',
+              'dark:bg-slate-800',
+              'dark:text-gray-300'
+            );
           });
-          btn.classList.remove('border-gray-200', 'bg-gray-50', 'text-gray-700');
+          btn.classList.remove(
+            'border-gray-200',
+            'bg-gray-50',
+            'text-gray-700',
+            'dark:border-slate-700',
+            'dark:bg-slate-800',
+            'dark:text-gray-300'
+          );
           btn.classList.add('border-primary', 'bg-primary/10', 'text-primary');
         });
       }
+
+      const ds = form.dataset;
+      const errNameMsg = ds.errName || 'Please enter your full name (at least 2 characters).';
+      const errPhoneMsg = ds.errPhone || 'Please enter a valid phone number.';
+      const msgSubmitting = ds.msgSubmitting || 'Submitting Request...';
+      const msgSuccess = ds.msgSuccess || 'Consultation request received successfully!';
+      const msgError = ds.msgError || 'Could not submit your request. Please try again.';
+      const msgNetwork = ds.msgNetwork || 'Network error. Please try again.';
+      const origSubmitLabel = ds.submitLabel || 'Request Consultation Call';
+      const msgPrefix = ds.msgPrefix || 'Direct Consultation Request';
+      const labelTopic = ds.labelTopic || 'Topic';
+      const labelWebsite = ds.labelWebsite || 'Website';
+      const labelNotes = ds.labelNotes || 'Notes';
+      const defaultNote = ds.defaultNote || 'Requesting technical review and callback';
 
       const showStatus = (text, isOk) => {
         if (!statusMsg) return;
@@ -623,7 +729,7 @@ const consultationSchema = {
         let hasError = false;
         if (nameVal.length < 2) {
           if (nameErr) {
-            nameErr.textContent = 'لطفاً نام خود را کامل وارد کنید (حداقل ۲ کاراکتر).';
+            nameErr.textContent = errNameMsg;
             nameErr.classList.remove('hidden');
           }
           if (!hasError && nameInput) nameInput.focus();
@@ -633,7 +739,7 @@ const consultationSchema = {
         const phoneRe = /^[\d+\-\s()]{7,25}$/;
         if (!phoneRe.test(phoneVal)) {
           if (phoneErr) {
-            phoneErr.textContent = 'لطفاً یک شماره تماس معتبر وارد کنید.';
+            phoneErr.textContent = errPhoneMsg;
             phoneErr.classList.remove('hidden');
           }
           if (!hasError && phoneInput) phoneInput.focus();
@@ -642,7 +748,7 @@ const consultationSchema = {
 
         if (hasError) return;
 
-        const constructedMessage = `[درخواست مشاوره تلفنی فوری] موضوع: ${topicVal}${websiteVal ? ` | وب‌سایت: ${websiteVal}` : ''}${rawMsgVal ? ` | پیام: ${rawMsgVal}` : ' | درخواست بررسی و تماس تلفنی'}`;
+        const constructedMessage = `[${msgPrefix}] ${labelTopic}: ${topicVal}${websiteVal ? ` | ${labelWebsite}: ${websiteVal}` : ''} | ${labelNotes}: ${rawMsgVal || defaultNote}`;
 
         const payload = {
           name: nameVal,
@@ -653,7 +759,7 @@ const consultationSchema = {
 
         if (submitBtn) submitBtn.disabled = true;
         if (submitSpinner) submitSpinner.classList.remove('hidden');
-        if (submitLabel) submitLabel.textContent = 'در حال ثبت درخواست...';
+        if (submitLabel) submitLabel.textContent = msgSubmitting;
 
         try {
           const res = await fetch('/api/contact', {
@@ -664,17 +770,20 @@ const consultationSchema = {
 
           const data = await res.json().catch(() => ({}));
           if (res.ok && (data.success || !data.error)) {
-            showStatus('✓ درخواست شما با موفقیت ثبت شد. کارشناسان ما در سریع‌ترین زمان (کمتر از ۲ ساعت) با شما تماس خواهند گرفت.', true);
+            showStatus(msgSuccess, true);
             form.reset();
+            if (window.__webabcTrack) {
+              window.__webabcTrack('generate_lead', { form_type: 'consultation_page', topic: topicVal });
+            }
           } else {
-            showStatus(data.error || 'خطا در ثبت درخواست. لطفاً مجدداً تلاش نمایید یا مستقیماً تماس بگیرید.', false);
+            showStatus(data.error || msgError, false);
           }
         } catch (err) {
-          showStatus('خطا در برقراری ارتباط با سرور. لطفاً مستقیماً تماس بگیرید.', false);
+          showStatus(msgNetwork, false);
         } finally {
           if (submitBtn) submitBtn.disabled = false;
           if (submitSpinner) submitSpinner.classList.add('hidden');
-          if (submitLabel) submitLabel.textContent = 'درخواست تماس و مشاوره تلفنی →';
+          if (submitLabel) submitLabel.textContent = origSubmitLabel;
         }
       });
     }

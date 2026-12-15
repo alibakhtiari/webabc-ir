@@ -238,6 +238,45 @@ const quickAnswer =
     </div>
   </section>
 
+  <!-- Regional Web Design Delivery Hubs -->
+  <section class="mx-auto max-w-5xl px-4">
+    <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+      <div class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-gray-900 dark:text-white">
+            {lang === 'fa' ? 'طراحی سایت اختصاصی در شهرها و بازارهای هدف' : lang === 'ar' ? 'تصميم المواقع المخصص حسب المدينة والسوق' : 'Regional Web Design Delivery'}
+          </h2>
+          <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">
+            {lang === 'fa' ? 'صفحات تخصصی هر شهر را برای جزئیات بازار، درگاه پرداخت و نمونه‌کارهای محلی ببینید:' : lang === 'ar' ? 'استعرض صفحة كل مدينة لمعرفة تفاصيل السوق المحلي وبوابات الدفع والأعمال المنفذة:' : 'Explore localized web design scope, payment rails, and regional case studies by city:'}
+          </p>
+        </div>
+        <a href={`/${lang}/service-areas/`} class="text-xs font-bold text-primary hover:underline">
+          {lang === 'fa' ? 'همه مناطق خدمات' : lang === 'ar' ? 'جميع المناطق' : 'All service areas'}
+        </a>
+      </div>
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {
+          [
+            { slug: 'dubai', label: lang === 'fa' ? 'طراحی سایت در دبی' : lang === 'ar' ? 'تصميم مواقع في دبي' : 'Web Design Dubai & UAE' },
+            { slug: 'tehran', label: lang === 'fa' ? 'طراحی سایت در تهران' : lang === 'ar' ? 'تصميم مواقع في طهران' : 'Web Design Tehran' },
+            { slug: 'qazvin', label: lang === 'fa' ? 'طراحی سایت در قزوین' : lang === 'ar' ? 'تصميم مواقع في قزوين' : 'Web Design Qazvin (HQ)' },
+            { slug: 'muscat', label: lang === 'fa' ? 'طراحی سایت در مسقط' : lang === 'ar' ? 'تصميم مواقع في مسقط' : 'Web Design Muscat & Oman' },
+            { slug: 'riyadh', label: lang === 'fa' ? 'طراحی سایت در ریاض' : lang === 'ar' ? 'تصميم مواقع في الرياض' : 'Web Design Riyadh' },
+            { slug: 'abu-dhabi', label: lang === 'fa' ? 'طراحی سایت در ابوظبی' : lang === 'ar' ? 'تصميم مواقع في أبوظبي' : 'Web Design Abu Dhabi' },
+          ].map((city) => (
+            <a
+              href={`/${lang}/service-areas/${city.slug}/`}
+              class="flex items-center justify-between rounded-xl border border-gray-200/80 bg-gray-50/70 px-4 py-3 text-sm font-semibold text-gray-800 transition-colors hover:border-primary/40 hover:text-primary dark:border-slate-800 dark:bg-slate-800/50 dark:text-gray-200"
+            >
+              <span>{city.label}</span>
+              <span aria-hidden="true" class="text-xs text-primary">{isRtl ? '←' : '→'}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ Section -->
   {
     faqList.length > 0 && (

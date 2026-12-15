@@ -6,6 +6,7 @@ import FAQ from '@/components/astro/FAQ.astro';
 import { type SupportedLanguage, languages } from '@/types/language';
 import { getDictionary } from '@/i18n/get-dictionary';
 import { createTranslator } from '@/i18n/translate';
+import { breadcrumbId, canonicalPageUrl } from '@/utils/schemaIds';
 
 export async function getStaticPaths() {
   const locations = ['dubai', 'tehran', 'muscat', 'qazvin', 'abu-dhabi', 'riyadh'];
@@ -82,11 +83,27 @@ const LOCATION_GEO: Record<string, { latitude: number; longitude: number; countr
   riyadh: { latitude: 24.71, longitude: 46.68, countryCode: 'SA' },
 };
 const locationGeo = LOCATION_GEO[slug];
+const isQazvin = slug === 'qazvin';
 
 const origin = 'https://webabc.ir';
+const areaServedNode: Record<string, any> = {
+  '@type': 'City',
+  name: locationInfo.name,
+  ...(locationInfo.country
+    ? { containedInPlace: { '@type': 'Country', name: locationInfo.country } }
+    : {}),
+};
+if (!isQazvin && locationGeo) {
+  areaServedNode.geo = {
+    '@type': 'GeoCoordinates',
+    latitude: locationGeo.latitude,
+    longitude: locationGeo.longitude,
+  };
+}
+
 const locationSchema = {
   '@context': 'https://schema.org',
-  '@type': ['Service', 'ProfessionalService'],
+  '@type': isQazvin ? ['Service', 'ProfessionalService'] : 'Service',
   '@id': `${origin}/${supportedLang}/service-areas/${slug}/#service`,
   name: titleText,
   description: descriptionText,
@@ -97,14 +114,8 @@ const locationSchema = {
     name: 'WebABC',
     url: origin,
   },
-  areaServed: {
-    '@type': 'City',
-    name: locationInfo.name,
-    containedInPlace: locationInfo.country
-      ? { '@type': 'Country', name: locationInfo.country }
-      : undefined,
-  },
-  ...(locationGeo
+  areaServed: areaServedNode,
+  ...(isQazvin && locationGeo
     ? {
         geo: {
           '@type': 'GeoCoordinates',
@@ -319,7 +330,7 @@ const REGIONAL_RESOURCES: Record<string, Record<SupportedLanguage, RegionalResou
         { title: 'منصة أوديبس متعددة اللغات للخليج', slug: 'odyps', metric: 'دعم أصيل للعربية والإنجليزية · سرعة 96/100' },
       ],
       guides: [
-        { title: 'استراتيجيات السيو المحلي في الرياض والشرق الأوسط', slug: 'local-seo-middle-east', desc: 'حزم السيو المحلي وبوابات Mada المتوافقة مع رؤية 2030' },
+        { title: 'استراتيجيات السيو المحلي في الرياض والشرق الأوسط', slug: 'local-seo-middle-east', desc: 'حزم السيو المحلي وبوابات Mada وApple Pay للسوق السعودي' },
         { title: 'دليل أسعار باقات السيو لعام 2026', slug: 'seo-services-pricing-guide-2026', desc: 'مقارنة شاملة لباقات السيو المحلي والمؤسسي في الرياض' },
       ],
     },
@@ -589,7 +600,18 @@ const siblingAreas = locationsList.filter((loc: any) => loc?.slug && loc.slug !=
       {
         allFaqs.length > 0 && (
           <div class="mx-auto mb-12 max-w-3xl">
-            <FAQ faqList={allFaqs} lang={supportedLang} />
+            <FAQ
+              faqList={allFaqs}
+              lang={supportedLang}
+              {...(!isQazvin
+                ? {
+                    breadcrumbId: breadcrumbId(
+                      canonicalPageUrl(`/${supportedLang}/service-areas/${slug}/`)
+                    ),
+                    speakableSelectors: ['h1', '.aeo-quick-answer'],
+                  }
+                : {})}
+            />
           </div>
         )
       }

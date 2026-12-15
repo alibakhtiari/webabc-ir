@@ -21,9 +21,18 @@ interface Props {
    * so the page never declares duplicate WebPage @id nodes.
    */
   emitWebPage?: boolean;
+  /** Optional CSS selectors for SpeakableSpecification on the emitted WebPage node */
+  speakableSelectors?: string[];
 }
 
-const { faqList, lang, title, breadcrumbId: breadcrumbRef, emitWebPage = true } = Astro.props;
+const {
+  faqList,
+  lang,
+  title,
+  breadcrumbId: breadcrumbRef,
+  emitWebPage = true,
+  speakableSelectors,
+} = Astro.props;
 const dictionary = await getDictionary(lang);
 const fontClass = lang === 'fa' ? 'font-persian' : lang === 'ar' ? 'font-arabic' : 'font-sans';
 
@@ -61,6 +70,9 @@ const webpageSchema = {
   inLanguage: lang === 'en' ? 'en-US' : lang === 'ar' ? 'ar-SA' : 'fa-IR',
   isPartOf: { '@id': websiteId(lang) },
   ...(breadcrumbRef ? { breadcrumb: { '@id': breadcrumbRef } } : {}),
+  ...(speakableSelectors && speakableSelectors.length > 0
+    ? { speakable: { '@type': 'SpeakableSpecification', cssSelector: speakableSelectors } }
+    : {}),
 };
 ---
 

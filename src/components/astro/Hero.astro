@@ -77,6 +77,9 @@ const fontClass = lang === 'en' ? 'font-sans' : lang === 'ar' ? 'font-arabic' : 
               <Picture
                 src={heroImage}
                 formats={['avif', 'webp']}
+                fallbackFormat="webp"
+                widths={[400, 600, 800]}
+                sizes="(max-width: 768px) 100vw, 600px"
                 alt={title}
                 width={600}
                 height={400}

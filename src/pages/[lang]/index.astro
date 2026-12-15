@@ -30,7 +30,7 @@ const siteOrigin = (Astro.site?.toString() || 'https://webabc.ir').replace(/\/$/
 const founderPersonSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  '@id': `${siteOrigin}/#founder-ali-bakhtiari`,
+  '@id': `${siteOrigin}/${supportedLang}/about/ali-bakhtiari/#person`,
   name: supportedLang === 'fa' ? 'علی بختیاری' : supportedLang === 'ar' ? 'علي بختياري' : 'Ali Bakhtiari',
   jobTitle:
     supportedLang === 'fa'
@@ -38,8 +38,18 @@ const founderPersonSchema = {
       : supportedLang === 'ar'
         ? 'المؤسس ومهندس الويب والسيو الرئيسي'
         : 'Founder & Principal Web/SEO Engineer',
-  url: `${siteOrigin}/${supportedLang}/about/`,
+  url: `${siteOrigin}/${supportedLang}/about/ali-bakhtiari/`,
+  image: `${siteOrigin}/ali-bakhtiari.webp`,
   worksFor: { '@id': `${siteOrigin}/#organization` },
+  sameAs: [
+    'https://www.linkedin.com/in/alibakhtiarii/',
+    'https://github.com/alibakhtiari',
+    'https://www.instagram.com/aliibakhtiari/',
+    'https://www.facebook.com/Alii.bakhtiari',
+    'https://x.com/aliib1991',
+    'https://alibakhtiari.ir',
+    'https://aliib.ir',
+  ],
   knowsAbout: [
     'Technical SEO',
     'Answer Engine Optimization (AEO)',
@@ -55,18 +65,27 @@ const pricingBands =
         {
           name: 'ممیزی تکنیکال سئو و Core Web Vitals',
           range: 'از ۴۵۰ تا ۱,۲۰۰ دلار',
+          minPrice: 450,
+          maxPrice: 1200,
+          serviceUrl: `${siteOrigin}/fa/services/seo/`,
           timeline: 'تحویل ۵ تا ۷ روز کاری',
           includes: 'گزارش خطاهای خزش، اسکیما JSON-LD، سرعت و نقشه راه ۹۰ روزه',
         },
         {
           name: 'طراحی سایت اختصاصی (Astro / Next.js / WordPress)',
           range: 'از ۱,۵۰۰ تا ۶,۵۰۰ دلار',
+          minPrice: 1500,
+          maxPrice: 6500,
+          serviceUrl: `${siteOrigin}/fa/services/web-development/`,
           timeline: 'تحویل ۳ تا ۶ هفته',
           includes: 'معماری چندزبانه (RTL/LTR)، سئو پایه، LCP زیر ۱.۵ ثانیه',
         },
         {
           name: 'ریتینر ماهانه سئو، AEO و رشد ارگانیک',
           range: 'از ۶۵۰ تا ۲,۲۰۰ دلار / ماه',
+          minPrice: 650,
+          maxPrice: 2200,
+          serviceUrl: `${siteOrigin}/fa/services/seo/`,
           timeline: 'بدون قرارداد قفل‌کننده',
           includes: 'سئو تکنیکال، تولید محتوای قابل استناد AI، گزارش شفاف ماهانه',
         },
@@ -76,18 +95,27 @@ const pricingBands =
           {
             name: 'تدقيق سيو تقني وتحسين Core Web Vitals',
             range: 'من 450 إلى 1,200 دولار',
+            minPrice: 450,
+            maxPrice: 1200,
+            serviceUrl: `${siteOrigin}/ar/services/seo/`,
             timeline: 'التسليم خلال 5 إلى 7 أيام عمل',
             includes: 'فحص الزحف والفهرسة، بيانات Schema.org، وخارطة طريق 90 يوماً',
           },
           {
             name: 'تصميم وبرمجة موقع مخصص (Astro / Next.js / WordPress)',
             range: 'من 1,500 إلى 6,500 دولار',
+            minPrice: 1500,
+            maxPrice: 6500,
+            serviceUrl: `${siteOrigin}/ar/services/web-development/`,
             timeline: 'التسليم خلال 3 إلى 6 أسابيع',
             includes: 'دعم متعدد اللغات RTL/LTR، سرعة تحميل تحت 1.5 ثانية، سيو مدمج',
           },
           {
             name: 'باقة سيو شهرية وتحسين محركات الذكاء الاصطناعي (GEO)',
             range: 'من 650 إلى 2,200 دولار / شهرياً',
+            minPrice: 650,
+            maxPrice: 2200,
+            serviceUrl: `${siteOrigin}/ar/services/seo/`,
             timeline: 'عقود شهرية مرنة بدون التزام طويل',
             includes: 'تحسين تقني مستمر، محتوى مهيأ للاستشهاد في AI، وتقارير شهرية',
           },
@@ -95,22 +123,89 @@ const pricingBands =
       : [
           {
             name: 'Technical SEO & Core Web Vitals Audit',
-            range: '$450 – $1,200 (one-time)',
-            timeline: 'Delivered in 5–7 business days',
+            range: '$450 - $1,200 (one-time)',
+            minPrice: 450,
+            maxPrice: 1200,
+            serviceUrl: `${siteOrigin}/en/services/seo/`,
+            timeline: 'Delivered in 5-7 business days',
             includes: 'Crawl diagnostics, Schema.org JSON-LD audit, speed fixes & 90-day roadmap',
           },
           {
             name: 'Custom Web Engineering (Astro / Next.js / WordPress)',
-            range: '$1,500 – $6,500 (fixed scope)',
-            timeline: '3–6 weeks to launch',
+            range: '$1,500 - $6,500 (fixed scope)',
+            minPrice: 1500,
+            maxPrice: 6500,
+            serviceUrl: `${siteOrigin}/en/services/web-development/`,
+            timeline: '3-6 weeks to launch',
             includes: 'Trilingual RTL/LTR architecture, sub-1.5s LCP, and technical SEO baked in',
           },
           {
             name: 'Monthly Technical SEO & AI Search (AEO/GEO) Retainer',
-            range: '$650 – $2,200 / month',
+            range: '$650 - $2,200 / month',
+            minPrice: 650,
+            maxPrice: 2200,
+            serviceUrl: `${siteOrigin}/en/services/seo/`,
             timeline: 'Month-to-month, no lock-in',
             includes: 'Ongoing technical SEO, citable content sprints, and live Search Console reporting',
           },
+        ];
+
+const offerCatalogSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'OfferCatalog',
+  '@id': `${siteOrigin}/${supportedLang}/#pricing-catalog`,
+  name:
+    supportedLang === 'fa'
+      ? 'بازه تعرفه خدمات مهندسی وب و سئو وب اِی‌بی‌سی (۲۰۲۶)'
+      : supportedLang === 'ar'
+        ? 'نطاقات أسعار خدمات الويب والسيو من ويب إيه بي سي (2026)'
+        : 'WebABC Web Engineering & Technical SEO Pricing Bands (2026)',
+  provider: { '@id': `${siteOrigin}/#organization` },
+  itemListElement: pricingBands.map((band) => ({
+    '@type': 'Offer',
+    priceCurrency: 'USD',
+    priceSpecification: {
+      '@type': 'PriceSpecification',
+      minPrice: band.minPrice,
+      maxPrice: band.maxPrice,
+      priceCurrency: 'USD',
+    },
+    availability: 'https://schema.org/InStock',
+    url: band.serviceUrl,
+    itemOffered: {
+      '@type': 'Service',
+      name: band.name,
+      description: band.includes,
+    },
+  })),
+};
+
+const regionalHubs =
+  supportedLang === 'fa'
+    ? [
+        { slug: 'qazvin', name: 'قزوین (دفتر مرکزی)', note: 'سایت شرکتی، صنعتی و سئو محلی حضوری' },
+        { slug: 'tehran', name: 'تهران', note: 'طراحی فروشگاه، پلتفرم تخصصی و سئو رقابتی' },
+        { slug: 'dubai', name: 'دبی و امارات', note: 'سایت دوزبانه عربی/انگلیسی، Stripe و سئو Google.ae' },
+        { slug: 'muscat', name: 'مسقط و عمان', note: 'طراحی وب چندزبانه و سئو محلی بازار عمان' },
+        { slug: 'riyadh', name: 'ریاض و عربستان', note: 'پلتفرم‌های سازمانی، Mada و سئو عربی' },
+        { slug: 'abu-dhabi', name: 'ابوظبی', note: 'پورتال‌های سازمانی امن و استاندارد WCAG' },
+      ]
+    : supportedLang === 'ar'
+      ? [
+          { slug: 'dubai', name: 'دبي والإمارات', note: 'مواقع ثنائية اللغة، Apple Pay/Stripe وسيو محلي' },
+          { slug: 'riyadh', name: 'الرياض والسعودية', note: 'منصات الأعمال، بوابات Mada وسيو عربي متقدم' },
+          { slug: 'muscat', name: 'مسقط وعُمان', note: 'مواقع ومتاجر ثنائية اللغة وسيو خرائط جوجل' },
+          { slug: 'abu-dhabi', name: 'أبوظبي', note: 'بوابات مؤسسية آمنة بمعايير وصول WCAG' },
+          { slug: 'tehran', name: 'طهران', note: 'تطوير متاجر وتطبيقات ويب سريعة' },
+          { slug: 'qazvin', name: 'قزوين (المقر الرئيسي)', note: 'مواقع المصانع والشركات والسيو المحلي' },
+        ]
+      : [
+          { slug: 'dubai', name: 'Dubai, UAE', note: 'Bilingual EN/AR web design, Stripe/Apple Pay & UAE SEO' },
+          { slug: 'riyadh', name: 'Riyadh, Saudi Arabia', note: 'Arabic-first web platforms, Mada & local SEO' },
+          { slug: 'muscat', name: 'Muscat, Oman', note: 'Bilingual storefronts & fast-win Oman Google Maps SEO' },
+          { slug: 'abu-dhabi', name: 'Abu Dhabi, UAE', note: 'Enterprise web architecture & WCAG accessibility' },
+          { slug: 'tehran', name: 'Tehran, Iran', note: 'Custom e-commerce, Core Web Vitals & Neshan/Balad SEO' },
+          { slug: 'qazvin', name: 'Qazvin, Iran (HQ)', note: 'Corporate sites, industrial catalogs & local SEO' },
         ];
 ---
 
@@ -121,13 +216,14 @@ const pricingBands =
   slug=""
   mainClass="relative overflow-x-clip pt-0"
 >
-  <script type="application/ld+json" set:html={JSON.stringify(founderPersonSchema)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(founderPersonSchema)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(offerCatalogSchema)} />
   <HeroSection lang={supportedLang} />
   <ServicesSection lang={supportedLang} />
   <AiSmartAutomationSection lang={supportedLang} />
 
   <!-- Transparent Starting Price Ranges & Editorial Attribution (GEO + Pricing Paste Test) -->
-  <section class="border-y border-gray-100 bg-white py-14 dark:border-slate-800 dark:bg-slate-950">
+  <section class="cv-auto border-y border-gray-100 bg-white py-14 dark:border-slate-800 dark:bg-slate-950">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -161,7 +257,7 @@ const pricingBands =
             }
           </span>
           <span aria-hidden="true">·</span>
-          <a href={`/${supportedLang}/about/`} class="font-semibold text-primary hover:underline">
+          <a href={`/${supportedLang}/about/ali-bakhtiari/`} class="font-semibold text-primary hover:underline">
             {
               supportedLang === 'fa'
                 ? 'تأییدشده توسط علی بختیاری (بنیان‌گذار)'
@@ -212,11 +308,70 @@ const pricingBands =
   <BenefitsSection lang={supportedLang} />
   <CaseStudiesPreviewSection lang={supportedLang} />
   <FreeToolsSection lang={supportedLang} />
+
+  <!-- Regional Delivery Hubs (Contextual Internal Linking) -->
+  <section class="border-t border-gray-100 bg-white py-14 dark:border-slate-800 dark:bg-slate-950">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 class="text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl dark:text-white">
+            {
+              supportedLang === 'fa'
+                ? 'مناطق خدمات طراحی سایت و سئو در ایران و خلیج فارس'
+                : supportedLang === 'ar'
+                  ? 'مناطق تقديم خدمات تصميم المواقع والسيو في الشرق الأوسط'
+                  : 'Regional Web Engineering & SEO Delivery Hubs'
+            }
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm text-gray-600 dark:text-gray-300">
+            {
+              supportedLang === 'fa'
+                ? 'مستقر در پارک علم و فناوری قزوین با اجرای پروژه‌های دوزبانه و سئو محلی برای کسب‌وکارهای تهران، دبی، مسقط، ریاض و ابوظبی.'
+                : supportedLang === 'ar'
+                  ? 'نخدم الشركات في الإمارات والسعودية وعُمان وإيران ببنية برمجية سريعة وسيو محلي مخصص لكل سوق.'
+                  : 'Headquartered in Qazvin with localized delivery across Tehran, Dubai, Abu Dhabi, Muscat, and Riyadh.'
+            }
+          </p>
+        </div>
+        <a
+          href={`/${supportedLang}/service-areas/`}
+          class="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline"
+        >
+          <span>
+            {supportedLang === 'fa' ? 'مشاهده همه مناطق' : supportedLang === 'ar' ? 'استكشاف كل المناطق' : 'View all service areas'}
+          </span>
+          <span aria-hidden="true">{supportedLang === 'en' ? '→' : '←'}</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          regionalHubs.map((hub) => (
+            <a
+              href={`/${supportedLang}/service-areas/${hub.slug}/`}
+              class="group flex items-center justify-between gap-3 rounded-2xl border border-gray-200/80 bg-gray-50/60 p-5 transition-colors hover:border-primary/40 hover:bg-white dark:border-slate-800 dark:bg-slate-900"
+            >
+              <div>
+                <h3 class="text-base font-bold text-gray-900 transition-colors group-hover:text-primary dark:text-white">
+                  {hub.name}
+                </h3>
+                <p class="mt-1 text-xs leading-relaxed text-gray-600 dark:text-gray-300">{hub.note}</p>
+              </div>
+              <span class="shrink-0 text-sm font-bold text-primary" aria-hidden="true">
+                {supportedLang === 'en' ? '→' : '←'}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   {
     homeFaqList.length > 0 && (
-      <section class="border-y border-gray-100 bg-gray-50/50 py-16 dark:border-slate-800 dark:bg-slate-950">
+      <section class="cv-auto border-y border-gray-100 bg-gray-50/50 py-16 dark:border-slate-800 dark:bg-slate-950">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FAQ faqList={homeFaqList} lang={supportedLang} />
+          <FAQ faqList={homeFaqList} lang={supportedLang} speakableSelectors={['h1']} />
         </div>
       </section>
     )

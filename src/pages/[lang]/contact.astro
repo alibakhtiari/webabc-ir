@@ -106,6 +106,9 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
           id="contact-form"
           class="mt-6 space-y-5"
           novalidate
+          toolname="send_contact_inquiry"
+          tooldescription="Send a web development or technical SEO project inquiry to WebABC"
+          toolautosubmit="false"
           data-captcha-required={t('contact.captchaRequired', {
             fallback: 'Please complete the verification captcha.',
           })}
@@ -660,6 +663,9 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
             form.reset();
             if (window.turnstile) window.turnstile.reset();
             verifiedToken = null;
+            if (window.__webabcTrack) {
+              window.__webabcTrack('generate_lead', { form_type: 'contact_page' });
+            }
           } else {
             // Map backend error codes to localized strings.
             const code = result.code;

@@ -139,7 +139,7 @@ const articleSchema = {
         '@id': `${origin}/#organization`,
         name: translatedAuthor,
         url: `${origin}/${supportedLang}/about/`,
-        logo: `${origin}/webabc.webp`,
+        logo: `${origin}/images/logo.webp`,
       },
 
   publisher: {
@@ -167,10 +167,10 @@ const breadcrumbs = [
 
 const authorBio = isAliBakhtiari
   ? supportedLang === 'fa'
-    ? 'من علی بختیاری هستم، توسعه‌دهنده ۳۵ ساله وردپرس و متخصص سئو با اشتیاق فراوان برای خلق تجربه‌های دیجیتال استثنایی. با سال‌ها تجربه، تخصص من در طراحی و ساخت وب‌سایت‌هایی است که علاوه بر جذابیت بصری، برای موتورهای جستجو نیز بهینه‌سازی شده‌اند.'
+    ? 'علی بختیاری، بنیان‌گذار وب اِی‌بی‌سی، مهندس ارشد وب و متخصص سئو تکنیکال با بیش از ۱۰ سال تجربه در طراحی پلتفرم‌های سریع با Astro، Next.js و وردپرس، بهینه‌سازی Core Web Vitals و معماری چندزبانه AEO/GEO در ایران و خاورمیانه است.'
     : supportedLang === 'ar'
-      ? 'أنا علي بختياري، مطور ووردبريس ومستشار سيو (SEO) أبلغ من العمر 35 عاماً، شغوف بتقديم تجارب رقمية استثنائية. من خلال سنوات خبرتي الطويلة، أتخصص في إنشاء مواقع ويب ليست فقط جذابة بصرياً ولكنها محسنة بالكامل لمحركات البحث.'
-      : "I'm Ali Bakhtiari, a 35-year-old WordPress developer and SEO specialist with a passion for crafting exceptional digital experiences. With years of experience under my belt, I specialize in creating websites that are not only visually appealing but also optimized for search engines."
+      ? 'علي بختياري، مؤسس WebABC ومهندس ويب ومستشار سيو تقني بخبرة تتجاوز 10 سنوات في بناء المنصات فائقة السرعة باستخدام Astro وNext.js وWordPress، وتحسين Core Web Vitals، وهندسة البحث بالذكاء الاصطناعي (AEO/GEO).'
+      : 'Ali Bakhtiari is the founder of WebABC and a Principal Web & Technical SEO Engineer with over 10 years of experience building sub-second Astro, Next.js, and WordPress platforms, structured Schema.org graphs, and multilingual AEO/GEO architectures.'
   : supportedLang === 'fa'
     ? 'تیم تخصصی وب اِی‌بی‌سی متشکل از کارشناسان ارشد سئو و طراحان وب با بیش از یک دهه تجربه در توسعه سیستم‌های تحت وب و بهینه‌سازی موتورهای جستجو.'
     : supportedLang === 'ar'
@@ -179,10 +179,10 @@ const authorBio = isAliBakhtiari
 
 const authorRole = isAliBakhtiari
   ? supportedLang === 'fa'
-    ? 'توسعه‌دهنده وردپرس و متخصص سئو'
+    ? 'بنیان‌گذار و معمار ارشد وب و سئو'
     : supportedLang === 'ar'
-      ? 'مطور ووردبريس وأخصائي سيو'
-      : 'WordPress Developer & SEO Specialist'
+      ? 'المؤسس ومهندس الويب والسيو الرئيسي'
+      : 'Founder & Principal Web/SEO Engineer'
   : '';
 
 // Internal Linking: Chronological Prev/Next + Tag/Category-Scored Related Articles
@@ -758,7 +758,17 @@ const activeServiceTool =
             <p class="text-xs font-bold tracking-wider text-primary uppercase">
               {t('blog.author', { fallback: 'Author' })}
             </p>
-            <p class="text-lg font-bold text-gray-900 dark:text-white">{translatedAuthor}</p>
+            <p class="text-lg font-bold text-gray-900 dark:text-white">
+              {
+                isAliBakhtiari ? (
+                  <a href={`/${supportedLang}/about/ali-bakhtiari/`} class="hover:text-primary hover:underline" rel="author">
+                    {translatedAuthor}
+                  </a>
+                ) : (
+                  translatedAuthor
+                )
+              }
+            </p>
             {
               authorRole && (
                 <p class="text-xs font-medium text-gray-500 dark:text-gray-400">{authorRole}</p>
@@ -884,6 +894,16 @@ const activeServiceTool =
                       <polyline points="22,6 12,13 2,6" />
                     </>
                   </svg>
+                </a>
+                <a
+                  href={`/${supportedLang}/about/ali-bakhtiari/`}
+                  class="text-xs font-semibold text-primary hover:underline"
+                >
+                  {supportedLang === 'fa'
+                    ? 'مشاهده پروفایل مهندس'
+                    : supportedLang === 'ar'
+                      ? 'عرض الملف الهندسي'
+                      : 'View engineer profile'}
                 </a>
               </div>
             )

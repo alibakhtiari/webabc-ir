@@ -176,6 +176,9 @@ const enterpriseSchema = {
             <Picture
               src={enterpriseHeroImg}
               formats={['avif', 'webp']}
+              fallbackFormat="webp"
+              widths={[400, 600, 800]}
+              sizes="(max-width: 768px) 100vw, 600px"
               alt={pageTitle}
               width={600}
               height={500}

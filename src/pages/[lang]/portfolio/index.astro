@@ -310,7 +310,7 @@ const portfolioHubSchema = {
         class="mx-auto grid max-w-7xl grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
       >
         {
-          items.map((item) => {
+          items.map((item, idx) => {
             const topMetrics = item.results.slice(0, 2);
             const displayedTech = item.technologies.slice(0, 3);
             const remainingTechCount = item.technologies.length - displayedTech.length;
@@ -335,7 +335,8 @@ const portfolioHubSchema = {
                     alt={item.title}
                     width={500}
                     height={312}
-                    loading="lazy"
+                    loading={idx < 2 ? 'eager' : 'lazy'}
+                    fetchpriority={idx === 0 ? 'high' : undefined}
                     class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <!-- Gradient Overlay -->

@@ -247,6 +247,10 @@ const auditBtnText =
           modalMsgInput.value = auditTemplate.replace('{url}', rawUrl);
         }
 
+        if (window.__webabcTrack) {
+          window.__webabcTrack('audit_request_start', { placement: 'hero' });
+        }
+
         const dialog = document.getElementById('consultation-modal');
         if (dialog && typeof dialog.showModal === 'function') {
           dialog.showModal();
@@ -257,6 +261,9 @@ const auditBtnText =
         if (btn.dataset.bound === 'true') return;
         btn.dataset.bound = 'true';
         btn.addEventListener('click', () => {
+          if (window.__webabcTrack) {
+            window.__webabcTrack('consultation_modal_open', { placement: 'hero' });
+          }
           const dialog = document.getElementById('consultation-modal');
           if (dialog && typeof dialog.showModal === 'function') {
             dialog.showModal();

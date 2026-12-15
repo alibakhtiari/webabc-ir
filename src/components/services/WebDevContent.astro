@@ -410,6 +410,24 @@ const stackComparison =
         </p>
       </a>
     </div>
+
+    <!-- Contextual Regional Engineering Links -->
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-gray-200/80 bg-gray-50/70 p-4 text-xs dark:border-slate-800 dark:bg-slate-900">
+      <span class="font-bold text-gray-700 dark:text-gray-300">
+        {lang === 'fa' ? 'مراکز ارائه خدمات مهندسی وب:' : lang === 'ar' ? 'مراكز الهندسة الإقليمية:' : 'Regional web engineering hubs:'}
+      </span>
+      <a href={`/${lang}/service-areas/qazvin/`} class="font-semibold text-primary hover:underline">
+        {lang === 'fa' ? 'توسعه وب و سایت صنعتی در قزوین (دفتر مرکزی)' : lang === 'ar' ? 'تطوير المواقع الصناعية والشركات في قزوين' : 'Custom & Industrial Web Engineering in Qazvin (HQ)'}
+      </a>
+      <span aria-hidden="true" class="text-gray-400">·</span>
+      <a href={`/${lang}/service-areas/tehran/`} class="font-semibold text-primary hover:underline">
+        {lang === 'fa' ? 'توسعه وب اختصاصی در تهران' : lang === 'ar' ? 'تطوير الويب المخصص في طهران' : 'Custom Web Development in Tehran'}
+      </a>
+      <span aria-hidden="true" class="text-gray-400">·</span>
+      <a href={`/${lang}/service-areas/dubai/`} class="font-semibold text-primary hover:underline">
+        {lang === 'fa' ? 'طراحی و توسعه وب در دبی و امارات' : lang === 'ar' ? 'تطوير الويب في دبي والإمارات' : 'Web Engineering in Dubai & UAE'}
+      </a>
+    </div>
   </section>
 
   <!-- FAQ Section -->

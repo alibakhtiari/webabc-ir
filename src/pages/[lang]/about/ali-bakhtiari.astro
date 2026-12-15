@@ -14,15 +14,23 @@ const { lang } = Astro.params;
 const supportedLang = lang as SupportedLanguage;
 const dictionary = await getDictionary(supportedLang);
 
+const fontClass =
+  supportedLang === 'fa' ? 'font-persian' : supportedLang === 'ar' ? 'font-arabic' : 'font-sans';
+
 const t = createTranslator(dictionary);
 
-const name = 'Ali Bakhtiari';
+const name =
+  supportedLang === 'fa'
+    ? 'علی بختیاری'
+    : supportedLang === 'ar'
+      ? 'علي بختياري'
+      : 'Ali Bakhtiari';
 const role =
   supportedLang === 'fa'
-    ? 'توسعه‌دهنده ارشد وردپرس و متخصص سئو'
+    ? 'بنیان‌گذار و معمار ارشد وب و سئو'
     : supportedLang === 'ar'
-      ? 'مطور ووردبريس ومستشار سيو'
-      : 'Senior WordPress Developer & SEO Specialist';
+      ? 'المؤسس ومهندس الويب والسيو الرئيسي'
+      : 'Founder & Principal Web/SEO Engineer';
 const bio =
   supportedLang === 'fa'
     ? 'علی بختیاری، بنیان‌گذار وب اِی‌بی‌سی، با بیش از ۱۰ سال تجربه در زمینه طراحی وب، توسعه برنامه‌های کاربردی تحت وب و بهینه‌سازی موتورهای جستجو (SEO). تخصص اصلی او ساخت وب‌سایت‌های سریع، امن و بهینه‌شده برای نتایج گوگل است.'
@@ -30,7 +38,7 @@ const bio =
       ? 'علي بختياري، مؤسس WebABC، يتمتع بخبرة تزيد عن 10 سنوات في تصميم الويب وتطوير التطبيقات وتحسين محركات البحث (SEO). يتخصص في بناء مواقع سريعة وآمنة ومحسنة لمحركات البحث.'
       : 'Ali Bakhtiari is the founder of WebABC with over 10 years of experience in web design, full-stack application development, and Search Engine Optimization (SEO). He specializes in building high-performance, secure, and Google-optimized web applications.';
 
-const titleText = `${name} – ${role}`;
+const titleText = `${name} | ${role}`;
 const descriptionText =
   supportedLang === 'fa'
     ? 'علی بختیاری، بنیان‌گذار WebABC. بیش از ۱۰ سال تجربه در طراحی وب، توسعه فول‌استک و سئو فنی. تخصص او وردپرس، Core Web Vitals و بهینه‌سازی سرعت است.'
@@ -158,6 +166,7 @@ const personSchema = {
       '@type': 'Person',
       '@id': `${profileUrl}#person`,
       name: name,
+      ...(supportedLang !== 'en' ? { alternateName: 'Ali Bakhtiari' } : {}),
       jobTitle: role,
       description: bio,
       worksFor: { '@id': `${origin}/#organization` },
@@ -178,6 +187,8 @@ const personSchema = {
       },
       knowsAbout: [
         'Search Engine Optimization (SEO)',
+        'Answer Engine Optimization (AEO)',
+        'Generative Engine Optimization (GEO)',
         'WordPress Development',
         'Web Application Architecture',
         'Core Web Vitals Optimization',
@@ -197,7 +208,7 @@ const personSchema = {
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(personSchema)} />
 
-  <div class="mx-auto max-w-4xl px-4 pt-36 pb-20 font-sans">
+  <div class={`mx-auto max-w-4xl px-4 pt-36 pb-20 ${fontClass}`}>
     <Breadcrumbs items={breadcrumbs} lang={supportedLang} />
 
     <div
@@ -214,7 +225,8 @@ const personSchema = {
             alt="Ali Bakhtiari - Founder & Technical Director at WebABC"
             width={160}
             height={160}
-            loading="lazy"
+            loading="eager"
+            fetchpriority="high"
             class="h-full w-full object-cover"
           />
         </div>
@@ -268,7 +280,7 @@ const personSchema = {
               rel="noopener noreferrer"
               class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-50 px-3.5 py-1.5 text-xs font-semibold text-gray-700 transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-800 dark:text-gray-200"
             >
-              Personal Website
+              {supportedLang === 'fa' ? 'وب‌سایت شخصی' : supportedLang === 'ar' ? 'الموقع الشخصي' : 'Personal Website'}
             </a>
           </div>
         </div>
@@ -284,20 +296,20 @@ const personSchema = {
             class="space-y-1 rounded-xl border border-gray-100 bg-gray-50 p-4 dark:border-slate-700 dark:bg-slate-800/60"
           >
             <h3 class="text-base font-bold text-gray-800 dark:text-white">
-              Technical & On-Page SEO
+              {supportedLang === 'fa' ? 'سئوی فنی و بهینه‌سازی داخلی (AEO/GEO)' : supportedLang === 'ar' ? 'السيو التقني والداخلي (AEO/GEO)' : 'Technical & On-Page SEO'}
             </h3>
             <p class="text-xs text-gray-500 dark:text-gray-400">
-              Core Web Vitals, Schema.org, Crawl Budget Optimization, Multilingual Hreflang
+              {supportedLang === 'fa' ? 'Core Web Vitals، گراف Schema.org، بهینه‌سازی بودجه خزش و Hreflang چندزبانه' : supportedLang === 'ar' ? 'Core Web Vitals وبيانات Schema.org وميزانية الزحف وHreflang متعدد اللغات' : 'Core Web Vitals, Schema.org, Crawl Budget Optimization, Multilingual Hreflang'}
             </p>
           </div>
           <div
             class="space-y-1 rounded-xl border border-gray-100 bg-gray-50 p-4 dark:border-slate-700 dark:bg-slate-800/60"
           >
             <h3 class="text-base font-bold text-gray-800 dark:text-white">
-              Full-Stack Development
+              {supportedLang === 'fa' ? 'توسعه فول‌استک وب' : supportedLang === 'ar' ? 'تطوير الويب المتكامل' : 'Full-Stack Development'}
             </h3>
             <p class="text-xs text-gray-500 dark:text-gray-400">
-              Astro, Next.js, React, Node.js, Python, Custom WordPress Architecture
+              {supportedLang === 'fa' ? 'Astro، Next.js، React، Node.js، پایتون و معماری سفارشی وردپرس' : supportedLang === 'ar' ? 'Astro وNext.js وReact وNode.js وPython وهندسة ووردبريس المخصصة' : 'Astro, Next.js, React, Node.js, Python, Custom WordPress Architecture'}
             </p>
           </div>
           {
