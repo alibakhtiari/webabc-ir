@@ -48,6 +48,19 @@ const linkPath = (path: string) => {
             <span>{t('cta.secondaryButton')}</span>
           </a>
         </div>
+
+        <p class="mt-5 text-xs font-medium text-primary-foreground/85 sm:text-sm">
+          {
+            t('cta.trustMicrocopy', {
+              fallback:
+                lang === 'fa'
+                  ? 'ممیزی فنی اولیه رایگان · پیش‌فاکتور شفاف زیر ۲۴ ساعت · بدون قرارداد قفل‌کننده'
+                  : lang === 'ar'
+                    ? 'تدقيق تقني مجاني · عرض سعر مفصل خلال 24 ساعة · عقود مرنة بدون التزام طويل'
+                    : 'Free technical audit · Itemized quote within 24h · No lock-in contracts',
+            })
+          }
+        </p>
       </div>
     </div>
   </div>
