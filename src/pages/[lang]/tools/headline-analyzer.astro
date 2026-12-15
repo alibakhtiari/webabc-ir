@@ -793,6 +793,68 @@ const faqSchema = buildFaqSchema(faqs);
             </p>
           </div>
         </div>
+
+        <!-- Google SERP Title & Meta Description Pixel Benchmark Table -->
+        <div
+          class="overflow-hidden rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+        >
+          <h3 class="mb-2 text-lg font-bold text-gray-900 dark:text-white">
+            {
+              supportedLang === 'fa'
+                ? 'استاندارد طول پیکسلی و کاراکتری تگ عنوان در گوگل (۲۰۲۶)'
+                : supportedLang === 'ar'
+                  ? 'معايير عرض البكسل وعدد الأحرف لوسوم العنوان في جوجل (2026)'
+                  : 'Google SERP Title Tag & Meta Description Pixel Limits (2026)'
+            }
+          </h3>
+          <p class="mb-4 text-sm text-gray-600 dark:text-gray-300">
+            {
+              supportedLang === 'fa'
+                ? 'گوگل برش عنوان را بر اساس عرض پیکسلی (نه فقط تعداد کاراکتر) انجام می‌دهد. پیش از انتشار، تگ عنوان خود را با این بازه‌ها بسنجید:'
+                : supportedLang === 'ar'
+                  ? 'يعتمد جوجل على عرض البكسل وليس عدد الأحرف فقط لقص العناوين في نتائج البحث. راجع الحدود التالية قبل النشر:'
+                  : 'Google truncates search snippets by rendered pixel width rather than character count alone. Use these thresholds to avoid mid-word cutoffs on desktop and mobile:'
+            }
+          </p>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-start text-sm">
+              <thead>
+                <tr class="border-b border-gray-200 text-xs font-semibold uppercase text-gray-600 dark:border-slate-700 dark:text-gray-300">
+                  <th class="py-2.5 pe-4">{supportedLang === 'fa' ? 'المان SERP' : supportedLang === 'ar' ? 'العنصر' : 'SERP Element'}</th>
+                  <th class="py-2.5 px-4">{supportedLang === 'fa' ? 'سقف پیکسلی' : supportedLang === 'ar' ? 'الحد بالبكسل' : 'Max Pixel Width'}</th>
+                  <th class="py-2.5 px-4">{supportedLang === 'fa' ? 'بازه کاراکتری ایمن' : supportedLang === 'ar' ? 'عدد الأحرف المثالي' : 'Safe Character Range'}</th>
+                  <th class="py-2.5 ps-4">{supportedLang === 'fa' ? 'نکته کلیدی نرخ کلیک' : supportedLang === 'ar' ? 'توصية رفع النقر' : 'CTR Best Practice'}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100 text-gray-700 dark:divide-slate-800 dark:text-gray-300">
+                <tr>
+                  <td class="py-3 pe-4 font-semibold text-gray-900 dark:text-white">{supportedLang === 'fa' ? 'تگ عنوان دسکتاپ' : supportedLang === 'ar' ? 'عنوان سطح المكتب' : 'Desktop Title Tag'}</td>
+                  <td class="py-3 px-4 font-mono text-xs">580px</td>
+                  <td class="py-3 px-4">50–60 chars</td>
+                  <td class="py-3 ps-4">{supportedLang === 'fa' ? 'کلمه کلیدی در ۳ کلمه اول' : supportedLang === 'ar' ? 'الكلمة المفتاحية في أول 3 كلمات' : 'Front-load primary keyword in first 3 words'}</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pe-4 font-semibold text-gray-900 dark:text-white">{supportedLang === 'fa' ? 'تگ عنوان موبایل' : supportedLang === 'ar' ? 'عنوان الجوال' : 'Mobile Title Tag'}</td>
+                  <td class="py-3 px-4 font-mono text-xs">550px</td>
+                  <td class="py-3 px-4">50–55 chars</td>
+                  <td class="py-3 ps-4">{supportedLang === 'fa' ? 'پرهیز از تکرار نام برند در ابتدا' : supportedLang === 'ar' ? 'تجنب حشو اسم العلامة في البداية' : 'Keep brand suffix at the end to prevent cutoff'}</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pe-4 font-semibold text-gray-900 dark:text-white">{supportedLang === 'fa' ? 'توضیحات متا دسکتاپ' : supportedLang === 'ar' ? 'الوصف التعريفي (ديسكتوب)' : 'Desktop Meta Description'}</td>
+                  <td class="py-3 px-4 font-mono text-xs">990px</td>
+                  <td class="py-3 px-4">140–160 chars</td>
+                  <td class="py-3 ps-4">{supportedLang === 'fa' ? 'پاسخ مستقیم + مزیت شفاف' : supportedLang === 'ar' ? 'ملخص مباشر مع دعوة للإجراء' : 'Lead with outcome + concrete differentiator'}</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pe-4 font-semibold text-gray-900 dark:text-white">{supportedLang === 'fa' ? 'توضیحات متا موبایل' : supportedLang === 'ar' ? 'الوصف التعريفي (جوال)' : 'Mobile Meta Description'}</td>
+                  <td class="py-3 px-4 font-mono text-xs">900px</td>
+                  <td class="py-3 px-4">110–120 chars</td>
+                  <td class="py-3 ps-4">{supportedLang === 'fa' ? 'پیام اصلی در ۱۱۰ کاراکتر اول' : supportedLang === 'ar' ? 'ضع القيمة الأساسية في أول 110 أحرف' : 'Deliver the core hook within the first 110 chars'}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
   </section>
