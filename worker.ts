@@ -40,6 +40,7 @@ const ARABIC_COUNTRIES = [
 // Worker answers on (workers.dev preview URL, staging domains, etc.) gets a
 // noindex header so it can never compete with the canonical site in search.
 const CANONICAL_HOST = 'webabc.ir';
+const CONTENT_SIGNAL = 'ai-train=yes, search=yes, ai-input=yes';
 
 export const STATIC_REDIRECTS: Record<string, string> = {
   // Sitemaps & Feeds
@@ -428,6 +429,30 @@ export default {
       /\.(?:css|js|mjs|map|png|jpe?g|webp|gif|svg|avif|ico|woff2?|ttf|otf|eot|xml|txt|json|pdf|mp4|webm|mp3|wav|ogg|zip|md)$/i;
     if (STATIC_EXT.test(url.pathname)) {
       const isCanonical = url.hostname === CANONICAL_HOST;
+      // Guarantee /.well-known/ai-catalog.json always serves 200 JSON even if
+      // dotfile asset routing skips /.well-known/ in Cloudflare Workers Assets.
+      if (url.pathname === '/.well-known/ai-catalog.json' || url.pathname === '/ai-catalog.json') {
+        let catalogRes = await env.ASSETS.fetch(request);
+        if (catalogRes.status !== 200 && url.pathname === '/.well-known/ai-catalog.json') {
+          catalogRes = await env.ASSETS.fetch(
+            new Request(new URL('/ai-catalog.json', url).toString(), request)
+          );
+        }
+        const headers = new Headers(catalogRes.headers);
+        headers.set('Content-Type', 'application/json; charset=utf-8');
+        headers.set('Content-Signal', CONTENT_SIGNAL);
+        if (catalogRes.status === 200) {
+          headers.set('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+        }
+        if (!isCanonical) {
+          headers.set('X-Robots-Tag', 'noindex, nofollow');
+        }
+        return new Response(catalogRes.body, {
+          status: catalogRes.status,
+          statusText: catalogRes.statusText,
+          headers,
+        });
+      }
       const assetRes = await env.ASSETS.fetch(request);
       if (assetRes.status === 404 && url.pathname.endsWith('.md')) {
         const headers = new Headers();
@@ -445,6 +470,7 @@ export default {
       if (url.pathname.endsWith('.md')) {
         const headers = new Headers(assetRes.headers);
         headers.set('X-Robots-Tag', isCanonical ? 'noindex, follow' : 'noindex, nofollow');
+        headers.set('Content-Signal', CONTENT_SIGNAL);
         const htmlPath = htmlPathFor(url.pathname);
         // `/404.md` maps to `/404/`, which answers 404 — never declare a 4xx
         // as canonical. Its noindex is enough to keep it out of the index.
@@ -471,6 +497,7 @@ export default {
         if (!ct || !/charset=/i.test(ct)) {
           headers.set('Content-Type', `${ct?.split(';')[0].trim() || 'text/plain'}; charset=utf-8`);
         }
+        headers.set('Content-Signal', CONTENT_SIGNAL);
         if (assetRes.status === 200 && !headers.has('cache-control')) {
           headers.set('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
         }
@@ -523,6 +550,7 @@ export default {
       if (mdRes.status === 200) {
         const headers = new Headers(mdRes.headers);
         headers.set('Content-Type', 'text/markdown; charset=utf-8');
+        headers.set('Content-Signal', CONTENT_SIGNAL);
         headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
         appendVaryAccept(headers);
         if (url.hostname !== CANONICAL_HOST) {
@@ -539,6 +567,7 @@ export default {
         if (bareRes.status === 200) {
           const headers = new Headers(bareRes.headers);
           headers.set('Content-Type', 'text/markdown; charset=utf-8');
+          headers.set('Content-Signal', CONTENT_SIGNAL);
           appendVaryAccept(headers);
           if (url.hostname !== CANONICAL_HOST) {
             headers.set('X-Robots-Tag', 'noindex, nofollow');
@@ -654,15 +683,22 @@ export default {
       });
     }
 
-    // Standard HTML page response: add Vary: Accept, edge SWR caching, and markdown alternate links
+    // Standard HTML page response: add Vary: Accept, Content-Signal, edge SWR caching, and agentic discovery links
     const headers = new Headers(response.headers);
     appendVaryAccept(headers);
+    headers.set('Content-Signal', CONTENT_SIGNAL);
     if (response.status === 200 && !headers.has('cache-control')) {
       headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
     }
 
+    const isFilterParamPage =
+      (url.pathname.includes('/blog/') || url.pathname.includes('/portfolio/')) &&
+      (url.searchParams.has('tag') || url.searchParams.has('category') || url.searchParams.has('q'));
+
     if (url.hostname !== CANONICAL_HOST) {
       headers.set('X-Robots-Tag', 'noindex, nofollow');
+    } else if (isFilterParamPage) {
+      headers.set('X-Robots-Tag', 'noindex, follow');
     }
 
     if (headers.get('content-type')?.includes('text/html')) {
@@ -674,11 +710,11 @@ export default {
       if (mdHead.status === 200) {
         links.push(`<${mdPath}>; rel="alternate"; type="text/markdown"`);
       }
-      // Machine-readable discovery: advertise the canonical per-locale index so
-      // headless and API clients do not have to guess the path. `describedby`
-      // per llmstxt.org; locale taken from the URL, English as fallback.
+      // Machine-readable discovery: advertise the canonical per-locale llms.txt
+      // and the structured AI catalog so headless and API clients discover both.
       const locale = url.pathname.split('/')[1];
       links.push(`</${locale === 'fa' || locale === 'ar' ? locale : 'en'}/llms.txt>; rel="describedby"`);
+      links.push('</.well-known/ai-catalog.json>; rel="describedby"; type="application/json"');
       if (links.length) {
         const linkValue = links.join(', ');
         const existingLink = headers.get('link');
