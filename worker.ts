@@ -429,9 +429,13 @@ export default {
       /\.(?:css|js|mjs|map|png|jpe?g|webp|gif|svg|avif|ico|woff2?|ttf|otf|eot|xml|txt|json|pdf|mp4|webm|mp3|wav|ogg|zip|md)$/i;
     if (STATIC_EXT.test(url.pathname)) {
       const isCanonical = url.hostname === CANONICAL_HOST;
-      // Guarantee /.well-known/ai-catalog.json always serves 200 JSON even if
-      // dotfile asset routing skips /.well-known/ in Cloudflare Workers Assets.
-      if (url.pathname === '/.well-known/ai-catalog.json' || url.pathname === '/ai-catalog.json') {
+      // Guarantee /.well-known/ai-catalog.json and /.well-known/ard.json always serve
+      // 200 JSON even if dotfile asset routing skips /.well-known/ in Cloudflare Workers Assets.
+      if (
+        url.pathname === '/.well-known/ai-catalog.json' ||
+        url.pathname === '/ai-catalog.json' ||
+        url.pathname === '/.well-known/ard.json'
+      ) {
         let catalogRes = await env.ASSETS.fetch(request);
         if (catalogRes.status !== 200 && url.pathname === '/.well-known/ai-catalog.json') {
           catalogRes = await env.ASSETS.fetch(
@@ -622,9 +626,15 @@ export default {
     }
 
     // 6. Client requested text/html (or default wildcard)
-    const response = await env.ASSETS.fetch(request);
-    const is404 =
-      url.pathname.endsWith('/404') || url.pathname.endsWith('/404/') || response.status === 404;
+    const isExplicit404 = url.pathname.endsWith('/404') || url.pathname.endsWith('/404/');
+    const mdPath = markdownPath(url.pathname);
+    const [response, mdHead] = await Promise.all([
+      env.ASSETS.fetch(request),
+      isExplicit404
+        ? Promise.resolve(null)
+        : env.ASSETS.fetch(new Request(new URL(mdPath, url).toString(), { method: 'HEAD' })),
+    ]);
+    const is404 = isExplicit404 || response.status === 404;
 
     if (is404) {
       const rawAccept = (acceptHeader || '').toLowerCase();
@@ -687,7 +697,7 @@ export default {
     const headers = new Headers(response.headers);
     appendVaryAccept(headers);
     headers.set('Content-Signal', CONTENT_SIGNAL);
-    if (response.status === 200 && !headers.has('cache-control')) {
+    if (response.status === 200) {
       headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
     }
 
@@ -703,11 +713,7 @@ export default {
 
     if (headers.get('content-type')?.includes('text/html')) {
       const links = [];
-      const mdPath = markdownPath(url.pathname);
-      const mdHead = await env.ASSETS.fetch(
-        new Request(new URL(mdPath, url).toString(), { method: 'HEAD' })
-      );
-      if (mdHead.status === 200) {
+      if (mdHead && mdHead.status === 200) {
         links.push(`<${mdPath}>; rel="alternate"; type="text/markdown"`);
       }
       // Machine-readable discovery: advertise the canonical per-locale llms.txt

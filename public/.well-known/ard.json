@@ -1,0 +1,27 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:webabc.ir:catalog:ai-catalog",
+      "displayName": "WebABC AI Discovery Catalog",
+      "type": "application/json",
+      "url": "https://webabc.ir/.well-known/ai-catalog.json",
+      "description": "Structured catalog of WebABC 21 interactive browser SEO/developer tools and 12 core web engineering & technical SEO services across English, Persian, and Arabic.",
+      "representativeQueries": [
+        "free seo tools and headline analyzer by webabc",
+        "webabc custom web development and technical seo services",
+        "website cost calculator and schema generator tools"
+      ]
+    },
+    {
+      "identifier": "urn:air:webabc.ir:docs:llms-txt",
+      "displayName": "WebABC LLMs.txt Site Index",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://webabc.ir/llms.txt",
+      "description": "Curated Markdown directory and language router for WebABC English, Persian, and Arabic services, tools, case studies, and technical guides.",
+      "representativeQueries": [
+        "webabc documentation and service directory for llms",
+        "webabc multilingual seo and astro engineering guides"
+      ]
+    }
+  ]
+}

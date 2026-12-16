@@ -120,7 +120,43 @@ const wellKnownDir = path.join(root, 'public/.well-known');
 fs.mkdirSync(wellKnownDir, { recursive: true });
 const wellKnownOutPath = path.join(wellKnownDir, 'ai-catalog.json');
 fs.writeFileSync(wellKnownOutPath, serialized, 'utf8');
-console.log(`Generated ${outPath} and ${wellKnownOutPath} (21 tools, 12 services across en/fa/ar)`);
+
+// Agentic Resource Discovery (ARD) v0.91 manifest at /.well-known/ard.json
+const ardManifest = {
+  entries: [
+    {
+      identifier: 'urn:air:webabc.ir:catalog:ai-catalog',
+      displayName: 'WebABC AI Discovery Catalog',
+      type: 'application/json',
+      url: `${ORIGIN}/.well-known/ai-catalog.json`,
+      description:
+        'Structured catalog of WebABC 21 interactive browser SEO/developer tools and 12 core web engineering & technical SEO services across English, Persian, and Arabic.',
+      representativeQueries: [
+        'free seo tools and headline analyzer by webabc',
+        'webabc custom web development and technical seo services',
+        'website cost calculator and schema generator tools',
+      ],
+    },
+    {
+      identifier: 'urn:air:webabc.ir:docs:llms-txt',
+      displayName: 'WebABC LLMs.txt Site Index',
+      type: 'text/markdown; profile="urn:air:agent-skills"',
+      url: `${ORIGIN}/llms.txt`,
+      description:
+        'Curated Markdown directory and language router for WebABC English, Persian, and Arabic services, tools, case studies, and technical guides.',
+      representativeQueries: [
+        'webabc documentation and service directory for llms',
+        'webabc multilingual seo and astro engineering guides',
+      ],
+    },
+  ],
+};
+const ardSerialized = JSON.stringify(ardManifest, null, 2) + '\n';
+const ardOutPath = path.join(wellKnownDir, 'ard.json');
+fs.writeFileSync(ardOutPath, ardSerialized, 'utf8');
+console.log(
+  `Generated ${outPath}, ${wellKnownOutPath}, and ${ardOutPath} (21 tools, 12 services across en/fa/ar)`
+);
 
 // If dist/ directory already exists, also keep it in sync
 const distPath = path.join(root, 'dist/ai-catalog.json');
@@ -129,5 +165,8 @@ if (fs.existsSync(path.join(root, 'dist'))) {
   const distWellKnownDir = path.join(root, 'dist/.well-known');
   fs.mkdirSync(distWellKnownDir, { recursive: true });
   fs.writeFileSync(path.join(distWellKnownDir, 'ai-catalog.json'), serialized, 'utf8');
-  console.log(`Synced ${distPath} and ${path.join(distWellKnownDir, 'ai-catalog.json')}`);
+  fs.writeFileSync(path.join(distWellKnownDir, 'ard.json'), ardSerialized, 'utf8');
+  console.log(
+    `Synced ${distPath}, ${path.join(distWellKnownDir, 'ai-catalog.json')}, and ${path.join(distWellKnownDir, 'ard.json')}`
+  );
 }
