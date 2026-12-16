@@ -23,6 +23,8 @@ interface Props {
   emitWebPage?: boolean;
   /** Optional CSS selectors for SpeakableSpecification on the emitted WebPage node */
   speakableSelectors?: string[];
+  /** Optional ISO dateModified string on the emitted WebPage node */
+  dateModified?: string;
 }
 
 const {
@@ -32,6 +34,7 @@ const {
   breadcrumbId: breadcrumbRef,
   emitWebPage = true,
   speakableSelectors,
+  dateModified,
 } = Astro.props;
 const dictionary = await getDictionary(lang);
 const fontClass = lang === 'fa' ? 'font-persian' : lang === 'ar' ? 'font-arabic' : 'font-sans';
@@ -68,6 +71,7 @@ const webpageSchema = {
   '@id': webpageRef,
   url: pageUrl,
   inLanguage: lang === 'en' ? 'en-US' : lang === 'ar' ? 'ar-SA' : 'fa-IR',
+  ...(dateModified ? { dateModified } : {}),
   isPartOf: { '@id': websiteId(lang) },
   ...(breadcrumbRef ? { breadcrumb: { '@id': breadcrumbRef } } : {}),
   ...(speakableSelectors && speakableSelectors.length > 0

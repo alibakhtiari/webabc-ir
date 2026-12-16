@@ -10,6 +10,15 @@ export function createServiceSchema(
 ) {
   const inLang = langVal === 'en' ? 'en-US' : langVal === 'ar' ? 'ar-SA' : 'fa-IR';
   const canonicalUrl = `https://webabc.ir/${langVal}/services/${slugVal}/`;
+  const founderPersonId = `https://webabc.ir/${langVal}/about/ali-bakhtiari/#person`;
+  const founderName =
+    langVal === 'fa' ? 'علی بختیاری' : langVal === 'ar' ? 'علي بختياري' : 'Ali Bakhtiari';
+  const founderJobTitle =
+    langVal === 'fa'
+      ? 'بنیان‌گذار و معمار ارشد وب و سئو'
+      : langVal === 'ar'
+        ? 'المؤسس ومهندس الويب والسيو الرئيسي'
+        : 'Founder & Principal Web/SEO Engineer';
 
   const selectedType =
     serviceTypeMap[slugVal]?.[langVal] || serviceTypeMap[slugVal]?.en || 'Digital Services';
@@ -26,6 +35,10 @@ export function createServiceSchema(
         name: titleVal,
         description: descVal,
         inLanguage: inLang,
+        dateModified: '2026-12-16',
+        author: {
+          '@id': founderPersonId,
+        },
         isPartOf: {
           '@id': `https://webabc.ir/${langVal}/#website`,
         },
@@ -79,6 +92,23 @@ export function createServiceSchema(
             },
           })),
         },
+      },
+      {
+        '@type': 'Person',
+        '@id': founderPersonId,
+        name: founderName,
+        jobTitle: founderJobTitle,
+        url: `https://webabc.ir/${langVal}/about/ali-bakhtiari/`,
+        worksFor: {
+          '@id': 'https://webabc.ir/#organization',
+        },
+        knowsAbout: [
+          'Technical SEO',
+          'Answer Engine Optimization (AEO)',
+          'Generative Engine Optimization (GEO)',
+          'Core Web Vitals Optimization',
+          'Multilingual Web Architecture',
+        ],
       },
     ],
   };

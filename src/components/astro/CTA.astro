@@ -24,7 +24,19 @@ const ctaDesc =
   t('cta.description', {
     fallback: 'Contact our engineering team today for a tailored digital growth roadmap.',
   });
-const ctaBtnText = buttonText || t('cta.primaryButton', { fallback: 'Get Started' });
+const ctaBtnText =
+  buttonText ||
+  (lang === 'fa'
+    ? 'دریافت ممیزی فنی رایگان'
+    : lang === 'ar'
+      ? 'احصل على تدقيق تقني مجاني'
+      : 'Get Free Technical Audit');
+const riskMicrocopy =
+  lang === 'fa'
+    ? 'جلسه بررسی ۳۰ دقیقه‌ای رایگان · ۱۷ مطالعه موردی مستند · بدون قرارداد قفل‌کننده'
+    : lang === 'ar'
+      ? 'مكالمة تقييم مجانية (30 دقيقة) · 17 دراسة حالة موثقة · عقود مرنة دون التزام طويل'
+      : 'Free 30-minute scoping call · 17 documented case studies · No lock-in contracts';
 ---
 
 <div
@@ -40,13 +52,16 @@ const ctaBtnText = buttonText || t('cta.primaryButton', { fallback: 'Get Started
       </p>
     </div>
 
-    <div class="shrink-0">
+    <div class="flex flex-col items-center gap-2 shrink-0 md:items-end">
       <a
         href={`/${lang}${buttonLink.endsWith('/') ? buttonLink : buttonLink + '/'}`}
         class="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-6 py-3.5 font-bold text-primary-foreground shadow-md transition-colors hover:bg-primary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
       >
         <span>{ctaBtnText}</span>
       </a>
+      <p class="text-xs text-gray-600 dark:text-gray-300 text-center md:text-end">
+        {riskMicrocopy}
+      </p>
     </div>
   </div>
 </div>

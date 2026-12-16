@@ -22,6 +22,13 @@ const descriptionText = t('headlineAnalyzer.description', {
 
 const faqs = dictionary.headlineAnalyzer?.faqs || [];
 const faqSchema = buildFaqSchema(faqs);
+
+const quickAnswerText =
+  supportedLang === 'fa'
+    ? 'طول استاندارد عنوان سئو بین ۵۰ تا ۶۰ کاراکتر و سقف پیکسلی ۵۸۰ پیکسل در دسکتاپ (۵۵۰ پیکسل در موبایل) است. چکر رایگان عنوان سئو و تحلیلگر تیتر وب اِی‌بی‌سی با هزینه صفر و بدون ثبت‌نام، عرض پیکسلی واقعی و امتیاز تیتر را هم‌زمان در پیش‌نمایش زنده گوگل می‌سنجد.'
+    : supportedLang === 'ar'
+      ? 'الطول المثالي لعنوان السيو هو 50 إلى 60 حرفاً بحد أقصى 580 بكسل على سطح المكتب و550 بكسل على الجوال. يجمع فاحص عنوان السيو ومحلل العناوين المجاني من WebABC ($0 ودون تسجيل) بين قياس البكسل الدقيق ومعاينة نتائج جوجل الفورية في صفحة واحدة.'
+      : 'An optimal SEO title tag is 50 to 60 characters and fits within 580px on desktop (550px on mobile). Because Google truncates by rendered pixel width rather than character count, WebABC pairs a free headline CTR scorer and pixel-accurate Google SERP title tag checker ($0, no signup) on one page.';
 ---
 
 <ToolLayout
@@ -31,7 +38,46 @@ const faqSchema = buildFaqSchema(faqs);
   slug="headline-analyzer"
   dictionary={dictionary}
   faqSchema={faqSchema}
+  quickAnswer={quickAnswerText}
 >
+  <!-- Quick Jump Anchors for Title Tag Checker / SERP Preview Visitors -->
+  <div class="container mx-auto mt-8 px-4">
+    <nav
+      aria-label={t('headlineAnalyzer.guide.onThisPage', { fallback: 'On this page' })}
+      class="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-2 rounded-xl border border-gray-200/80 bg-gray-50/80 p-2.5 text-xs dark:border-slate-800 dark:bg-slate-900/80"
+    >
+      <a
+        href="#headline-input"
+        class="rounded-lg px-3 py-1.5 font-semibold text-gray-700 transition-colors hover:bg-white hover:text-primary dark:text-gray-200 dark:hover:bg-slate-800"
+      >
+        {supportedLang === 'fa'
+          ? 'تحلیلگر تیتر و CTR'
+          : supportedLang === 'ar'
+            ? 'محلل العناوين'
+            : 'Headline CTR Scorer'}
+      </a>
+      <a
+        href="#meta-checker-heading"
+        class="rounded-lg bg-primary/10 px-3 py-1.5 font-bold text-primary transition-colors hover:bg-primary/20"
+      >
+        {supportedLang === 'fa'
+          ? 'چکر عنوان متا و پیش‌نمایش گوگل (580px)'
+          : supportedLang === 'ar'
+            ? 'فاحص عنوان السيو ومعاينة جوجل (580px)'
+            : 'Meta Title & Google SERP Preview (580px)'}
+      </a>
+      <a
+        href="#title-checker-comparison"
+        class="rounded-lg px-3 py-1.5 font-semibold text-gray-700 transition-colors hover:bg-white hover:text-primary dark:text-gray-200 dark:hover:bg-slate-800"
+      >
+        {supportedLang === 'fa'
+          ? 'جدول مقایسه و حدود پیکسلی'
+          : supportedLang === 'ar'
+            ? 'مقارنة الأدوات وحدود البكسل'
+            : 'Title Tag Pixel Limits & Comparison'}
+      </a>
+    </nav>
+  </div>
   <!-- Main Workspace -->
   <section class="container mx-auto mt-12 px-4 font-sans">
     <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 lg:grid-cols-12">
@@ -92,7 +138,7 @@ const faqSchema = buildFaqSchema(faqs);
             </li>
             <li>
               {t('headlineAnalyzer.bestPracticesItem3', {
-                fallback: 'Use a number (e.g., "7 Tips") to increase click-through rates by up to 36%.',
+                fallback: 'Use concrete numbers (e.g., "7 Steps") to clarify scope and make your search result easier to scan.',
               })}
             </li>
             <li>
@@ -854,6 +900,73 @@ const faqSchema = buildFaqSchema(faqs);
               </tbody>
             </table>
           </div>
+        </div>
+
+        <!-- Title Tag Checker Comparison Table + GEO Methodology Block -->
+        <div
+          id="title-checker-comparison"
+          class="overflow-hidden rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+        >
+          <h3 class="mb-2 text-lg font-bold text-gray-900 dark:text-white">
+            {supportedLang === 'fa'
+              ? 'مقایسه چکر عنوان سئو وب اِی‌بی‌سی با شمارنده‌های کاراکتری و ابزارهای قدیمی'
+              : supportedLang === 'ar'
+                ? 'مقارنة فاحص عنوان السيو من WebABC مع عدادات الأحرف وأدوات المعاينة التقليدية'
+                : 'SEO Title Tag Checker Comparison: Pixel-Accurate vs. Character-Only Tools'}
+          </h3>
+          <p class="mb-4 text-sm text-gray-600 dark:text-gray-300">
+            {supportedLang === 'fa'
+              ? 'ابزارهایی مانند شمارشگر ساده کاراکتر یا ابزار قدیمی Moz Title Tag Preview برخی محدودیت‌ها دارند. جدول زیر تفاوت قابلیت‌ها را نشان می‌دهد:'
+              : supportedLang === 'ar'
+                ? 'تعتمد أدوات العدّ البسيطة أو المعاينات القديمة على حدود سطح المكتب فقط. يوضّح الجدول الفروق العملية:'
+                : 'Character-only counters and legacy desktop-only preview tools miss mobile truncation and headline strength. Compare capabilities side by side:'}
+          </p>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-start text-sm">
+              <thead>
+                <tr class="border-b border-gray-200 text-xs font-semibold uppercase text-gray-600 dark:border-slate-700 dark:text-gray-300">
+                  <th class="py-2.5 pe-4">{supportedLang === 'fa' ? 'قابلیت' : supportedLang === 'ar' ? 'الميزة' : 'Capability'}</th>
+                  <th class="py-2.5 px-4 text-primary">WebABC Free Title Tag Checker</th>
+                  <th class="py-2.5 px-4">{supportedLang === 'fa' ? 'شمارنده ساده کاراکتر' : supportedLang === 'ar' ? 'عداد الأحرف البسيط' : 'Character-Only Counters'}</th>
+                  <th class="py-2.5 ps-4">{supportedLang === 'fa' ? 'ابزار پیش‌نمایش صرف دسکتاپ' : supportedLang === 'ar' ? 'معاينة سطح المكتب فقط' : 'Desktop-Only Preview Tools'}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100 text-gray-700 dark:divide-slate-800 dark:text-gray-300">
+                <tr>
+                  <td class="py-3 pe-4 font-semibold text-gray-900 dark:text-white">{supportedLang === 'fa' ? 'سنجش پیکسلی 580px / 550px' : supportedLang === 'ar' ? 'قياس البكسل 580px / 550px' : 'Pixel Width (580px / 550px)'}</td>
+                  <td class="py-3 px-4 font-semibold text-emerald-700 dark:text-emerald-400">{supportedLang === 'fa' ? 'بله (فونت واقعی گوگل)' : supportedLang === 'ar' ? 'نعم (قياس خط جوجل الحقيقي)' : 'Yes (exact font metrics)'}</td>
+                  <td class="py-3 px-4">{supportedLang === 'fa' ? 'خیر' : supportedLang === 'ar' ? 'لا' : 'No'}</td>
+                  <td class="py-3 ps-4">{supportedLang === 'fa' ? 'فقط دسکتاپ' : supportedLang === 'ar' ? 'سطح المكتب فقط' : 'Desktop only'}</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pe-4 font-semibold text-gray-900 dark:text-white">{supportedLang === 'fa' ? 'پیش‌نمایش موبایل و دسکتاپ' : supportedLang === 'ar' ? 'معاينة الجوال وسطح المكتب' : 'Mobile & Desktop SERP Preview'}</td>
+                  <td class="py-3 px-4 font-semibold text-emerald-700 dark:text-emerald-400">{supportedLang === 'fa' ? 'هر دو در یک صفحه' : supportedLang === 'ar' ? 'كلاهما في صفحة واحدة' : 'Both in one view'}</td>
+                  <td class="py-3 px-4">{supportedLang === 'fa' ? 'خیر' : supportedLang === 'ar' ? 'لا' : 'No'}</td>
+                  <td class="py-3 ps-4">{supportedLang === 'fa' ? 'معمولاً دسکتاپ' : supportedLang === 'ar' ? 'غالباً سطح المكتب فقط' : 'Usually desktop'}</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pe-4 font-semibold text-gray-900 dark:text-white">{supportedLang === 'fa' ? 'جایگاه کلمه کلیدی + امتیاز CTR' : supportedLang === 'ar' ? 'فحص الكلمة المفتاحية + درجة CTR' : 'Focus Keyword + CTR Score'}</td>
+                  <td class="py-3 px-4 font-semibold text-emerald-700 dark:text-emerald-400">{supportedLang === 'fa' ? 'بله (هم‌زمان)' : supportedLang === 'ar' ? 'نعم (تحليل مدمج)' : 'Yes (combined scorer)'}</td>
+                  <td class="py-3 px-4">{supportedLang === 'fa' ? 'خیر' : supportedLang === 'ar' ? 'لا' : 'No'}</td>
+                  <td class="py-3 ps-4">{supportedLang === 'fa' ? 'محدود' : supportedLang === 'ar' ? 'محدود' : 'Partial'}</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pe-4 font-semibold text-gray-900 dark:text-white">{supportedLang === 'fa' ? 'هزینه و محدودیت مصرف' : supportedLang === 'ar' ? 'التكلفة والحدود' : 'Cost & Account Limits'}</td>
+                  <td class="py-3 px-4 font-semibold text-emerald-700 dark:text-emerald-400">{supportedLang === 'fa' ? 'رایگان، نامحدود، بدون ثبت‌نام' : supportedLang === 'ar' ? '$0، غير محدود، دون تسجيل' : '$0 Unlimited, no signup'}</td>
+                  <td class="py-3 px-4">{supportedLang === 'fa' ? 'رایگان' : supportedLang === 'ar' ? 'مجاني' : 'Free'}</td>
+                  <td class="py-3 ps-4">{supportedLang === 'fa' ? 'گاهی نیازمند ثبت‌نام یا سهمیه' : supportedLang === 'ar' ? 'بعضها يتطلب تسجيلاً' : 'Often gated or quota-capped'}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="mt-5 rounded-xl border border-gray-100 bg-gray-50/70 p-4 text-sm leading-relaxed text-gray-600 dark:border-slate-800 dark:bg-slate-800/50 dark:text-gray-300">
+            {supportedLang === 'fa'
+              ? 'بسیاری از کاربران با جستجوی ابزارهایی مانند Moz Title Tag Preview به‌دنبال بررسی طول عنوان هستند، اما شمارش ۵۰ تا ۶۰ کاراکتر به‌تنهایی دقیق نیست؛ حروف پهن مانند «W» و «M» یا حروف عریض فارسی می‌توانند با وجود ۵۲ کاراکتر از سقف ۵۸۰ پیکسل دسکتاپ یا ۵۵۰ پیکسل موبایل عبور کنند و در نتایج گوگل بریده شوند. علاوه بر این، طبق مستندات رسمی گوگل درباره Title Link، عناوین تکراری، پر شده از کلمات کلیدی یا ناهماهنگ با هدلاین H1 ممکن است توسط گوگل بازنویسی شوند. ترکیب تحلیلگر تیتر و پیش‌نمایش پیکسلی به شما کمک می‌کند پیش از انتشار هر دو را دقیق هم‌تراز کنید.'
+              : supportedLang === 'ar'
+                ? 'لا يكفي عدّ 50 إلى 60 حرفاً لضمان عدم اقتطاع وسوم العنوان في جوجل، لأن الأحرف العريضة قد تتجاوز سقف 580 بكسل على سطح المكتب أو 550 بكسل على الجوال حتى لو بدت قصيرة في محرر النصوص. ووفقاً لتوثيق جوجل الرسمي حول روابط العناوين (Title Links)، قد يعيد جوجل صياغة العنوان إذا كان مكرراً أو محشواً بالكلمات المفتاحية أو متعارضاً مع عنوان H1. يساعدك الجمع بين أداة فحص البكسل ومحلل العناوين في توحيد وضوح النتيجة قبل النشر.'
+                : 'Counting 50 to 60 characters alone misses Google SERP truncation because wide glyphs such as uppercase W, M, and digits consume nearly twice the pixel width of narrow characters like i or l. Unlike legacy character counters or desktop-only utilities such as classic Moz Title Tag Preview, this unified checker measures live rendered pixel width against both 580px desktop and 550px mobile limits before publishing. According to Google title-link documentation, concise, descriptive titles aligned with the visible H1 also reduce unexpected snippet rewrites without triggering keyword-stuffing signals.'}
+          </p>
         </div>
       </div>
     </section>

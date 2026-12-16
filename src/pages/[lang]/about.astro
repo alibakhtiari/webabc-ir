@@ -2,6 +2,7 @@
 import Layout from '@/layouts/Layout.astro';
 import Breadcrumbs from '@/components/astro/Breadcrumbs.astro';
 import OptimizedImage from '@/components/astro/OptimizedImage.astro';
+import FAQ from '@/components/astro/FAQ.astro';
 import { getLanguageStaticPaths, type SupportedLanguage } from '@/types/language';
 import { getDictionary } from '@/i18n/get-dictionary';
 import { createTranslator } from '@/i18n/translate';
@@ -29,30 +30,151 @@ const approachItems = [0, 1, 2, 3]
   }))
   .filter((item) => item.title && item.description);
 
+const founderPersonId = `https://webabc.ir/${supportedLang}/about/ali-bakhtiari/#person`;
+const founderName =
+  supportedLang === 'fa' ? 'علی بختیاری' : supportedLang === 'ar' ? 'علي بختياري' : 'Ali Bakhtiari';
+const founderJobTitle =
+  supportedLang === 'fa'
+    ? 'بنیان‌گذار و مدیر فنی'
+    : supportedLang === 'ar'
+      ? 'المؤسس والمدير التقني'
+      : 'Founder & Technical Director';
+
 const aboutPageSchema = {
   '@context': 'https://schema.org',
-  '@type': 'AboutPage',
-  '@id': `https://webabc.ir/${supportedLang}/about/#webpage`,
-  url: `https://webabc.ir/${supportedLang}/about/`,
-  name: titleText,
-  description: descriptionText,
-  inLanguage: supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR',
-  isPartOf: {
-    '@type': 'WebSite',
-    '@id': `https://webabc.ir/${supportedLang}/#website`,
-    name: 'WebABC',
-    url: `https://webabc.ir/${supportedLang}/`,
-  },
-  breadcrumb: {
-    '@id': `https://webabc.ir/${supportedLang}/about/#breadcrumb`,
-  },
-  mainEntity: {
-    '@id': 'https://webabc.ir/#organization',
-  },
-  about: {
-    '@id': 'https://webabc.ir/#organization',
-  },
+  '@graph': [
+    {
+      '@type': 'AboutPage',
+      '@id': `https://webabc.ir/${supportedLang}/about/#webpage`,
+      url: `https://webabc.ir/${supportedLang}/about/`,
+      name: titleText,
+      description: descriptionText,
+      inLanguage: supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR',
+      dateModified: '2026-12-16',
+      author: {
+        '@id': founderPersonId,
+      },
+      isPartOf: {
+        '@type': 'WebSite',
+        '@id': `https://webabc.ir/${supportedLang}/#website`,
+        name: 'WebABC',
+        url: `https://webabc.ir/${supportedLang}/`,
+      },
+      breadcrumb: {
+        '@id': `https://webabc.ir/${supportedLang}/about/#breadcrumb`,
+      },
+      mainEntity: {
+        '@id': 'https://webabc.ir/#organization',
+      },
+      about: {
+        '@id': 'https://webabc.ir/#organization',
+      },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', '.aeo-quick-answer'],
+      },
+    },
+    {
+      '@type': 'Person',
+      '@id': founderPersonId,
+      name: founderName,
+      jobTitle: founderJobTitle,
+      url: `https://webabc.ir/${supportedLang}/about/ali-bakhtiari/`,
+      worksFor: {
+        '@id': 'https://webabc.ir/#organization',
+      },
+      sameAs: [
+        'https://www.linkedin.com/in/alibakhtiarii/',
+        'https://github.com/alibakhtiari',
+        'https://www.instagram.com/aliibakhtiari/',
+        'https://alibakhtiari.ir',
+        'https://aliib.ir',
+      ],
+      knowsAbout: [
+        'Technical SEO',
+        'Answer Engine Optimization (AEO)',
+        'Generative Engine Optimization (GEO)',
+        'Astro & Next.js Web Engineering',
+        'Core Web Vitals Optimization',
+      ],
+    },
+  ],
 };
+
+const aboutQuickAnswer =
+  supportedLang === 'fa'
+    ? 'وب اِی‌بی‌سی (WebABC) یک تیم مهندسی وب و سئو تکنیکال مستقر در پارک علم و فناوری قزوین است که از سال ۲۰۱۶ زیر نظر علی بختیاری فعالیت می‌کند. ما طراحی و کدنویسی اختصاصی (Astro، Next.js و وردپرس) را با بهینه‌سازی Core Web Vitals و سئو چندزبانه برای بازارهای ایران، امارات، عربستان و عمان یکجا اجرا می‌کنیم.'
+    : supportedLang === 'ar'
+      ? 'ويب سي (WebABC) فريق هندسة ويب وسيو تقني تأسس عام 2016 بقيادة علي بختياري. نصمم ونطور منصات ويب مخصصة على Astro وNext.js وووردبريس مدمجة بتحسين Core Web Vitals والسيو متعدد اللغات (العربية والإنجليزية والفارسية) للشركات في الإمارات والسعودية وعُمان وإيران.'
+      : 'WebABC is an independent web engineering and technical SEO studio founded in 2016 by Principal Engineer Ali Bakhtiari. We design, code, and optimize high-speed sites on Astro, Next.js, and WordPress with Core Web Vitals engineering and multilingual LTR/RTL SEO across Iran, the UAE, Saudi Arabia, and Oman.';
+
+const agencyComparisonRows =
+  supportedLang === 'fa'
+    ? [
+        ['دسترسی به مهندس پروژه', 'ارتباط مستقیم با بنیان‌گذار و مهندس کدنویسی و سئو', 'ارجاع به مدیر فروش و کارشناس کم‌تجربه'],
+        ['تأیید سرعت و عملکرد', 'ثبت خط مبنای LCP/INP/CLS و بازتست آزمایشگاهی پس از انتشار', 'نصب افزونه کش عمومی بدون سنجش دقیق قالب‌ها'],
+        ['معماری چندزبانه RTL/LTR', 'ساختار بومی fa/ar/en با تگ hreflang و فونت بهینه', 'ترجمه ماشینی یا راست‌چین‌سازی شکننده با CSS اضافه'],
+        ['ساختار قرارداد و قیمت', 'بازه شفاف، پیش‌فاکتور آیتم‌بندی‌شده و بدون قفل قراردادی', 'هزینه‌های پنهان و قراردادهای نگهداری اجباری'],
+      ]
+    : supportedLang === 'ar'
+      ? [
+          ['التواصل الهندسي المباشر', 'مباشرة مع المؤسس ومهندس الكود والسيو التنفيذي', 'عبر مندوبي مبيعات ومنسقي حسابات غير تقنيين'],
+          ['التحقق من السرعة والأداء', 'قياس خط أساس LCP/INP/CLS وإعادة الاختبار بعد النشر', 'تثبيت إضافة كاش عامة دون تدقيق للقوالب'],
+          ['دعم العربية والإنجليزية RTL/LTR', 'بنية أصلية ثلاثية اللغات مع hreflang وخطوط ذاتية الاستضافة', 'تعريب سطحي أو ترجمة آلية بتعارضات تخطيط'],
+          ['وضوح العقود والتسعير', 'عروض سعرية مفصلة بالبنود وعقود مرنة دون التزام قسري', 'تكاليف إضافية متكررة وعقود سنوية مقيدة'],
+        ]
+      : [
+          ['Principal Engineer Access', 'Direct collaboration with Founder & Senior SEO Architect', 'Filtered through sales reps and junior account managers'],
+          ['Performance Verification', 'Documented lab LCP/INP/CLS baseline & post-release retest', 'Generic caching plugin without template-level profiling'],
+          ['Native RTL/LTR Architecture', 'Native multilingual Astro/WordPress/Next.js + hreflang parity', 'Bolt-on translation plugins causing layout shift & bloat'],
+          ['Pricing & Contract Terms', 'Fixed-scope itemized proposals with no lock-in retainers', 'Opaque hourly billing or long-term lock-in contracts'],
+        ];
+
+const aboutFaqs =
+  supportedLang === 'fa'
+    ? [
+        {
+          question: 'دفتر مرکزی و تیم وب اِی‌بی‌سی کجا مستقر است و در چه شهرهایی پروژه می‌پذیرد؟',
+          answer: 'دفتر مرکزی وب اِی‌بی‌سی در پارک علم و فناوری قزوین قرار دارد و پروژه‌ها را در تهران و به‌صورت از راه دور برای شرکت‌های مستقر در دبی، ابوظبی، مسقط و ریاض اجرا می‌کنیم.',
+        },
+        {
+          question: 'چرا طراحی سایت، کدنویسی و سئو را به‌صورت یکپارچه انجام می‌دهید؟',
+          answer: 'سایت سریع بدون معماری سئو و لینک‌سازی داخلی رتبه نمی‌گیرد و سئو روی کد کند نرخ تبدیل را از دست می‌دهد. یکپارچه‌سازی این سه لایه باعث می‌شود ساختار اسکیما، سرعت لود و مسیر تبدیل از روز نخست هم‌راستا ساخته شوند.',
+        },
+        {
+          question: 'پیش از عقد قرارداد چه مستنداتی می‌توانم بررسی کنم؟',
+          answer: 'می‌توانید ۱۷ مطالعه موردی در بخش پورتفولیو، ۲۱ ابزار رایگان مهندسی سئو و بازه‌های شفاف قیمت در صفحه اصلی را بررسی کنید یا یک جلسه مشاوره رایگان ۳۰ دقیقه‌ای رزرو نمایید.',
+        },
+      ]
+    : supportedLang === 'ar'
+      ? [
+          {
+            question: 'من هم مؤسسو WebABC وما الأسواق التي تخدمونها؟',
+            answer: 'يقود الفريق علي بختياري من المقر الهندسي في قزوين، مع تنفيذ مشاريع ثنائية ومتعددة اللغات عن بُعد للشركات والمتاجر في دبي وأبوظبي والرياض ومسقط وطهران.',
+          },
+          {
+            question: 'لماذا تجمع WebABC بين التصميم والبرمجة والسيو في فريق واحد؟',
+            answer: 'الموقع السريع دون بنية سيو وبيانات منظمة يفقد الظهور في البحث، والسيو القوي فوق كود بطيء يخسر العملاء. دمج الهندسة والأداء والسيو يضمن توافق السرعة والأرشفة والتحويل من اليوم الأول.',
+          },
+          {
+            question: 'كيف يمكن التحقق من خبرة الفريق قبل البدء؟',
+            answer: 'يمكنك مراجعة 17 دراسة حالة موثقة في معرض الأعمال وتجربة 21 أداة سيو مجانية متاحة على الموقع، أو حجز مكالمة تدقيق تقني مجانية لمدة 30 دقيقة.',
+          },
+        ]
+      : [
+          {
+            question: 'Who leads WebABC and which regions do you serve?',
+            answer: 'WebABC is led by Founder & Principal Engineer Ali Bakhtiari. From our engineering headquarters in Qazvin, we serve businesses in Tehran as well as remote bilingual/multilingual engagements across Dubai, Abu Dhabi, Muscat, and Riyadh.',
+          },
+          {
+            question: 'Why does WebABC combine web engineering, speed, and technical SEO under one team?',
+            answer: 'A fast website without crawlable architecture and structured data struggles to rank, while strong SEO on slow, bloated templates leaks conversions. Shipping architecture, Core Web Vitals, and schema together removes handoff friction.',
+          },
+          {
+            question: 'How can I verify WebABC track record before committing to a project?',
+            answer: 'Review our 17 documented portfolio case studies, test our 21 free browser-based SEO/developer tools, or book a free 30-minute technical scoping call with zero obligation.',
+          },
+        ];
 
 const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { label: headingText }];
 ---
@@ -72,7 +194,30 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
         <p class="text-lg leading-relaxed text-gray-600 dark:text-gray-300">
           {descriptionText}
         </p>
+        <p class="mt-3 text-xs text-gray-500 dark:text-gray-400">
+          <time datetime="2026-12-16">
+            {supportedLang === 'fa'
+              ? 'به‌روزرسانی: ۱۶ دسامبر ۲۰۲۶'
+              : supportedLang === 'ar'
+                ? 'آخر تحديث: 16 ديسمبر 2026'
+                : 'Updated December 16, 2026'}
+          </time>
+        </p>
       </div>
+
+      <!-- AEO Quick Answer Capsule -->
+      <aside class="aeo-quick-answer mx-auto max-w-4xl rounded-2xl border border-primary/20 bg-primary/5 p-6 dark:border-primary/30 dark:bg-slate-900/80">
+        <div class="mb-2 text-xs font-bold uppercase tracking-wider text-primary">
+          {supportedLang === 'fa'
+            ? 'معرفی خلاصه و مستقیم (AEO)'
+            : supportedLang === 'ar'
+              ? 'نظرة سريعة ومباشرة (AEO)'
+              : 'Quick Overview (AEO)'}
+        </div>
+        <p class="text-sm leading-relaxed font-medium text-gray-800 sm:text-base dark:text-gray-100">
+          {aboutQuickAnswer}
+        </p>
+      </aside>
 
       <div
         class="rounded-2xl border border-transparent bg-linear-to-br from-blue-50 to-purple-50 p-8 dark:border-slate-800 dark:from-slate-900 dark:to-slate-800/80"
@@ -214,6 +359,42 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
         </div>
       </div>
 
+      <!-- WebABC Engineering vs Traditional Agencies Comparison -->
+      <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div class="border-b border-gray-100 bg-gray-50/80 px-6 py-4 dark:border-slate-800 dark:bg-slate-800/60">
+          <h2 class="text-xl font-bold text-gray-900 dark:text-white">
+            {supportedLang === 'fa'
+              ? 'تفاوت مدل مهندسی وب اِی‌بی‌سی با آژانس‌های مرسوم'
+              : supportedLang === 'ar'
+                ? 'مقارنة نموذج WebABC الهندسي مع الوكالات التقليدية'
+                : 'WebABC Engineering Model vs. Traditional Agencies'}
+          </h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-start text-sm">
+            <thead>
+              <tr class="border-b border-gray-200 text-xs font-semibold uppercase text-gray-600 dark:border-slate-700 dark:text-gray-300">
+                <th class="px-6 py-3">{supportedLang === 'fa' ? 'معیار ارزیابی' : supportedLang === 'ar' ? 'معيار التقييم' : 'Criterion'}</th>
+                <th class="px-6 py-3 text-primary">WebABC</th>
+                <th class="px-6 py-3">{supportedLang === 'fa' ? 'آژانس‌های سنتی' : supportedLang === 'ar' ? 'الوكالات التقليدية' : 'Typical Agency'}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 text-gray-700 dark:divide-slate-800 dark:text-gray-300">
+              {agencyComparisonRows.map((row) => (
+                <tr>
+                  <td class="px-6 py-3.5 font-semibold text-gray-900 dark:text-white">{row[0]}</td>
+                  <td class="px-6 py-3.5 font-medium text-emerald-700 dark:text-emerald-400">{row[1]}</td>
+                  <td class="px-6 py-3.5 text-gray-500 dark:text-gray-400">{row[2]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- About Page FAQ -->
+      <FAQ faqList={aboutFaqs} lang={supportedLang} emitWebPage={false} />
+
       <div
         class="rounded-2xl bg-primary px-8 py-10 text-center text-primary-foreground shadow-lg"
       >
@@ -227,10 +408,14 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
         </p>
         <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
-            href={`/${supportedLang}/contact/`}
+            href={`/${supportedLang}/consultation/`}
             class="flex h-12 items-center justify-center rounded-xl bg-white px-8 font-bold text-primary shadow transition-transform hover:scale-105 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
           >
-            {t('common.freeConsultation', { fallback: 'Free Consultation' })}
+            {supportedLang === 'fa'
+              ? 'دریافت مشاوره و ممیزی رایگان'
+              : supportedLang === 'ar'
+                ? 'احجز تدقيقاً تقنياً مجانياً'
+                : 'Get Free 30-Min Technical Audit'}
           </a>
           <a
             href={`/${supportedLang}/portfolio/`}

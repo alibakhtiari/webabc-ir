@@ -82,10 +82,16 @@ const pageSchema = createServiceSchema(
   >
     <!-- Action buttons -->
     <a
-      href={`/${supportedLang}/contact/`}
+      href={`/${supportedLang}/consultation/`}
       class={`rounded-xl bg-primary px-6 py-3 ${fontClass} text-sm font-bold text-primary-foreground shadow-md transition-colors hover:bg-primary/95 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2`}
     >
-      {t('common.freeConsultation', { fallback: 'Free Consultation' })}
+      {
+        supportedLang === 'fa'
+          ? 'دریافت مشاوره و ممیزی رایگان'
+          : supportedLang === 'ar'
+            ? 'احجز تدقيقاً تقنياً مجانياً'
+            : 'Get Free Technical Audit'
+      }
     </a>
     <a
       href={`/${supportedLang}/tools/cost-calculator/`}
@@ -154,6 +160,36 @@ const pageSchema = createServiceSchema(
         )
       }
 
+      <!-- Editorial & Engineering Attribution Bar -->
+      <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-200/80 bg-gray-50/70 px-4 py-3 text-xs text-gray-600 dark:border-slate-800 dark:bg-slate-900/70 dark:text-gray-300">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-semibold text-gray-800 dark:text-gray-100">
+            {supportedLang === 'fa'
+              ? 'بازبینی مهندسی و سئو:'
+              : supportedLang === 'ar'
+                ? 'المراجعة الهندسية:'
+                : 'Engineering Lead:'}
+          </span>
+          <a
+            href={`/${supportedLang}/about/ali-bakhtiari/`}
+            class="font-bold text-primary hover:underline"
+          >
+            {supportedLang === 'fa'
+              ? 'علی بختیاری (بنیان‌گذار)'
+              : supportedLang === 'ar'
+                ? 'علي بختياري (المؤسس)'
+                : 'Ali Bakhtiari (Founder)'}
+          </a>
+        </div>
+        <time datetime="2026-12-16" class="text-gray-500 dark:text-gray-400">
+          {supportedLang === 'fa'
+            ? 'به‌روزرسانی: ۱۶ دسامبر ۲۰۲۶'
+            : supportedLang === 'ar'
+              ? 'آخر تحديث: 16 ديسمبر 2026'
+              : 'Updated December 16, 2026'}
+        </time>
+      </div>
+
       <!-- Consultation CTA -->
       <CTA
         lang={supportedLang}
@@ -161,7 +197,14 @@ const pageSchema = createServiceSchema(
           t('services.ctaTitle', { fallback: 'Ready to Scale Your Digital Infrastructure?' })}
         description={serviceData.cta?.description ||
           t('services.ctaDescription', { fallback: 'Contact our engineering team for a scoped roadmap.' })}
-        buttonText={t('common.contactUs', { fallback: 'Contact Us' })}
+        buttonText={
+          supportedLang === 'fa'
+            ? 'دریافت نقشه راه و پیش‌فاکتور'
+            : supportedLang === 'ar'
+              ? 'احصل على خارطة الطريق والعرض'
+              : 'Get Your Custom Roadmap'
+        }
+        buttonLink="/consultation"
       />
     </div>
   </section>

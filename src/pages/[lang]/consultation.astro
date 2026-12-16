@@ -81,6 +81,7 @@ const consultationSchema = {
       name: pageTitle,
       description: pageDescription,
       inLanguage: supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR',
+      dateModified: '2026-12-16',
       isPartOf: {
         '@type': 'WebSite',
         '@id': `https://webabc.ir/${supportedLang}/#website`,
@@ -406,6 +407,29 @@ const consultationSchema = {
             </svg>
             <span id="consult-submit-label">{t('consultation.submitConsultation')}</span>
           </button>
+
+          <!-- Risk Reversal & Verifiable Proof Microcopy -->
+          <p class="text-center text-xs font-medium text-gray-600 dark:text-gray-300">
+            {supportedLang === 'fa'
+              ? 'مشاوره ۳۰ دقیقه‌ای رایگان · بدون تعهد قرارداد · متکی بر ۱۷ مطالعه موردی مستند'
+              : supportedLang === 'ar'
+                ? 'مكالمة مجانية (30 دقيقة) · دون أي التزام تعاقدي · مدعومة بـ 17 دراسة حالة موثقة'
+                : 'Free 30-minute scoping call · Zero obligation · Backed by '}
+            {supportedLang === 'en' && (
+              <a href={`/${supportedLang}/portfolio/`} class="font-bold text-primary hover:underline">
+                17 documented case studies
+              </a>
+            )}
+            {supportedLang !== 'en' && (
+              <>
+                {' ('}
+                <a href={`/${supportedLang}/portfolio/`} class="font-bold text-primary hover:underline">
+                  {supportedLang === 'fa' ? 'مشاهده نمونه‌کارها' : 'استعراض المعرض'}
+                </a>
+                {')'}
+              </>
+            )}
+          </p>
 
           <!-- Status Banner -->
           <div

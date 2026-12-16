@@ -10,10 +10,29 @@ interface Props {
   related: RelatedTool[];
   ctaHref: string;
   isRtl?: boolean;
+  isFrozen?: boolean;
 }
 
-const { lang, t, related, ctaHref, isRtl = false } = Astro.props;
+const { lang, t, related, ctaHref, isRtl = false, isFrozen = false } = Astro.props;
 const fontClass = lang === 'en' ? 'font-sans' : lang === 'ar' ? 'font-arabic' : 'font-persian';
+const resolvedCtaHref = !isFrozen
+  ? `/${lang}/consultation/`
+  : ctaHref.endsWith('/')
+    ? ctaHref
+    : ctaHref + '/';
+const primaryCtaLabel = isFrozen
+  ? t('common.freeConsultation', { fallback: 'Free Consultation' })
+  : lang === 'fa'
+    ? 'دریافت ممیزی فنی رایگان ۳۰ دقیقه‌ای'
+    : lang === 'ar'
+      ? 'احجز تدقيقاً تقنياً مجانياً (30 دقيقة)'
+      : 'Get Free 30-Min Technical Audit';
+const proofLine =
+  lang === 'fa'
+    ? '۱۷ مطالعه موردی مستند · بیش از ۱۰ سال مهندسی وب · مشاوره رایگان بدون تعهد'
+    : lang === 'ar'
+      ? '17 دراسة حالة موثقة · خبرة أكثر من 10 سنوات · استشارة مجانية دون أي التزام'
+      : '17 documented case studies · 10+ years engineering · Free call, zero obligation';
 
 const whatsappMessages: Record<string, string> = {
   fa: 'سلام، از بخش ابزارهای وب‌آ‌بی‌سی پیام می‌دهم و نیاز به مشاوره فنی دارم.',
@@ -102,12 +121,12 @@ const badges = trustItems[lang] || trustItems.en;
         }
       </p>
 
-      <div class="flex flex-wrap items-center justify-center gap-4 mb-8">
+      <div class={`flex flex-wrap items-center justify-center gap-4 ${isFrozen ? 'mb-8' : 'mb-4'}`}>
         <a
-          href={ctaHref.endsWith('/') ? ctaHref : ctaHref + '/'}
+          href={resolvedCtaHref}
           class="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3.5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/20 transition-[transform,color,background-color,border-color,box-shadow] hover:bg-primary/95 hover:scale-105 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-95"
         >
-          {t('common.freeConsultation', { fallback: 'Free Consultation' })}
+          {primaryCtaLabel}
           {isRtl ? '←' : '→'}
         </a>
 
@@ -123,6 +142,14 @@ const badges = trustItems[lang] || trustItems.en;
           {waLabel}
         </a>
       </div>
+
+      {
+        !isFrozen && (
+          <p class="mb-6 text-xs font-medium text-gray-600 dark:text-gray-300">
+            {proofLine}
+          </p>
+        )
+      }
 
       <div class="grid grid-cols-1 gap-3 pt-6 border-t border-gray-100 sm:grid-cols-3 dark:border-slate-800">
         {badges.map((b) => (

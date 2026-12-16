@@ -73,7 +73,7 @@ const theme = colorThemes[slug] || colorThemes['website-maintenance'];
 const quickAnswer =
   slug === 'speed-optimization'
     ? lang === 'fa'
-      ? 'خدمات افزایش سرعت سایت و بهینه‌سازی Core Web Vitals وب اِی‌بی‌سی با ثبت خط مبنای آزمایشگاهی و میدانی، منشأ دقیق کندی در LCP، INP و CLS را در وردپرس، ووکامرس یا وب‌اپلیکیشن‌های اختصاصی برطرف کرده و قیمت بهینه سازی سرعت سایت را به‌صورت شفاف بر اساس صفحات و گلوگاه‌های واقعی تعیین می‌کند.'
+      ? 'خدمات تخصصی افزایش سرعت سایت و بهینه‌سازی Core Web Vitals وب اِی‌بی‌سی با ثبت خط مبنای آزمایشگاهی و میدانی، منشأ دقیق کندی در LCP، INP و CLS را در وردپرس، ووکامرس یا وب‌اپلیکیشن‌های اختصاصی برطرف کرده و نتیجه را پس از انتشار روی همان صفحات دوباره آزمون می‌کند. برای مقایسه عوامل هزینه و بودجه، راهنمای اختصاصی قیمت را ببینید.'
       : lang === 'ar'
         ? 'تعمل خدمة تحسين سرعة الموقع ومؤشرات Core Web Vitals في ويب إيه بي سي على قياس خط الأساس الميداني والمختبري، ومعالجة اختناقات LCP وINP وCLS في مواقع ووردبريس والمتاجر والمنصات المخصصة، مع تسعير شفاف وإعادة فحص موثقة بعد النشر.'
         : 'WebABC website speed optimization diagnoses and fixes Largest Contentful Paint (LCP), Interaction to Next Paint (INP), and Cumulative Layout Shift (CLS) bottlenecks across WordPress, WooCommerce, and custom web apps, benchmarking affected templates before and after deployment against Google Core Web Vitals thresholds.'
@@ -84,10 +84,10 @@ const quickAnswer =
           ? 'يقدّم تدقيق UI/UX التخصصي من ويب إيه بي سي فحصاً منهجياً لمسار الشراء والتسلسل البصري وتجربة الجوال ومعايير الوصول WCAG 2.2، لاكتشاف نقاط تسرب العملاء وتقديم خارطة إصلاحات مرتبة حسب الأثر على معدل التحويل.'
           : 'WebABC UI/UX diagnostic audits evaluate conversion funnels, mobile touch ergonomics, visual hierarchy, and WCAG 2.2 accessibility compliance on your live product, delivering a prioritized engineering and design backlog that removes checkout and signup friction.'
       : lang === 'fa'
-        ? 'خدمات پشتیبانی، نگهداری و امنیت وب‌سایت وب اِی‌بی‌سی شامل بکاپ‌گیری خودکار ابری خارج از سرور، پایش ۲۴/۷ دسترس‌پذیری، به‌روزرسانی آزمایش‌شده هسته و افزونه‌ها در محیط استیجینگ، فایروال لبه و رفع فوری خطاهای فنی برای حفظ پایداری مداوم کسب‌وکار شماست.'
+        ? 'خدمات پشتیبانی، نگهداری و امنیت وب‌سایت وب اِی‌بی‌سی شامل بکاپ‌گیری خودکار ابری خارج از سرور، پایش مستمر دسترس‌پذیری، به‌روزرسانی آزمایش‌شده هسته و افزونه‌ها در محیط استیجینگ، فایروال لبه و رفع فوری خطاهای فنی برای حفظ پایداری مداوم کسب‌وکار شماست.'
         : lang === 'ar'
-          ? 'تشمل باقات صيانة وأمان المواقع من ويب إيه بي سي النسخ الاحتياطي السحابي التلقائي، ومراقبة التوافر على مدار الساعة، وتحديثات النظام والإضافات عبر بيئة تجريبية آمنة، وتحصين جدار الحماية لضمان استقرار موقعك وحمايته المستمرة.'
-          : 'WebABC website maintenance and security care plans provide automated off-site backups, 24/7 uptime monitoring, staging-verified CMS and dependency updates, WAF hardening, and proactive Core Web Vitals checks so your site stays fast and protected year-round.';
+          ? 'تشمل باقات صيانة وأمان المواقع من ويب إيه بي سي النسخ الاحتياطي السحابي التلقائي، ومراقبة التوافر المستمرة، وتحديثات النظام والإضافات عبر بيئة تجريبية آمنة، وتحصين جدار الحماية لضمان استقرار موقعك وحمايته المستمرة.'
+          : 'WebABC website maintenance and security care plans provide automated off-site backups, continuous uptime monitoring, staging-verified CMS and dependency updates, WAF hardening, and proactive Core Web Vitals checks so your site stays fast and protected year-round.';
 
 const benchmarkTable =
   slug === 'speed-optimization'
@@ -119,6 +119,48 @@ const benchmarkTable =
               ['Interaction to Next Paint (INP)', '≤ 200 milliseconds', 'Deferring non-critical JS, breaking up long main-thread tasks & third-party scripts'],
               ['Cumulative Layout Shift (CLS)', '≤ 0.10 score', 'Explicit media aspect ratios, self-hosted font metric matching & slot reservation'],
             ],
+          }
+    : null;
+
+const speedComparisonTable =
+  slug === 'speed-optimization'
+    ? lang === 'fa'
+      ? {
+          title: 'مقایسه نصب افزونه کش با مهندسی کامل Core Web Vitals',
+          headers: ['بعد فنی', 'افزونه کش متداول', 'مهندسی کامل Core Web Vitals در WebABC'],
+          rows: [
+            ['دامنه اصلاح', 'تنظیم کش صفحه و فشرده‌سازی سطحی فایل‌ها', 'بهینه‌سازی ۴ لایه: دارایی، JS/CSS، پایگاه‌داده و لبه شبکه CDN'],
+            ['LCP و تصویر شاخص', 'بارگذاری با اولویت نامشخص و ابعاد متغیر', 'تبدیل AVIF/WebP، fetchpriority="high" و کاهش TTFB سرور'],
+            ['INP و جاوااسکریپت', 'تأخیر عمومی که گاهی سبد خرید را می‌شکند', 'تفکیک تسک‌های طولانی، حذف اسکریپت اضافه و حفظ منطق پرداخت'],
+            ['تأیید پس از انتشار', 'اعلام امتیاز کلی در یک اسکرین‌شات تکی', 'بازتست آزمایشگاهی همان صفحات و جداسازی داده میدانی از آزمایشگاهی'],
+          ],
+          proofNote:
+            'در بهینه‌سازی‌های واقعی وب اِی‌بی‌سی، صرفاً فشرده‌سازی کش کافی نیست. در پروژه London Rug Cleaning ثبت LCP آزمایشگاهی ۰.۴ ثانیه و امتیاز ۹۹/۱۰۰ با اصلاح دقیق لایه تصویر و اسکریپت به دست آمد، و در وب‌سایت WebABC حذف زنجیره CSS مسدودکننده مسیر بحرانی رندر را در سنجش آزمایشگاهی به ۳۳۱ میلی‌ثانیه کاهش داد (نتایج آزمایشگاهی از پروژه‌های مستند پورتفولیو؛ نتایج میدانی هر سایت پس از پنجره ترافیک ۲۸ روزه بررسی می‌شود).',
+        }
+      : lang === 'ar'
+        ? {
+            title: 'مقارنة إضافات الكاش التقليدية مع الهندسة الشاملة لمؤشرات Core Web Vitals',
+            headers: ['المعيار الهندسي', 'إضافات الكاش السطحية', 'هندسة Core Web Vitals الكاملة في WebABC'],
+            rows: [
+              ['نطاق المعالجة', 'ضغط عام وتخزين مؤقت للصفحات فقط', 'تحسين الطبقات الأربع: الأصول، JS/CSS، قاعدة البيانات، وحافة الشبكة CDN'],
+              ['LCP وصورة الواجهة', 'دون تحديد أولوية التحميل أو أبعاد ثابتة', 'صيغ AVIF/WebP، أولوية fetchpriority="high"، وتخفيض TTFB'],
+              ['INP وتفاعل المتصفح', 'تأجيل عشوائي قد يعطل السلة والدفع', 'تقسيم المهام الطويلة وتنظيف السكربتات مع حماية مسار الدفع'],
+              ['التحقق بعد النشر', 'لقطة شاشة وحيدة بعد التعديل', 'إعادة قياس مخبري لنفس الروابط مع فصل البيانات المخبرية عن الميدانية'],
+            ],
+            proofNote:
+              'لا تكفي إضافات الكاش وحدها لاجتياز اختبارات جوجل الفعلية على القوالب الديناميكية. في دراسة حالة London Rug Cleaning الموثقة، وصل زمن LCP المخبري إلى 0.4 ثانية مع درجة أداء 99/100، كما أدى إزالة سلسلة CSS المعطِّلة للرسم في موقع WebABC إلى تقليص المسار الحرج في القياس المخبري إلى 331 مللي ثانية (هذه القياسات مخبرية وتُفصل دائماً عن قياسات الميدان طويلة المدى).',
+          }
+        : {
+            title: 'Cache Plugin vs. Full Core Web Vitals Engineering Comparison',
+            headers: ['Technical Dimension', 'Generic Cache Plugin', 'Full WebABC Core Web Vitals Engineering'],
+            rows: [
+              ['Optimization Depth', 'Surface HTML cache and basic minification', 'Four-layer tuning: assets, JS/CSS bundles, database queries & edge CDN'],
+              ['LCP & Hero Delivery', 'Unprioritized hero asset and generic lazy-load conflicts', 'AVIF/WebP sizing, fetchpriority="high" & server TTFB optimization'],
+              ['INP & Main-Thread JS', 'Blanket script delay that risks breaking cart & forms', 'Long-task splitting, unused JS removal & verified interactive checkout paths'],
+              ['Post-Release Proof', 'Single before/after home screenshot', 'Controlled lab retest on exact templates, separating lab vs field telemetry'],
+            ],
+            proofNote:
+              'Plugin-only caching stops at the surface layer and rarely resolves slow checkout interactions or blocking render chains. In our documented portfolio work, London Rug Cleaning achieved a 0.4s lab LCP and 99/100 score through asset and script engineering, while flattening render-blocking CSS on WebABC brought the critical request path down to 331ms (labeled strictly as controlled lab measurements, evaluated separately from field traffic windows).',
           }
     : null;
 ---
@@ -186,6 +228,39 @@ const benchmarkTable =
               </tbody>
             </table>
           </div>
+        </div>
+      )
+    }
+
+    {
+      speedComparisonTable && (
+        <div class="mx-auto max-w-5xl space-y-5">
+          <h2 class="text-center text-2xl font-bold text-gray-900 sm:text-3xl dark:text-white">
+            {speedComparisonTable.title}
+          </h2>
+          <div class="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+            <table class="w-full border-collapse text-start text-sm">
+              <thead>
+                <tr class="border-b border-gray-200 bg-gray-50 dark:border-slate-800 dark:bg-slate-800/70">
+                  {speedComparisonTable.headers.map((h) => (
+                    <th class="px-4 py-3.5 font-bold text-gray-900 dark:text-white">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100 dark:divide-slate-800">
+                {speedComparisonTable.rows.map((r) => (
+                  <tr class="hover:bg-gray-50/60 dark:hover:bg-slate-800/40">
+                    <td class="px-4 py-3 font-semibold text-gray-900 dark:text-white">{r[0]}</td>
+                    <td class="px-4 py-3 text-gray-500 dark:text-gray-400">{r[1]}</td>
+                    <td class="px-4 py-3 font-medium text-emerald-700 dark:text-emerald-400">{r[2]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="rounded-2xl border border-gray-100 bg-gray-50/70 p-5 text-sm leading-relaxed text-gray-600 dark:border-slate-800 dark:bg-slate-900/60 dark:text-gray-300">
+            {speedComparisonTable.proofNote}
+          </p>
         </div>
       )
     }

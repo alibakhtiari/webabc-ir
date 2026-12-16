@@ -1,6 +1,6 @@
 {
-  "title": "UTM Link Builder & URL Builder – Free Campaign URL Generator",
-  "description": "Free URL builder: create trackable UTM campaign URLs for Google Analytics in seconds. Build clean links for ads, email and social — no signup.",
+  "title": "Free UTM Link Builder & Campaign URL Builder (GA4)",
+  "description": "Free URL builder to generate clean, trackable UTM campaign links for Google Analytics 4 (GA4). Tag ads, email, and social URLs instantly with no signup.",
   "campaignDetails": "Campaign Details",
   "websiteUrl": "Website URL (required)",
   "urlPlaceholder": "https://example.com",
@@ -27,7 +27,7 @@
     "how": {
       "title": "How the UTM Link Builder Works",
       "paragraphs": [
-        "Paste the full destination URL first, then fill in source, medium and campaign — the three parameters Google Analytics needs to place a visit in a campaign report. Term and content are optional and only matter for paid search ads and for telling similar ads apart. The finished link is assembled as you type and appears in the output box.",
+        "Paste your full destination URL first, then enter source, medium, and campaign: the three required parameters Google Analytics 4 (GA4) uses to attribute visits to channels and campaigns. Optional term and content fields distinguish paid keywords and ad creatives while assembling your clean UTM link live.",
         "The parameters are appended to your URL, so the page the link opens does not change. Once the three required fields are filled you can copy the link and use it only in the ad, newsletter or post it was written for: each channel gets its own link, otherwise the visits cannot be told apart later."
       ]
     },

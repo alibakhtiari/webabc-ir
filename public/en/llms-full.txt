@@ -311,6 +311,8 @@ Good thresholds are LCP at or below 2.5 seconds, INP at or below 200 millisecond
 
 Give the provider a list of representative pages and actions. For a shop that might mean opening a product page, choosing an option and adding it to a cart. Ask for the test environment and a way to reproduce each result. Save the baseline with the quote so you can check the same pages after the work ships.
 
+> **Documented lab benchmarks (labeled separately from field data):** Across our own engineering case studies, eliminating blocking render CSS reduced the critical request path on WebABC to **331ms** in lab diagnostics, and asset plus script optimization on [London Rug Cleaning](/en/portfolio/london-rug-cleaning/) achieved a **0.4s** lab LCP and **99/100** score. Always require providers to distinguish controlled lab tests from 28-day field windows.
+
 ## 4. Technical Scope of Enterprise Speed Tuning
 
 Professional speed work covers four layers at once: asset modernization, JavaScript and CSS optimization, database and backend refinement, and network edge delivery. A caching plugin touches part of one layer only, which is why plugin-only tuning stalls well short of the thresholds Google scores you on:

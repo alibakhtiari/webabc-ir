@@ -248,13 +248,15 @@ const regionalHubs =
         </div>
         <div class="flex flex-wrap items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
           <span>
-            {
-              supportedLang === 'fa'
-                ? 'به‌روزرسانی: دسامبر ۲۰۲۶'
-                : supportedLang === 'ar'
-                  ? 'آخر تحديث: ديسمبر 2026'
-                  : 'Updated December 2026'
-            }
+            <time datetime="2026-12-16">
+              {
+                supportedLang === 'fa'
+                  ? 'به‌روزرسانی: ۱۶ دسامبر ۲۰۲۶'
+                  : supportedLang === 'ar'
+                    ? 'آخر تحديث: 16 ديسمبر 2026'
+                    : 'Updated December 16, 2026'
+              }
+            </time>
           </span>
           <span aria-hidden="true">·</span>
           <a href={`/${supportedLang}/about/ali-bakhtiari/`} class="font-semibold text-primary hover:underline">
@@ -302,6 +304,78 @@ const regionalHubs =
           ))
         }
       </div>
+
+      <!-- Direct Answer & Architecture Comparison (AEO/GEO Citability & AI Mode Trade-Offs) -->
+      <div class="mt-10 grid gap-6 lg:grid-cols-12">
+        <div class="aeo-quick-answer rounded-2xl border border-primary/20 bg-primary/5 p-6 lg:col-span-5 dark:border-primary/30 dark:bg-slate-900/80">
+          <div class="mb-2 text-xs font-bold uppercase tracking-wider text-primary">
+            {supportedLang === 'fa'
+              ? 'پاسخ مستقیم: چرا وب اِی‌بی‌سی؟'
+              : supportedLang === 'ar'
+                ? 'إجابة مباشرة: ما الذي يميز WebABC؟'
+                : 'Direct Answer: What WebABC Builds'}
+          </div>
+          <p class="text-sm leading-relaxed font-medium text-gray-800 dark:text-gray-100">
+            {supportedLang === 'fa'
+              ? 'وب اِی‌بی‌سی (WebABC) از سال ۲۰۱۶ پلتفرم‌های وب سریع با هسته Astro، Next.js و وردپرس را به‌همراه سئو تکنیکال، AEO و بهینه‌سازی برای موتورهای هوش مصنوعی (GEO) می‌سازد. با ۱۷ مطالعه موردی مستند و ۲۱ ابزار رایگان، تیم مستقر در قزوین خدمات دوزبانه به تهران، دبی، مسقط و ریاض ارائه می‌دهد.'
+              : supportedLang === 'ar'
+                ? 'تبني ويب سي (WebABC) منذ عام 2016 منصات ويب فائقة السرعة باستخدام Astro وNext.js وووردبريس، مدعومة بالسيو التقني وAEO وتهيئة الظهور في الذكاء الاصطناعي (GEO). مع 17 دراسة حالة موثقة و21 أداة مجانية، نخدم أسواق دبي والرياض ومسقط وطهران بمعمارية عربية/إنجليزية متكاملة.'
+                : 'Founded in 2016, WebABC engineers high-speed websites and web apps on Astro, Next.js, and WordPress paired with technical SEO, AEO, and Generative Engine Optimization (GEO). Backed by 17 documented case studies and 21 free tools, our engineering team delivers multilingual LTR/RTL architectures across Dubai, Riyadh, Muscat, and Tehran.'}
+          </p>
+        </div>
+
+        <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
+          <div class="border-b border-gray-100 bg-gray-50/70 px-5 py-3 dark:border-slate-800 dark:bg-slate-800/60">
+            <h3 class="text-sm font-bold text-gray-900 dark:text-white">
+              {supportedLang === 'fa'
+                ? 'مقایسه انتخاب معماری پلتفرم و بازه بودجه'
+                : supportedLang === 'ar'
+                  ? 'مقارنة المعمارية التقنية والميزانية المتوقعة'
+                  : 'Web Architecture Trade-Offs & Selection Matrix'}
+            </h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-start text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-gray-200 text-gray-600 dark:border-slate-700 dark:text-gray-300">
+                  <th class="px-4 py-2.5 font-bold">{supportedLang === 'fa' ? 'پشته فنی' : supportedLang === 'ar' ? 'التقنية' : 'Stack'}</th>
+                  <th class="px-4 py-2.5 font-bold">{supportedLang === 'fa' ? 'کاربرد بهینه' : supportedLang === 'ar' ? 'الأنسب لـ' : 'Best Fit'}</th>
+                  <th class="px-4 py-2.5 font-bold">{supportedLang === 'fa' ? 'هدف آزمایشگاهی LCP' : supportedLang === 'ar' ? 'هدف LCP المختبري' : 'Target Lab LCP'}</th>
+                  <th class="px-4 py-2.5 font-bold">{supportedLang === 'fa' ? 'شروع سرمایه‌گذاری' : supportedLang === 'ar' ? 'بداية النطاق' : 'Starting Band'}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100 text-gray-700 dark:divide-slate-800 dark:text-gray-300">
+                <tr>
+                  <td class="px-4 py-2.5 font-semibold text-gray-900 dark:text-white">Astro Edge Static / Hybrid</td>
+                  <td class="px-4 py-2.5">{supportedLang === 'fa' ? 'سایت شرکتی، صادراتی، چندزبانه' : supportedLang === 'ar' ? 'مواقع الشركات والتصدير متعددة اللغات' : 'Corporate, multilingual & high-CTR hubs'}</td>
+                  <td class="px-4 py-2.5 font-semibold text-emerald-700 dark:text-emerald-400">≤ 1.0s</td>
+                  <td class="px-4 py-2.5">$1,500+</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-semibold text-gray-900 dark:text-white">WordPress / WooCommerce</td>
+                  <td class="px-4 py-2.5">{supportedLang === 'fa' ? 'تیم محتوا، کاتالوگ، فروشگاه' : supportedLang === 'ar' ? 'المدونات والمتاجر سريعة الإطلاق' : 'Editorial teams & catalog commerce'}</td>
+                  <td class="px-4 py-2.5 font-semibold text-emerald-700 dark:text-emerald-400">≤ 1.8s</td>
+                  <td class="px-4 py-2.5">$1,050+</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-semibold text-gray-900 dark:text-white">Custom Next.js Web App</td>
+                  <td class="px-4 py-2.5">{supportedLang === 'fa' ? 'پورتال، اتوماسیون ERP/CRM' : supportedLang === 'ar' ? 'المنصات التفاعلية وتكامل CRM/ERP' : 'Interactive SaaS & ERP/CRM portals'}</td>
+                  <td class="px-4 py-2.5 font-semibold text-emerald-700 dark:text-emerald-400">≤ 1.5s</td>
+                  <td class="px-4 py-2.5">$2,500+</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-6 rounded-2xl border border-gray-100 bg-gray-50/70 p-5 text-sm leading-relaxed text-gray-600 dark:border-slate-800 dark:bg-slate-900/60 dark:text-gray-300">
+        {supportedLang === 'fa'
+          ? 'انتخاب بین Astro، وردپرس و Next.js بر اساس چرخه انتشار محتوا، نیازهای سئو و یکپارچه‌سازی سیستم‌ها انجام می‌شود و نه ترندهای مقطعی. در پروژه‌های مستند پورتفولیو مانند London Rug Cleaning (ثبت LCP آزمایشگاهی ۰.۴ ثانیه و امتیاز ۹۹/۱۰۰)، مینای تهران (رشد ۱۷۵ درصدی ترافیک ارگانیک) و مپ‌فن (رشد ۱۶۰ درصدی)، مهندسی کد و سئو تکنیکال به‌صورت یکپارچه پیاده‌سازی شده‌اند تا پیش از هزینه تبلیغات، سایت بدون گلوگاه سرعت و خزش روی لبه شبکه مستقر شود.'
+          : supportedLang === 'ar'
+            ? 'يستند اختيار التقنية بين Astro وWordPress وNext.js إلى دورة النشر وتكامل الأنظمة لا إلى الصيحات المؤقتة. في دراسات الحالة الموثقة لدينا مثل London Rug Cleaning (تسجيل 0.4 ثانية لـ LCP في الاختبار المخبري و99/100 أداء)، وTehran Enamel (نمو عضوي +175%)، وMapfan (+160%)، ندمج هندسة الأداء والسيو التقني منذ البداية لضمان بنية سريعة وسهلة الأرشفة والتوسع في محركات البحث ومنصات الذكاء الاصطناعي.'
+            : 'Stack selection between Astro, WordPress, and Next.js depends on publishing cadence, interactive state, and system integrations rather than agency defaults. Across our documented portfolio, including London Rug Cleaning (0.4s lab LCP and 99/100 performance score), Tehran Enamel (+175% organic growth), and Mapfan (+160% growth), WebABC delivers performance engineering and technical SEO in a single codebase so crawlability, Core Web Vitals, and structured entity clarity ship together from day one.'}
+      </p>
     </div>
   </section>
 
@@ -371,7 +445,12 @@ const regionalHubs =
     homeFaqList.length > 0 && (
       <section class="cv-auto border-y border-gray-100 bg-gray-50/50 py-16 dark:border-slate-800 dark:bg-slate-950">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FAQ faqList={homeFaqList} lang={supportedLang} speakableSelectors={['h1']} />
+          <FAQ
+            faqList={homeFaqList}
+            lang={supportedLang}
+            dateModified="2026-12-16"
+            speakableSelectors={['h1', '.aeo-quick-answer']}
+          />
         </div>
       </section>
     )

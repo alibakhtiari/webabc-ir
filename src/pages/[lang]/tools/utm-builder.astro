@@ -31,30 +31,128 @@ const guide = guideDict
     }
   : undefined;
 
+const campaignFaqs =
+  supportedLang === 'fa'
+    ? [
+        {
+          question: '۵ پارامتر UTM کدام‌اند و کدام‌ها اجباری هستند؟',
+          answer:
+            'سه پارامتر منبع (utm_source)، رسانه (utm_medium) و نام کمپین (utm_campaign) برای ثبت گزارش کمپین در گوگل آنالیتیکس ۴ اجباری هستند. دو پارامتر utm_term (کلمه کلیدی تبلیغ) و utm_content (تمایز لینک یا نسخه بنر) اختیاری هستند.',
+        },
+        {
+          question: 'گوگل آنالیتیکس ۴ (GA4) مقدار utm_medium را چگونه دسته‌بندی می‌کند؟',
+          answer:
+            'GA4 بر اساس مقادیر استاندارد Default Channel Grouping ترافیک را گروه‌بندی می‌کند؛ مثلاً مقادیر cpc یا ppc در کانال Paid Search، مقدار email در کانال Email و مقادیر social یا paid_social در کانال‌های اجتماعی ثبت می‌شوند. استفاده از حروف کوچک و یکپارچه از ایجاد ردیف‌های متفرقه جلوگیری می‌کند.',
+        },
+        {
+          question: 'برچسب‌گذاری دستی UTM بهتر است یا تگ خودکار Google Ads (gclid)؟',
+          answer:
+            'برای کمپین‌های Google Ads فعال‌سازی auto-tagging (gclid) پیشنهاد می‌شود تا داده دقیق هزینه و کلمه کلیدی به GA4 منتقل شود. از لینک‌ساز دستی UTM برای ایمیل، شبکه‌های اجتماعی، تبلیغات بنری، کد QR و همکاری‌های برند استفاده کنید.',
+        },
+        {
+          question: 'آیا پارامترهای UTM به سئو آسیب می‌زنند یا محتوای تکراری می‌سازند؟',
+          answer:
+            'خیر، به شرطی که صفحه مقصد دارای تگ rel="canonical" به آدرس اصلی بدون پارامتر باشد و لینک‌های UTM فقط در کمپین‌های ورودی خارجی استفاده شوند. این سایت نیز رونوشت‌های با پارامتر UTM را به‌صورت خودکار برای موتورهای جستجو استانداردسازی می‌کند.',
+        },
+        {
+          question: 'آیا نباید از پارامترهای UTM روی لینک‌های داخلی سایت استفاده کرد؟',
+          answer:
+            'بله؛ هرگز لینک‌های داخلی داخل سایت خودتان را با UTM برچسب نزنید، چون کلیک روی لینک داخلی با UTM باعث شروع سشن جدید در آنالیتیکس شده و منبع اصلی ورود کاربر (مثل جستجوی ارگانیک یا تبلیغ) را بازنویسی می‌کند.',
+        },
+      ]
+    : supportedLang === 'ar'
+      ? [
+          {
+            question: 'ما هي معلمات UTM الخمسة وأيها إجباري؟',
+            answer:
+              'المعلمات الثلاث الأساسية المطلوبة في GA4 هي المصدر (utm_source) والوسيط (utm_medium) واسم الحملة (utm_campaign). أما utm_term (الكلمات المدفوعة) وutm_content (تمييز الإعلانات والروابط) فهما اختياريتان.',
+          },
+          {
+            question: 'كيف يقرأ Google Analytics 4 (GA4) قيمة utm_medium في تجميع القنوات؟',
+            answer:
+              'يعتمد GA4 على قواعد Default Channel Grouping؛ فتصنّف قيم cpc أو ppc ضمن البحث المدفوع، وemail ضمن البريد الإلكتروني، وsocial ضمن الشبكات الاجتماعية. التوحيد بالأحرف الصغيرة يحافظ على نظافة التقارير.',
+          },
+          {
+            question: 'متى أستخدم روابط UTM اليدوية مقابل الوسم التلقائي gclid في إعلانات جوجل؟',
+            answer:
+              'استخدم gclid التلقائي لحملات Google Ads لنقل بيانات النقرات والتكلفة بدقة، واستخدم منشئ UTM اليدوي للنشرات البريدية، وحملات التواصل، ورموز QR، والروابط الدعائية الخارجية.',
+          },
+          {
+            question: 'هل تؤثر معلمات UTM سلباً على السيو أو تسبب تكرار المحتوى؟',
+            answer:
+              'لا تؤثر على الترتيب ما دامت الصفحة المستهدفة تستخدم وسم rel="canonical" يشير إلى الرابط النظيف، وما دامت معلمات UTM محصورة في الحملات الخارجية.',
+          },
+          {
+            question: 'هل يجوز استخدام معلمات UTM في الروابط الداخلية داخل الموقع نفسه؟',
+            answer:
+              'لا؛ تجنّب إضافة معلمات UTM إلى الروابط الداخلية نهائياً لأنها تُنشئ جلسة جديدة وتستبدل مصدر الزيارة الأصلي للزائر في تقارير التحليلات.',
+          },
+        ]
+      : [
+          {
+            question: 'What are the 5 UTM parameters and which ones are required?',
+            answer:
+              'utm_source, utm_medium, and utm_campaign are the three required parameters needed to attribute campaign visits in Google Analytics 4 (GA4). utm_term (paid keywords) and utm_content (ad variant or link placement) are optional.',
+          },
+          {
+            question: 'How does Google Analytics 4 (GA4) Default Channel Grouping read utm_medium?',
+            answer:
+              'GA4 maps normalized lowercase values into channel groups: cpc or ppc triggers Paid Search, email maps to Email, and social or organic_social maps to Organic Social. Keeping lowercase, consistent taxonomy prevents "(Unassigned)" channel drift.',
+          },
+          {
+            question: 'When should I use manual UTM tagging vs Google Ads auto-tagging (gclid)?',
+            answer:
+              'Enable Google Ads auto-tagging (gclid) for Search/Shopping campaigns because it imports granular keyword and cost metrics automatically. Use a manual UTM URL builder for email newsletters, social bios, PR placements, QR codes, and non-Google ad networks.',
+          },
+          {
+            question: 'Do UTM parameters hurt SEO or create duplicate content in Google Search?',
+            answer:
+              'No, provided your landing pages declare self-referencing rel="canonical" tags (or strip tracking parameters from indexation, as WebABC enforces) and UTM links are only used in external campaigns.',
+          },
+          {
+            question: 'Should I ever add UTM parameters to internal navigation links?',
+            answer:
+              'No. Putting UTM parameters on internal links overwrites the original acquisition source (such as Organic Search or Paid Search) when a visitor clicks between pages on your own domain.',
+          },
+        ];
+
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name:
-        supportedLang === 'fa'
-          ? 'پارامترهای UTM چیست و چه کمکی به تحلیل کمپین‌ها می‌کنند؟'
-          : supportedLang === 'ar'
-            ? 'ما هي معلمات UTM وكيف تساعد في تتبع الحملات؟'
-            : 'What are UTM parameters and why are they used in marketing?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text:
-          supportedLang === 'fa'
-            ? 'پارامترهای UTM کدهای متنی هستند که به انتهای لینک‌ها اضافه می‌شوند تا منبع (utmsource)، روش (utmmedium)، و نام کمپین (utmcampaign) را در گوگل آنالیتیکس به دقت ردیابی کنند.'
-            : supportedLang === 'ar'
-              ? 'معلمات UTM هي تتبعات تضاف لنهاية الروابط لتتبع مصدر الزيارات والحملات في Google Analytics.'
-              : 'UTM parameters are query strings added to URLs that allow Google Analytics to track referral sources, channels, and campaign names.',
-      },
+  mainEntity: campaignFaqs.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
     },
-  ],
+  })),
 };
+
+const utmReferenceRows =
+  supportedLang === 'fa'
+    ? [
+        ['utm_source', 'الزامی', 'نام پلتفرم یا ارجاع‌دهنده (google، instagram، newsletter)', 'منبع اصلی ترافیک'],
+        ['utm_medium', 'الزامی', 'نوع کانال مطابق استاندارد GA4 (cpc، email، social، referral)', 'تعیین‌کننده Default Channel Group'],
+        ['utm_campaign', 'الزامی', 'نام یکتای کمپین (winter_sale_2026، product_launch)', 'تفکیک کمپین‌ها و ROI'],
+        ['utm_term', 'اختیاری', 'کلمه کلیدی تبلیغ پولی یا گروه هدف', 'آنالیز کیورد در تبلیغات غیرگوگلی'],
+        ['utm_content', 'اختیاری', 'تمایز دو لینک در یک کمپین (hero_cta، banner_b)', 'تست A/B طراحی یا جایگاه لینک'],
+      ]
+    : supportedLang === 'ar'
+      ? [
+          ['utm_source', 'إجباري', 'منصة الإحالة أو النشرة (google، linkedin، newsletter)', 'يحدد مصدر الزيارة'],
+          ['utm_medium', 'إجباري', 'وسيط متوافق مع GA4 (cpc، email، paid_social، referral)', 'يحدّد قناة التجميع التلقائي في GA4'],
+          ['utm_campaign', 'إجباري', 'اسم موحد للحملة (spring_offer_2026، webinar_q4)', 'قياس عائد كل حملة'],
+          ['utm_term', 'اختياري', 'الكلمة المفتاحية المدفوعة أو الشريحة الإعلانية', 'تتبع الكلمات في الشبكات غير الجوجلية'],
+          ['utm_content', 'اختياري', 'تمييز رابطين في الصفحة أو الرسالة نفسها (top_btn)', 'اختبارات A/B ومواضع الأزرار'],
+        ]
+      : [
+          ['utm_source', 'Required', 'Referrer platform or list (google, linkedin, newsletter)', 'Identifies the traffic origin'],
+          ['utm_medium', 'Required', 'GA4 channel medium (cpc, email, paid_social, qr)', 'Drives GA4 Default Channel Grouping'],
+          ['utm_campaign', 'Required', 'Consistent campaign slug (q4_launch, seo_audit_2026)', 'Groups clicks by promo or initiative'],
+          ['utm_term', 'Optional', 'Paid keyword or ad-set audience descriptor', 'Tracks non-Google paid search keywords'],
+          ['utm_content', 'Optional', 'Creative or placement slug (hero_btn, sidebar_banner)', 'Differentiates A/B links in one campaign'],
+        ];
 
 const fillFieldsText = t('utmBuilder.fillFields', {
   fallback: 'Fill in the fields above to generate your UTM URL',
@@ -210,6 +308,53 @@ const fillFieldsText = t('utmBuilder.fillFields', {
           class="text-xs font-semibold text-green-600 opacity-0 transition-opacity"
         >
           {t('utmBuilder.copied', { fallback: 'URL copied to clipboard!' })}
+        </p>
+      </div>
+
+      <!-- GA4 UTM Parameter & Auto-Tagging Trade-Off Table + Methodology -->
+      <div class="overflow-hidden rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <h2 class="mb-2 text-lg font-bold text-gray-900 dark:text-white">
+          {supportedLang === 'fa'
+            ? 'مرجع استاندارد پارامترهای UTM در GA4 و مقایسه با گام‌گذاری خودکار (gclid)'
+            : supportedLang === 'ar'
+              ? 'مرجع معلمات UTM القياسي في GA4 ومقارنتها بالوسم التلقائي (gclid)'
+              : 'GA4 UTM Parameter Reference & Manual Tagging vs. Auto-Tagging (gclid)'}
+        </h2>
+        <p class="mb-4 text-sm text-gray-600 dark:text-gray-300">
+          {supportedLang === 'fa'
+            ? 'رعایت حروف کوچک و استاندارد نام‌گذاری در ابزار ساخت لینک، از ثبت سشن‌ها به‌صورت Unassigned در گوگل آنالیتیکس ۴ جلوگیری می‌کند:'
+            : supportedLang === 'ar'
+              ? 'استخدام الأحرف الصغيرة وتسميات متسقة يمنع ظهور الحملات كـ Unassigned في تقارير GA4:'
+              : 'Using consistent lowercase naming preserves clean attribution across GA4 channel reports and avoids "(Unassigned)" traffic buckets:'}
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-start text-sm">
+            <thead>
+              <tr class="border-b border-gray-200 text-xs font-semibold uppercase text-gray-600 dark:border-slate-700 dark:text-gray-300">
+                <th class="py-2.5 pe-4">{supportedLang === 'fa' ? 'پارامتر' : supportedLang === 'ar' ? 'المعلمة' : 'Parameter'}</th>
+                <th class="py-2.5 px-4">{supportedLang === 'fa' ? 'وضعیت' : supportedLang === 'ar' ? 'الحالة' : 'Status'}</th>
+                <th class="py-2.5 px-4">{supportedLang === 'fa' ? 'مقادیر استاندارد GA4' : supportedLang === 'ar' ? 'أمثلة متوافقة مع GA4' : 'GA4 Standard Examples'}</th>
+                <th class="py-2.5 ps-4">{supportedLang === 'fa' ? 'نقش در گزارش' : supportedLang === 'ar' ? 'الدور في التقارير' : 'Reporting Purpose'}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 text-gray-700 dark:divide-slate-800 dark:text-gray-300">
+              {utmReferenceRows.map((row) => (
+                <tr>
+                  <td class="py-3 pe-4 font-mono text-xs font-bold text-primary" dir="ltr">{row[0]}</td>
+                  <td class="py-3 px-4 font-semibold text-gray-900 dark:text-white">{row[1]}</td>
+                  <td class="py-3 px-4">{row[2]}</td>
+                  <td class="py-3 ps-4">{row[3]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-5 rounded-xl border border-gray-100 bg-gray-50/70 p-4 text-sm leading-relaxed text-gray-600 dark:border-slate-800 dark:bg-slate-800/50 dark:text-gray-300">
+          {supportedLang === 'fa'
+            ? 'در مقایسه بین تگ دستی UTM و تگ خودکار گوگل ادز (gclid)، این دو جایگزین کامل هم نیستند: برای تبلیغات Google Ads از gclid خودکار استفاده کنید تا داده هزینه، کلیک و کلمه کلیدی بدون تداخل به GA4 برود، اما در کمپین‌های ایمیل، شبکه‌های اجتماعی، لینک بیو، کدهای QR و رپورتاژ، لینک‌ساز UTM تنها راه تفکیک دقیق کمپین‌هاست. ابزار UTM Link Builder وب اِی‌بی‌سی پارامترهای کوئری قبلی و بخش `#` لینک مقصد را حفظ می‌کند و بدون نیاز به ثبت‌نام و در مرورگر خودتان لینک استاندارد می‌سازد.'
+            : supportedLang === 'ar'
+              ? 'عند المقارنة بين روابط UTM اليدوية والوسم التلقائي (gclid) في إعلانات جوجل، يؤدي كل منهما دوراً مختلفاً: يفضَّل تفعيل gclid لحملات Google Ads لنقل بيانات التكلفة والنقرات تلقائياً، بينما يبقى منشئ روابط UTM اليدوي أساسياً لحملات البريد الإلكتروني، وروابط السوشيال ميديا، ورموز QR، والمحتوى الدعائي. يحافظ منشئ WebABC على معلمات الاستعلام السابقة وعلامة `#` دون تعديل، ويولّد الرابط بالكامل داخل المتصفح مجاناً.'
+              : 'Manual UTM campaign URLs and Google Ads auto-tagging (gclid) solve different attribution jobs. Keep gclid enabled inside Google Ads so cost, keyword, and conversion metrics sync directly to GA4, and rely on a URL builder with clean UTM taxonomy everywhere Google Ads does not own the click: newsletters, social bios, QR codes, sponsored links, and partner PDFs. Because GA4 channel rules are case-sensitive, lowercase values such as utm_medium=email or paid_social avoid fragmented reporting rows while preserving any existing query strings and URL `#` fragments in your destination link.'}
         </p>
       </div>
 

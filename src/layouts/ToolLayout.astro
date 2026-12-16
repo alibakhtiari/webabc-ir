@@ -18,6 +18,7 @@ interface Props {
   breadcrumbs?: Array<{ label: string; url?: string }>;
   relatedTools?: RelatedTool[];
   ctaHref?: string;
+  quickAnswer?: string;
   guide?: {
     how: { title: string; paragraphs: string[] };
     useCases: { title: string; items: string[] };
@@ -35,6 +36,7 @@ const {
   breadcrumbs,
   relatedTools,
   ctaHref,
+  quickAnswer,
   guide,
 } = Astro.props;
 
@@ -43,6 +45,7 @@ const t = createTranslator(dictionary);
 const fontClass = lang === 'en' ? 'font-sans' : lang === 'ar' ? 'font-arabic' : 'font-persian';
 
 const cleanSlug = slug.replace(/^tools\//, '').replace(/\/$/, '');
+const isFrozenTool = cleanSlug === 'faq-generator' || cleanSlug === 'cost-calculator';
 const toolCfg = toolConfigMap[cleanSlug];
 
 const finalCategory = applicationCategory || toolCfg?.category || 'DeveloperApplication';
@@ -50,12 +53,23 @@ const finalRelated =
   relatedTools && relatedTools.length > 0 ? relatedTools : toolCfg?.related || [];
 const finalCtaHref =
   ctaHref ||
-  (toolCfg?.serviceSlug
-    ? `/${lang}/services/${toolCfg.serviceSlug}/`
-    : `/${lang}/services/web-development/`);
+  (!isFrozenTool
+    ? `/${lang}/consultation/`
+    : toolCfg?.serviceSlug
+      ? `/${lang}/services/${toolCfg.serviceSlug}/`
+      : `/${lang}/services/web-development/`);
 
 const canonicalToolUrl = `https://webabc.ir/${lang}/tools/${cleanSlug}/`;
 const inLang = lang === 'en' ? 'en-US' : lang === 'ar' ? 'ar-SA' : 'fa-IR';
+const founderPersonId = `https://webabc.ir/${lang}/about/ali-bakhtiari/#person`;
+const founderName = lang === 'fa' ? 'علی بختیاری' : lang === 'ar' ? 'علي بختياري' : 'Ali Bakhtiari';
+const founderJobTitle =
+  lang === 'fa'
+    ? 'بنیان‌گذار و مهندس ارشد وب و سئو'
+    : lang === 'ar'
+      ? 'المؤسس ومهندس الويب والسيو الرئيسي'
+      : 'Founder & Principal Web/SEO Engineer';
+
 const webAppSchema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -66,6 +80,12 @@ const webAppSchema = {
       name: title,
       description: description,
       inLanguage: inLang,
+      ...(!isFrozenTool
+        ? {
+            dateModified: '2026-12-16',
+            author: { '@id': founderPersonId },
+          }
+        : {}),
       isPartOf: {
         '@id': `https://webabc.ir/${lang}/#website`,
       },
@@ -91,6 +111,12 @@ const webAppSchema = {
       browserRequirements: 'Requires HTML5 support',
       inLanguage: inLang,
       isAccessibleForFree: true,
+      ...(!isFrozenTool
+        ? {
+            dateModified: '2026-12-16',
+            author: { '@id': founderPersonId },
+          }
+        : {}),
       offers: {
         '@type': 'Offer',
         price: '0',
@@ -104,6 +130,20 @@ const webAppSchema = {
         '@id': 'https://webabc.ir/#organization',
       },
     },
+    ...(!isFrozenTool
+      ? [
+          {
+            '@type': 'Person',
+            '@id': founderPersonId,
+            name: founderName,
+            jobTitle: founderJobTitle,
+            url: `https://webabc.ir/${lang}/about/ali-bakhtiari/`,
+            worksFor: {
+              '@id': 'https://webabc.ir/#organization',
+            },
+          },
+        ]
+      : []),
   ],
 };
 
@@ -161,7 +201,7 @@ const defaultBreadcrumbs = breadcrumbs || [
                 : `Quick Answer: ${title}`}
           </div>
           <p class="text-sm leading-relaxed font-medium text-gray-800 sm:text-base dark:text-gray-100">
-            {guide?.how?.paragraphs?.[0] || description}
+            {quickAnswer || guide?.how?.paragraphs?.[0] || description}
           </p>
         </aside>
       </section>
@@ -203,8 +243,51 @@ const defaultBreadcrumbs = breadcrumbs || [
   <!-- On-Page FAQ / AEO Question Block -->
   <ToolFAQ lang={lang} faqSchema={faqSchema} />
 
+  {
+    !isFrozenTool && (
+      <section class={`container mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8 ${fontClass}`}>
+        <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-200/80 bg-gray-50/70 px-4 py-3 text-xs text-gray-600 dark:border-slate-800 dark:bg-slate-900/70 dark:text-gray-300">
+          <span class="font-semibold text-gray-800 dark:text-gray-100">
+            {lang === 'fa'
+              ? 'رایگان (۰ تومان) · بررسی نامحدود · بدون ثبت‌نام · پردازش در مرورگر'
+              : lang === 'ar'
+                ? 'مجاني ($0) · فحوصات غير محدودة · دون تسجيل · يعالج محلياً'
+                : 'Free ($0) · Unlimited checks · No signup · Client-side'}
+          </span>
+          <div class="flex flex-wrap items-center gap-3">
+            <time datetime="2026-12-16" class="text-gray-500 dark:text-gray-400">
+              {lang === 'fa'
+                ? 'به‌روزرسانی: ۱۶ دسامبر ۲۰۲۶'
+                : lang === 'ar'
+                  ? 'آخر تحديث: 16 ديسمبر 2026'
+                  : 'Updated Dec 16, 2026'}
+            </time>
+            <span aria-hidden="true">·</span>
+            <a
+              href={`/${lang}/about/ali-bakhtiari/`}
+              class="font-semibold text-primary hover:underline"
+            >
+              {lang === 'fa'
+                ? 'نگهداری و بررسی فنی: علی بختیاری'
+                : lang === 'ar'
+                  ? 'بإشراف وتطوير: علي بختياري'
+                  : 'Maintained by Ali Bakhtiari'}
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   <!-- Related Tools & Consultation CTA -->
-  <ToolsCTA lang={lang} t={t} related={finalRelated} ctaHref={finalCtaHref} isRtl={isRtl} />
+  <ToolsCTA
+    lang={lang}
+    t={t}
+    related={finalRelated}
+    ctaHref={finalCtaHref}
+    isRtl={isRtl}
+    isFrozen={isFrozenTool}
+  />
 </Layout>
 
 <script is:inline>

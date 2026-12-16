@@ -43,6 +43,42 @@ const tiers = [
     accent: 'amber',
   },
 ];
+
+const comparisonHeaders =
+  lang === 'fa'
+    ? ['معیار', 'سئو محلی (Local SEO)', 'سئو ارگانیک سراسری (National SEO)']
+    : lang === 'ar'
+      ? ['المعيار', 'السيو المحلي (Local SEO)', 'السيو العام (National SEO)']
+      : ['Factor', 'Local SEO', 'National Organic SEO'];
+
+const comparisonRows =
+  lang === 'fa'
+    ? [
+        ['جایگاه در گوگل', 'بسته ۳تایی نقشه گوگل (Map Pack) + نقشه‌های نشان و بلد', 'نتایج ارگانیک استاندارد سراسری یا موضوعی'],
+        ['سیگنال‌های اصلی رتبه', 'یکپارچگی NAP، دسته‌بندی پروفایل، امتیازها و اسکیمای LocalBusiness', 'بک‌لینک‌های موضوعی، خوشه محتوا و عمق فنی دامنه'],
+        ['پیگیری و بازه اثر', 'تماس مستقیم، مسیریابی نقشه و کلیک وب‌سایت شهری', 'رشد تدریجی نمایش و کلیک روی کلمات ملی غیرمکانی'],
+        ['کسب‌وکار ایده‌آل', 'کلینیک، کارخانه، نمایشگاه، دفتر خدماتی و شعب محلی', 'سایت‌های SaaS، رسانه‌ها و فروشگاه‌های بدون وابستگی شهری'],
+      ]
+    : lang === 'ar'
+      ? [
+          ['الظهور في النتائج', 'حزمة الخرائط الثلاثية (Google 3-Pack) وتطبيقات الملاحة المحلية', 'نتائج البحث العضوية العامة غير المقيدة بمدينة'],
+          ['إشارات الترتيب الأهم', 'تطابق بيانات NAP، تصنيفات GBP، التقييمات وترميز LocalBusiness', 'الروابط الخلفية، العمق الموضوعي، وسلطة النطاق الكاملة'],
+          ['أسلوب القياس', 'المكالمات المباشرة، طلبات الاتجاهات ونقرات الموقع الجغرافي', 'نمو مرات الظهور والنقرات الوطنية على مستوى الدولة'],
+          ['الأنسب لـ', 'العيادات، المصانع، المكاتب الخدمية والفروع التجارية في دبي والرياض ومسقط', 'البرمجيات السحابية SaaS والمنصات الوطنية بدون فروع'],
+        ]
+      : [
+          ['Primary SERP Surface', 'Google Maps 3-Pack, regional navigation apps & city landing pages', 'Standard organic blue links across national/global topics'],
+          ['Dominant Ranking Signals', 'Strict NAP consistency, GBP categories, local reviews & LocalBusiness schema', 'Domain authority, editorial backlinks & broad topic clusters'],
+          ['Tracking & ROI Signals', 'Direction taps, direct phone calls & high-intent local quote requests', 'Non-branded national impressions, CTR & informational funnels'],
+          ['Ideal Business Model', 'Clinics, manufacturers, multi-city offices & Gulf/Iran local brands', 'Pure software, national publishers & location-agnostic stores'],
+        ];
+
+const localProofNarrative =
+  lang === 'fa'
+    ? 'در اجرای سئو محلی وب اِی‌بی‌سی، اعتبارسنجی فنی سایت با سیگنال‌های نقشه هم‌زمان پیش می‌رود. در پروژه‌های مستند پورتفولیو مانند مجتمع تجاری مهروماه قزوین (تسلط بر جستجوهای محلی)، مینای تهران (رشد ۱۷۵ درصدی ترافیک ارگانیک) و London Rug Cleaning در لندن (LCP آزمایشگاهی ۰.۴ ثانیه و ۹۹/۱۰۰)، ساختار داده مکانی، صفحات فرود شهری و یکپارچگی NAP به‌صورت هم‌زمان پیاده‌سازی شده‌اند تا کاربر از جستجوی نقشه بدون اتلاف وقت به تماس مستقیم هدایت شود.'
+    : lang === 'ar'
+      ? 'يرتكز منهج WebABC في السيو المحلي على مزامنة البنية التقنية للموقع مع إشارات الخرائط الجغرافية. في مشاريعنا الموثقة مثل مجمع مهر وماه في قزوين (تصدر البحث المحلي)، وTehran Enamel (+175% نمو عضوي)، وLondon Rug Cleaning في بريطانيا (سرعة LCP مخبرية 0.4 ثانية ونتيجة 99/100)، نربط بيانات LocalBusiness المنظمة بصفحات الهبوط المحلية وتطابق NAP لتحويل عمليات البحث القريبة إلى مكالمات واستفسارات حقيقية.'
+      : 'Effective local SEO connects clean technical templates with verified geographic signals. Across our documented portfolio, including Mehromah Commercial Complex in Qazvin (local visibility transformation), Tehran Enamel (+175% organic traffic growth), and London Rug Cleaning in the UK (0.4s lab LCP and 99/100 performance score), we pair LocalBusiness schema, city-specific service proof, and strict NAP governance so high-intent map searches convert directly into phone calls and consultation requests.';
 ---
 
 <div class={`space-y-20 py-8 ${fontClass}`}>
@@ -649,6 +685,36 @@ const tiers = [
         ))
       }
     </div>
+  </section>
+
+  <!-- Local SEO vs National SEO Comparison & Proof -->
+  <section class="mx-auto max-w-5xl space-y-6">
+    <h2 class="text-center text-2xl font-bold text-gray-900 sm:text-3xl dark:text-white">
+      {lang === 'fa' ? 'مقایسه سئو محلی (Local SEO) با سئو سراسری' : lang === 'ar' ? 'مقارنة السيو المحلي (Local SEO) بالسيو العام' : 'Local SEO vs. National Organic SEO Comparison'}
+    </h2>
+    <div class="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+      <table class="w-full border-collapse text-start text-sm">
+        <thead>
+          <tr class="border-b border-gray-200 bg-gray-50 dark:border-slate-800 dark:bg-slate-800/70">
+            {comparisonHeaders.map((h) => (
+              <th class="px-4 py-3.5 font-bold text-gray-900 dark:text-white">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100 dark:divide-slate-800">
+          {comparisonRows.map((row) => (
+            <tr class="hover:bg-gray-50/60 dark:hover:bg-slate-800/40">
+              <td class="px-4 py-3 font-semibold text-gray-900 dark:text-white">{row[0]}</td>
+              <td class="px-4 py-3 font-medium text-emerald-700 dark:text-emerald-400">{row[1]}</td>
+              <td class="px-4 py-3 text-gray-600 dark:text-gray-300">{row[2]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="rounded-2xl border border-gray-100 bg-gray-50/70 p-5 text-sm leading-relaxed text-gray-600 dark:border-slate-800 dark:bg-slate-900/60 dark:text-gray-300">
+      {localProofNarrative}
+    </p>
   </section>
 
   <!-- 9. FAQ Section -->
