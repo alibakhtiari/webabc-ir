@@ -552,6 +552,53 @@ const faqList = [1, 2, 3, 4]
     </div>
   </section>
 
+  <!-- Technical SEO & GEO Playbooks -->
+  <section class="mx-auto max-w-6xl space-y-6">
+    <div class="text-center">
+      <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+        {lang === 'fa' ? 'راهنماهای تخصصی سئوی فنی و GEO' : lang === 'ar' ? 'أدلة السيو التقني وGEO المتخصصة' : 'Technical SEO & GEO Playbooks'}
+      </h2>
+    </div>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <a
+        href={`/${lang}/blog/schema-markup-json-ld-seo-guide-2026/`}
+        class="rounded-2xl border border-gray-200 bg-white p-6 transition-colors hover:border-primary/50 dark:border-slate-800 dark:bg-slate-900"
+      >
+        <div class="text-xs font-bold uppercase text-primary">JSON-LD Architecture</div>
+        <h3 class="mt-1 text-base font-bold text-gray-900 dark:text-white">
+          {lang === 'fa' ? 'راهنمای اسکیما مارکاپ و JSON-LD' : lang === 'ar' ? 'دليل Schema Markup وJSON-LD' : 'Schema Markup & JSON-LD Guide 2026'}
+        </h3>
+      </a>
+      <a
+        href={`/${lang}/blog/ai-search-optimization-guide-2026/`}
+        class="rounded-2xl border border-gray-200 bg-white p-6 transition-colors hover:border-primary/50 dark:border-slate-800 dark:bg-slate-900"
+      >
+        <div class="text-xs font-bold uppercase text-primary">AI Overviews & GEO</div>
+        <h3 class="mt-1 text-base font-bold text-gray-900 dark:text-white">
+          {lang === 'fa' ? 'راهنمای بهینه‌سازی جستجوی هوش مصنوعی' : lang === 'ar' ? 'دليل تحسين الظهور في بحث الذكاء الاصطناعي' : 'AI Search & GEO Optimization Guide'}
+        </h3>
+      </a>
+      <a
+        href={`/${lang}/blog/multilingual-seo-hreflang-rtl-guide-2026/`}
+        class="rounded-2xl border border-gray-200 bg-white p-6 transition-colors hover:border-primary/50 dark:border-slate-800 dark:bg-slate-900"
+      >
+        <div class="text-xs font-bold uppercase text-primary">Hreflang & RTL</div>
+        <h3 class="mt-1 text-base font-bold text-gray-900 dark:text-white">
+          {lang === 'fa' ? 'راهنمای سئو چندزبانه و Hreflang RTL' : lang === 'ar' ? 'دليل السيو متعدد اللغات وHreflang RTL' : 'Multilingual SEO & Hreflang RTL Guide'}
+        </h3>
+      </a>
+      <a
+        href={`/${lang}/blog/seo-services-pricing-guide-2026/`}
+        class="rounded-2xl border border-gray-200 bg-white p-6 transition-colors hover:border-primary/50 dark:border-slate-800 dark:bg-slate-900"
+      >
+        <div class="text-xs font-bold uppercase text-primary">Retainer Benchmarks</div>
+        <h3 class="mt-1 text-base font-bold text-gray-900 dark:text-white">
+          {lang === 'fa' ? 'راهنمای شفاف قیمت خدمات سئو' : lang === 'ar' ? 'دليل تسعير خدمات السيو 2026' : 'SEO Services Pricing Guide 2026'}
+        </h3>
+      </a>
+    </div>
+  </section>
+
   <!-- FAQ Section -->
   {
     faqList.length > 0 && (

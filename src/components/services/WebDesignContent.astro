@@ -336,6 +336,30 @@ const quickAnswer =
     </div>
   </section>
 
+  <!-- Engineering & Pricing Guides -->
+  <section class="mx-auto max-w-5xl px-4">
+    <div class="grid gap-6 md:grid-cols-2">
+      <a
+        href={`/${lang}/blog/mobile-first-web-design-guide-2026/`}
+        class="rounded-2xl border border-gray-200 bg-white p-6 transition-colors hover:border-primary/50 dark:border-slate-800 dark:bg-slate-900"
+      >
+        <div class="text-xs font-bold uppercase text-primary">CSS & Asset Pipeline</div>
+        <h3 class="mt-1 text-lg font-bold text-gray-900 dark:text-white">
+          {lang === 'fa' ? 'راهنمای پیاده‌سازی طراحی موبایل-اول ۲۰۲۶' : lang === 'ar' ? 'دليل تنفيذ تصميم الجوال أولاً 2026' : 'Mobile-First Web Design Implementation Guide'}
+        </h3>
+      </a>
+      <a
+        href={`/${lang}/blog/website-development-costs/`}
+        class="rounded-2xl border border-gray-200 bg-white p-6 transition-colors hover:border-primary/50 dark:border-slate-800 dark:bg-slate-900"
+      >
+        <div class="text-xs font-bold uppercase text-primary">Contract & Pricing Models</div>
+        <h3 class="mt-1 text-lg font-bold text-gray-900 dark:text-white">
+          {lang === 'fa' ? 'مقایسه مدل‌های قیمت‌گذاری طراحی سایت' : lang === 'ar' ? 'مقارنة نماذج تسعير وتعاقد تطوير المواقع' : 'Website Pricing Models: Fixed vs T&M vs Retainer'}
+        </h3>
+      </a>
+    </div>
+  </section>
+
   <!-- FAQ Section -->
   {
     faqList.length > 0 && (
