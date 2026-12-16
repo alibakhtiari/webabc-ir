@@ -1078,7 +1078,8 @@ For a repeatable audit, save the exact URL, device, date range, issue, evidence,
 | Indexing | URL Inspection result and selected canonical | Intended HTML page is indexable; investigate exclusions |
 | Search performance | Clicks and impressions for equal periods | Inspect query mix before attributing a CTR change |
 | Performance | Field metrics when available; lab run otherwise | Label missing field data; use lab diagnostics for fixes |
-| Content maintenance | Changed facts, sources and publication record | Update modification date only with a substantive edit |
+| GEO & AI Overviews | Direct H2 openers, source links, valid JSON-LD | Align [Schema Markup Guide](/en/blog/schema-markup-json-ld-seo-guide-2026/) nodes to visible text |
+| Content maintenance | Changed facts, sources and publication record | Update modification date only with a substantive edit; validate meta lengths in [Meta Tag Generator](/en/tools/meta-tag-generator/) |
 
 When measuring a content edit, compare the same page and query filters over equal periods and allow time for recrawling and reporting lag. Do not subtract query impressions from page totals: these reports aggregate differently. A rise in CTR with falling impressions can reflect a different query mix, so inspect both metrics before declaring success.
 

@@ -2,6 +2,7 @@
 import Layout from '@/layouts/Layout.astro';
 import Hero from '@/components/astro/Hero.astro';
 import OptimizedImage from '@/components/astro/OptimizedImage.astro';
+import FAQ from '@/components/astro/FAQ.astro';
 import { getLanguageStaticPaths, type SupportedLanguage, languages } from '@/types/language';
 import { getDictionary } from '@/i18n/get-dictionary';
 import { createTranslator } from '@/i18n/translate';
@@ -68,6 +69,78 @@ const breadcrumbs = [
 
 const origin = 'https://webabc.ir';
 const portfolioHubUrl = `${origin}/${supportedLang}/portfolio/`;
+const founderPersonId = `${origin}/${supportedLang}/about/ali-bakhtiari/#person`;
+const founderName =
+  supportedLang === 'fa' ? 'علی بختیاری' : supportedLang === 'ar' ? 'علي بختياري' : 'Ali Bakhtiari';
+const founderJobTitle =
+  supportedLang === 'fa'
+    ? 'بنیان‌گذار و معمار ارشد وب و سئو'
+    : supportedLang === 'ar'
+      ? 'المؤسس ومهندس الويب والسيو الرئيسي'
+      : 'Founder & Principal Web/SEO Engineer';
+
+const portfolioQuickAnswer =
+  supportedLang === 'fa'
+    ? `نمونه‌کارهای وب اِی‌بی‌سی شامل ${items.length} پروژه واقعی و ارزیابی‌شده در طراحی سایت اختصاصی، تجارت الکترونیک، سئو صنعتی و سئو محلی در بازارهای ایران، امارات، عمان و بریتانیا است که تمرکز آن‌ها بر بارگذاری زیر ۱ ثانیه، داده‌های ساختاریافته Schema.org و رشد قابل اندازه‌گیری سرنخ تجاری است.`
+    : supportedLang === 'ar'
+      ? `يضم معرض أعمال ويب إيه بي سي ${items.length} دراسة حالة موثقة في تطوير المواقع المخصصة، والتجارة الإلكترونية، والسيو الصناعي والمحلي في أسواق الإمارات وعُمان والسعودية وإيران والمملكة المتحدة، مع تركيز هندسي على زمن تحميل أقل من ثانية ونمو حقيقي في طلبات العملاء.`
+      : `The WebABC portfolio documents ${items.length} verified web engineering, technical SEO, and e-commerce engagements across Iran, the UAE, Oman, and the UK, focusing on sub-second mobile performance, structured Schema.org architecture, and measurable inbound lead growth.`;
+
+const portfolioFaqs =
+  supportedLang === 'fa'
+    ? [
+        {
+          question: 'چگونه عملکرد پروژه‌های نمونه کار وب اِی‌بی‌سی اندازه‌گیری می‌شود؟',
+          answer:
+            'برای هر پروژه شاخص‌های سرعت آزمایشگاهی (Lighthouse / PageSpeed LCP)، ساختار داده‌های Schema.org، وضعیت سرچ کنسول و رشد سرنخ‌ها یا تماس‌های ورودی ثبت و مقایسه می‌شود.',
+        },
+        {
+          question: 'آیا کدنویسی پروژه‌ها اختصاصی است یا مبتنی بر قالب آماده؟',
+          answer:
+            'متناسب با نیاز کسب‌وکار از استک Astro و Next.js برای حداکثر سرعت استاتیک یا معماری سفارشی وردپرس و ووکامرس بدون افزونه‌های اضافی استفاده می‌کنیم.',
+        },
+        {
+          question: 'آیا پروژه‌های بین‌المللی و چندزبانه هم در نمونه کارها وجود دارد؟',
+          answer:
+            'بله؛ پروژه‌هایی مانند قالیشویی لندن (بریتانیا)، OdYPS (سوئد و اروپا) و شوکورتو (تورنتو) همراه با پشتیبانی چندزبانه و سئو محلی هدفمند اجرا شده‌اند.',
+        },
+      ]
+    : supportedLang === 'ar'
+      ? [
+          {
+            question: 'كيف تقيس ويب إيه بي سي نتائج دراسات الحالة في معرض الأعمال؟',
+            answer:
+              'نوثق لكل مشروع مؤشرات الأداء المخبرية عبر Lighthouse (مثل زمن LCP ونقاط PageSpeed)، وبنية Schema.org، وتطور الانطباعات وطلبات التواصل في Google Search Console.',
+          },
+          {
+            question: 'هل تعتمدون على قوالب جاهزة أم تطوير مخصص؟',
+            answer:
+              'نختار البنية الأنسب لهدف المشروع: Astro وNext.js للمنصات فائقة السرعة، أو تطوير مخصص على ووردبريس وWooCommerce دون قوالب ثقيلة أو إضافات عشوائية.',
+          },
+          {
+            question: 'هل يتضمن المعرض مشاريع متعددة اللغات ومشاريع في الأسواق العالمية؟',
+            answer:
+              'نعم، تشمل أعمالنا مشاريع في المملكة المتحدة والسويد وأوروبا وتورونتو إلى جانب السوق الإقليمي في الشرق الأوسط ببنية hreflang واتجاه RTL/LTR متقن.',
+          },
+        ]
+      : [
+          {
+            question: 'How does WebABC verify case study outcomes in the portfolio?',
+            answer:
+              'Each documented case study tracks controlled Lighthouse PageSpeed lab scores, before-and-after organic search visibility, and client-reported inbound quote or lead volume rather than vanity traffic.',
+          },
+          {
+            question: 'Which frameworks power WebABC client builds?',
+            answer:
+              'Projects use Astro and Next.js when ultra-fast static delivery is the priority, or custom-coded WordPress and WooCommerce builds when editorial workflows and inventory synchronization are required.',
+          },
+          {
+            question: 'Do you deliver projects for regional GCC and international markets?',
+            answer:
+              'Yes. The portfolio includes engagements across the UK, Sweden, Canada, Iran, and the Gulf with synchronized English, Arabic, and Persian hreflang parity.',
+          },
+        ];
+
 const portfolioHubSchema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -78,9 +151,15 @@ const portfolioHubSchema = {
       name: titleText,
       description: descriptionText,
       inLanguage: supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR',
+      dateModified: '2026-12-16',
+      author: { '@id': founderPersonId },
       isPartOf: { '@id': `${origin}/${supportedLang}/#website` },
       breadcrumb: { '@id': `${portfolioHubUrl}#breadcrumb` },
       mainEntity: { '@id': `${portfolioHubUrl}#itemlist` },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', '.aeo-quick-answer'],
+      },
     },
     {
       '@type': 'ItemList',
@@ -93,6 +172,14 @@ const portfolioHubSchema = {
         name: item.title,
         url: `${origin}/${supportedLang}/portfolio/${item.slug}/`,
       })),
+    },
+    {
+      '@type': 'Person',
+      '@id': founderPersonId,
+      name: founderName,
+      jobTitle: founderJobTitle,
+      url: `${origin}/${supportedLang}/about/ali-bakhtiari/`,
+      worksFor: { '@id': `${origin}/#organization` },
     },
   ],
 };
@@ -426,6 +513,138 @@ const portfolioHubSchema = {
             );
           })
         }
+      </div>
+
+      <!-- AEO Executive Summary & Verified Outcomes Benchmark -->
+      <div class="mt-16 space-y-12">
+        <aside class="aeo-quick-answer mx-auto max-w-4xl rounded-2xl border border-primary/20 bg-primary/5 p-6 sm:p-8 dark:border-primary/30 dark:bg-slate-900/80">
+          <div class="mb-2 text-xs font-bold uppercase tracking-wider text-primary">
+            {supportedLang === 'fa' ? 'خلاصه اجرایی پورتفولیو (AEO)' : supportedLang === 'ar' ? 'ملخص معرض الأعمال (AEO)' : 'Portfolio Summary & Verification Scope (AEO)'}
+          </div>
+          <p class="text-base leading-relaxed font-medium text-gray-800 dark:text-gray-100">
+            {portfolioQuickAnswer}
+          </p>
+        </aside>
+
+        <section aria-labelledby="verified-benchmarks-heading" class="mx-auto max-w-5xl rounded-2xl border border-gray-200 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+          <h2 id="verified-benchmarks-heading" class="text-xl font-bold text-gray-900 sm:text-2xl dark:text-white">
+            {supportedLang === 'fa'
+              ? 'مقایسه سنجه‌های کلیدی در ۴ پروژه شاخص'
+              : supportedLang === 'ar'
+                ? 'مؤشرات الأداء الموثقة في 4 مشاريع رائدة'
+                : 'Verified Outcome Benchmarks Across 4 Flagship Engagements'}
+          </h2>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">
+            {supportedLang === 'fa'
+              ? 'ارقام زیر از صفحات کیس‌استدی هر پروژه (تست آزمایشگاهی سرعت و رشد سرنخ‌ها) استخراج شده‌اند.'
+              : supportedLang === 'ar'
+                ? 'الأرقام التالية مستخلصة مباشرة من صفحات دراسات الحالة الموثقة (الاختبارات المخبرية للسرعة ونمو الطلبات).'
+                : 'Metrics below are drawn directly from each published case study (controlled lab speed benchmarks and client-reported conversion outcomes).'}
+          </p>
+          <div class="mt-6 overflow-x-auto rounded-xl border border-gray-200 dark:border-slate-800">
+            <table class="w-full border-collapse text-start text-sm">
+              <thead class="bg-gray-50 dark:bg-slate-800">
+                <tr>
+                  <th scope="col" class="p-4 text-start font-bold text-gray-900 dark:text-white">
+                    {supportedLang === 'fa' ? 'پروژه' : supportedLang === 'ar' ? 'المشروع' : 'Case Study'}
+                  </th>
+                  <th scope="col" class="p-4 text-start font-bold text-gray-900 dark:text-white">
+                    {supportedLang === 'fa' ? 'حوزه و بازار' : supportedLang === 'ar' ? 'القطاع والسوق' : 'Sector & Market'}
+                  </th>
+                  <th scope="col" class="p-4 text-start font-bold text-gray-900 dark:text-white">
+                    {supportedLang === 'fa' ? 'شاخص سرعت / آزمایشگاه' : supportedLang === 'ar' ? 'مؤشر الأداء المخبري' : 'Lab Performance'}
+                  </th>
+                  <th scope="col" class="p-4 text-start font-bold text-gray-900 dark:text-white">
+                    {supportedLang === 'fa' ? 'نتیجه تجاری ثبت‌شده' : supportedLang === 'ar' ? 'الأثر التجاري الموثق' : 'Documented Outcome'}
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200 dark:divide-slate-800">
+                <tr>
+                  <td class="p-4 font-semibold">
+                    <a href={`/${supportedLang}/portfolio/london-rug-cleaning/`} class="text-primary hover:underline">
+                      London Rug Cleaning
+                    </a>
+                  </td>
+                  <td class="p-4 text-gray-600 dark:text-gray-300">
+                    {supportedLang === 'fa' ? 'سئو محلی و وب‌اپ Astro (بریتانیا)' : supportedLang === 'ar' ? 'سيو محلي وتطبيق Astro (لندن)' : 'Astro Web App & UK Local SEO'}
+                  </td>
+                  <td class="p-4 font-mono text-gray-900 dark:text-white">0.4s / 99/100</td>
+                  <td class="p-4 text-gray-600 dark:text-gray-300">+240% {supportedLang === 'fa' ? 'درخواست قیمت' : supportedLang === 'ar' ? 'طلبات التسعير' : 'Quote Inquiries'}</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-semibold">
+                    <a href={`/${supportedLang}/portfolio/tehran-enamel/`} class="text-primary hover:underline">
+                      {supportedLang === 'fa' ? 'لعاب تهران' : supportedLang === 'ar' ? 'طهران إينامل الصناعية' : 'Tehran Enamel'}
+                    </a>
+                  </td>
+                  <td class="p-4 text-gray-600 dark:text-gray-300">
+                    {supportedLang === 'fa' ? 'پورتال صنعتی B2B' : supportedLang === 'ar' ? 'بوابة صناعية B2B' : 'Industrial B2B Portal'}
+                  </td>
+                  <td class="p-4 font-mono text-gray-900 dark:text-white">97/100 PageSpeed</td>
+                  <td class="p-4 text-gray-600 dark:text-gray-300">+175% {supportedLang === 'fa' ? 'سرنخ B2B صنعتی' : supportedLang === 'ar' ? 'فرص تعاقد B2B' : 'B2B Lead Growth'}</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-semibold">
+                    <a href={`/${supportedLang}/portfolio/mapfan/`} class="text-primary hover:underline">
+                      Mapfan
+                    </a>
+                  </td>
+                  <td class="p-4 text-gray-600 dark:text-gray-300">
+                    {supportedLang === 'fa' ? 'تجهیزات فناوری پیشرفته' : supportedLang === 'ar' ? 'تقنيات صناعية متقدمة' : 'Enterprise Tech Portal'}
+                  </td>
+                  <td class="p-4 font-mono text-gray-900 dark:text-white">94/100 PageSpeed</td>
+                  <td class="p-4 text-gray-600 dark:text-gray-300">+160% {supportedLang === 'fa' ? 'ترافیک ارگانیک' : supportedLang === 'ar' ? 'الزيارات العضوية' : 'Organic Traffic'}</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-semibold">
+                    <a href={`/${supportedLang}/portfolio/mehromah-qazvin/`} class="text-primary hover:underline">
+                      {supportedLang === 'fa' ? 'مجتمع تجاری مهروماه قزوین' : supportedLang === 'ar' ? 'مجمع مهرماه قزوين' : 'Mehromah Qazvin'}
+                    </a>
+                  </td>
+                  <td class="p-4 text-gray-600 dark:text-gray-300">
+                    {supportedLang === 'fa' ? 'مرکز تجاری ۳۰۰+ واحد (قزوین)' : supportedLang === 'ar' ? 'مجمع تجاري 300+ متجر' : '300+ Unit Mall Portal'}
+                  </td>
+                  <td class="p-4 font-mono text-gray-900 dark:text-white">0.6s Mobile / 98/100</td>
+                  <td class="p-4 text-gray-600 dark:text-gray-300">#1 {supportedLang === 'fa' ? 'رتبه در جستجوی محلی' : supportedLang === 'ar' ? 'تصدر الخرائط المحلية' : 'Local Hub Visibility'}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="mx-auto max-w-3xl">
+          <FAQ faqList={portfolioFaqs} lang={supportedLang} emitWebPage={false} />
+        </div>
+
+        <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-200/80 bg-gray-50/70 px-4 py-3 text-xs text-gray-600 dark:border-slate-800 dark:bg-slate-900/70 dark:text-gray-300">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-semibold text-gray-800 dark:text-gray-100">
+              {supportedLang === 'fa'
+                ? 'بازبینی مهندسی و سئو:'
+                : supportedLang === 'ar'
+                  ? 'المراجعة الهندسية:'
+                  : 'Engineering Lead:'}
+            </span>
+            <a
+              href={`/${supportedLang}/about/ali-bakhtiari/`}
+              class="font-bold text-primary hover:underline"
+            >
+              {supportedLang === 'fa'
+                ? 'علی بختیاری (بنیان‌گذار)'
+                : supportedLang === 'ar'
+                  ? 'علي بختياري (المؤسس)'
+                  : 'Ali Bakhtiari (Founder)'}
+            </a>
+          </div>
+          <time datetime="2026-12-16" class="text-gray-500 dark:text-gray-400">
+            {supportedLang === 'fa'
+              ? 'به‌روزرسانی: ۱۶ دسامبر ۲۰۲۶'
+              : supportedLang === 'ar'
+                ? 'آخر تحديث: 16 ديسمبر 2026'
+                : 'Updated December 16, 2026'}
+          </time>
+        </div>
       </div>
     </div>
   </section>

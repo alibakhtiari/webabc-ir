@@ -55,6 +55,16 @@ const quickAnswer =
       ? 'تصميم المواقع الصناعية وسيو الشركات (B2B) هو خدمة هندسية مخصصة للمصانع والمنشآت الإنتاجية تحوّل الكتالوجات الفنية وملفات المواصفات ونماذج طلب عروض الأسعار (RFQ) إلى منصة رقمية فائقة السرعة مدعومة ببيانات منظمة، لاستقطاب مديري المشتريات وعقود التوريد مباشرة من جوجل ومحركات البحث الذكية.'
       : 'Industrial web design and B2B manufacturing SEO is a specialized engineering service that pairs sub-second catalog architecture, searchable technical datasheets, multi-SKU Request-for-Quote (RFQ) workflows, and Schema.org Product/Service JSON-LD so factories and industrial suppliers capture procurement leads directly from Google and AI answer engines.';
 
+const industrialFounderPersonId = `https://webabc.ir/${supportedLang}/about/ali-bakhtiari/#person`;
+const industrialFounderName =
+  supportedLang === 'fa' ? 'علی بختیاری' : supportedLang === 'ar' ? 'علي بختياري' : 'Ali Bakhtiari';
+const industrialFounderTitle =
+  supportedLang === 'fa'
+    ? 'بنیان‌گذار و معمار ارشد وب و سئو'
+    : supportedLang === 'ar'
+      ? 'المؤسس ومهندس الويب والسيو الرئيسي'
+      : 'Founder & Principal Web/SEO Engineer';
+
 const industrialSchema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -65,6 +75,8 @@ const industrialSchema = {
       name: pageTitle,
       description: pageDescription,
       inLanguage: inLang,
+      dateModified: '2026-12-16',
+      author: { '@id': industrialFounderPersonId },
       isPartOf: { '@id': websiteId(supportedLang) },
       about: { '@id': 'https://webabc.ir/#organization' },
       breadcrumb: { '@id': breadcrumbId(pageUrl) },
@@ -73,6 +85,14 @@ const industrialSchema = {
         '@type': 'SpeakableSpecification',
         cssSelector: ['h1', '.aeo-quick-answer'],
       },
+    },
+    {
+      '@type': 'Person',
+      '@id': industrialFounderPersonId,
+      name: industrialFounderName,
+      jobTitle: industrialFounderTitle,
+      url: `https://webabc.ir/${supportedLang}/about/ali-bakhtiari/`,
+      worksFor: { '@id': 'https://webabc.ir/#organization' },
     },
     {
       '@type': 'Service',
@@ -544,6 +564,72 @@ const industrialSchema = {
           {supportedLang === 'fa' ? 'طراحی سایت صنعتی در قزوین و تهران' : supportedLang === 'ar' ? 'حلول المصانع في قزوين وطهران' : 'Qazvin & Tehran Manufacturing Hub'}
         </h3>
       </a>
+    </div>
+
+    <!-- Section: Industrial B2B Catalog Comparison Table -->
+    <section aria-labelledby="industrial-catalog-matrix" class="mt-16 rounded-2xl border border-gray-200 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+      <h2 id="industrial-catalog-matrix" class="text-xl font-bold text-gray-900 sm:text-2xl dark:text-white">
+        {supportedLang === 'fa'
+          ? 'مقایسه معماری کاتالوگ صنعتی و دریافت پیش‌فاکتور (RFQ)'
+          : supportedLang === 'ar'
+            ? 'مقارنة بنية الكتالوج الصناعي ونظام طلب عروض الأسعار (RFQ)'
+            : 'B2B Industrial Catalog & RFQ Architecture Comparison'}
+      </h2>
+      <div class="mt-4 overflow-x-auto rounded-xl border border-gray-200 dark:border-slate-800">
+        <table class="w-full border-collapse text-start text-sm">
+          <thead class="bg-gray-50 dark:bg-slate-800">
+            <tr>
+              <th scope="col" class="p-4 text-start font-bold text-gray-900 dark:text-white">
+                {supportedLang === 'fa' ? 'مدل کاتالوگ' : supportedLang === 'ar' ? 'نموذج الكتالوج' : 'Catalog Architecture'}
+              </th>
+              <th scope="col" class="p-4 text-start font-bold text-gray-900 dark:text-white">
+                {supportedLang === 'fa' ? 'ایندکس‌پذیری قطعات و کد فنی (SKU)' : supportedLang === 'ar' ? 'فهرسة رموز القطع والمواصفات (SKU)' : 'SKU & Datasheet Indexability'}
+              </th>
+              <th scope="col" class="p-4 text-start font-bold text-gray-900 dark:text-white">
+                {supportedLang === 'fa' ? 'گردش کار پیش‌فاکتور' : supportedLang === 'ar' ? 'مسار طلب التسعير (RFQ)' : 'Procurement RFQ Workflow'}
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200 dark:divide-slate-800">
+            <tr>
+              <th scope="row" class="p-4 text-start font-semibold text-gray-900 dark:text-white">
+                {supportedLang === 'fa' ? 'فایل PDF ایستا' : supportedLang === 'ar' ? 'كتالوج PDF فقط' : 'Static PDF Brochure Only'}
+              </th>
+              <td class="p-4 text-gray-600 dark:text-gray-300">
+                {supportedLang === 'fa' ? 'ضعیف؛ فاقد Schema.org و فیلتر مشخصات' : supportedLang === 'ar' ? 'محدودة جداً وبدون بيانات منظمة' : 'Limited; no interactive part filters or Schema'}
+              </td>
+              <td class="p-4 text-gray-600 dark:text-gray-300">
+                {supportedLang === 'fa' ? 'نیازمند تماس یا ایمیل دستی بدون ردگیری SKU' : supportedLang === 'ar' ? 'يعتمد على البريد أو الهاتف دون تحديد القطع' : 'Unstructured contact form without BOM line items'}
+              </td>
+            </tr>
+            <tr>
+              <th scope="row" class="p-4 text-start font-semibold text-gray-900 dark:text-white">
+                {supportedLang === 'fa' ? 'مشخصات HTML + سبد RFQ چندآیتمی' : supportedLang === 'ar' ? 'جداول HTML قابلة للبحث + سلة RFQ' : 'HTML Spec Tables + Multi-SKU RFQ Basket'}
+              </th>
+              <td class="p-4 text-gray-600 dark:text-gray-300">
+                {supportedLang === 'fa' ? 'کامل؛ جداول فنی + نشانه‌گذاری Product/Service + PDF قابل دانلود' : supportedLang === 'ar' ? 'عالية؛ جداول تقنية مفهرسة + Schema + PDF مرفق' : 'Full SKU pages + structured specs + downloadable datasheets'}
+              </td>
+              <td class="p-4 text-gray-600 dark:text-gray-300">
+                {supportedLang === 'fa' ? 'انتخاب چند ردیف کالا و ارسال مستقیم به CRM یا ERP کارخانه' : supportedLang === 'ar' ? 'تجميع بنود التوريد وإرسالها مباشرة لنظام المبيعات' : 'Multi-SKU RFQ routed directly into B2B sales or CRM'}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="mx-auto mt-10 flex max-w-4xl flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-200/80 bg-gray-50/70 px-4 py-3 text-xs text-gray-600 dark:border-slate-800 dark:bg-slate-900/70 dark:text-gray-300">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-semibold text-gray-800 dark:text-gray-100">
+          {supportedLang === 'fa' ? 'بازبینی مهندسی و سئو:' : supportedLang === 'ar' ? 'المراجعة الهندسية:' : 'Engineering Lead:'}
+        </span>
+        <a href={`/${supportedLang}/about/ali-bakhtiari/`} class="font-bold text-primary hover:underline">
+          {industrialFounderName}
+        </a>
+      </div>
+      <time datetime="2026-12-16" class="text-gray-500 dark:text-gray-400">
+        {supportedLang === 'fa' ? 'به‌روزرسانی: ۱۶ دسامبر ۲۰۲۶' : supportedLang === 'ar' ? 'آخر تحديث: 16 ديسمبر 2026' : 'Updated December 16, 2026'}
+      </time>
     </div>
 
     <!-- Section: Interactive Industrial FAQ -->

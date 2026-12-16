@@ -249,6 +249,97 @@ const deliverables =
     </div>
   </section>
 
+  <!-- GEO & Off-Page Strategy Comparison Table -->
+  <section class="mx-auto max-w-5xl">
+    <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+      <h2 class="text-xl font-bold text-gray-900 sm:text-2xl dark:text-white">
+        {slug === 'content-creation'
+          ? lang === 'fa'
+            ? 'ساختار خوشه محتوایی و سیگنال‌های استناد AI'
+            : lang === 'ar'
+              ? 'مصفوفة بنية المحتوى وإشارات الاستشهاد الذكي'
+              : 'Content Architecture & AI Citation Engineering Matrix'
+          : lang === 'fa'
+            ? 'معیارهای ارزیابی لینک‌سازی ایمن و روابط عمومی دیجیتال'
+            : lang === 'ar'
+              ? 'مصفوفة تقييم بناء الروابط الآمن والعلاقات العامة الرقمية'
+              : 'White-Hat Link Acquisition & Safety Matrix'}
+      </h2>
+      <div class="mt-4 overflow-x-auto rounded-xl border border-gray-200 dark:border-slate-800">
+        <table class="w-full border-collapse text-start text-sm">
+          <thead class="bg-gray-50 dark:bg-slate-800">
+            <tr>
+              <th scope="col" class="p-4 text-start font-bold text-gray-900 dark:text-white">
+                {lang === 'fa' ? 'دارایی / تاکتیک' : lang === 'ar' ? 'الأصل / المنهجية' : 'Deliverable Type'}
+              </th>
+              <th scope="col" class="p-4 text-start font-bold text-gray-900 dark:text-white">
+                {lang === 'fa' ? 'الزام فنی و ساختاری' : lang === 'ar' ? 'المعيار التقني والهيكلي' : 'Engineering Standard'}
+              </th>
+              <th scope="col" class="p-4 text-start font-bold text-gray-900 dark:text-white">
+                {lang === 'fa' ? 'هدف اصلی رتبه و تبدیل' : lang === 'ar' ? 'الهدف الأساسي للنمو' : 'Primary Growth Role'}
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200 dark:divide-slate-800">
+            {
+              slug === 'content-creation' ? (
+                <>
+                  <tr>
+                    <th scope="row" class="p-4 text-start font-semibold text-gray-900 dark:text-white">
+                      {lang === 'fa' ? 'مقالات مرجع پاسخ‌محور (Answer-First)' : lang === 'ar' ? 'الأدلة الشاملة (Answer-First)' : 'Answer-First Pillar Guides'}
+                    </th>
+                    <td class="p-4 text-gray-600 dark:text-gray-300">
+                      {lang === 'fa' ? 'پاسخ مستقیم زیر هر H2 + جدول داده واقعی + FAQPage Schema' : lang === 'ar' ? 'إجابة مباشرة تحت كل عنوان + جدول بيانات + FAQPage' : '40-60w H2 openers + comparison tables + FAQPage JSON-LD'}
+                    </td>
+                    <td class="p-4 text-gray-600 dark:text-gray-300">
+                      {lang === 'fa' ? 'استناد در AI Overviews و کلمات کلیدی میانی قیف' : lang === 'ar' ? 'الاقتباس في AI Overviews وكلمات البحث الوسطى' : 'AI Overviews citations & mid-funnel organic discovery'}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="p-4 text-start font-semibold text-gray-900 dark:text-white">
+                      {lang === 'fa' ? 'کپی‌رایتینگ سه‌زبانه صفحات خدمت' : lang === 'ar' ? 'صياغة صفحات الخدمات ثلاثية اللغات' : 'Trilingual Service & Commercial Copy'}
+                    </th>
+                    <td class="p-4 text-gray-600 dark:text-gray-300">
+                      {lang === 'fa' ? 'هماهنگی اصطلاحات تخصصی فارسی، عربی و انگلیسی با hreflang یکسان' : lang === 'ar' ? 'توافق المصطلحات التجارية بالعربية والإنجليزية والفارسية مع hreflang' : 'Native EN/AR/FA terminology paired with reciprocal hreflang'}
+                    </td>
+                    <td class="p-4 text-gray-600 dark:text-gray-300">
+                      {lang === 'fa' ? 'افزایش نرخ تبدیل مشاوره و RFQ بین‌المللی' : lang === 'ar' ? 'رفع معدل طلبات الاستشارة والعقود العابرة للحدود' : 'Higher consultation bookings & cross-border RFQs'}
+                    </td>
+                  </tr>
+                </>
+              ) : (
+                <>
+                  <tr>
+                    <th scope="row" class="p-4 text-start font-semibold text-gray-900 dark:text-white">
+                      {lang === 'fa' ? 'دارایی‌های قابل استناد و ابزارهای رایگان' : lang === 'ar' ? 'الأصول المرجعية والأدوات المجانية' : 'Linkable Tools & Benchmark Assets'}
+                    </th>
+                    <td class="p-4 text-gray-600 dark:text-gray-300">
+                      {lang === 'fa' ? 'ابزارهای مرورگری بدون نیاز به ثبت‌نام و داده‌های شفاف قابل ارجاع' : lang === 'ar' ? 'أدوات مجانية في المتصفح ومحتوى تقني قابل للاقتباس' : 'Browser utilities & transparent guides earning organic citations'}
+                    </td>
+                    <td class="p-4 text-gray-600 dark:text-gray-300">
+                      {lang === 'fa' ? 'جذب طبیعی بک‌لینک تحریریه بدون ریسک الگوریتمی' : lang === 'ar' ? 'كسب روابط تحريرية طبيعية بأمان كامل' : 'Durable editorial authority zero-risk from link spam'}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="p-4 text-start font-semibold text-gray-900 dark:text-white">
+                      {lang === 'fa' ? 'بازیابی اشاره‌های بدون لینک و اصلاح لینک شکسته' : lang === 'ar' ? 'استرداد الإشارات وإصلاح الروابط المعطلة' : 'Unlinked Mentions & Broken-Link Reclamation'}
+                    </th>
+                    <td class="p-4 text-gray-600 dark:text-gray-300">
+                      {lang === 'fa' ? 'ممیزی اشاره‌های برند و جایگزینی منابع ازدست‌رفته مرتبط' : lang === 'ar' ? 'رصد إشارات العلامة وتحويلها إلى روابط موثوقة' : 'Outreach converting existing brand citations & dead-URL links'}
+                    </td>
+                    <td class="p-4 text-gray-600 dark:text-gray-300">
+                      {lang === 'fa' ? 'توزیع طبیعی انکورتکست و تقویت صفحات ستونی' : lang === 'ar' ? 'توزيع طبيعي للنص الرابط ودعم الصفحات المحورية' : 'Natural anchor diversity & target page equity'}
+                    </td>
+                  </tr>
+                </>
+              )
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <!-- Related Tools & Guides -->
   <section class="mx-auto max-w-5xl">
     <div class="grid gap-6 md:grid-cols-3">

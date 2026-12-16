@@ -238,6 +238,65 @@ const quickAnswer =
     </div>
   </section>
 
+  <!-- UI/UX Architecture Trade-Off Table -->
+  <section class="mx-auto max-w-5xl px-4">
+    <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+      <h2 class="text-xl font-bold text-gray-900 sm:text-2xl dark:text-white">
+        {lang === 'fa'
+          ? 'مقایسه مدل‌های اجرای طراحی UI/UX و تحویل کد'
+          : lang === 'ar'
+            ? 'مقارنة مسارات تنفيذ تصميم UI/UX وتسليم الكود'
+            : 'UI/UX Engineering & Frontend Handoff Options'}
+      </h2>
+      <div class="mt-4 overflow-x-auto rounded-xl border border-gray-200 dark:border-slate-800">
+        <table class="w-full border-collapse text-start text-sm">
+          <thead class="bg-gray-50 dark:bg-slate-800">
+            <tr>
+              <th scope="col" class="p-4 text-start font-bold text-gray-900 dark:text-white">
+                {lang === 'fa' ? 'مسیر اجرا' : lang === 'ar' ? 'مسار التنفيذ' : 'Delivery Model'}
+              </th>
+              <th scope="col" class="p-4 text-start font-bold text-gray-900 dark:text-white">
+                {lang === 'fa' ? 'سیستم طراحی و RTL/LTR' : lang === 'ar' ? 'نظام التصميم ودعم RTL/LTR' : 'Token System & RTL/LTR'}
+              </th>
+              <th scope="col" class="p-4 text-start font-bold text-gray-900 dark:text-white">
+                {lang === 'fa' ? 'هدف سرعت آزمایشگاهی' : lang === 'ar' ? 'الأداء المخبري المستهدف' : 'Target Performance Profile'}
+              </th>
+              <th scope="col" class="p-4 text-start font-bold text-gray-900 dark:text-white">
+                {lang === 'fa' ? 'بهترین کاربرد' : lang === 'ar' ? 'الاستخدام الأنسب' : 'Best Fit'}
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200 dark:divide-slate-800">
+            <tr>
+              <th scope="row" class="p-4 text-start font-semibold text-gray-900 dark:text-white">
+                {lang === 'fa' ? 'دیزاین سیستم اختصاصی + Astro' : lang === 'ar' ? 'نظام تصميم مخصص + Astro' : 'Custom Figma Tokens + Astro'}
+              </th>
+              <td class="p-4 text-gray-600 dark:text-gray-300">
+                {lang === 'fa' ? 'توکن‌های متغیر CSS + ویژگی‌های منطقی بومی' : lang === 'ar' ? 'متغيرات CSS قياسية + خصائص اتجاه منطقية' : 'Semantic CSS tokens + native logical properties'}
+              </td>
+              <td class="p-4 font-mono text-gray-900 dark:text-white">0.4s - 0.8s Lab LCP</td>
+              <td class="p-4 text-gray-600 dark:text-gray-300">
+                {lang === 'fa' ? 'سایت‌های شرکتی، صادراتی و لندینگ‌های سئومحور' : lang === 'ar' ? 'مواقع الشركات والتصدير وصفحات الهبوط' : 'B2B corporate hubs & multi-region SEO sites'}
+              </td>
+            </tr>
+            <tr>
+              <th scope="row" class="p-4 text-start font-semibold text-gray-900 dark:text-white">
+                {lang === 'fa' ? 'Figma اختصاصی + قالب سبک وردپرس' : lang === 'ar' ? 'Figma مخصص + قالب ووردبريس خفيف' : 'Custom UI + Lightweight WordPress'}
+              </th>
+              <td class="p-4 text-gray-600 dark:text-gray-300">
+                {lang === 'fa' ? 'کتابخانه بلوک گوتنبرگ بدون صفحه‌ساز سنگین' : lang === 'ar' ? 'مكونات Gutenberg خفيفة دون إضافات ثقيلة' : 'Block-native layout without heavy page builders'}
+              </td>
+              <td class="p-4 font-mono text-gray-900 dark:text-white">&lt; 1.5s Lab LCP</td>
+              <td class="p-4 text-gray-600 dark:text-gray-300">
+                {lang === 'fa' ? 'وبلاگ‌های پرتکرار و فروشگاه‌های ووکامرس' : lang === 'ar' ? 'المدونات النشطة ومتاجر WooCommerce' : 'Editorial teams & WooCommerce catalogs'}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <!-- Regional Web Design Delivery Hubs -->
   <section class="mx-auto max-w-5xl px-4">
     <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">

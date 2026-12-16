@@ -58,6 +58,16 @@ const quickAnswer =
       ? 'أتمتة المؤسسات وتكامل أنظمة ERP وCRM المخصص (Zoho وSalesforce وOdoo والأنظمة المحاسبية) هي خدمة هندسية تربط الموقع الإلكتروني بالمخزون والمحاسبة وبوابات عملاء الشركات ثنائياً، لإلغاء الإدخال اليدوي وأتمتة مسار عروض الأسعار والفواتير عبر طوابير أحداث موثوقة.'
       : 'Enterprise automation and custom CRM/ERP integration connects your web storefront and B2B client portal bi-directionally with ERP, inventory, and accounting systems (including Sepidar, Rahkaran, Zoho, Odoo, and Salesforce), automating quote-to-invoice workflows and eliminating manual data-entry bottlenecks through resilient event queues.';
 
+const enterpriseFounderPersonId = `https://webabc.ir/${supportedLang}/about/ali-bakhtiari/#person`;
+const enterpriseFounderName =
+  supportedLang === 'fa' ? 'علی بختیاری' : supportedLang === 'ar' ? 'علي بختياري' : 'Ali Bakhtiari';
+const enterpriseFounderTitle =
+  supportedLang === 'fa'
+    ? 'بنیان‌گذار و معمار ارشد وب و سئو'
+    : supportedLang === 'ar'
+      ? 'المؤسس ومهندس الويب والسيو الرئيسي'
+      : 'Founder & Principal Web/SEO Engineer';
+
 const enterpriseSchema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -68,6 +78,8 @@ const enterpriseSchema = {
       name: pageTitle,
       description: pageDescription,
       inLanguage: inLang,
+      dateModified: '2026-12-16',
+      author: { '@id': enterpriseFounderPersonId },
       isPartOf: { '@id': websiteId(supportedLang) },
       about: { '@id': 'https://webabc.ir/#organization' },
       breadcrumb: { '@id': breadcrumbId(pageUrl) },
@@ -76,6 +88,14 @@ const enterpriseSchema = {
         '@type': 'SpeakableSpecification',
         cssSelector: ['h1', '.aeo-quick-answer'],
       },
+    },
+    {
+      '@type': 'Person',
+      '@id': enterpriseFounderPersonId,
+      name: enterpriseFounderName,
+      jobTitle: enterpriseFounderTitle,
+      url: `https://webabc.ir/${supportedLang}/about/ali-bakhtiari/`,
+      worksFor: { '@id': 'https://webabc.ir/#organization' },
     },
     {
       '@type': 'Service',
@@ -541,6 +561,79 @@ const enterpriseSchema = {
           {supportedLang === 'fa' ? 'فروشگاه اینترنتی متصل به انبار' : supportedLang === 'ar' ? 'المتاجر الإلكترونية المتكاملة مع المخزون' : 'ERP-Synced E-Commerce Platforms'}
         </h3>
       </a>
+    </div>
+
+    <!-- Section: Enterprise ERP/CRM Sync Architecture Comparison -->
+    <section aria-labelledby="enterprise-sync-matrix" class="mt-16 rounded-2xl border border-gray-200 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+      <h2 id="enterprise-sync-matrix" class="text-xl font-bold text-gray-900 sm:text-2xl dark:text-white">
+        {supportedLang === 'fa'
+          ? 'مقایسه الگوهای همگام‌سازی وب‌سایت با ERP و CRM'
+          : supportedLang === 'ar'
+            ? 'مقارنة أنماط تكامل الموقع مع أنظمة ERP وCRM'
+            : 'ERP & CRM Middleware Synchronization Patterns'}
+      </h2>
+      <div class="mt-4 overflow-x-auto rounded-xl border border-gray-200 dark:border-slate-800">
+        <table class="w-full border-collapse text-start text-sm">
+          <thead class="bg-gray-50 dark:bg-slate-800">
+            <tr>
+              <th scope="col" class="p-4 text-start font-bold text-gray-900 dark:text-white">
+                {supportedLang === 'fa' ? 'الگوی یکپارچه‌سازی' : supportedLang === 'ar' ? 'نمط التكامل' : 'Sync Pattern'}
+              </th>
+              <th scope="col" class="p-4 text-start font-bold text-gray-900 dark:text-white">
+                {supportedLang === 'fa' ? 'تحمل خطا و صف ارسال مجدد' : supportedLang === 'ar' ? 'التعافي من الأعطال' : 'Resilience & Retries'}
+              </th>
+              <th scope="col" class="p-4 text-start font-bold text-gray-900 dark:text-white">
+                {supportedLang === 'fa' ? 'تأثیر بر سرعت چک‌اوت و UX' : supportedLang === 'ar' ? 'الأثر على سرعة الدفع' : 'Checkout & Portal Speed'}
+              </th>
+              <th scope="col" class="p-4 text-start font-bold text-gray-900 dark:text-white">
+                {supportedLang === 'fa' ? 'سیستم‌های پشتیبانی‌شده' : supportedLang === 'ar' ? 'الأنظمة المتوافقة' : 'Target Systems'}
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200 dark:divide-slate-800">
+            <tr>
+              <th scope="row" class="p-4 text-start font-semibold text-gray-900 dark:text-white">
+                {supportedLang === 'fa' ? 'صف رویداد ایدمپوتنت + Webhook' : supportedLang === 'ar' ? 'طابور أحداث موثوق + Webhook' : 'Idempotent Queue + Webhooks'}
+              </th>
+              <td class="p-4 text-gray-600 dark:text-gray-300">
+                {supportedLang === 'fa' ? 'بالا؛ تلاش مجدد خودکار بدون ثبت سند تکراری' : supportedLang === 'ar' ? 'عالية؛ إعادة محاولة تلقائية دون تكرار الفواتير' : 'Automatic retry + deduplication keys'}
+              </td>
+              <td class="p-4 text-gray-600 dark:text-gray-300">
+                {supportedLang === 'fa' ? 'سریع؛ بدون مسدود کردن پاسخ به کاربر هنگام کندی ERP' : supportedLang === 'ar' ? 'سريع؛ لا يبطئ واجهة العميل عند ضغط الخادم' : 'Non-blocking storefront UX during peaks'}
+              </td>
+              <td class="p-4 text-gray-600 dark:text-gray-300">Sepidar, Rahkaran, Odoo, Zoho, Salesforce</td>
+            </tr>
+            <tr>
+              <th scope="row" class="p-4 text-start font-semibold text-gray-900 dark:text-white">
+                {supportedLang === 'fa' ? 'فراخوانی مستقیم همزمان (Blocking API)' : supportedLang === 'ar' ? 'استدعاء API مباشر ومتزامن' : 'Direct Blocking REST Call'}
+              </th>
+              <td class="p-4 text-gray-600 dark:text-gray-300">
+                {supportedLang === 'fa' ? 'شکننده؛ قطعی سرور حسابداری باعث خطای سفارش می‌شود' : supportedLang === 'ar' ? 'حساس؛ تعطل النظام الداخلي يوقف الطلبات' : 'Fragile if upstream ERP times out'}
+              </td>
+              <td class="p-4 text-gray-600 dark:text-gray-300">
+                {supportedLang === 'fa' ? 'وابسته به تأخیر سرور داخلی' : supportedLang === 'ar' ? 'مرتبط بزمن استجابة الخادم الداخلي' : 'Coupled to internal ERP latency'}
+              </td>
+              <td class="p-4 text-gray-600 dark:text-gray-300">
+                {supportedLang === 'fa' ? 'تنها مناسب استعلام قیمت آنی ساده' : supportedLang === 'ar' ? 'مناسب لاستعلام الرصيد اللحظي البسيط فقط' : 'Read-only live stock checks'}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="mx-auto mt-10 flex max-w-4xl flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-200/80 bg-gray-50/70 px-4 py-3 text-xs text-gray-600 dark:border-slate-800 dark:bg-slate-900/70 dark:text-gray-300">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-semibold text-gray-800 dark:text-gray-100">
+          {supportedLang === 'fa' ? 'بازبینی مهندسی و سئو:' : supportedLang === 'ar' ? 'المراجعة الهندسية:' : 'Engineering Lead:'}
+        </span>
+        <a href={`/${supportedLang}/about/ali-bakhtiari/`} class="font-bold text-primary hover:underline">
+          {enterpriseFounderName}
+        </a>
+      </div>
+      <time datetime="2026-12-16" class="text-gray-500 dark:text-gray-400">
+        {supportedLang === 'fa' ? 'به‌روزرسانی: ۱۶ دسامبر ۲۰۲۶' : supportedLang === 'ar' ? 'آخر تحديث: 16 ديسمبر 2026' : 'Updated December 16, 2026'}
+      </time>
     </div>
 
     <!-- Section: Interactive Enterprise FAQ -->

@@ -55,6 +55,16 @@ const quickAnswer =
       ? 'تصميم مواقع التصدير والسيو الدولي هو بنية رقمية متعددة اللغات (العربية والإنجليزية والفارسية) تعتمد على شبكة Cloudflare Edge ووسوم hreflang المتبادلة وتجربة مستخدم محلية، لتمكين الشركات المصدّرة والمصانع من تصدر نتائج البحث واستقطاب عقود التوريد في دول الخليج وأوروبا والأسواق العالمية.'
       : 'Export web design and international SEO combines native multilingual architecture (English, Arabic, and Persian), reciprocal hreflang cluster parity, RTL/LTR logical CSS layouts, and Cloudflare Edge global delivery so cross-border manufacturers and exporters rank natively in GCC, European, and international procurement searches.';
 
+const exportFounderPersonId = `https://webabc.ir/${supportedLang}/about/ali-bakhtiari/#person`;
+const exportFounderName =
+  supportedLang === 'fa' ? 'علی بختیاری' : supportedLang === 'ar' ? 'علي بختياري' : 'Ali Bakhtiari';
+const exportFounderTitle =
+  supportedLang === 'fa'
+    ? 'بنیان‌گذار و معمار ارشد وب و سئو'
+    : supportedLang === 'ar'
+      ? 'المؤسس ومهندس الويب والسيو الرئيسي'
+      : 'Founder & Principal Web/SEO Engineer';
+
 const exportSchema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -65,6 +75,8 @@ const exportSchema = {
       name: pageTitle,
       description: pageDescription,
       inLanguage: inLang,
+      dateModified: '2026-12-16',
+      author: { '@id': exportFounderPersonId },
       isPartOf: { '@id': websiteId(supportedLang) },
       about: { '@id': 'https://webabc.ir/#organization' },
       breadcrumb: { '@id': breadcrumbId(pageUrl) },
@@ -73,6 +85,14 @@ const exportSchema = {
         '@type': 'SpeakableSpecification',
         cssSelector: ['h1', '.aeo-quick-answer'],
       },
+    },
+    {
+      '@type': 'Person',
+      '@id': exportFounderPersonId,
+      name: exportFounderName,
+      jobTitle: exportFounderTitle,
+      url: `https://webabc.ir/${supportedLang}/about/ali-bakhtiari/`,
+      worksFor: { '@id': 'https://webabc.ir/#organization' },
     },
     {
       '@type': 'Service',
@@ -538,6 +558,77 @@ const exportSchema = {
           {supportedLang === 'fa' ? 'طراحی سایت و سئو در ریاض و عربستان' : supportedLang === 'ar' ? 'تصميم المواقع والسيو في الرياض' : 'Riyadh B2B & E-Commerce Portals'}
         </h3>
       </a>
+    </div>
+
+    <!-- Section: International URL Architecture Trade-Off Matrix -->
+    <section aria-labelledby="export-arch-table" class="mt-16 rounded-2xl border border-gray-200 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+      <h2 id="export-arch-table" class="text-xl font-bold text-gray-900 sm:text-2xl dark:text-white">
+        {supportedLang === 'fa'
+          ? 'انتخاب ساختار URL برای سئو بین‌المللی و صادراتی'
+          : supportedLang === 'ar'
+            ? 'مقارنة بنية الروابط للأسواق الدولية والتصدير'
+            : 'International URL Architecture Trade-Off Matrix'}
+      </h2>
+      <div class="mt-4 overflow-x-auto rounded-xl border border-gray-200 dark:border-slate-800">
+        <table class="w-full border-collapse text-start text-sm">
+          <thead class="bg-gray-50 dark:bg-slate-800">
+            <tr>
+              <th scope="col" class="p-4 text-start font-bold text-gray-900 dark:text-white">
+                {supportedLang === 'fa' ? 'الگوی آدرس' : supportedLang === 'ar' ? 'نموذج الرابط' : 'URL Structure'}
+              </th>
+              <th scope="col" class="p-4 text-start font-bold text-gray-900 dark:text-white">
+                {supportedLang === 'fa' ? 'تجمیع اعتبار دامنه' : supportedLang === 'ar' ? 'تجميع سلطة النطاق' : 'Authority Consolidation'}
+              </th>
+              <th scope="col" class="p-4 text-start font-bold text-gray-900 dark:text-white">
+                {supportedLang === 'fa' ? 'مسیریابی لبه و hreflang' : supportedLang === 'ar' ? 'التوجيه السحابي وhreflang' : 'Edge CDN & Hreflang Parity'}
+              </th>
+              <th scope="col" class="p-4 text-start font-bold text-gray-900 dark:text-white">
+                {supportedLang === 'fa' ? 'کاربرد پیشنهادی' : supportedLang === 'ar' ? 'الحالة الأنسب' : 'Recommended Fit'}
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200 dark:divide-slate-800">
+            <tr>
+              <th scope="row" class="p-4 text-start font-mono font-semibold text-gray-900 dark:text-white">/en/, /ar/, /fa/</th>
+              <td class="p-4 text-gray-600 dark:text-gray-300">
+                {supportedLang === 'fa' ? 'کامل روی یک دامنه اصلی (توصیه‌شده)' : supportedLang === 'ar' ? 'كامل على نطاق واحد (الخيار الموصى به)' : 'Full domain consolidation (Default)'}
+              </td>
+              <td class="p-4 text-gray-600 dark:text-gray-300">
+                {supportedLang === 'fa' ? 'کش متمایز Cloudflare + نقشه hreflang یکپارچه' : supportedLang === 'ar' ? 'توجيه مباشر في Cloudflare + خريطة hreflang موحدة' : 'Unified Cloudflare Worker routing + automated CI parity'}
+              </td>
+              <td class="p-4 text-gray-600 dark:text-gray-300">
+                {supportedLang === 'fa' ? 'شرکت‌های صادرکننده و B2B چندبازاره' : supportedLang === 'ar' ? 'المصانع والمصدّرون لأسواق الخليج وأوروبا' : 'Cross-border exporters & GCC/EU portals'}
+              </td>
+            </tr>
+            <tr>
+              <th scope="row" class="p-4 text-start font-mono font-semibold text-gray-900 dark:text-white">ar.example.com</th>
+              <td class="p-4 text-gray-600 dark:text-gray-300">
+                {supportedLang === 'fa' ? 'تقسیم جزئی ساب‌دامین' : supportedLang === 'ar' ? 'تجزئة نسبية حسب النطاق الفرعي' : 'Split subdomain signals'}
+              </td>
+              <td class="p-4 text-gray-600 dark:text-gray-300">
+                {supportedLang === 'fa' ? 'نیازمند DNS و Search Console جداگانه' : supportedLang === 'ar' ? 'يتطلب خصائص Search Console مستقلة' : 'Separate Search Console property tracking'}
+              </td>
+              <td class="p-4 text-gray-600 dark:text-gray-300">
+                {supportedLang === 'fa' ? 'اپلیکیشن‌های مجزا روی سرورهای متفاوت' : supportedLang === 'ar' ? 'الأنظمة المفصولة تقنياً على خوادم مستقلة' : 'Decoupled regional SaaS backends'}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="mx-auto mt-10 flex max-w-4xl flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-200/80 bg-gray-50/70 px-4 py-3 text-xs text-gray-600 dark:border-slate-800 dark:bg-slate-900/70 dark:text-gray-300">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-semibold text-gray-800 dark:text-gray-100">
+          {supportedLang === 'fa' ? 'بازبینی مهندسی و سئو:' : supportedLang === 'ar' ? 'المراجعة الهندسية:' : 'Engineering Lead:'}
+        </span>
+        <a href={`/${supportedLang}/about/ali-bakhtiari/`} class="font-bold text-primary hover:underline">
+          {exportFounderName}
+        </a>
+      </div>
+      <time datetime="2026-12-16" class="text-gray-500 dark:text-gray-400">
+        {supportedLang === 'fa' ? 'به‌روزرسانی: ۱۶ دسامبر ۲۰۲۶' : supportedLang === 'ar' ? 'آخر تحديث: 16 ديسمبر 2026' : 'Updated December 16, 2026'}
+      </time>
     </div>
 
     <!-- Section: Interactive Export FAQ -->

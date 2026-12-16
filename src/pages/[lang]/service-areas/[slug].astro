@@ -609,6 +609,7 @@ const siblingAreas = locationsList.filter((loc: any) => loc?.slug && loc.slug !=
                       canonicalPageUrl(`/${supportedLang}/service-areas/${slug}/`)
                     ),
                     speakableSelectors: ['h1', '.aeo-quick-answer'],
+                    dateModified: '2026-12-16',
                   }
                 : {})}
             />
@@ -772,6 +773,39 @@ const siblingAreas = locationsList.filter((loc: any) => loc?.slug && loc.slug !=
               ))}
             </div>
           </nav>
+        )
+      }
+
+      {
+        !isQazvin && (
+          <div class="mx-auto mb-10 flex max-w-4xl flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-200/80 bg-gray-50/70 px-4 py-3 text-xs text-gray-600 dark:border-slate-800 dark:bg-slate-900/70 dark:text-gray-300">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-semibold text-gray-800 dark:text-gray-100">
+                {supportedLang === 'fa'
+                  ? 'بازبینی مهندسی و سئو:'
+                  : supportedLang === 'ar'
+                    ? 'المراجعة الهندسية:'
+                    : 'Engineering Lead:'}
+              </span>
+              <a
+                href={`/${supportedLang}/about/ali-bakhtiari/`}
+                class="font-bold text-primary hover:underline"
+              >
+                {supportedLang === 'fa'
+                  ? 'علی بختیاری (بنیان‌گذار)'
+                  : supportedLang === 'ar'
+                    ? 'علي بختياري (المؤسس)'
+                    : 'Ali Bakhtiari (Founder)'}
+              </a>
+            </div>
+            <time datetime="2026-12-16" class="text-gray-500 dark:text-gray-400">
+              {supportedLang === 'fa'
+                ? 'به‌روزرسانی: ۱۶ دسامبر ۲۰۲۶'
+                : supportedLang === 'ar'
+                  ? 'آخر تحديث: 16 ديسمبر 2026'
+                  : 'Updated December 16, 2026'}
+            </time>
+          </div>
         )
       }
 

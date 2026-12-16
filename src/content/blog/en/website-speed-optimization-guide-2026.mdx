@@ -2,12 +2,12 @@
 title: 'Website Speed Optimization Guide 2026: Step-by-Step'
 description: 'Hands-on website speed optimization guide for 2026: measure your baseline, fix LCP, INP, and CLS step by step, and finish with a full performance checklist.'
 date: '2026-08-07'
-updatedDate: '2026-12-14'
+updatedDate: '2026-12-16'
 category: 'Speed Optimization'
 author: 'Ali Bakhtiari'
-image: '/images/blog/website-speed-optimization.webp'
+image: '/images/blog/website-speed-optimization-guide-2026.webp'
 imageAlt: 'Modern 3D web performance concept featuring glowing 100 Core Web Vitals gauge and high-speed fiber optic web servers'
-readTime: 8
+readTime: 9
 tags: ['Speed Optimization', 'Core Web Vitals', 'Technical SEO', 'Web Performance']
 keyTakeaways:
   - 'Core Web Vitals (LCP, INP, CLS) are crucial ranking factors directly influencing Google positions.'
@@ -30,6 +30,14 @@ Whether running a high-traffic regional [e-commerce](/en/services/ecommerce/) st
 ## 1. Understanding Core Web Vitals Benchmarks
 
 Google scores real-user experience with three metrics: Largest Contentful Paint under 2.5 seconds, Interaction to Next Paint under 200 milliseconds, and Cumulative Layout Shift under 0.1. Pass all three in field data and speed stops being a ranking liability; fail any one, and the rest of this guide prioritizes around it.
+
+| Vital Metric | Google Passing Budget | Primary Root Cause | First High-Impact Engineering Fix |
+| :--- | :--- | :--- | :--- |
+| **LCP** | Under 2.5s | Slow TTFB, unprioritized hero image | Edge full-page cache + `fetchpriority="high"` + AVIF |
+| **INP** | Under 200ms | Long main-thread JS tasks | Route-level code splitting + defer analytics tags |
+| **CLS** | Under 0.1 | Missing media dimensions or font swap | Explicit `width`/`height` + self-hosted `font-display: swap` |
+
+> **Lab vs. Field Scope:** CrUX 28-day field reports require minimum site traffic volume; lower-traffic pages rely on controlled Lighthouse lab diagnostics labeled explicitly as lab data.
 
 ### Largest Contentful Paint (LCP)
 
