@@ -267,7 +267,7 @@ const faqSchema = buildFaqSchema(faqs);
                   </label>
                   <span
                     id="meta-title-counter"
-                    class="rounded-sm bg-yellow-50 px-2 py-0.5 font-mono text-xs text-yellow-600"
+                    class="rounded-sm bg-amber-50 px-2 py-0.5 font-mono text-xs text-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
                   >
                     {t('headlineAnalyzer.counter.title', {
                       fallback: '{cur} / 60 chars ({px}px)',
@@ -296,7 +296,7 @@ const faqSchema = buildFaqSchema(faqs);
                   </label>
                   <span
                     id="meta-desc-counter"
-                    class="rounded-sm bg-yellow-50 px-2 py-0.5 font-mono text-xs text-yellow-600"
+                    class="rounded-sm bg-amber-50 px-2 py-0.5 font-mono text-xs text-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
                   >
                     {t('headlineAnalyzer.counter.desc', {
                       fallback: '{cur} / 160 chars ({px}px)',
@@ -482,7 +482,7 @@ const faqSchema = buildFaqSchema(faqs);
                   <div class="mb-1 text-xs text-gray-500 dark:text-gray-400">
                     {t('headlineAnalyzer.meta.titleScore', { fallback: 'Title' })}
                   </div>
-                  <div id="meta-title-score-text" class="font-mono text-lg font-bold text-red-500"
+                  <div id="meta-title-score-text" class="font-mono text-lg font-bold text-red-700 dark:text-red-400"
                     >0%</div
                   >
                 </div>
@@ -490,7 +490,7 @@ const faqSchema = buildFaqSchema(faqs);
                   <div class="mb-1 text-xs text-gray-500 dark:text-gray-400">
                     {t('headlineAnalyzer.meta.descScore', { fallback: 'Description' })}
                   </div>
-                  <div id="meta-desc-score-text" class="font-mono text-lg font-bold text-red-500"
+                  <div id="meta-desc-score-text" class="font-mono text-lg font-bold text-red-700 dark:text-red-400"
                     >0%</div
                   >
                 </div>
@@ -1063,16 +1063,16 @@ const faqSchema = buildFaqSchema(faqs);
 
         let grade = I18N.gradeNeedsWork;
         let desc = I18N.gradeNeedsWorkDesc;
-        let circleColor = 'border-red-500 text-red-500 bg-red-50/50 dark:bg-red-950/30';
+        let circleColor = 'border-red-600 text-red-700 bg-red-50/50 dark:bg-red-950/30 dark:text-red-400';
 
         if (score >= 80) {
           grade = I18N.gradeExcellent;
           desc = I18N.gradeExcellentDesc;
-          circleColor = 'border-green-500 text-green-500 bg-green-50/50 dark:bg-green-950/30';
+          circleColor = 'border-emerald-600 text-emerald-700 bg-emerald-50/50 dark:bg-emerald-950/30 dark:text-emerald-400';
         } else if (score >= 60) {
           grade = I18N.gradeDecent;
           desc = I18N.gradeDecentDesc;
-          circleColor = 'border-yellow-500 text-yellow-500 bg-yellow-50/50 dark:bg-yellow-950/30';
+          circleColor = 'border-amber-600 text-amber-800 bg-amber-50/50 dark:bg-amber-950/30 dark:text-amber-300';
         }
 
         gradeText.innerText = grade;
@@ -1214,8 +1214,8 @@ const faqSchema = buildFaqSchema(faqs);
         if (desc.length > 160 || descWidth > 990) descStatus = 'tooLong';
         else if (desc.length >= 110 && descWidth >= 680) descStatus = 'perfect';
 
-        titleCounter.className = `text-xs font-mono px-2 py-0.5 rounded-sm ${titleStatus === 'perfect' ? 'bg-green-50 text-green-600' : titleStatus === 'tooLong' ? 'bg-red-50 text-red-600' : 'bg-yellow-50 text-yellow-600'}`;
-        descCounter.className = `text-xs font-mono px-2 py-0.5 rounded-sm ${descStatus === 'perfect' ? 'bg-green-50 text-green-600' : descStatus === 'tooLong' ? 'bg-red-50 text-red-600' : 'bg-yellow-50 text-yellow-600'}`;
+        titleCounter.className = `text-xs font-mono px-2 py-0.5 rounded-sm ${titleStatus === 'perfect' ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' : titleStatus === 'tooLong' ? 'bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300' : 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'}`;
+        descCounter.className = `text-xs font-mono px-2 py-0.5 rounded-sm ${descStatus === 'perfect' ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' : descStatus === 'tooLong' ? 'bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300' : 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'}`;
 
         let titleScore = 0;
         if (titleStatus === 'perfect') titleScore = 40;
@@ -1254,24 +1254,28 @@ const faqSchema = buildFaqSchema(faqs);
 
         const titlePerc = Math.round((titleScore / 40) * 100);
         titleScoreText.textContent = `${titlePerc}%`;
-        titleScoreText.className = `text-lg font-bold font-mono ${titlePerc >= 80 ? 'text-green-500' : titlePerc >= 50 ? 'text-yellow-500' : 'text-red-500'}`;
+        titleScoreText.className = `text-lg font-bold font-mono ${titlePerc >= 80 ? 'text-emerald-700 dark:text-emerald-400' : titlePerc >= 50 ? 'text-amber-700 dark:text-amber-400' : 'text-red-700 dark:text-red-400'}`;
 
         const descPerc = Math.round((descScore / 45) * 100);
         descScoreText.textContent = `${descPerc}%`;
-        descScoreText.className = `text-lg font-bold font-mono ${descPerc >= 80 ? 'text-green-500' : descPerc >= 50 ? 'text-yellow-500' : 'text-red-500'}`;
+        descScoreText.className = `text-lg font-bold font-mono ${descPerc >= 80 ? 'text-emerald-700 dark:text-emerald-400' : descPerc >= 50 ? 'text-amber-700 dark:text-amber-400' : 'text-red-700 dark:text-red-400'}`;
 
         tipsList.innerHTML = '';
         const addTip = (type, text) => {
           const li = document.createElement('li');
           li.className = 'flex gap-3 items-start text-sm';
           const iconColor =
-            type === 'success' ? 'text-green-500' : type === 'error' ? 'text-red-500' : 'text-yellow-500';
+            type === 'success'
+              ? 'text-emerald-700 dark:text-emerald-400'
+              : type === 'error'
+                ? 'text-red-700 dark:text-red-400'
+                : 'text-amber-700 dark:text-amber-400';
           const textColor =
             type === 'success'
               ? 'text-gray-700 dark:text-gray-200'
               : type === 'error'
-                ? 'text-red-700 font-medium'
-                : 'text-yellow-700';
+                ? 'text-red-700 dark:text-red-300 font-medium'
+                : 'text-amber-800 dark:text-amber-300';
           li.innerHTML = `<span class="${iconColor} shrink-0 mt-0.5 font-bold">${type === 'success' ? '✓' : '⚠'}</span><span class="${textColor}"></span>`;
           li.querySelector('span + span').textContent = text;
           tipsList.appendChild(li);

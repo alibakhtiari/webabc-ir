@@ -493,7 +493,7 @@ const formFeedback = {
           <button
             type="button"
             id="desktop-lang-btn"
-            aria-label={navA11y.selectLanguage}
+            aria-label={`${lang} — ${navA11y.selectLanguage}`}
             aria-expanded="false"
             aria-haspopup="true"
             aria-controls="desktop-lang-panel"
@@ -584,7 +584,7 @@ const formFeedback = {
           <button
             type="button"
             id="mobile-lang-btn"
-            aria-label={navA11y.selectLanguage}
+            aria-label={`${languages[lang]?.nativeName} — ${navA11y.selectLanguage}`}
             aria-expanded="false"
             aria-controls="mobile-lang-dropdown"
             class="flex min-h-11 items-center gap-1.5 rounded-full border border-gray-200 bg-white/90 px-3 py-1.5 text-sm font-semibold text-gray-700 shadow-xs transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-800/80 dark:text-gray-200 dark:hover:bg-slate-700"
