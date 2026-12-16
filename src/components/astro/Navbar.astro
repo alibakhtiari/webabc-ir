@@ -30,6 +30,7 @@ const navItems = [
 ];
 
 const currentPathWithoutLang = Astro.url.pathname.replace(/^\/(en|fa|ar)/, '') || '/';
+const langSwitchPath = /^\/404\/?$/.test(currentPathWithoutLang) ? '/' : currentPathWithoutLang;
 const isActive = (href: string) =>
   currentPathWithoutLang === href || currentPathWithoutLang.startsWith(`${href}/`);
 
@@ -521,7 +522,7 @@ const formFeedback = {
             {
               Object.keys(languages).map((l) => (
                 <a
-                  href={`/${l}${currentPathWithoutLang}`}
+                  href={`/${l}${langSwitchPath}`}
                   aria-current={lang === l ? 'true' : undefined}
                   class="block px-4 py-2 text-center text-sm text-gray-700 uppercase hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:text-gray-200 dark:hover:bg-slate-800"
                 >
@@ -611,7 +612,7 @@ const formFeedback = {
             {
               Object.entries(languages).map(([code, meta]) => (
                 <a
-                  href={`/${code}${currentPathWithoutLang}`}
+                  href={`/${code}${langSwitchPath}`}
                   aria-current={lang === code ? 'true' : undefined}
                   class="flex min-h-11 items-center justify-center px-4 text-sm font-medium text-gray-700 hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:text-gray-200 dark:hover:bg-slate-800"
                 >
@@ -841,7 +842,7 @@ const formFeedback = {
         {
           Object.entries(languages).map(([code, meta]) => (
             <a
-              href={`/${code}${currentPathWithoutLang}`}
+              href={`/${code}${langSwitchPath}`}
               aria-current={lang === code ? 'true' : undefined}
               class={`flex min-h-11 items-center justify-center rounded-lg border px-4 text-xs font-bold transition-colors ${lang === code ? 'border-primary bg-primary text-primary-foreground' : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50 dark:border-slate-700 dark:bg-slate-800 dark:text-gray-300 dark:hover:bg-slate-700'}`}
             >

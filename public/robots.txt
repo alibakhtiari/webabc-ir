@@ -1,88 +1,156 @@
 User-agent: *
 Allow: /
 Disallow: /private/
-Disallow: /api/
+Disallow: /api
+Disallow: /*?tag=
+Disallow: /*?category=
+Disallow: /*?q=
+Disallow: /*?ver=
 
 # AI search, answer, and citation crawlers — explicitly allowed for GEO/AEO
 # while preserving /private/ and /api/ exclusions per RFC 9309 group rules.
 User-agent: GPTBot
 Allow: /
 Disallow: /private/
-Disallow: /api/
+Disallow: /api
+Disallow: /*?tag=
+Disallow: /*?category=
+Disallow: /*?q=
+Disallow: /*?ver=
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /private/
-Disallow: /api/
+Disallow: /api
+Disallow: /*?tag=
+Disallow: /*?category=
+Disallow: /*?q=
+Disallow: /*?ver=
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /private/
-Disallow: /api/
+Disallow: /api
+Disallow: /*?tag=
+Disallow: /*?category=
+Disallow: /*?q=
+Disallow: /*?ver=
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /private/
-Disallow: /api/
+Disallow: /api
+Disallow: /*?tag=
+Disallow: /*?category=
+Disallow: /*?q=
+Disallow: /*?ver=
 
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /private/
-Disallow: /api/
+Disallow: /api
+Disallow: /*?tag=
+Disallow: /*?category=
+Disallow: /*?q=
+Disallow: /*?ver=
 
 User-agent: Claude-User
 Allow: /
 Disallow: /private/
-Disallow: /api/
+Disallow: /api
+Disallow: /*?tag=
+Disallow: /*?category=
+Disallow: /*?q=
+Disallow: /*?ver=
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /private/
-Disallow: /api/
+Disallow: /api
+Disallow: /*?tag=
+Disallow: /*?category=
+Disallow: /*?q=
+Disallow: /*?ver=
 
 User-agent: Perplexity-User
 Allow: /
 Disallow: /private/
-Disallow: /api/
+Disallow: /api
+Disallow: /*?tag=
+Disallow: /*?category=
+Disallow: /*?q=
+Disallow: /*?ver=
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /private/
-Disallow: /api/
+Disallow: /api
+Disallow: /*?tag=
+Disallow: /*?category=
+Disallow: /*?q=
+Disallow: /*?ver=
 
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /private/
-Disallow: /api/
+Disallow: /api
+Disallow: /*?tag=
+Disallow: /*?category=
+Disallow: /*?q=
+Disallow: /*?ver=
 
 User-agent: Meta-ExternalAgent
 Allow: /
 Disallow: /private/
-Disallow: /api/
+Disallow: /api
+Disallow: /*?tag=
+Disallow: /*?category=
+Disallow: /*?q=
+Disallow: /*?ver=
 
 User-agent: Amazonbot
 Allow: /
 Disallow: /private/
-Disallow: /api/
+Disallow: /api
+Disallow: /*?tag=
+Disallow: /*?category=
+Disallow: /*?q=
+Disallow: /*?ver=
 
 User-agent: YouBot
 Allow: /
 Disallow: /private/
-Disallow: /api/
+Disallow: /api
+Disallow: /*?tag=
+Disallow: /*?category=
+Disallow: /*?q=
+Disallow: /*?ver=
 
 User-agent: DuckAssistBot
 Allow: /
 Disallow: /private/
-Disallow: /api/
+Disallow: /api
+Disallow: /*?tag=
+Disallow: /*?category=
+Disallow: /*?q=
+Disallow: /*?ver=
 
 User-agent: CCBot
 Allow: /
 Disallow: /private/
-Disallow: /api/
+Disallow: /api
+Disallow: /*?tag=
+Disallow: /*?category=
+Disallow: /*?q=
+Disallow: /*?ver=
 
 User-agent: Bytespider
 Allow: /
 Disallow: /private/
-Disallow: /api/
+Disallow: /api
+Disallow: /*?tag=
+Disallow: /*?category=
+Disallow: /*?q=
+Disallow: /*?ver=
 
 Sitemap: https://webabc.ir/sitemap-index.xml

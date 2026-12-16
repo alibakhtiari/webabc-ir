@@ -678,17 +678,17 @@ const portfolioHubSchema = {
 
       function updateURL(category, query) {
         const url = new URL(window.location.href);
+        url.searchParams.delete('category');
+        url.searchParams.delete('q');
+        const hashParams = new URLSearchParams();
         if (category && category !== 'all') {
-          url.searchParams.set('category', category);
-        } else {
-          url.searchParams.delete('category');
+          hashParams.set('category', category);
         }
-
         if (query && query.trim().length > 0) {
-          url.searchParams.set('q', query.trim());
-        } else {
-          url.searchParams.delete('q');
+          hashParams.set('q', query.trim());
         }
+        const serialized = hashParams.toString();
+        url.hash = serialized ? `#${serialized}` : '';
 
         window.history.replaceState({}, '', url.toString());
       }
@@ -803,10 +803,11 @@ const portfolioHubSchema = {
         };
       }
 
-      // Initialize from URL parameters
+      // Initialize from URL hash first, falling back to legacy query parameters
+      const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
       const urlParams = new URLSearchParams(window.location.search);
-      const initialCat = urlParams.get('category');
-      const initialQuery = urlParams.get('q');
+      const initialCat = hashParams.get('category') || urlParams.get('category');
+      const initialQuery = hashParams.get('q') || urlParams.get('q');
 
       if (initialCat) {
         const matchingBtn = document.querySelector(`[data-filter-btn="${initialCat}"]`);

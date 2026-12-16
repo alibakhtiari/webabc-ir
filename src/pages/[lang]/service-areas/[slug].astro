@@ -43,7 +43,7 @@ const projectScope = locationInfo.projectScope as
   | undefined;
 
 if (!locationInfo.name) {
-  return Astro.redirect(`/${supportedLang}/404`);
+  return Astro.redirect(`/${supportedLang}/404/`);
 }
 
 const titleText =

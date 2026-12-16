@@ -290,20 +290,18 @@ const breadcrumbs = [
 
           applyFilter(selected);
 
-          const url = new URL(window.location);
-          if (selected === 'all') {
-            url.searchParams.delete('category');
-          } else {
-            url.searchParams.set('category', selected);
-          }
-          window.history.pushState({}, '', url);
+          const url = new URL(window.location.href);
+          url.searchParams.delete('category');
+          url.hash = selected === 'all' ? '' : `#category=${encodeURIComponent(selected)}`;
+          window.history.pushState({}, '', url.toString());
         };
       });
 
+      const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
       const urlParams = new URLSearchParams(window.location.search);
-      const initialCategory = urlParams.get('category');
+      const initialCategory = hashParams.get('category') || urlParams.get('category');
       if (initialCategory) {
-        applyFilter(decodeURIComponent(initialCategory));
+        applyFilter(initialCategory);
       }
     }
 

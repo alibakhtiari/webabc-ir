@@ -30,7 +30,7 @@ const supportedLang = lang as SupportedLanguage;
 const dictionary = await getDictionary(supportedLang);
 
 if (!post) {
-  return Astro.redirect(`/${supportedLang}/404`);
+  return Astro.redirect(`/${supportedLang}/404/`);
 }
 
 // Helper to translate strings

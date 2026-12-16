@@ -1116,7 +1116,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
                       project.data.technologies?.map((tech) => (
                         <button
                           type="button"
-                          data-tech-filter={`/${supportedLang}/portfolio/?q=${encodeURIComponent(tech)}`}
+                          data-tech-filter={`/${supportedLang}/portfolio/#q=${encodeURIComponent(tech)}`}
                           class="cursor-pointer rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1 font-mono text-xs text-gray-700 transition-colors hover:border-primary hover:bg-primary/5 hover:text-primary dark:border-slate-700 dark:bg-slate-800 dark:text-gray-300 dark:hover:border-primary dark:hover:text-primary"
                           title={`Filter case studies by ${tech}`}
                         >
