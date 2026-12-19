@@ -148,6 +148,20 @@ Dates depend on when a change first went live. Wait for the full observation win
 | 5 | Capture search generative AI impressions and the five prompt observations below. Check Arabic brand presentation and investigate the distinct Dubai-versus-generic web design intent before proposing copy changes. | Establish a dated baseline. Treat low-volume rows as inconclusive. |
 | 6 | Verify regional follow-ups. Review Tehran, Dubai and Muscat openers for scope, cost and timeline. Check whether the Qazvin page needs contextual links from the homepage and web-development service. Recheck mobile Lighthouse LCP for the Arabic homepage. | Check the live version and its measurement window before editing. Label performance results as lab data. |
 
+### December 19 Search Console review
+
+[Final web data and ten inspections](GSC-DATA-2026-12-19.json). Nov 20–Dec 17 had 19 clicks and 3,080 impressions against 45 and 5,570 on Oct 23–Nov 19. All ten samples were indexed with matching canonicals. Recheck the EN SEO guide on Dec 30 and UTM builder on Jan 16. These comparison windows span releases and cannot establish cause.
+
+- Soheil Accessory project detail (local, en/fa/ar). Two exact Persian brand queries contributed 229 and 67 impressions with no clicks. Clarified store versus project intent and removed unsupported performance claims. Compare project inquiries and store exits separately after 28 full days plus three reporting days (Jan 19 for a Dec 19 launch).
+- Six interior design query rows had 139 impressions in aggregate. No matching rows returned previously. Staged an agency evaluation article and worksheet. Compare informational and hiring queries separately from the Muscat page after release.
+- Google skill runner on this checkout uses HOME="$PWD/.secrets/gsc" and a read-only authorization separate from older tokens. The temporary runtime is /private/tmp/webabc1219. Rebuild that runtime with the skill setup if cleared.
+
+### December 19 title troubleshooting guide (local)
+
+The refreshed export through December 17 shows 40 impressions for the exact query `seo check page title` on the English analyzer. The title checker cluster informs the choice of topic. Demand for the exact troubleshooting question remains unmeasured.
+
+Check the three localized articles, worksheet, RSS and canonical URLs after deployment. Compare troubleshooting queries separately from tool queries after 28 full days plus three days of reporting lag. For a December 19 launch, review December 20–January 16 on January 19. After the analyzer experiment closes, revise claims of exact Google previews and fixed pixel limits against [Google’s title link guidance](https://developers.google.com/search/docs/appearance/title-link).
+
 ### November 29 growth batch
 
 Verified live by **17:14 Tehran time on November 29, 2026**. The report, refreshed guides, Qazvin and both tools returned HTTP 200 in English, Persian and Arabic. All 12 sampled report, Qazvin and tool URLs had the intended canonical, alternate URLs and sitemap entries. Each RSS feed listed its localized report first. The production worksheet and cover matched the local files. Both FAQ export formats and calculator quote prefill passed tests of the production scripts with simulated DOM inputs. Form delivery and analytics still need live verification.
@@ -178,7 +192,7 @@ The [catch-up release queue](../editorial/README.md) records the three missed Tu
 
 - **GA4:** Provide property access or a configured `ga4_property_id` for organic and AI referral reporting.
 - **Portfolio metrics:** Reconcile conflicting Remido, Odyps and Samake result figures against project evidence before using them in copy.
-- **Search Console:** Confirm the connector can inspect URLs and read sitemaps for `sc-domain:webabc.ir`. The November connector returned a different property for sitemaps and did not grant URL Inspection.
+- **Search Console:** Confirm the connector can inspect URLs and read sitemaps for `sc-domain:webabc.ir`. Read-only URL Inspection succeeded on Dec 19. Sitemap submission status remains unverified.
 - **GEO baseline:** Run the same prompts across ChatGPT Search, Perplexity, Google AI Overviews and Gemini. Record timestamp, locale, platform, whether the feature appeared, brand mention and linked canonical URL. Keep prompt observations separate from Google’s generative AI impression data.
   1. `best free seo title checker 2026`
   2. `how much does a website cost in 2026`
