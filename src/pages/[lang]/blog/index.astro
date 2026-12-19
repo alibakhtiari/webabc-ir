@@ -69,6 +69,8 @@ const blogSchema = {
       publisher: { '@id': `${origin}/#organization` },
       blogPost: sortedPosts.slice(0, 10).map((post) => ({
         '@type': 'BlogPosting',
+        '@id': `${origin}/${supportedLang}/blog/${post.slug}/#article`,
+        inLanguage: inLang,
         headline: post.title,
         description: post.description,
         image: post.image.startsWith('http') ? post.image : `${origin}${post.image}`,
@@ -183,7 +185,7 @@ const breadcrumbs = [
                   <div class="relative aspect-video overflow-hidden">
                     <OptimizedImage
                       src={post.image}
-                      alt={post.title}
+                      alt={post.imageAlt || post.title}
                       width={400}
                       height={225}
                       loading={idx < 2 ? 'eager' : 'lazy'}
@@ -201,7 +203,7 @@ const breadcrumbs = [
                           </span>
                         ) : null;
                       })()}
-                      <span class={`text-xs text-gray-500 dark:text-gray-400 ${metaFontClass}`}>
+                      <time datetime={new Date(post.updatedDate ?? post.date).toISOString()} class={`text-xs text-gray-500 dark:text-gray-400 ${metaFontClass}`}>
                         {/* Show the revision date when one exists: the detail page
                             prints "Updated: …" alongside the original date, so a
                             card showing only the 2025 publication date reads as
@@ -213,12 +215,13 @@ const breadcrumbs = [
                               ? 'fa-IR'
                               : 'en-US',
                           {
+                            timeZone: 'UTC',
                             year: 'numeric',
                             month: 'short',
                             day: 'numeric',
                           }
                         )}
-                      </span>
+                      </time>
                     </div>
                     <h2
                       class={`text-xl leading-snug font-bold text-gray-900 transition-colors group-hover:text-primary dark:text-white ${fontClass}`}
