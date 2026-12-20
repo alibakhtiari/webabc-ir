@@ -1,7 +1,7 @@
 {
   "name": "webabc-ir",
   "private": true,
-  "version": "1.16.0",
+  "version": "1.17.0",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
@@ -12,6 +12,8 @@
     "build": "npm run manifests && npm run llms && node scripts/generate-ai-catalog.mjs && astro build && node scripts/generate-markdown-representations.mjs && node scripts/verify-hreflang-parity.mjs",
     "preview": "astro preview",
     "deploy": "npm run build && wrangler deploy",
+    "indexnow": "node scripts/submit-indexnow.mjs",
+    "indexnow:all": "node scripts/submit-indexnow.mjs --all",
     "lint": "oxlint && astro check",
     "lint:ox": "oxlint",
     "lint:fix": "oxlint --fix",
