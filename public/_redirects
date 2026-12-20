@@ -38,6 +38,14 @@
 /fa/tools/headline-analyzer  /fa/tools/headline-analyzer/  301
 /ar/tools/headline-analyzer  /ar/tools/headline-analyzer/  301
 
+# Legacy meta-tag-generator slug canonicalized to meta-generator
+/en/tools/meta-tag-generator  /en/tools/meta-generator/  301
+/fa/tools/meta-tag-generator  /fa/tools/meta-generator/  301
+/ar/tools/meta-tag-generator  /ar/tools/meta-generator/  301
+/en/tools/meta-tag-generator/  /en/tools/meta-generator/  301
+/fa/tools/meta-tag-generator/  /fa/tools/meta-generator/  301
+/ar/tools/meta-tag-generator/  /ar/tools/meta-generator/  301
+
 # modern-web-development duplicated web-development's positioning (same tech stack,
 # same offer) and was merged into it to stop the two pages cannibalizing each other.
 /en/services/modern-web-development  /en/services/web-development/  301

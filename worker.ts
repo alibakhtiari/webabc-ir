@@ -74,6 +74,9 @@ export const STATIC_REDIRECTS: Record<string, string> = {
   '/en/tools/serp-preview/': '/en/tools/headline-analyzer/',
   '/fa/tools/serp-preview/': '/fa/tools/headline-analyzer/',
   '/ar/tools/serp-preview/': '/ar/tools/headline-analyzer/',
+  '/en/tools/meta-tag-generator': '/en/tools/meta-generator/',
+  '/fa/tools/meta-tag-generator': '/fa/tools/meta-generator/',
+  '/ar/tools/meta-tag-generator': '/ar/tools/meta-generator/',
 
   // Services
   '/en/services/modern-web-development': '/en/services/web-development/',
