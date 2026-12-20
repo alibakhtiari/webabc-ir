@@ -9,12 +9,12 @@ let current = {};
 if (fs.existsSync(lastmodFile)) {
   try {
     current = JSON.parse(fs.readFileSync(lastmodFile, 'utf8'));
-  } catch (e) {
+  } catch {
     current = {};
   }
 }
 
-// Helper to look up latest authored date from git commit history
+// Look up latest authored date from git commit history for given repo-relative paths
 function getGitDate(filePaths, fallbackDate) {
   try {
     const validPaths = (Array.isArray(filePaths) ? filePaths : [filePaths]).filter((p) =>
@@ -26,8 +26,39 @@ function getGitDate(filePaths, fallbackDate) {
     if (stdout && /^\d{4}-\d{2}-\d{2}$/.test(stdout)) {
       return stdout;
     }
-  } catch (e) {}
+  } catch {
+    // Fall back when git history is unavailable
+  }
   return fallbackDate;
+}
+
+// Extract explicit editorial dateModified declared inside an Astro/TS template
+function extractExplicitDateModified(relFilePath) {
+  try {
+    const fullPath = path.join(root, relFilePath);
+    if (!fs.existsSync(fullPath)) return null;
+    const content = fs.readFileSync(fullPath, 'utf8');
+    const match = content.match(/dateModified\s*[:=]\s*['"]([0-9]{4}-[0-9]{2}-[0-9]{2})['"]/);
+    if (match) return match[1];
+  } catch {
+    // Ignore read errors
+  }
+  return null;
+}
+
+// Extract MDX frontmatter updatedDate -> date (returns null when neither exists)
+function extractFrontmatterDate(filePath) {
+  try {
+    const content = fs.readFileSync(filePath, 'utf8');
+    const fm = content.split(/^---\s*$/m, 3)[1] || '';
+    const matchUpdated = fm.match(/^updatedDate:\s*['"]?([0-9]{4}-[0-9]{2}-[0-9]{2})/m);
+    if (matchUpdated) return matchUpdated[1];
+    const matchDate = fm.match(/^date:\s*['"]?([0-9]{4}-[0-9]{2}-[0-9]{2})/m);
+    if (matchDate) return matchDate[1];
+  } catch {
+    // Ignore read errors
+  }
+  return null;
 }
 
 const fallback = current._fallback || '2025-01-01T00:00:00.000Z';
@@ -36,77 +67,79 @@ const updated = {
   _fallback: fallback,
 };
 
-// Base static pages lastmod
-const staticPages = [
-  '',
-  'about/',
-  'about/ali-bakhtiari/',
-  'contact/',
-  'consultation/',
-  'industrial-web-design/',
-  'export-web-design/',
-  'enterprise-automation/',
-  'faq/',
-  'privacy/',
-  'blog/',
-  'portfolio/',
-  'services/',
-  'service-areas/',
-  'tools/',
+const langs = ['en', 'fa', 'ar'];
+const maxBlogDateByLang = { en: '2026-08-08', fa: '2026-08-08', ar: '2026-08-08' };
+
+// 1. Blog posts first so /[lang]/blog/ hub lastmod matches the latest article in each locale
+const blogEntries = {};
+langs.forEach((lang) => {
+  const dir = path.join(root, `src/content/blog/${lang}`);
+  if (!fs.existsSync(dir)) return;
+  for (const f of fs.readdirSync(dir).sort()) {
+    if (!f.endsWith('.mdx')) continue;
+    const slug = f.replace(/\.mdx$/, '');
+    const relPath = `src/content/blog/${lang}/${f}`;
+    const date = extractFrontmatterDate(path.join(root, relPath)) || getGitDate(relPath, '2026-08-07');
+    blogEntries[`${lang}/blog/${slug}/`] = date;
+    if (date > maxBlogDateByLang[lang]) {
+      maxBlogDateByLang[lang] = date;
+    }
+  }
+});
+
+// 2. Base static & hub pages (keep original key order at top of JSON)
+const staticPageSources = [
+  ['', 'src/pages/[lang]/index.astro'],
+  ['about/', 'src/pages/[lang]/about.astro'],
+  ['about/ali-bakhtiari/', 'src/pages/[lang]/about/ali-bakhtiari.astro'],
+  ['contact/', 'src/pages/[lang]/contact.astro'],
+  ['consultation/', 'src/pages/[lang]/consultation.astro'],
+  ['industrial-web-design/', 'src/pages/[lang]/industrial-web-design.astro'],
+  ['export-web-design/', 'src/pages/[lang]/export-web-design.astro'],
+  ['enterprise-automation/', 'src/pages/[lang]/enterprise-automation.astro'],
+  ['faq/', 'src/pages/[lang]/faq.astro'],
+  ['privacy/', 'src/pages/[lang]/privacy.astro'],
+  ['blog/', null],
+  ['portfolio/', 'src/pages/[lang]/portfolio/index.astro'],
+  ['services/', 'src/pages/[lang]/services/index.astro'],
+  ['service-areas/', 'src/pages/[lang]/service-areas/index.astro'],
+  ['tools/', 'src/pages/[lang]/tools/index.astro'],
 ];
 
-const langs = ['en', 'fa', 'ar'];
-
 langs.forEach((lang) => {
-  staticPages.forEach((sp) => {
+  staticPageSources.forEach(([sp, srcTemplate]) => {
     const key = `${lang}/${sp}`;
-    updated[key] = current[key] || '2026-08-07';
+    if (sp === 'blog/') {
+      updated[key] = maxBlogDateByLang[lang];
+      return;
+    }
+    const explicit = extractExplicitDateModified(srcTemplate);
+    updated[key] = explicit || getGitDate(srcTemplate, current[key] || '2026-08-07');
   });
 });
 
-// Helper to extract frontmatter date
-function extractDate(filePath) {
-  try {
-    const content = fs.readFileSync(filePath, 'utf8');
-    const matchUpdated = content.match(/updatedDate:\s*['"]?([0-9]{4}-[0-9]{2}-[0-9]{2})/);
-    if (matchUpdated) return matchUpdated[1];
-    const matchDate = content.match(/date:\s*['"]?([0-9]{4}-[0-9]{2}-[0-9]{2})/);
-    if (matchDate) return matchDate[1];
-  } catch (e) {}
-  return '2026-08-07';
+// Append resolved blog entries
+for (const [k, v] of Object.entries(blogEntries)) {
+  updated[k] = v;
 }
 
-// Blog posts
-langs.forEach((lang) => {
-  const dir = path.join(root, `src/content/blog/${lang}`);
-  if (fs.existsSync(dir)) {
-    const files = fs.readdirSync(dir);
-    files.forEach((f) => {
-      if (f.endsWith('.mdx')) {
-        const slug = f.replace('.mdx', '');
-        const date = extractDate(path.join(dir, f));
-        updated[`${lang}/blog/${slug}/`] = date;
-      }
-    });
-  }
-});
-
-// Portfolio
+// 3. Portfolio case studies (frontmatter updatedDate/date -> per-file git authorship date)
 langs.forEach((lang) => {
   const dir = path.join(root, `src/content/portfolio/${lang}`);
-  if (fs.existsSync(dir)) {
-    const files = fs.readdirSync(dir);
-    files.forEach((f) => {
-      if (f.endsWith('.mdx')) {
-        const slug = f.replace('.mdx', '');
-        const date = extractDate(path.join(dir, f));
-        updated[`${lang}/portfolio/${slug}/`] = date;
-      }
-    });
+  if (!fs.existsSync(dir)) return;
+  for (const f of fs.readdirSync(dir).sort()) {
+    if (!f.endsWith('.mdx')) continue;
+    const slug = f.replace(/\.mdx$/, '');
+    const relLocale = `src/content/portfolio/${lang}/${f}`;
+    const relEn = `src/content/portfolio/en/${f}`;
+    const date =
+      extractFrontmatterDate(path.join(root, relLocale)) ||
+      getGitDate([relLocale, relEn], '2026-09-14');
+    updated[`${lang}/portfolio/${slug}/`] = date;
   }
 });
 
-// Services
+// 4. Services (sync with serviceSchema.ts explicit dateModified)
 const services = [
   'seo',
   'local-seo',
@@ -120,49 +153,56 @@ const services = [
   'website-maintenance',
   'ecommerce',
 ];
-const serviceGitDate = getGitDate(
-  ['src/pages/[lang]/services/[slug].astro', 'src/config/services.ts'],
-  '2026-08-18'
-);
+const serviceDate =
+  extractExplicitDateModified('src/utils/serviceSchema.ts') ||
+  getGitDate(
+    ['src/pages/[lang]/services/[slug].astro', 'src/utils/serviceSchema.ts', 'src/config/services.ts'],
+    '2026-08-18'
+  );
 langs.forEach((lang) => {
   services.forEach((s) => {
-    const key = `${lang}/services/${s}/`;
-    updated[key] = current[key] && current[key] > serviceGitDate ? current[key] : serviceGitDate;
+    updated[`${lang}/services/${s}/`] = serviceDate;
   });
 });
 
-// Service areas
+// 5. Service areas (preserve frozen qazvin clock; sync non-frozen cities with explicit dateModified)
 const areas = ['dubai', 'riyadh', 'abu-dhabi', 'muscat', 'tehran', 'qazvin'];
-const areaGitDate = getGitDate(
-  ['src/pages/[lang]/service-areas/[slug].astro'],
-  '2026-08-18'
-);
+const nonFrozenAreaDate =
+  extractExplicitDateModified('src/pages/[lang]/service-areas/[slug].astro') ||
+  getGitDate(['src/pages/[lang]/service-areas/[slug].astro'], '2026-08-18');
 langs.forEach((lang) => {
   areas.forEach((a) => {
     const key = `${lang}/service-areas/${a}/`;
-    updated[key] = current[key] && current[key] > areaGitDate ? current[key] : areaGitDate;
+    if (a === 'qazvin') {
+      updated[key] = current[key] || '2026-11-29';
+    } else {
+      updated[key] = nonFrozenAreaDate;
+    }
   });
 });
 
-// Tools
+// 6. Tools (preserve frozen faq-generator & cost-calculator clocks; sync non-frozen tools with ToolLayout)
+const FROZEN_TOOLS = new Set(['faq-generator', 'cost-calculator']);
+const toolLayoutDate = extractExplicitDateModified('src/layouts/ToolLayout.astro');
 const toolsDir = path.join(root, 'src/pages/[lang]/tools');
 if (fs.existsSync(toolsDir)) {
-  const files = fs.readdirSync(toolsDir);
-  files.forEach((f) => {
-    if (f.endsWith('.astro') && f !== 'index.astro') {
-      const toolSlug = f.replace('.astro', '');
-      const toolGitDate = getGitDate(
-        [`src/pages/[lang]/tools/${f}`, `src/config/tools.ts`],
-        '2026-08-07'
-      );
-      langs.forEach((lang) => {
-        const key = `${lang}/tools/${toolSlug}/`;
-        updated[key] = current[key] && current[key] > toolGitDate ? current[key] : toolGitDate;
-      });
-    }
-  });
+  for (const f of fs.readdirSync(toolsDir).sort()) {
+    if (!f.endsWith('.astro') || f === 'index.astro') continue;
+    const toolSlug = f.replace(/\.astro$/, '');
+    const isFrozen = FROZEN_TOOLS.has(toolSlug);
+    const toolGitDate = getGitDate(
+      isFrozen
+        ? [`src/pages/[lang]/tools/${f}`]
+        : [`src/pages/[lang]/tools/${f}`, 'src/layouts/ToolLayout.astro', 'src/config/tools.ts'],
+      '2026-08-07'
+    );
+    const resolvedToolDate = isFrozen ? toolGitDate : toolLayoutDate || toolGitDate;
+    langs.forEach((lang) => {
+      const key = `${lang}/tools/${toolSlug}/`;
+      updated[key] = isFrozen ? current[key] || resolvedToolDate : resolvedToolDate;
+    });
+  }
 }
 
-// Write clean sitemap-lastmod.json
 fs.writeFileSync(lastmodFile, JSON.stringify(updated, null, 2) + '\n');
 console.log(`Generated sitemap-lastmod.json with ${Object.keys(updated).length} entries.`);
