@@ -5,7 +5,7 @@ November 17, 2026 was the last publication before this catch-up batch. A Tuesday
 | Missed slot | Proposed release | Catch-up article | Search Console signal, Nov 1–28 |
 |---|---|---|---|
 | Nov 20 | Published Dec 16 | [WordPress Website Quote Brief and Checklist](wordpress-website-quote-brief/en.mdx) | Published 2026-12-16 across `en`/`fa`/`ar` with worksheet `/downloads/wordpress-website-quote-brief.csv`. Exact Persian WordPress cost query had 108 impressions and 1 click on the calculator at position 16.3. |
-| Nov 24 | In source Dec 19, verify deployment | [Why Google Rewrites Your Title Tag](../../src/content/blog/en/why-google-rewrites-title-tags.mdx) | `seo check page title` had 148 impressions on the EN headline analyzer. The article covers troubleshooting after publication. The tool remains the destination for checking and previewing. |
+| Nov 24 | Verified live Dec 19 | [Why Google Rewrites Your Title Tag](../../src/content/blog/en/why-google-rewrites-title-tags.mdx) | `seo check page title` had 148 impressions on the EN headline analyzer. The article covers troubleshooting after publication. The tool remains the destination for checking and previewing. |
 
 | Next Tuesday/Friday slot | Article | Release condition |
 |---|---|---|
@@ -16,7 +16,7 @@ November 17, 2026 was the last publication before this catch-up batch. A Tuesday
 
 ## December 19 revision
 
-Prioritize [SEO for Interior Designers in Muscat](seo-for-interior-designers-muscat/en.mdx) for Dec 22 if the title guide has shipped separately. Keep the update-recovery draft on hold until its claimed update dates have primary sources. The [Persian](seo-for-interior-designers-muscat/fa.mdx) and [Arabic](seo-for-interior-designers-muscat/ar.mdx) editions share the same fictional example. At release use the actual date in each locale, copy the covers and worksheet from assets, allow the public CSV in .gitignore, add all three index entries and verify the download and feeds.
+Prioritize [SEO for Interior Designers in Muscat](seo-for-interior-designers-muscat/en.mdx) for Dec 22. Keep the update-recovery draft on hold until its claimed update dates have primary sources. The [Persian](seo-for-interior-designers-muscat/fa.mdx) and [Arabic](seo-for-interior-designers-muscat/ar.mdx) editions share the same fictional example. At release use the actual date in each locale, copy the covers and worksheet from assets, allow the public CSV in .gitignore, add all three index entries and verify the download and feeds.
 
 ## Q1 2027 Staggered Editorial Roadmap (Trending Niche Topics — All 8 Trilingual Drafts & Covers Staged 2026-12-14)
 

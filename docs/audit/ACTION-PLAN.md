@@ -155,19 +155,28 @@ Dates depend on when a change first went live. Wait for the full observation win
 | 5 | Capture search generative AI impressions and the five prompt observations below. Check Arabic brand presentation and investigate the distinct Dubai-versus-generic web design intent before proposing copy changes. | Establish a dated baseline. Treat low-volume rows as inconclusive. |
 | 6 | Verify regional follow-ups. Review Tehran, Dubai and Muscat openers for scope, cost and timeline. Check whether the Qazvin page needs contextual links from the homepage and web-development service. Recheck mobile Lighthouse LCP for the Arabic homepage. | Check the live version and its measurement window before editing. Label performance results as lab data. |
 
+### December 19 traffic investigation
+
+[Segment data](GSC-SEGMENTS-2026-12-19.json) compares Oct 23-Nov 19 with Nov 20-Dec 17. Desktop lost 2,384 impressions out of the property decline of 2,490. Mobile lost only 101 impressions but 14 clicks. Iran lost 12 clicks and the US lost six. Country, device, page and query cuts overlap.
+
+- The English SEO guide fell from 2,140 to 459 impressions and seven to zero clicks. Its daily impressions fell from 120 on Nov 20 to three on Nov 27, before the Nov 29 rewrite. The exact on-page question improved in average position while losing impressions. Most page impressions cannot be attributed to named queries. Avoid attributing the drop to a single term or release.
+- The UTM builder lost 371 impressions and had no clicks in either period. The exact url builder query slipped from position 34.2 to 57.1. The English homepage lost eight clicks overall. Its webabc query went from 21 clicks on 38 impressions to 12 on 21, with similar click rates.
+- No current indexing failure in the inspected sample. Historical ranking shifts, changes in demand and result composition cannot be separated fully with these exports. On Dec 30 check the guide by query and device, then Jan 16 check the builder. Preserve the experiment dates.
+- Local follow-up: corrected title preview and hreflang guidance in the WordPress guide and added a worked traffic diagnosis to the marketing guide in all three languages. Compare relevant referrals and search queries 28 full days after deployment plus three days of lag.
+
 ### December 19 Search Console review
 
 [Final web data and ten inspections](GSC-DATA-2026-12-19.json). Nov 20–Dec 17 had 19 clicks and 3,080 impressions against 45 and 5,570 on Oct 23–Nov 19. All ten samples were indexed with matching canonicals. Recheck the EN SEO guide on Dec 30 and UTM builder on Jan 16. These comparison windows span releases and cannot establish cause.
 
-- Soheil Accessory project detail (local, en/fa/ar). Two exact Persian brand queries contributed 229 and 67 impressions with no clicks. Clarified store versus project intent and removed unsupported performance claims. Compare project inquiries and store exits separately after 28 full days plus three reporting days (Jan 19 for a Dec 19 launch).
+- Soheil Accessory project detail (verified live Dec 19, en/fa/ar, a8d4975). Two exact Persian brand queries contributed 229 and 67 impressions with no clicks. Clarified store versus project intent and removed unsupported performance claims. Compare project inquiries and store exits separately after 28 full days plus three reporting days (Jan 19 for a Dec 19 launch).
 - Six interior design query rows had 139 impressions in aggregate. No matching rows returned previously. Staged an agency evaluation article and worksheet. Compare informational and hiring queries separately from the Muscat page after release.
 - Google skill runner on this checkout uses HOME="$PWD/.secrets/gsc" and a read-only authorization separate from older tokens. The temporary runtime is /private/tmp/webabc1219. Rebuild that runtime with the skill setup if cleared.
 
-### December 19 title troubleshooting guide (local)
+### December 19 title troubleshooting guide (verified live, ebbea88)
 
 The refreshed export through December 17 shows 40 impressions for the exact query `seo check page title` on the English analyzer. The title checker cluster informs the choice of topic. Demand for the exact troubleshooting question remains unmeasured.
 
-Check the three localized articles, worksheet, RSS and canonical URLs after deployment. Compare troubleshooting queries separately from tool queries after 28 full days plus three days of reporting lag. For a December 19 launch, review December 20–January 16 on January 19. After the analyzer experiment closes, revise claims of exact Google previews and fixed pixel limits against [Google’s title link guidance](https://developers.google.com/search/docs/appearance/title-link).
+Verified three localized articles and Soheil case studies with matching canonicals, four alternates and sitemap entries. All three RSS feeds and llms.txt indexes list the article. The public worksheet matched the repository byte for byte. Compare troubleshooting queries separately from tool queries after 28 full days plus three days of reporting lag. For a December 19 launch, review December 20–January 16 on January 19. After the analyzer experiment closes, revise claims of exact Google previews and fixed pixel limits against [Google’s title link guidance](https://developers.google.com/search/docs/appearance/title-link).
 
 ### November 29 growth batch
 

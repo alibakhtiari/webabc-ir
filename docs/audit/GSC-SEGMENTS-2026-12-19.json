@@ -1,0 +1,744 @@
+{
+  "windows": [
+    "2026-10-23 to 2026-11-19",
+    "2026-11-20 to 2026-12-17"
+  ],
+  "fields": "clicks, impressions, approximate impression-weighted position for each window in order",
+  "source": "sc-domain:webabc.ir final web data. Segments overlap. Named queries omit unattributed traffic.",
+  "device": {
+    "DESKTOP": [
+      22,
+      4174,
+      20.3,
+      10,
+      1790,
+      37.4
+    ],
+    "MOBILE": [
+      23,
+      1366,
+      19.8,
+      9,
+      1265,
+      28.8
+    ],
+    "TABLET": [
+      0,
+      30,
+      13.0,
+      0,
+      25,
+      20.4
+    ]
+  },
+  "country": {
+    "irn": [
+      17,
+      1422,
+      28.2,
+      5,
+      1257,
+      33.2
+    ],
+    "rus": [
+      3,
+      279,
+      12.6,
+      0,
+      60,
+      18.1
+    ],
+    "usa": [
+      18,
+      1211,
+      23.7,
+      12,
+      360,
+      36.5
+    ],
+    "esp": [
+      1,
+      44,
+      26.6,
+      0,
+      6,
+      43.5
+    ],
+    "pak": [
+      0,
+      50,
+      13.1,
+      1,
+      27,
+      24.8
+    ],
+    "are": [
+      0,
+      238,
+      21.4,
+      0,
+      60,
+      34.2
+    ],
+    "arg": [
+      0,
+      38,
+      5.9,
+      0,
+      30,
+      26.9
+    ],
+    "bgd": [
+      0,
+      116,
+      8.2,
+      0,
+      28,
+      29.4
+    ],
+    "bra": [
+      0,
+      636,
+      10.0,
+      0,
+      230,
+      22.1
+    ],
+    "deu": [
+      0,
+      45,
+      24.2,
+      0,
+      25,
+      39.0
+    ],
+    "egy": [
+      0,
+      51,
+      13.2,
+      0,
+      34,
+      16.4
+    ],
+    "fra": [
+      0,
+      46,
+      17.4,
+      0,
+      13,
+      37.9
+    ],
+    "gbr": [
+      0,
+      199,
+      27.7,
+      0,
+      90,
+      66.5
+    ],
+    "ind": [
+      0,
+      79,
+      22.1,
+      0,
+      36,
+      44.5
+    ],
+    "irq": [
+      0,
+      55,
+      21.9,
+      0,
+      43,
+      6.5
+    ],
+    "ita": [
+      0,
+      36,
+      15.3,
+      0,
+      14,
+      25.5
+    ],
+    "nld": [
+      0,
+      44,
+      21.8,
+      0,
+      31,
+      53.9
+    ],
+    "omn": [
+      0,
+      38,
+      17.2,
+      0,
+      303,
+      42.6
+    ],
+    "pol": [
+      0,
+      47,
+      22.9,
+      0,
+      13,
+      49.4
+    ],
+    "sau": [
+      0,
+      64,
+      13.6,
+      0,
+      68,
+      21.9
+    ],
+    "syr": [
+      0,
+      36,
+      4.6,
+      0,
+      17,
+      5.4
+    ],
+    "ukr": [
+      0,
+      40,
+      5.4,
+      0,
+      16,
+      24.3
+    ],
+    "yem": [
+      0,
+      25,
+      5.1,
+      0,
+      33,
+      5.3
+    ]
+  },
+  "selectedPairs": {
+    "https://webabc.ir/en/ webabc": [
+      21,
+      38,
+      1.6,
+      12,
+      21,
+      3.2
+    ],
+    "https://webabc.ir/en/blog/seo-best-practices/ what are the best practices for on-page seo in 2026?": [
+      3,
+      16,
+      12.3,
+      0,
+      9,
+      6.8
+    ],
+    "https://webabc.ir/fa/ webabc": [
+      1,
+      1,
+      1.0,
+      0,
+      0,
+      0.0
+    ],
+    "https://webabc.ir/fa/faq/ webabc": [
+      1,
+      3,
+      2.0,
+      0,
+      0,
+      0.0
+    ],
+    "https://webabc.ir/en/tools/utm-builder/ url builder": [
+      0,
+      292,
+      34.2,
+      0,
+      113,
+      57.1
+    ],
+    "https://webabc.ir/en/about/ webabc": [
+      0,
+      22,
+      3.8,
+      0,
+      10,
+      7.1
+    ],
+    "https://webabc.ir/en/blog/ webabc": [
+      0,
+      4,
+      7.5,
+      0,
+      0,
+      0.0
+    ],
+    "https://webabc.ir/en/contact/ webabc": [
+      0,
+      14,
+      3.7,
+      0,
+      1,
+      2.0
+    ],
+    "https://webabc.ir/en/portfolio/ webabc": [
+      0,
+      8,
+      1.5,
+      0,
+      0,
+      0.0
+    ],
+    "https://webabc.ir/en/service-areas/ webabc": [
+      0,
+      16,
+      2.6,
+      0,
+      1,
+      2.0
+    ],
+    "https://webabc.ir/en/services/ webabc": [
+      0,
+      8,
+      3.9,
+      0,
+      0,
+      0.0
+    ],
+    "https://webabc.ir/en/services/content-creation/ webabc": [
+      0,
+      2,
+      2.0,
+      0,
+      0,
+      0.0
+    ],
+    "https://webabc.ir/en/services/link-building/ webabc": [
+      0,
+      1,
+      9.0,
+      0,
+      0,
+      0.0
+    ],
+    "https://webabc.ir/en/services/seo/ webabc": [
+      0,
+      3,
+      2.7,
+      0,
+      1,
+      2.0
+    ],
+    "https://webabc.ir/en/services/speed-optimization/ webabc": [
+      0,
+      0,
+      0.0,
+      0,
+      2,
+      5.5
+    ],
+    "https://webabc.ir/en/services/web-design/ webabc": [
+      0,
+      1,
+      9.0,
+      0,
+      2,
+      2.0
+    ],
+    "https://webabc.ir/en/services/web-development/ webabc": [
+      0,
+      4,
+      4.2,
+      0,
+      0,
+      0.0
+    ],
+    "https://webabc.ir/en/services/website-maintenance/ webabc": [
+      0,
+      1,
+      1.0,
+      0,
+      0,
+      0.0
+    ],
+    "https://webabc.ir/en/services/wordpress-development/ webabc": [
+      0,
+      3,
+      2.0,
+      0,
+      0,
+      0.0
+    ],
+    "https://webabc.ir/en/tools/ webabc": [
+      0,
+      7,
+      2.7,
+      0,
+      3,
+      12.3
+    ],
+    "https://webabc.ir/fa/about/ webabc": [
+      0,
+      1,
+      2.0,
+      0,
+      0,
+      0.0
+    ],
+    "https://webabc.ir/fa/contact/ webabc": [
+      0,
+      4,
+      1.5,
+      0,
+      0,
+      0.0
+    ],
+    "https://webabc.ir/fa/service-areas/ webabc": [
+      0,
+      1,
+      4.0,
+      0,
+      0,
+      0.0
+    ],
+    "https://webabc.ir/fa/services/ webabc": [
+      0,
+      1,
+      7.0,
+      0,
+      0,
+      0.0
+    ],
+    "https://webabc.ir/en/blog/seo-best-practices/#2-e-e-a-t-and-ai-overviews-prove-you-actually-know-this what are the best practices for on-page seo in 2026?": [
+      0,
+      1,
+      9.0,
+      0,
+      0,
+      0.0
+    ],
+    "https://webabc.ir/en/blog/seo-best-practices/#5-local-seo-own-your-map-pack what are the best practices for on-page seo in 2026?": [
+      0,
+      1,
+      9.0,
+      0,
+      0,
+      0.0
+    ]
+  },
+  "dailyGuide": [
+    {
+      "date": "2026-10-23",
+      "clicks": 0,
+      "impressions": 26,
+      "position": 12.8
+    },
+    {
+      "date": "2026-10-24",
+      "clicks": 0,
+      "impressions": 25,
+      "position": 11.3
+    },
+    {
+      "date": "2026-10-25",
+      "clicks": 0,
+      "impressions": 19,
+      "position": 11.7
+    },
+    {
+      "date": "2026-10-26",
+      "clicks": 1,
+      "impressions": 35,
+      "position": 6.3
+    },
+    {
+      "date": "2026-10-27",
+      "clicks": 0,
+      "impressions": 49,
+      "position": 8.6
+    },
+    {
+      "date": "2026-10-28",
+      "clicks": 0,
+      "impressions": 83,
+      "position": 10.0
+    },
+    {
+      "date": "2026-10-29",
+      "clicks": 0,
+      "impressions": 35,
+      "position": 12.3
+    },
+    {
+      "date": "2026-10-30",
+      "clicks": 0,
+      "impressions": 60,
+      "position": 8.0
+    },
+    {
+      "date": "2026-10-31",
+      "clicks": 1,
+      "impressions": 55,
+      "position": 12.1
+    },
+    {
+      "date": "2026-11-01",
+      "clicks": 2,
+      "impressions": 46,
+      "position": 14.4
+    },
+    {
+      "date": "2026-11-02",
+      "clicks": 0,
+      "impressions": 63,
+      "position": 9.5
+    },
+    {
+      "date": "2026-11-03",
+      "clicks": 0,
+      "impressions": 94,
+      "position": 8.6
+    },
+    {
+      "date": "2026-11-04",
+      "clicks": 0,
+      "impressions": 82,
+      "position": 8.3
+    },
+    {
+      "date": "2026-11-05",
+      "clicks": 0,
+      "impressions": 43,
+      "position": 9.9
+    },
+    {
+      "date": "2026-11-06",
+      "clicks": 2,
+      "impressions": 69,
+      "position": 11.8
+    },
+    {
+      "date": "2026-11-07",
+      "clicks": 0,
+      "impressions": 80,
+      "position": 15.8
+    },
+    {
+      "date": "2026-11-08",
+      "clicks": 0,
+      "impressions": 83,
+      "position": 13.7
+    },
+    {
+      "date": "2026-11-09",
+      "clicks": 0,
+      "impressions": 102,
+      "position": 9.5
+    },
+    {
+      "date": "2026-11-10",
+      "clicks": 0,
+      "impressions": 153,
+      "position": 9.0
+    },
+    {
+      "date": "2026-11-11",
+      "clicks": 0,
+      "impressions": 150,
+      "position": 8.5
+    },
+    {
+      "date": "2026-11-12",
+      "clicks": 1,
+      "impressions": 132,
+      "position": 8.8
+    },
+    {
+      "date": "2026-11-13",
+      "clicks": 0,
+      "impressions": 117,
+      "position": 10.1
+    },
+    {
+      "date": "2026-11-14",
+      "clicks": 0,
+      "impressions": 65,
+      "position": 14.6
+    },
+    {
+      "date": "2026-11-15",
+      "clicks": 0,
+      "impressions": 64,
+      "position": 15.4
+    },
+    {
+      "date": "2026-11-16",
+      "clicks": 0,
+      "impressions": 104,
+      "position": 12.0
+    },
+    {
+      "date": "2026-11-17",
+      "clicks": 0,
+      "impressions": 120,
+      "position": 15.8
+    },
+    {
+      "date": "2026-11-18",
+      "clicks": 0,
+      "impressions": 120,
+      "position": 9.2
+    },
+    {
+      "date": "2026-11-19",
+      "clicks": 0,
+      "impressions": 66,
+      "position": 15.0
+    },
+    {
+      "date": "2026-11-20",
+      "clicks": 0,
+      "impressions": 120,
+      "position": 9.4
+    },
+    {
+      "date": "2026-11-21",
+      "clicks": 0,
+      "impressions": 90,
+      "position": 12.0
+    },
+    {
+      "date": "2026-11-22",
+      "clicks": 0,
+      "impressions": 72,
+      "position": 10.1
+    },
+    {
+      "date": "2026-11-23",
+      "clicks": 0,
+      "impressions": 52,
+      "position": 11.2
+    },
+    {
+      "date": "2026-11-24",
+      "clicks": 0,
+      "impressions": 38,
+      "position": 13.2
+    },
+    {
+      "date": "2026-11-25",
+      "clicks": 0,
+      "impressions": 29,
+      "position": 17.6
+    },
+    {
+      "date": "2026-11-26",
+      "clicks": 0,
+      "impressions": 17,
+      "position": 29.1
+    },
+    {
+      "date": "2026-11-27",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 33.7
+    },
+    {
+      "date": "2026-11-28",
+      "clicks": 0,
+      "impressions": 1,
+      "position": 8
+    },
+    {
+      "date": "2026-11-29",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 2.5
+    },
+    {
+      "date": "2026-11-30",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 44
+    },
+    {
+      "date": "2026-12-01",
+      "clicks": 0,
+      "impressions": 1,
+      "position": 7
+    },
+    {
+      "date": "2026-12-03",
+      "clicks": 0,
+      "impressions": 1,
+      "position": 69
+    },
+    {
+      "date": "2026-12-04",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 72.5
+    },
+    {
+      "date": "2026-12-05",
+      "clicks": 0,
+      "impressions": 1,
+      "position": 91
+    },
+    {
+      "date": "2026-12-07",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 20.7
+    },
+    {
+      "date": "2026-12-09",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 37.5
+    },
+    {
+      "date": "2026-12-11",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 81
+    },
+    {
+      "date": "2026-12-12",
+      "clicks": 0,
+      "impressions": 1,
+      "position": 43
+    },
+    {
+      "date": "2026-12-13",
+      "clicks": 0,
+      "impressions": 1,
+      "position": 18
+    },
+    {
+      "date": "2026-12-14",
+      "clicks": 0,
+      "impressions": 3,
+      "position": 13.3
+    },
+    {
+      "date": "2026-12-15",
+      "clicks": 0,
+      "impressions": 6,
+      "position": 15.7
+    },
+    {
+      "date": "2026-12-16",
+      "clicks": 0,
+      "impressions": 7,
+      "position": 30.9
+    },
+    {
+      "date": "2026-12-17",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 25
+    }
+  ]
+}
