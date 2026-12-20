@@ -8,6 +8,7 @@ import { getDictionary } from '@/i18n/get-dictionary';
 import { createTranslator } from '@/i18n/translate';
 
 import OptimizedImage from '@/components/astro/OptimizedImage.astro';
+import { getCollection } from 'astro:content';
 
 export const getStaticPaths = getLanguageStaticPaths;
 
@@ -147,6 +148,9 @@ const content = {
     ],
   },
 }[supportedLang];
+const localePosts = await getCollection('blog', ({ id }) => id.startsWith(`${supportedLang}/`));
+const publishedArticleCount = localePosts.length;
+
 const profileUrl = `${origin}/${supportedLang}/about/ali-bakhtiari/`;
 const inLang = resolveInLanguage(supportedLang, 'about/ali-bakhtiari');
 const personSchema = {
@@ -159,7 +163,8 @@ const personSchema = {
       name: titleText,
       description: descriptionText,
       inLanguage: inLang,
-      dateModified: '2026-12-16',
+      dateCreated: '2026-08-07',
+      dateModified: '2026-12-20',
       isPartOf: { '@id': `${origin}/${supportedLang}/#website` },
       breadcrumb: { '@id': `${profileUrl}#breadcrumb` },
       mainEntity: { '@id': `${profileUrl}#person` },
@@ -167,6 +172,7 @@ const personSchema = {
     {
       '@type': 'Person',
       '@id': `${profileUrl}#person`,
+      identifier: 'ali-bakhtiari',
       name: name,
       ...(supportedLang !== 'en' ? { alternateName: 'Ali Bakhtiari' } : {}),
       jobTitle: role,
@@ -197,6 +203,11 @@ const personSchema = {
         'Full-Stack Web Development',
         'Programmatic SEO',
       ],
+      agentInteractionStatistic: {
+        '@type': 'InteractionCounter',
+        interactionType: 'https://schema.org/WriteAction',
+        userInteractionCount: publishedArticleCount,
+      },
     },
   ],
 };

@@ -115,6 +115,9 @@ const auditBtnText =
         <!-- CRO Micro-Funnel: Instant Website / SEO Audit Bar -->
         <form
           id="hero-instant-audit-form"
+          toolname="start_website_seo_audit"
+          tooldescription="Start a free technical SEO, Core Web Vitals, and conversion roadmap request for a target website URL"
+          toolautosubmit="false"
           data-audit-msg={
             lang === 'fa'
               ? 'لطفاً سایت من ({url}) را آنالیز کرده و نقشه راه سئو و بهبود نرخ تبدیل را ارسال فرمایید.'
@@ -127,8 +130,10 @@ const auditBtnText =
           <label for="hero-audit-url" class="sr-only">{auditPlaceholder}</label>
           <input
             id="hero-audit-url"
+            name="url"
             type="text"
             required
+            toolparamdescription="Target website URL or domain name to audit (for example https://example.com)"
             placeholder={auditPlaceholder}
             class="h-11 w-full grow rounded-xl border-0 bg-transparent px-3 text-base text-gray-900 placeholder:text-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-sm dark:text-white dark:placeholder:text-gray-400"
             dir="ltr"
@@ -252,8 +257,19 @@ const auditBtnText =
         }
 
         const dialog = document.getElementById('consultation-modal');
-        if (dialog && typeof dialog.showModal === 'function') {
+        const opened = Boolean(dialog && typeof dialog.showModal === 'function');
+        if (opened) {
           dialog.showModal();
+        }
+
+        if (e.agentInvoked && typeof e.respondWith === 'function') {
+          e.respondWith(
+            Promise.resolve({
+              status: opened ? 'consultation_modal_opened' : 'form_prefilled',
+              auditedUrl: rawUrl,
+              nextStep: 'Complete contact details in the consultation dialog to submit the audit request.',
+            })
+          );
         }
       });
 
