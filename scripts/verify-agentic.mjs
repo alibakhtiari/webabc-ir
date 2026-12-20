@@ -678,6 +678,23 @@ async function test() {
   assert(totalSitemapImagesChecked > 0, 'sitemap contains image entries');
   console.log(`  verified ${totalSitemapImagesChecked} sitemap <image:loc> entries in dist`);
 
+  // 16. IndexNow verification key file availability through Worker
+  console.log('\n16. Testing IndexNow key verification file:');
+  const indexNowKey = 'a80a679f84dbefed20bf85a111725390';
+  const keyRes = await worker.fetch(new Request(`https://webabc.ir/${indexNowKey}.txt`), env);
+  assert(keyRes.status === 200, `IndexNow key file returns 200 (got ${keyRes.status})`);
+  const keyCt = keyRes.headers.get('content-type') || '';
+  assert(
+    /text\/plain/i.test(keyCt) && /charset=utf-8/i.test(keyCt),
+    `IndexNow key file serves UTF-8 text/plain (got ${keyCt})`
+  );
+  assert(
+    !(keyRes.headers.get('x-robots-tag') || '').includes('noindex'),
+    `IndexNow key file is crawlable on canonical host (got ${keyRes.headers.get('x-robots-tag')})`
+  );
+  const keyBody = (await keyRes.text()).trim();
+  assert(keyBody === indexNowKey, `IndexNow key body matches filename (${keyBody})`);
+
   console.log(`\n--- Verification Suite Completed: ${failures === 0 ? 'ALL CHECKS PASSED (100% Score)' : `${failures} FAILURES`} ---`);
   if (failures > 0) process.exit(1);
 }
