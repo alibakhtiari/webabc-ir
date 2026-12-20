@@ -1,5 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import { resolveInLanguage } from '@/utils/schemaIds';
 import Breadcrumbs from '@/components/astro/Breadcrumbs.astro';
 import { getLanguageStaticPaths, type SupportedLanguage } from '@/types/language';
 import { getDictionary } from '@/i18n/get-dictionary';
@@ -59,7 +60,7 @@ const privacyPageSchema = {
   url: privacyUrl,
   name: privacy.title,
   description: privacy.introduction.substring(0, 160),
-  inLanguage: supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR',
+  inLanguage: resolveInLanguage(supportedLang, 'privacy'),
   dateModified: '2026-08-07',
   isPartOf: { '@id': `${origin}/${supportedLang}/#website` },
   breadcrumb: { '@id': `${privacyUrl}#breadcrumb` },

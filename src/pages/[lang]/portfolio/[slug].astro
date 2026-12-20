@@ -1,5 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import { resolveInLanguage } from '@/utils/schemaIds';
 import Breadcrumbs from '@/components/astro/Breadcrumbs.astro';
 import CTA from '@/components/astro/CTA.astro';
 import OptimizedImage from '@/components/astro/OptimizedImage.astro';
@@ -143,7 +144,7 @@ const projectDateModified =
   (sitemapLastmod as Record<string, string>)[`${supportedLang}/portfolio/${slug}/`] ||
   '2026-09-14';
 
-const inLang = supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR';
+const inLang = resolveInLanguage(supportedLang, `portfolio/${slug}`);
 const webPageSchema = {
   '@type': 'WebPage',
   '@id': `${canonicalUrl}#webpage`,

@@ -6,7 +6,7 @@ import FAQ from '@/components/astro/FAQ.astro';
 import { getLanguageStaticPaths, type SupportedLanguage, languages } from '@/types/language';
 import { getDictionary } from '@/i18n/get-dictionary';
 import { createTranslator } from '@/i18n/translate';
-import { breadcrumbId, canonicalPageUrl, webpageId, websiteId } from '@/utils/schemaIds';
+import { breadcrumbId, canonicalPageUrl, resolveInLanguage, webpageId, websiteId } from '@/utils/schemaIds';
 import enterpriseHeroImg from '@/assets/images/services/enterprise-automation.webp';
 
 export const getStaticPaths = getLanguageStaticPaths;
@@ -42,7 +42,7 @@ const breadcrumbs = [
 ];
 
 const pageUrl = canonicalPageUrl(`/${supportedLang}/enterprise-automation/`);
-const inLang = supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR';
+const inLang = resolveInLanguage(supportedLang, 'enterprise-automation');
 
 const faqItems = [
   { question: t('enterpriseAutomation.q1'), answer: t('enterpriseAutomation.a1') },

@@ -1,5 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import { resolveInLanguage } from '@/utils/schemaIds';
 import Breadcrumbs from '@/components/astro/Breadcrumbs.astro';
 import CTA from '@/components/astro/CTA.astro';
 import { getLanguageStaticPaths, type SupportedLanguage } from '@/types/language';
@@ -147,7 +148,7 @@ const content = {
   },
 }[supportedLang];
 const profileUrl = `${origin}/${supportedLang}/about/ali-bakhtiari/`;
-const inLang = supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR';
+const inLang = resolveInLanguage(supportedLang, 'about/ali-bakhtiari');
 const personSchema = {
   '@context': 'https://schema.org',
   '@graph': [

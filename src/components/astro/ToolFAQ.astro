@@ -1,6 +1,6 @@
 ---
 import type { SupportedLanguage } from '@/types/language';
-import { canonicalPageUrl, webpageId } from '@/utils/schemaIds';
+import { canonicalPageUrl, resolveInLanguage, webpageId } from '@/utils/schemaIds';
 
 interface Props {
   lang: SupportedLanguage;
@@ -19,7 +19,7 @@ const fontClass = lang === 'en' ? 'font-sans' : lang === 'ar' ? 'font-arabic' : 
 
 const items = faqSchema?.mainEntity || [];
 const pageUrl = canonicalPageUrl(Astro.url.pathname);
-const inLanguage = lang === 'en' ? 'en-US' : lang === 'ar' ? 'ar-SA' : 'fa-IR';
+const inLanguage = resolveInLanguage(lang, Astro.url.pathname);
 
 // Single FAQPage emitter for tool pages: enriches the node with canonical @id,
 // isPartOf -> #webpage (emitted by ToolLayout.astro), and inLanguage so every

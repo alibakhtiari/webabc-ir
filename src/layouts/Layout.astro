@@ -1,5 +1,6 @@
 ---
 import { languages, type SupportedLanguage } from '@/types/language';
+import { resolveInLanguage, resolveOgLocale } from '@/utils/schemaIds';
 import { getDictionary } from '@/i18n/get-dictionary';
 import Navbar from '@/components/astro/Navbar.astro';
 import Footer from '@/components/astro/Footer.astro';
@@ -121,7 +122,7 @@ function createWebsiteSchema(url: string, lang: string) {
         : lang === 'ar'
           ? 'ويب إيه بي سي (ويب سي)'
           : 'WebABC Web & SEO Agency',
-    inLanguage: lang === 'en' ? 'en-US' : lang === 'ar' ? 'ar-SA' : 'fa-IR',
+    inLanguage: resolveInLanguage(lang),
     publisher: { '@id': `${url}/#organization` },
   };
 }
@@ -188,9 +189,10 @@ const resolvedOgImageUrl = resolvedOgImage.startsWith('http')
   ? resolvedOgImage
   : `${siteUrl}${resolvedOgImage}`;
 
-const ogLocale = lang === 'en' ? 'en_US' : lang === 'ar' ? 'ar_SA' : 'fa_IR';
+const ogLocale = resolveOgLocale(lang, slug);
+const arAltLocale = resolveOgLocale('ar', slug);
 const alternateLocales =
-  lang === 'en' ? ['fa_IR', 'ar_SA'] : lang === 'ar' ? ['en_US', 'fa_IR'] : ['en_US', 'ar_SA'];
+  lang === 'en' ? ['fa_IR', arAltLocale] : lang === 'ar' ? ['en_US', 'fa_IR'] : ['en_US', arAltLocale];
 
 // Get default meta titles/descriptions from dictionary
 const pageTitle = title || dictionary.home?.title || 'WebABC';

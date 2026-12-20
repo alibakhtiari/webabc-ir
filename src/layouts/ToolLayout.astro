@@ -1,5 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import { resolveInLanguage } from '@/utils/schemaIds';
 import ToolsCTA from '@/components/astro/ToolsCTA.astro';
 import ToolFAQ from '@/components/astro/ToolFAQ.astro';
 import Breadcrumbs from '@/components/astro/Breadcrumbs.astro';
@@ -60,7 +61,7 @@ const finalCtaHref =
       : `/${lang}/services/web-development/`);
 
 const canonicalToolUrl = `https://webabc.ir/${lang}/tools/${cleanSlug}/`;
-const inLang = lang === 'en' ? 'en-US' : lang === 'ar' ? 'ar-SA' : 'fa-IR';
+const inLang = resolveInLanguage(lang, `tools/${cleanSlug}`);
 const founderPersonId = `https://webabc.ir/${lang}/about/ali-bakhtiari/#person`;
 const founderName = lang === 'fa' ? 'علی بختیاری' : lang === 'ar' ? 'علي بختياري' : 'Ali Bakhtiari';
 const founderJobTitle =

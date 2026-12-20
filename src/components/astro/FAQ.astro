@@ -1,7 +1,7 @@
 ---
 import { getDictionary } from '@/i18n/get-dictionary';
 import { type SupportedLanguage } from '@/types/language';
-import { canonicalPageUrl, webpageId, websiteId } from '@/utils/schemaIds';
+import { canonicalPageUrl, resolveInLanguage, webpageId, websiteId } from '@/utils/schemaIds';
 
 interface Props {
   faqList: { question: string; answer: string }[];
@@ -47,12 +47,13 @@ const titleText =
 // Generate FAQ Schema JSON-LD
 const pageUrl = canonicalPageUrl(Astro.url.pathname);
 const webpageRef = webpageId(pageUrl);
+const inLang = resolveInLanguage(lang, Astro.url.pathname);
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   '@id': `${pageUrl}#faq`,
   isPartOf: { '@id': webpageRef },
-  inLanguage: lang === 'en' ? 'en-US' : lang === 'ar' ? 'ar-SA' : 'fa-IR',
+  inLanguage: inLang,
   mainEntity: faqList.map((item) => ({
     '@type': 'Question',
     name: item.question,
@@ -70,7 +71,7 @@ const webpageSchema = {
   '@type': 'WebPage',
   '@id': webpageRef,
   url: pageUrl,
-  inLanguage: lang === 'en' ? 'en-US' : lang === 'ar' ? 'ar-SA' : 'fa-IR',
+  inLanguage: inLang,
   ...(dateModified ? { dateModified } : {}),
   isPartOf: { '@id': websiteId(lang) },
   ...(breadcrumbRef ? { breadcrumb: { '@id': breadcrumbRef } } : {}),

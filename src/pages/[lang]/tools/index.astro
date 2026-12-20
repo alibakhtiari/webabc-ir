@@ -1,5 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import { resolveInLanguage } from '@/utils/schemaIds';
 import Breadcrumbs from '@/components/astro/Breadcrumbs.astro';
 import { getLanguageStaticPaths, type SupportedLanguage, languages } from '@/types/language';
 import { getDictionary } from '@/i18n/get-dictionary';
@@ -70,7 +71,7 @@ const toolsHubSchema = {
       url: toolsHubUrl,
       name: titleText,
       description: descriptionText,
-      inLanguage: supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR',
+      inLanguage: resolveInLanguage(supportedLang, 'tools'),
       dateModified: '2026-12-14',
       isPartOf: { '@id': `${origin}/${supportedLang}/#website` },
       breadcrumb: { '@id': `${toolsHubUrl}#breadcrumb` },

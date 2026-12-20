@@ -1,5 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import { resolveInLanguage } from '@/utils/schemaIds';
 import Breadcrumbs from '@/components/astro/Breadcrumbs.astro';
 import OptimizedImage from '@/components/astro/OptimizedImage.astro';
 import { getLanguageStaticPaths, type SupportedLanguage } from '@/types/language';
@@ -50,7 +51,7 @@ const latestBlogDate = sortedPosts.reduce((latest, post) => {
   return iso > latest ? iso : latest;
 }, '2026-08-08');
 
-const inLang = supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR';
+const inLang = resolveInLanguage(supportedLang, 'blog');
 const blogSchema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -77,7 +78,7 @@ const blogSchema = {
       blogPost: sortedPosts.slice(0, 10).map((post) => ({
         '@type': 'BlogPosting',
         '@id': `${origin}/${supportedLang}/blog/${post.slug}/#article`,
-        inLanguage: inLang,
+        inLanguage: resolveInLanguage(supportedLang, `blog/${post.slug}`),
         headline: post.title,
         description: post.description,
         image: post.image.startsWith('http') ? post.image : `${origin}${post.image}`,

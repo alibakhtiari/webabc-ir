@@ -10,7 +10,7 @@ import { type SupportedLanguage, languages } from '@/types/language';
 import { getDictionary } from '@/i18n/get-dictionary';
 import { createTranslator } from '@/i18n/translate';
 import { getCategoryLabel } from '@/utils/category-translator';
-import { breadcrumbId, canonicalPageUrl, webpageId } from '@/utils/schemaIds';
+import { breadcrumbId, canonicalPageUrl, resolveInLanguage, webpageId } from '@/utils/schemaIds';
 import ogImageManifest from '@/generated/og-images.json';
 
 export async function getStaticPaths() {
@@ -152,7 +152,7 @@ const articleSchema = {
   keywords: post.data.tags?.join(', ') || '',
   articleSection: post.data.category,
   wordCount: plainTextWordCount,
-  inLanguage: supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR',
+  inLanguage: resolveInLanguage(supportedLang, `blog/${slug}`),
   speakable: {
     '@type': 'SpeakableSpecification',
     cssSelector: ['.tldr-takeaways', '.prose > p:first-of-type'],

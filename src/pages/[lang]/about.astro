@@ -1,5 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import { resolveInLanguage } from '@/utils/schemaIds';
 import Breadcrumbs from '@/components/astro/Breadcrumbs.astro';
 import OptimizedImage from '@/components/astro/OptimizedImage.astro';
 import FAQ from '@/components/astro/FAQ.astro';
@@ -49,7 +50,7 @@ const aboutPageSchema = {
       url: `https://webabc.ir/${supportedLang}/about/`,
       name: titleText,
       description: descriptionText,
-      inLanguage: supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR',
+      inLanguage: resolveInLanguage(supportedLang, 'about'),
       dateModified: '2026-12-16',
       author: {
         '@id': founderPersonId,

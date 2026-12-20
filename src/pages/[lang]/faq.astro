@@ -1,5 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import { resolveInLanguage } from '@/utils/schemaIds';
 import Hero from '@/components/astro/Hero.astro';
 import { getLanguageStaticPaths, type SupportedLanguage } from '@/types/language';
 import { getDictionary } from '@/i18n/get-dictionary';
@@ -28,7 +29,7 @@ const faqKeys = [
 ];
 
 const faqUrl = `https://webabc.ir/${supportedLang}/faq/`;
-const inLang = supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR';
+const inLang = resolveInLanguage(supportedLang, 'faq');
 const faqSchema = {
   '@context': 'https://schema.org',
   '@graph': [

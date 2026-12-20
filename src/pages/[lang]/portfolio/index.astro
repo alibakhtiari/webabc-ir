@@ -1,5 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import { resolveInLanguage } from '@/utils/schemaIds';
 import Hero from '@/components/astro/Hero.astro';
 import OptimizedImage from '@/components/astro/OptimizedImage.astro';
 import FAQ from '@/components/astro/FAQ.astro';
@@ -150,7 +151,7 @@ const portfolioHubSchema = {
       url: portfolioHubUrl,
       name: titleText,
       description: descriptionText,
-      inLanguage: supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR',
+      inLanguage: resolveInLanguage(supportedLang, 'portfolio'),
       dateModified: '2026-12-16',
       author: { '@id': founderPersonId },
       isPartOf: { '@id': `${origin}/${supportedLang}/#website` },

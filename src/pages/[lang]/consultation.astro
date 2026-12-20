@@ -1,5 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import { resolveInLanguage } from '@/utils/schemaIds';
 import Breadcrumbs from '@/components/astro/Breadcrumbs.astro';
 import { getLanguageStaticPaths, type SupportedLanguage } from '@/types/language';
 import { getDictionary } from '@/i18n/get-dictionary';
@@ -80,7 +81,7 @@ const consultationSchema = {
       url: `https://webabc.ir/${supportedLang}/consultation/`,
       name: pageTitle,
       description: pageDescription,
-      inLanguage: supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR',
+      inLanguage: resolveInLanguage(supportedLang, 'consultation'),
       dateModified: '2026-12-16',
       isPartOf: {
         '@type': 'WebSite',

@@ -1,4 +1,5 @@
 import { serviceTypeMap, offerSubServicesMap, ogImageMap } from '@/config/services';
+import { resolveInLanguage } from '@/utils/schemaIds';
 
 export function createServiceSchema(
   slugVal: string,
@@ -8,7 +9,7 @@ export function createServiceSchema(
   _homeLabel: string = 'Home',
   _servicesLabel: string = 'Services'
 ) {
-  const inLang = langVal === 'en' ? 'en-US' : langVal === 'ar' ? 'ar-SA' : 'fa-IR';
+  const inLang = resolveInLanguage(langVal, `services/${slugVal}`);
   const canonicalUrl = `https://webabc.ir/${langVal}/services/${slugVal}/`;
   const founderPersonId = `https://webabc.ir/${langVal}/about/ali-bakhtiari/#person`;
   const founderName =

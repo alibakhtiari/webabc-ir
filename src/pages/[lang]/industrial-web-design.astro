@@ -6,7 +6,7 @@ import FAQ from '@/components/astro/FAQ.astro';
 import { getLanguageStaticPaths, type SupportedLanguage, languages } from '@/types/language';
 import { getDictionary } from '@/i18n/get-dictionary';
 import { createTranslator } from '@/i18n/translate';
-import { breadcrumbId, canonicalPageUrl, webpageId, websiteId } from '@/utils/schemaIds';
+import { breadcrumbId, canonicalPageUrl, resolveInLanguage, webpageId, websiteId } from '@/utils/schemaIds';
 import industrialHeroImg from '@/assets/images/services/industrial-web-design.webp';
 
 export const getStaticPaths = getLanguageStaticPaths;
@@ -40,7 +40,7 @@ const breadcrumbs = [
 ];
 
 const pageUrl = canonicalPageUrl(`/${supportedLang}/industrial-web-design/`);
-const inLang = supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR';
+const inLang = resolveInLanguage(supportedLang, 'industrial-web-design');
 
 const faqItems = [
   { question: t('industrial.q1'), answer: t('industrial.a1') },
