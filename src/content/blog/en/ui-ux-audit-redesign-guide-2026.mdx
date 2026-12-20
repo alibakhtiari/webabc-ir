@@ -2,12 +2,12 @@
 title: 'UI/UX Audit & Redesign Guide 2026: Enhancing Conversions'
 description: 'Complete UI/UX audit guide for 2026. Learn heuristic evaluation, session data analysis, and step-by-step framework that turns findings into conversion fixes.'
 date: '2026-08-07'
-updatedDate: 2026-09-23
+updatedDate: '2026-12-20'
 category: 'UI/UX Design'
 author: 'Ali Bakhtiari'
 image: '/images/blog/ui-ux-audit.webp'
 imageAlt: 'Modern 3D UI UX website audit dashboard featuring wireframe heatmaps, accessibility checklists, and mobile analytics'
-readTime: 8
+readTime: 9
 tags: ['UI/UX Audit', 'Website Redesign', 'User Experience', 'Conversion Rate']
 keyTakeaways:
   - 'A UI/UX audit identifies user friction, navigation roadblocks, and conversion leaks before redesigning.'
@@ -52,6 +52,13 @@ Ensuring your interface is accessible to all users across all device viewports:
 - **Screen Reader Compatibility**: Structuring semantic HTML5 elements and ARIA attributes.
 
 Accessibility findings usually double as usability findings: text that fails contrast for low-vision users also fails for everyone reading on a sunlit phone, and labelled controls that help screen readers help first-time visitors too.
+
+| UI/UX Audit Dimension | Pass Threshold | Standard Reference |
+| :--- | :--- | :--- |
+| **Body Text Contrast** | `≥ 4.5:1` (`≥ 3:1` large text) | WCAG 2.1 AA Contrast Minimum (1.4.3) |
+| **Mobile Touch Targets** | `≥ 48 × 48 CSS px` with `8px` gap | WCAG 2.5.5 Target Size & thumb-zone ergonomics |
+| **Interaction Latency (INP)** | `≤ 200 ms` at 75th percentile | Core Web Vitals INP responsiveness threshold |
+| **Primary Checkout / Lead Flow** | `≤ 3` steps with guest option | Inline validation and preserved form state on error |
 
 ### Funnel Friction & Conversion Leaks
 
