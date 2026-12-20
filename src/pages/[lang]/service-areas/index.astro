@@ -41,10 +41,14 @@ const areasHubSchema = {
       name: titleText,
       description: descriptionText,
       inLanguage: resolveInLanguage(supportedLang, 'service-areas'),
-      dateModified: '2026-12-14',
+      dateModified: '2026-12-20',
       isPartOf: { '@id': `${origin}/${supportedLang}/#website` },
       breadcrumb: { '@id': `${areasHubUrl}#breadcrumb` },
       mainEntity: { '@id': `${areasHubUrl}#itemlist` },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', '.aeo-quick-answer'],
+      },
     },
     {
       '@type': 'ItemList',
@@ -78,6 +82,31 @@ const areasHubSchema = {
       >
         {descriptionText}
       </p>
+    </div>
+  </section>
+
+  <!-- AEO Quick Answer Capsule for Service Areas Hub -->
+  <section class="bg-white pt-10 pb-2 dark:bg-slate-950">
+    <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <aside class="aeo-quick-answer mx-auto max-w-4xl rounded-2xl border border-primary/25 bg-linear-to-br from-primary/5 via-primary/[0.02] to-transparent p-6 shadow-xs sm:p-7 dark:border-primary/30 dark:bg-slate-900/60">
+        <div class="mb-2.5 flex items-center gap-2">
+          <span class="flex h-2 w-2 rounded-full bg-primary"></span>
+          <span class="text-xs font-bold tracking-wider text-primary uppercase">
+            {supportedLang === 'fa'
+              ? 'خلاصه مناطق تحت پوشش و سئوی محلی (AEO)'
+              : supportedLang === 'ar'
+                ? 'ملخص نطاق التغطية الإقليمية والسيو المحلي (AEO)'
+                : 'Quick Answer: Regional Coverage & Local SEO Markets (AEO)'}
+          </span>
+        </div>
+        <p class="text-sm leading-relaxed font-medium text-gray-800 sm:text-base dark:text-gray-100">
+          {supportedLang === 'fa'
+            ? 'وب اِی‌بی‌سی خدمات طراحی سایت اختصاصی، توسعه فروشگاهی و سئوی تکنیکال و محلی را به صورت حضوری و ریموت در ۶ قطب تجاری شامل تهران، قزوین، دبی، ابوظبی، مسقط و ریاض با معماری چندزبانه راست‌به‌چپ (فارسی، عربی و انگلیسی) و بهینه‌سازی نقشه گوگل ارائه می‌دهد.'
+            : supportedLang === 'ar'
+              ? 'تقدم وكالة ويب إيه بي سي خدمات هندسة المواقع المخصصة، والمتاجر الإلكترونية، والسيو التقني والمحلي للشركات في 6 مدن رئيسية تشمل مسقط ودبي وأبوظبي والرياض وطهران وقزوين، ببنية ثلاثية اللغات (العربية والإنجليزية والفارسية) وتهيئة كاملة لخرائط جوجل.'
+              : 'WebABC delivers custom web engineering, e-commerce architecture, and localized technical SEO across six Middle East commercial hubs—Dubai, Abu Dhabi, Muscat, Riyadh, Tehran, and Qazvin—combining native RTL Arabic/Persian UX, reciprocal hreflang clusters, and Google Business Profile optimization.'}
+        </p>
+      </aside>
     </div>
   </section>
 

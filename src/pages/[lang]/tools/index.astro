@@ -72,10 +72,14 @@ const toolsHubSchema = {
       name: titleText,
       description: descriptionText,
       inLanguage: resolveInLanguage(supportedLang, 'tools'),
-      dateModified: '2026-12-14',
+      dateModified: '2026-12-20',
       isPartOf: { '@id': `${origin}/${supportedLang}/#website` },
       breadcrumb: { '@id': `${toolsHubUrl}#breadcrumb` },
       mainEntity: { '@id': `${toolsHubUrl}#itemlist` },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', '.aeo-quick-answer'],
+      },
     },
     {
       '@type': 'ItemList',
@@ -111,6 +115,31 @@ const toolsHubSchema = {
           {descriptionText}
         </p>
       </div>
+    </div>
+  </section>
+
+  <!-- AEO Quick Answer Capsule for Tools Hub -->
+  <section class="bg-white pt-10 pb-2 dark:bg-slate-950">
+    <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <aside class="aeo-quick-answer mx-auto max-w-4xl rounded-2xl border border-primary/25 bg-linear-to-br from-primary/5 via-primary/[0.02] to-transparent p-6 shadow-xs sm:p-7 dark:border-primary/30 dark:bg-slate-900/60">
+        <div class="mb-2.5 flex items-center gap-2">
+          <span class="flex h-2 w-2 rounded-full bg-primary"></span>
+          <span class="text-xs font-bold tracking-wider text-primary uppercase">
+            {supportedLang === 'fa'
+              ? 'خلاصه ابزارهای رایگان سئو و توسعه وب (AEO)'
+              : supportedLang === 'ar'
+                ? 'ملخص أدوات السيو والمطورين المجانية (AEO)'
+                : 'Quick Answer: Free Client-Side SEO & Developer Tools (AEO)'}
+          </span>
+        </div>
+        <p class="text-sm leading-relaxed font-medium text-gray-800 sm:text-base dark:text-gray-100">
+          {supportedLang === 'fa'
+            ? `مجموعه ابزارهای رایگان وب اِی‌بی‌سی شامل ${allToolsList.length} ابزار تخصصی سئو، تولید اسکیمای JSON-LD، تحلیل عنوان و تراکم کلمات کلیدی، محاسبه هزینه طراحی سایت و فرمت‌سازهای فنی است که کاملاً در مرورگر بدون ثبت‌نام و بدون ارسال داده به سرور اجرا می‌شوند.`
+            : supportedLang === 'ar'
+              ? `تضم حزمة أدوات ويب إيه بي سي المجانية ${allToolsList.length} أداة تفاعلية للسيو التقني، وتوليد مخططات JSON-LD، وفحص عناوين SERP وكثافة الكلمات المفتاحية، وحساب تكلفة المواقع، وتعمل بالكامل داخل المتصفح دون تسجيل أو إرسال بياناتك لأي خادم.`
+              : `WebABC provides ${allToolsList.length} free browser-based SEO, JSON-LD schema, SERP title pixel, website cost estimation, and frontend developer utilities that execute 100% client-side with zero signup, zero rate limits, and zero server data retention.`}
+        </p>
+      </aside>
     </div>
   </section>
 
