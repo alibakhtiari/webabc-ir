@@ -60,6 +60,7 @@ const privacyPageSchema = {
   name: privacy.title,
   description: privacy.introduction.substring(0, 160),
   inLanguage: supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR',
+  dateModified: '2026-08-07',
   isPartOf: { '@id': `${origin}/${supportedLang}/#website` },
   breadcrumb: { '@id': `${privacyUrl}#breadcrumb` },
   publisher: { '@id': `${origin}/#organization` },

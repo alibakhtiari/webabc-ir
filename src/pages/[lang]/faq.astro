@@ -27,18 +27,36 @@ const faqKeys = [
   { q: 'faq.q5', a: 'faq.a5' },
 ];
 
+const faqUrl = `https://webabc.ir/${supportedLang}/faq/`;
+const inLang = supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR';
 const faqSchema = {
   '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  inLanguage: supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR',
-  mainEntity: faqKeys.map((item) => ({
-    '@type': 'Question',
-    name: t(item.q),
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: t(item.a),
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${faqUrl}#webpage`,
+      url: faqUrl,
+      name: titleText,
+      description: descriptionText,
+      inLanguage: inLang,
+      dateModified: '2026-12-14',
+      isPartOf: { '@id': `https://webabc.ir/${supportedLang}/#website` },
     },
-  })),
+    {
+      '@type': 'FAQPage',
+      '@id': `${faqUrl}#faq`,
+      isPartOf: { '@id': `${faqUrl}#webpage` },
+      inLanguage: inLang,
+      mainEntity: faqKeys.map((item) => ({
+        '@type': 'Question',
+        name: t(item.q),
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: t(item.a),
+        },
+      })),
+    },
+  ],
 };
 
 const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { label: titleText }];

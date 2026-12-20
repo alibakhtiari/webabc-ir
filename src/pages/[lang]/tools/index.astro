@@ -71,6 +71,7 @@ const toolsHubSchema = {
       name: titleText,
       description: descriptionText,
       inLanguage: supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR',
+      dateModified: '2026-12-14',
       isPartOf: { '@id': `${origin}/${supportedLang}/#website` },
       breadcrumb: { '@id': `${toolsHubUrl}#breadcrumb` },
       mainEntity: { '@id': `${toolsHubUrl}#itemlist` },

@@ -44,6 +44,12 @@ const currentUrl = `${origin}/${supportedLang}/blog/`;
 const isAliAuthor = (author?: string) =>
   ['Ali Bakhtiari', 'علی بختیاری', 'علي بختياري'].includes(author?.trim() ?? '');
 
+const latestBlogDate = sortedPosts.reduce((latest, post) => {
+  const raw = post.updatedDate ?? post.date;
+  const iso = raw instanceof Date ? raw.toISOString().slice(0, 10) : String(raw).slice(0, 10);
+  return iso > latest ? iso : latest;
+}, '2026-08-08');
+
 const inLang = supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR';
 const blogSchema = {
   '@context': 'https://schema.org',
@@ -55,6 +61,7 @@ const blogSchema = {
       name: titleText,
       description: descriptionText,
       inLanguage: inLang,
+      dateModified: latestBlogDate,
       isPartOf: { '@id': `${origin}/${supportedLang}/#website` },
       breadcrumb: { '@id': `${currentUrl}#breadcrumb` },
       mainEntity: { '@id': `${currentUrl}#blog` },
