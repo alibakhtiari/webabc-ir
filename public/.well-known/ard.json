@@ -1,11 +1,12 @@
 {
+  "specVersion": "0.91",
   "entries": [
     {
       "identifier": "urn:air:webabc.ir:catalog:ai-catalog",
       "displayName": "WebABC AI Discovery Catalog",
       "type": "application/json",
       "url": "https://webabc.ir/.well-known/ai-catalog.json",
-      "description": "Structured catalog of WebABC 21 interactive browser SEO/developer tools and 12 core web engineering & technical SEO services across English, Persian, and Arabic.",
+      "description": "Structured catalog of WebABC 21 interactive browser SEO/developer tools, 12 core web engineering & technical SEO services, and 4 enterprise B2B verticals across English, Persian, and Arabic.",
       "representativeQueries": [
         "free seo tools and headline analyzer by webabc",
         "webabc custom web development and technical seo services",
@@ -21,6 +22,61 @@
       "representativeQueries": [
         "webabc documentation and service directory for llms",
         "webabc multilingual seo and astro engineering guides"
+      ]
+    },
+    {
+      "identifier": "urn:air:webabc.ir:docs:llms-full-txt",
+      "displayName": "WebABC Full Technical Corpus (llms-full.txt)",
+      "type": "text/markdown",
+      "url": "https://webabc.ir/llms-full.txt",
+      "description": "Complete concatenated Markdown corpus of WebABC services, verified case studies, pricing frameworks, and technical SEO/GEO engineering guides.",
+      "representativeQueries": [
+        "webabc full corpus case studies and pricing benchmarks",
+        "complete webabc technical seo and astro architecture reference"
+      ]
+    },
+    {
+      "identifier": "urn:air:webabc.ir:service:industrial-web-design",
+      "displayName": "Industrial Web Design & B2B Manufacturing SEO",
+      "type": "text/html",
+      "url": "https://webabc.ir/en/industrial-web-design/",
+      "description": "Custom B2B industrial web design, datasheet and SKU specification catalogs, RFQ quote workflows, and technical manufacturing SEO across Iran and GCC.",
+      "representativeQueries": [
+        "industrial b2b manufacturer website design and rfq catalog",
+        "factory and industrial seo agency tehran qazvin gcc"
+      ]
+    },
+    {
+      "identifier": "urn:air:webabc.ir:service:export-web-design",
+      "displayName": "Export Web Design & Trilingual International SEO",
+      "type": "text/html",
+      "url": "https://webabc.ir/en/export-web-design/",
+      "description": "Trilingual EN/FA/AR export websites with reciprocal hreflang clusters, RTL Arabic/Persian typography, and international B2B search architecture for exporters targeting Oman, UAE, and Saudi Arabia.",
+      "representativeQueries": [
+        "multilingual export website design english arabic persian",
+        "international hreflang seo for exporters to oman uae saudi"
+      ]
+    },
+    {
+      "identifier": "urn:air:webabc.ir:service:enterprise-automation",
+      "displayName": "Enterprise Automation & CRM/ERP Integration",
+      "type": "text/html",
+      "url": "https://webabc.ir/en/enterprise-automation/",
+      "description": "Custom API and webhook integration connecting websites and B2B portals with Sepidar, Rahkaran, Zoho, and Salesforce CRM/ERP pipelines.",
+      "representativeQueries": [
+        "erp crm website integration sepidar rahkaran zoho salesforce",
+        "b2b dealer portal and automated quote to invoice workflow"
+      ]
+    },
+    {
+      "identifier": "urn:air:webabc.ir:service:consultation",
+      "displayName": "Direct Web Engineering & Technical SEO Consultation",
+      "type": "text/html",
+      "url": "https://webabc.ir/en/consultation/",
+      "description": "Direct engineering scoping session with senior web architects and technical SEO leads delivering itemized architecture, timeline, and budget estimates.",
+      "representativeQueries": [
+        "book technical seo and custom web architecture consultation",
+        "website migration and core web vitals audit scoping session"
       ]
     }
   ]

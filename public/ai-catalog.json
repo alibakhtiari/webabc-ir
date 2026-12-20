@@ -2,18 +2,19 @@
   "$schema": "https://webabc.ir/schemas/ai-catalog.json",
   "metadata": {
     "name": "WebABC AI Discovery Catalog",
-    "description": "Agentic catalogue of WebABC interactive tools and core services for AI crawlers, agents, and LLMs.",
-    "version": "1.0.0",
+    "description": "Agentic catalogue of WebABC interactive tools, core services, and enterprise B2B verticals for AI crawlers, agents, and LLMs.",
+    "version": "1.1.0",
     "homepage": "https://webabc.ir/",
     "canonical": "https://webabc.ir/.well-known/ai-catalog.json",
-    "updated": "2026-12-14",
+    "updated": "2026-12-20",
     "locales": [
       "en",
       "fa",
       "ar"
     ],
     "toolsCount": 21,
-    "servicesCount": 12
+    "servicesCount": 12,
+    "enterpriseCount": 4
   },
   "tools": {
     "en": [
@@ -1378,6 +1379,170 @@
         "t": "خدمات صيانة ودعم المواقع الشاملة | ويب إيه بي سي",
         "u": "/ar/services/website-maintenance/",
         "d": "باقات صيانة المواقع الشاملة لضمان الأمان والسرعة. خدمات تشمل النسخ الاحتياطي اليومي، التحديثات الدورية، والمراقبة الأمنية المستمرة لحماية حضورك الرقمي."
+      }
+    ]
+  },
+  "enterprise": {
+    "en": [
+      {
+        "id": "enterprise-automation",
+        "slug": "enterprise-automation",
+        "title": "Enterprise Automation & CRM/ERP Integration",
+        "description": "Custom ERP/CRM integration (Sepidar, Rahkaran, Zoho, Salesforce), B2B portals, and automated quote-to-invoice pipelines.",
+        "category": "EnterpriseB2BService",
+        "url": "https://webabc.ir/en/enterprise-automation/",
+        "canonicalUrl": "https://webabc.ir/en/enterprise-automation/",
+        "path": "/en/enterprise-automation/",
+        "t": "Enterprise Automation & CRM/ERP Integration",
+        "u": "/en/enterprise-automation/",
+        "d": "Custom ERP/CRM integration (Sepidar, Rahkaran, Zoho, Salesforce), B2B portals, and automated quote-to-invoice pipelines."
+      },
+      {
+        "id": "export-web-design",
+        "slug": "export-web-design",
+        "title": "Export Web Design & Multilingual International SEO",
+        "description": "Trilingual web architecture (EN/FA/AR), reciprocal hreflang clusters, and international SEO for exporters.",
+        "category": "EnterpriseB2BService",
+        "url": "https://webabc.ir/en/export-web-design/",
+        "canonicalUrl": "https://webabc.ir/en/export-web-design/",
+        "path": "/en/export-web-design/",
+        "t": "Export Web Design & Multilingual International SEO",
+        "u": "/en/export-web-design/",
+        "d": "Trilingual web architecture (EN/FA/AR), reciprocal hreflang clusters, and international SEO for exporters."
+      },
+      {
+        "id": "industrial-web-design",
+        "slug": "industrial-web-design",
+        "title": "Industrial Web Design & B2B Manufacturing SEO",
+        "description": "Technical product catalogs, RFQ quote workflows, and B2B search optimization for industrial manufacturers.",
+        "category": "EnterpriseB2BService",
+        "url": "https://webabc.ir/en/industrial-web-design/",
+        "canonicalUrl": "https://webabc.ir/en/industrial-web-design/",
+        "path": "/en/industrial-web-design/",
+        "t": "Industrial Web Design & B2B Manufacturing SEO",
+        "u": "/en/industrial-web-design/",
+        "d": "Technical product catalogs, RFQ quote workflows, and B2B search optimization for industrial manufacturers."
+      },
+      {
+        "id": "consultation",
+        "slug": "consultation",
+        "title": "Direct Engineering & SEO Consultation",
+        "description": "Direct consultation with senior web engineers and technical SEO leads with itemized scope and timeline.",
+        "category": "ConsultationService",
+        "url": "https://webabc.ir/en/consultation/",
+        "canonicalUrl": "https://webabc.ir/en/consultation/",
+        "path": "/en/consultation/",
+        "t": "Direct Engineering & SEO Consultation",
+        "u": "/en/consultation/",
+        "d": "Direct consultation with senior web engineers and technical SEO leads with itemized scope and timeline."
+      }
+    ],
+    "fa": [
+      {
+        "id": "enterprise-automation",
+        "slug": "enterprise-automation",
+        "title": "اتوماسیون سازمانی و یکپارچه‌سازی ERP و CRM",
+        "description": "اتصال اختصاصی به سپیدار، راهکاران، Zoho و Salesforce، پرتال نمایندگان B2B و اتوماسیون فرایند پیش‌فاکتور تا تسویه.",
+        "category": "EnterpriseB2BService",
+        "url": "https://webabc.ir/fa/enterprise-automation/",
+        "canonicalUrl": "https://webabc.ir/fa/enterprise-automation/",
+        "path": "/fa/enterprise-automation/",
+        "t": "اتوماسیون سازمانی و یکپارچه‌سازی ERP و CRM",
+        "u": "/fa/enterprise-automation/",
+        "d": "اتصال اختصاصی به سپیدار، راهکاران، Zoho و Salesforce، پرتال نمایندگان B2B و اتوماسیون فرایند پیش‌فاکتور تا تسویه."
+      },
+      {
+        "id": "export-web-design",
+        "slug": "export-web-design",
+        "title": "طراحی سایت صادراتی و سئو بین‌المللی چندزبانه",
+        "description": "معماری وب سه‌زبانه (فارسی، انگلیسی، عربی)، خوشه‌های استاندارد hreflang و سئو صادراتی برای بازارهای خلیج فارس و بین‌الملل.",
+        "category": "EnterpriseB2BService",
+        "url": "https://webabc.ir/fa/export-web-design/",
+        "canonicalUrl": "https://webabc.ir/fa/export-web-design/",
+        "path": "/fa/export-web-design/",
+        "t": "طراحی سایت صادراتی و سئو بین‌المللی چندزبانه",
+        "u": "/fa/export-web-design/",
+        "d": "معماری وب سه‌زبانه (فارسی، انگلیسی، عربی)، خوشه‌های استاندارد hreflang و سئو صادراتی برای بازارهای خلیج فارس و بین‌الملل."
+      },
+      {
+        "id": "industrial-web-design",
+        "slug": "industrial-web-design",
+        "title": "طراحی سایت صنعتی و سئوی کارخانجات B2B",
+        "description": "طراحی کاتالوگ دیجیتال مشخصات فنی، سامانه استعلام قیمت (RFQ) و سئوی تخصصی B2B ویژه کارخانجات و صنایع تولیدی.",
+        "category": "EnterpriseB2BService",
+        "url": "https://webabc.ir/fa/industrial-web-design/",
+        "canonicalUrl": "https://webabc.ir/fa/industrial-web-design/",
+        "path": "/fa/industrial-web-design/",
+        "t": "طراحی سایت صنعتی و سئوی کارخانجات B2B",
+        "u": "/fa/industrial-web-design/",
+        "d": "طراحی کاتالوگ دیجیتال مشخصات فنی، سامانه استعلام قیمت (RFQ) و سئوی تخصصی B2B ویژه کارخانجات و صنایع تولیدی."
+      },
+      {
+        "id": "consultation",
+        "slug": "consultation",
+        "title": "مشاوره مستقیم مهندسی وب و سئو",
+        "description": "مشاوره تخصصی و مستقیم با تیم مهندسی توسعه وب و سئو تکنیکال وب اِی‌بی‌سی همراه با برآورد دقیق زمان و هزینه.",
+        "category": "ConsultationService",
+        "url": "https://webabc.ir/fa/consultation/",
+        "canonicalUrl": "https://webabc.ir/fa/consultation/",
+        "path": "/fa/consultation/",
+        "t": "مشاوره مستقیم مهندسی وب و سئو",
+        "u": "/fa/consultation/",
+        "d": "مشاوره تخصصی و مستقیم با تیم مهندسی توسعه وب و سئو تکنیکال وب اِی‌بی‌سی همراه با برآورد دقیق زمان و هزینه."
+      }
+    ],
+    "ar": [
+      {
+        "id": "enterprise-automation",
+        "slug": "enterprise-automation",
+        "title": "أتمتة المؤسسات وتكامل أنظمة ERP و CRM",
+        "description": "ربط برمجي مخصص مع أنظمة ERP وCRM (Zoho وSalesforce وSepidar وRahkaran) وبوابات عملاء B2B وأتمتة مسارات الفوترة.",
+        "category": "EnterpriseB2BService",
+        "url": "https://webabc.ir/ar/enterprise-automation/",
+        "canonicalUrl": "https://webabc.ir/ar/enterprise-automation/",
+        "path": "/ar/enterprise-automation/",
+        "t": "أتمتة المؤسسات وتكامل أنظمة ERP و CRM",
+        "u": "/ar/enterprise-automation/",
+        "d": "ربط برمجي مخصص مع أنظمة ERP وCRM (Zoho وSalesforce وSepidar وRahkaran) وبوابات عملاء B2B وأتمتة مسارات الفوترة."
+      },
+      {
+        "id": "export-web-design",
+        "slug": "export-web-design",
+        "title": "تصميم مواقع التصدير والسيو الدولي متعدد اللغات",
+        "description": "بنية مواقع ثلاثية اللغات (العربية، الإنجليزية، الفارسية) مع تهيئة hreflang والسيو الدولي لشركات التصدير في الخليج والعالم.",
+        "category": "EnterpriseB2BService",
+        "url": "https://webabc.ir/ar/export-web-design/",
+        "canonicalUrl": "https://webabc.ir/ar/export-web-design/",
+        "path": "/ar/export-web-design/",
+        "t": "تصميم مواقع التصدير والسيو الدولي متعدد اللغات",
+        "u": "/ar/export-web-design/",
+        "d": "بنية مواقع ثلاثية اللغات (العربية، الإنجليزية، الفارسية) مع تهيئة hreflang والسيو الدولي لشركات التصدير في الخليج والعالم."
+      },
+      {
+        "id": "industrial-web-design",
+        "slug": "industrial-web-design",
+        "title": "تصميم المواقع الصناعية وسيو المصانع B2B",
+        "description": "كتالوجات المواصفات الفنية الرقمية، أنظمة طلب عروض الأسعار (RFQ)، وتحسين محركات البحث للمصانع والشركات الصناعية.",
+        "category": "EnterpriseB2BService",
+        "url": "https://webabc.ir/ar/industrial-web-design/",
+        "canonicalUrl": "https://webabc.ir/ar/industrial-web-design/",
+        "path": "/ar/industrial-web-design/",
+        "t": "تصميم المواقع الصناعية وسيو المصانع B2B",
+        "u": "/ar/industrial-web-design/",
+        "d": "كتالوجات المواصفات الفنية الرقمية، أنظمة طلب عروض الأسعار (RFQ)، وتحسين محركات البحث للمصانع والشركات الصناعية."
+      },
+      {
+        "id": "consultation",
+        "slug": "consultation",
+        "title": "استشارة هندسية وتقنية مباشرة لتطوير الويب والسيو",
+        "description": "جلسة استشارية مباشرة مع كبار مهندسي تطوير الويب والسيو التقني لتحديد نطاق المشروع والجدول الزمني والتكلفة.",
+        "category": "ConsultationService",
+        "url": "https://webabc.ir/ar/consultation/",
+        "canonicalUrl": "https://webabc.ir/ar/consultation/",
+        "path": "/ar/consultation/",
+        "t": "استشارة هندسية وتقنية مباشرة لتطوير الويب والسيو",
+        "u": "/ar/consultation/",
+        "d": "جلسة استشارية مباشرة مع كبار مهندسي تطوير الويب والسيو التقني لتحديد نطاق المشروع والجدول الزمني والتكلفة."
       }
     ]
   }

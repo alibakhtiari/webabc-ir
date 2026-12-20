@@ -153,4 +153,31 @@ Disallow: /*?category=
 Disallow: /*?q=
 Disallow: /*?ver=
 
+User-agent: MistralAI-Index
+Allow: /
+Disallow: /private/
+Disallow: /api
+Disallow: /*?tag=
+Disallow: /*?category=
+Disallow: /*?q=
+Disallow: /*?ver=
+
+User-agent: MistralAI-User
+Allow: /
+Disallow: /private/
+Disallow: /api
+Disallow: /*?tag=
+Disallow: /*?category=
+Disallow: /*?q=
+Disallow: /*?ver=
+
+User-agent: MistralAI-Training
+Allow: /
+Disallow: /private/
+Disallow: /api
+Disallow: /*?tag=
+Disallow: /*?category=
+Disallow: /*?q=
+Disallow: /*?ver=
+
 Sitemap: https://webabc.ir/sitemap-index.xml

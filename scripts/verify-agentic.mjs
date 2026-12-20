@@ -607,6 +607,12 @@ async function test() {
         `services.${lang} has 12 items (got ${localeServices?.length})`
       );
 
+      const localeEnterprise = catalog.enterprise?.[lang];
+      assert(
+        Array.isArray(localeEnterprise) && localeEnterprise.length === 4,
+        `enterprise.${lang} has 4 B2B/consultation items (got ${localeEnterprise?.length})`
+      );
+
       for (const tool of localeTools || []) {
         const u = tool.url || tool.u;
         assert(
@@ -632,6 +638,12 @@ async function test() {
       workerCatalogRes.status === 200,
       `worker fetch returns 200 for https://webabc.ir/ai-catalog.json (got ${workerCatalogRes.status})`
     );
+
+    const ardPath = path.join(root, 'public/.well-known/ard.json');
+    assert(fs.existsSync(ardPath), 'public/.well-known/ard.json exists');
+    const ard = JSON.parse(fs.readFileSync(ardPath, 'utf8'));
+    assert(ard.specVersion === '0.91', `ard.json specVersion is 0.91 (got ${ard.specVersion})`);
+    assert(Array.isArray(ard.entries) && ard.entries.length >= 7, `ard.json exposes >=7 agentic resources (got ${ard.entries?.length})`);
   }
 
   // 14. Static image format parity (AVIF siblings for WebP content images)
