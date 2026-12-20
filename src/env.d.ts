@@ -13,4 +13,16 @@ declare namespace astroHTML.JSX {
     tooldescription?: string;
     toolautosubmit?: string | boolean;
   }
+  interface InputHTMLAttributes {
+    toolparamtitle?: string;
+    toolparamdescription?: string;
+  }
+  interface TextareaHTMLAttributes {
+    toolparamtitle?: string;
+    toolparamdescription?: string;
+  }
+  interface SelectHTMLAttributes {
+    toolparamtitle?: string;
+    toolparamdescription?: string;
+  }
 }
