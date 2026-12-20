@@ -109,10 +109,23 @@ const industrialSchema = {
       offers: {
         '@type': 'Offer',
         availability: 'https://schema.org/InStock',
-        priceSpecification: {
-          '@type': 'PriceSpecification',
-          priceCurrency: supportedLang === 'fa' ? 'IRR' : 'USD',
-        },
+        url: pageUrl,
+      },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: `${pageTitle} Solutions`,
+        itemListElement: [
+          t('industrial.sol1Title'),
+          t('industrial.sol2Title'),
+          t('industrial.sol3Title'),
+          t('industrial.sol4Title'),
+        ].map((offerName) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: offerName,
+          },
+        })),
       },
     },
   ],

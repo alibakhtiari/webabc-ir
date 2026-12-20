@@ -112,10 +112,23 @@ const enterpriseSchema = {
       offers: {
         '@type': 'Offer',
         availability: 'https://schema.org/InStock',
-        priceSpecification: {
-          '@type': 'PriceSpecification',
-          priceCurrency: supportedLang === 'fa' ? 'IRR' : 'USD',
-        },
+        url: pageUrl,
+      },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: `${pageTitle} Solutions`,
+        itemListElement: [
+          t('enterpriseAutomation.sol1Title'),
+          t('enterpriseAutomation.sol2Title'),
+          t('enterpriseAutomation.sol3Title'),
+          t('enterpriseAutomation.sol4Title'),
+        ].map((offerName) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: offerName,
+          },
+        })),
       },
     },
   ],

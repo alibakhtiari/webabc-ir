@@ -109,10 +109,23 @@ const exportSchema = {
       offers: {
         '@type': 'Offer',
         availability: 'https://schema.org/InStock',
-        priceSpecification: {
-          '@type': 'PriceSpecification',
-          priceCurrency: supportedLang === 'fa' ? 'IRR' : 'USD',
-        },
+        url: pageUrl,
+      },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: `${pageTitle} Solutions`,
+        itemListElement: [
+          t('export.sol1Title'),
+          t('export.sol2Title'),
+          t('export.sol3Title'),
+          t('export.sol4Title'),
+        ].map((offerName) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: offerName,
+          },
+        })),
       },
     },
   ],
