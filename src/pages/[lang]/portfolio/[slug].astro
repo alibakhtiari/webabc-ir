@@ -13,6 +13,7 @@ import {
   PILLAR_LABELS,
   type PortfolioPillar,
 } from '@/data/portfolio-meta';
+import sitemapLastmod from '@/generated/sitemap-lastmod.json';
 
 export async function getStaticPaths() {
   const items = await getCollection('portfolio');
@@ -132,6 +133,16 @@ const reviewSchemaPart = hasReviewData
     }
   : {};
 
+const toIsoDate = (val?: string | Date) => {
+  if (!val) return undefined;
+  return val instanceof Date ? val.toISOString().slice(0, 10) : String(val).slice(0, 10);
+};
+const projectDateModified =
+  toIsoDate(project.data.updatedDate) ||
+  toIsoDate(project.data.date) ||
+  (sitemapLastmod as Record<string, string>)[`${supportedLang}/portfolio/${slug}/`] ||
+  '2026-09-14';
+
 const inLang = supportedLang === 'en' ? 'en-US' : supportedLang === 'ar' ? 'ar-SA' : 'fa-IR';
 const webPageSchema = {
   '@type': 'WebPage',
@@ -140,6 +151,7 @@ const webPageSchema = {
   name: project.data.title,
   description: project.data.description,
   inLanguage: inLang,
+  dateModified: projectDateModified,
   isPartOf: { '@id': `${origin}/${supportedLang}/#website` },
   breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
   mainEntity: { '@id': `${canonicalUrl}#project` },
@@ -154,6 +166,7 @@ const caseStudySchema = {
   '@id': `${canonicalUrl}#project`,
   name: project.data.title,
   description: project.data.description,
+  dateModified: projectDateModified,
   image: project.data.image.startsWith('http')
     ? project.data.image
     : `${origin}${project.data.image}`,
