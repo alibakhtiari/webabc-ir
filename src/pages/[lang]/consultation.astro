@@ -794,14 +794,14 @@ const consultationSchema = {
           });
 
           const data = await res.json().catch(() => ({}));
-          if (res.ok && (data.success || !data.error)) {
+          if (res.ok && data?.success === true) {
             showStatus(msgSuccess, true);
             form.reset();
-            if (window.__webabcTrack) {
+            if (!payload.company.trim() && window.__webabcTrack) {
               window.__webabcTrack('generate_lead', { form_type: 'consultation_page', topic: topicVal });
             }
           } else {
-            showStatus(data.error || msgError, false);
+            showStatus(msgError, false);
           }
         } catch (err) {
           showStatus(msgNetwork, false);

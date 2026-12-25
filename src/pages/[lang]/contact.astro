@@ -660,17 +660,15 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
             result = {};
           }
 
-          if (res.ok && (result.success || !result.error)) {
+          if (res.ok && result?.success === true) {
             showStatus(result.message || msg('success', 'Message sent successfully!'), true);
             form.reset();
-            if (window.turnstile) window.turnstile.reset();
-            verifiedToken = null;
-            if (window.__webabcTrack) {
+            if (!payload.company.trim() && window.__webabcTrack) {
               window.__webabcTrack('generate_lead', { form_type: 'contact_page' });
             }
           } else {
             // Map backend error codes to localized strings.
-            const code = result.code;
+            const code = result?.code;
             if (code === 'invalid_name') {
               setFieldError(fields.name, msg('errName', result.error || 'Invalid name'));
               fields.name.input.focus();
@@ -684,11 +682,7 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
             showStatus(
               code === 'invalid_captcha'
                 ? msg('captchaRequired', result.error || 'Invalid captcha')
-                : result.error && !code
-                  ? result.error
-                  : code && code.startsWith('invalid_')
-                    ? msg('error', 'Failed to send message.')
-                    : result.error || msg('error', 'Failed to send message.'),
+                : msg('error', 'Failed to send message.'),
               false
             );
           }
@@ -696,6 +690,8 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
           showStatus(msg('unexpected', 'An error occurred. Please try again.'), false);
         } finally {
           clearTimeout(timeout);
+          verifiedToken = null;
+          if (window.turnstile) window.turnstile.reset();
           setLoading(false);
         }
       });

@@ -1253,9 +1253,10 @@ const formFeedback = {
               signal: controller.signal,
             });
 
-            if (res.ok) {
+            const data = await res.json().catch(() => null);
+            if (res.ok && data?.success === true) {
               consultForm.reset();
-              if (window.__webabcTrack) {
+              if (!payload.company.trim() && window.__webabcTrack) {
                 window.__webabcTrack('generate_lead', { form_type: 'consultation_modal' });
               }
               consultResponseMsg.textContent = msgSuccess;
@@ -1269,8 +1270,7 @@ const formFeedback = {
                 consultSubmitBtn.textContent = origText;
               }, 1600);
             } else {
-              const data = await res.json().catch(() => ({}));
-              consultResponseMsg.textContent = data.error || msgError;
+              consultResponseMsg.textContent = msgError;
               consultResponseMsg.className =
                 'rounded-xl bg-rose-50 px-4 py-2.5 text-center text-sm font-medium text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 block';
               consultSubmitBtn.disabled = false;

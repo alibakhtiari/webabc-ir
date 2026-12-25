@@ -87,6 +87,32 @@ async function test() {
     }
   }
 
+  // Exercise the real contact route with a local stub. Never send test mail.
+  const originalFetch = globalThis.fetch;
+  try {
+    for (const [status, body, expected] of [
+      [200, { id: 'test-id' }, 200],
+      [422, { message: 'provider rejection', name: 'validation_error' }, 502],
+      [200, {}, 502],
+      [500, null, 502],
+    ]) {
+      globalThis.fetch = async () => {
+        if (body === null) throw new Error('offline');
+        return Response.json(body, { status });
+      };
+      const response = await worker.fetch(new Request('https://webabc.ir/api/contact', {
+        method: 'POST',
+        body: JSON.stringify({ name: 'Test', email: 'demo@example.com', message: 'Example inquiry' }),
+      }), env);
+      const result = await response.json();
+      assert(response.status === expected && (expected === 200 ? result.success === true : result.code === 'send_failed' && !result.success),
+        `Contact provider response ${status} maps to ${expected}`);
+      assert(!result.data && !result.details, 'Provider details stay private');
+    }
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+
   // 1. Agent-friendly 404 with Accept: text/markdown
   console.log('1. Testing 404 handling with Accept: text/markdown:');
   const res1 = await worker.fetch(

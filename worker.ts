@@ -346,7 +346,7 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
     const safePhone = esc(phone);
     const safeEmail = esc(email);
     const safeMessage = esc(message);
-    const data = await resend.emails.send({
+    const { data, error } = await resend.emails.send({
       from: 'onboarding@resend.dev', // Update this if you have a verified domain
       to: env.CONTACT_EMAIL_TO || 'alibakhtiari.dev@gmail.com',
       replyTo: email || undefined,
@@ -354,12 +354,13 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
       html: `<p><strong>Name:</strong> ${safeName}</p>${safePhone ? `<p><strong>Phone:</strong> <a href="tel:${safePhone}">${safePhone}</a></p>` : ''}<p><strong>Email:</strong> ${safeEmail ? `<a href="mailto:${safeEmail}">${safeEmail}</a>` : 'Not provided'}</p><p><strong>Message:</strong><br/>${safeMessage || 'N/A'}</p>`,
     });
 
-    return json({ success: true, message: 'Message sent successfully!', data });
-  } catch (error) {
-    return json(
-      { error: 'Failed to send email', code: 'send_failed', details: String(error) },
-      500
-    );
+    // Resend can resolve the request with an error instead of throwing.
+    if (error || !data?.id) {
+      return json({ error: 'Failed to send email', code: 'send_failed' }, 502);
+    }
+    return json({ success: true });
+  } catch {
+    return json({ error: 'Failed to send email', code: 'send_failed' }, 502);
   }
 }
 
