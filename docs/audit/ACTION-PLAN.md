@@ -144,16 +144,34 @@ Web Search, domain property `sc-domain:webabc.ir`. Dates are inclusive and follo
 
 ## 2. Open Work
 
-Dates depend on when a change first went live. Wait for the full observation window and three days of Search Console reporting lag before reading it. See the [November baseline](GROWTH-PLAN-2026-11-29.md) for figures and the [editorial queue](../editorial/README.md) for release dates and draft status.
+[Editorial queue](../editorial/README.md) · [Latest GSC comparison](GSC-DATA-2026-12-25.json)
 
-| Priority | Remaining work | When to act |
-|---|---|---|
-| 1 | Inspect Google-selected canonicals and indexing for the EN SEO guide, Persian calculator, Qazvin, the November schema/hreflang guides and new articles. Verify the WebABC sitemap in Search Console. | As soon as property-level URL Inspection access is available. Public HTTP checks confirm serving behavior. |
-| 2 | Verify contact measurement for quotation starts, successful forms, phone and WhatsApp clicks, and confirmed inquiries. Record the device, locale and landing page. | Establish the baseline before reporting lead growth. Use authorized test traffic for end-to-end inbox checks. |
-| 3 | Re-read the Persian speed-pricing and EN UTM refresh. Track exact page-query pairs. Retain the speed threshold of position ≤15 and one click per week, and the UTM trigger of more than 200 exact-query impressions per 28 days. | Full 28-day windows after confirmed deployment. Live guides show November 7 modification dates. The deployment timestamp remains unverified. |
-| 4 | Measure the November 29 batch and staged blog releases. Review blog indexing, tool-query ownership and qualified leads. Qazvin keeps its separate 8-week check. | Start each clock on actual deployment. See batch baselines below. |
-| 5 | Capture search generative AI impressions and the five prompt observations below. Check Arabic brand presentation and investigate the distinct Dubai-versus-generic web design intent before proposing copy changes. | Establish a dated baseline. Treat low-volume rows as inconclusive. |
-| 6 | Verify regional follow-ups. Review Tehran, Dubai and Muscat openers for scope, cost and timeline. Check whether the Qazvin page needs contextual links from the homepage and web-development service. Recheck mobile Lighthouse LCP for the Arabic homepage. | Check the live version and its measurement window before editing. Label performance results as lab data. |
+| When | Remaining action |
+|---|---|
+| At deployment | Verify the new Muscat guide, worksheet and refreshed local SEO and title guides in en/fa/ar. Record the revision and first live date. Recalculate any dates that shift. |
+| Dec 30 | Reinspect the three title-rewrite URLs and EN local SEO guide. Check the November 29 batch through Dec 27, excluding the longer Qazvin test. Use the page and query baselines below. |
+| Jan 16 | Review the Dec 16 batch through Jan 13. Check the Persian speed pricing query for position 15 or better and one click per week. Check the EN UTM exact query against 200 impressions in 28 days. Review the title analyzer, regional pages and WordPress brief. |
+| Jan 19 | Compare Dec 19 title troubleshooting and Soheil results with the pre-release baseline. Separate tool queries from troubleshooting and store exits from project inquiries. |
+| Jan 25 if live Dec 25 | Compare Muscat agency and service queries after 28 full days plus three days of lag. Check indexing and referral traffic from the revised guides. |
+| Jan 27 | Assess Qazvin through Jan 24. Preserve its eight-week window. |
+| Measurement | Validate GA4 destination, successful form delivery and lead attribution. Complete the GEO sample and portfolio verification in section 4. |
+| Regional follow-up | Recheck Arabic mobile Lighthouse LCP, brand presentation and Dubai versus generic web design intent. After the experiment, clarify cost and timing in regional summaries using verified project scope. |
+
+## 3. Evidence and release baselines
+
+### December 25 cleanup and inspection
+
+Both submitted WebABC sitemaps returned zero warnings and errors. Google last downloaded sitemap-0.xml on Dec 21 and sitemap.xml on Dec 20. The public sitemap contained 345 URLs and the English feed led with the title rewrite guide. The Muscat article was absent.
+
+URL Inspection confirmed the English monthly report and technical audit are indexed with matching Google canonicals. All three title rewrite pages and the English local SEO guide were discovered but had no reported crawl or Google canonical. The related title-writing guide now links to the troubleshooting worksheet in each locale locally. Recheck after deployment.
+
+Local build checks found main-content Qazvin links on the homepage and web-development page in all three languages. The Tehran, Dubai and Muscat pages have regional summaries. These describe scope but leave cost and timeline unclear. Avoid repeating unverified project metrics.
+
+### December 25 local SEO and Muscat release candidate
+
+[Final GSC web data](GSC-DATA-2026-12-25.json) shows 21 clicks and 2,843 impressions for Nov 25-Dec 22, compared with 41 and 5,573 for Oct 28-Nov 24. Six reported interior design queries accounted for 139 impressions and no clicks. No matching rows returned in the comparison window. This repeats the signal in the overlapping December 19 report. Do not add the totals together.
+
+The agency selection article covers bilingual project evaluation and includes a proposal worksheet. The general local SEO guide covers profile and branch audits. Keep the Muscat service page focused on hiring. Verify deployment before starting measurement. Compare each URL separately on these queries, including sitewide clicks and the share going to the service page. If live Dec 25, read Dec 26-Jan 22 on Jan 25. Use the actual release date if later.
 
 ### December 19 traffic investigation
 
@@ -169,8 +187,8 @@ Dates depend on when a change first went live. Wait for the full observation win
 [Final web data and ten inspections](GSC-DATA-2026-12-19.json). Nov 20–Dec 17 had 19 clicks and 3,080 impressions against 45 and 5,570 on Oct 23–Nov 19. All ten samples were indexed with matching canonicals. Recheck the EN SEO guide on Dec 30 and UTM builder on Jan 16. These comparison windows span releases and cannot establish cause.
 
 - Soheil Accessory project detail (verified live Dec 19, en/fa/ar, a8d4975). Two exact Persian brand queries contributed 229 and 67 impressions with no clicks. Clarified store versus project intent and removed unsupported performance claims. Compare project inquiries and store exits separately after 28 full days plus three reporting days (Jan 19 for a Dec 19 launch).
-- Six interior design query rows had 139 impressions in aggregate. No matching rows returned previously. Staged an agency evaluation article and worksheet. Compare informational and hiring queries separately from the Muscat page after release.
-- Google skill runner on this checkout uses HOME="$PWD/.secrets/gsc" and a read-only authorization separate from older tokens. The temporary runtime is /private/tmp/webabc1219. Rebuild that runtime with the skill setup if cleared.
+- Six interior design query rows had 139 impressions in aggregate. No matching rows returned previously. See the December 25 release candidate. Compare informational and hiring queries separately from the Muscat page after release.
+- Google skill runner on this checkout uses HOME="$PWD/.secrets/gsc" and a read-only authorization separate from older tokens. The temporary runtime used Dec 25 is /private/tmp/webabc1225. Rebuild that runtime with the skill setup if cleared.
 
 ### December 19 title troubleshooting guide (verified live, ebbea88)
 
@@ -182,7 +200,7 @@ Verified three localized articles and Soheil case studies with matching canonica
 
 Verified live by **17:14 Tehran time on November 29, 2026**. The report, refreshed guides, Qazvin and both tools returned HTTP 200 in English, Persian and Arabic. All 12 sampled report, Qazvin and tool URLs had the intended canonical, alternate URLs and sitemap entries. Each RSS feed listed its localized report first. The production worksheet and cover matched the local files. Both FAQ export formats and calculator quote prefill passed tests of the production scripts with simulated DOM inputs. Form delivery and analytics still need live verification.
 
-The live changes match content introduced by `ca61948`, `70d42f9` and `35c138c`. The Cloudflare deployment revision and exact timestamp remain unverified. GitHub `main` still points to `f5e84ab`. Using November 29 as the first verified live date, read the 28-day window of November 30–December 27 from December 30. Review the eight-week Qazvin window ending January 24 from January 27.
+The live changes match content introduced by `ca61948`, `70d42f9` and `35c138c`. The Cloudflare deployment revision and exact timestamp remain unverified. Using November 29 as the first verified live date, read the 28-day window of November 30–December 27 from December 30. Review the eight-week Qazvin window ending January 24 from January 27.
 
 | Item | Change | Evidence and review |
 |---|---|---|
@@ -194,9 +212,8 @@ The live changes match content introduced by `ca61948`, `70d42f9` and `35c138c`.
 
 Use the [November 29 baseline](GSC-DATA-2026-11-29.json) for the pre-release read. Keep the UTM and speed-pricing refresh windows intact.
 
-The [catch-up release queue](../editorial/README.md) records the three missed Tuesday/Friday slots after the November 17 live article. The new WordPress quote brief and Google title-link troubleshooting article complement their respective tools. Use 28 complete days after each actual publication, plus reporting lag, to read each article on its own intent and check whether the calculator and headline analyzer still own their tool-intent queries.
 
-## 3. Previous Decisions
+### Historical decisions
 
 - **Calculator:** Persian WordPress cost query reached position 16.3 on 108 impressions, meeting the ≤20 threshold. The calculator owns estimate intent.
 - **Headline analyzer and Moz alternatives:** The EN tool averaged about 10 impressions per day. The historical >100/day CTR threshold was unmet. Keep the headline analyzer as the tool destination and the Moz article as supporting education.
@@ -208,7 +225,6 @@ The [catch-up release queue](../editorial/README.md) records the three missed Tu
 
 - **GA4:** Provide property access or a configured `ga4_property_id` for organic and AI referral reporting.
 - **Portfolio metrics:** Reconcile conflicting Remido, Odyps and Samake result figures against project evidence before using them in copy.
-- **Search Console:** Confirm the connector can inspect URLs and read sitemaps for `sc-domain:webabc.ir`. Read-only URL Inspection succeeded on Dec 19. Sitemap submission status remains unverified.
 - **GEO baseline:** Run the same prompts across ChatGPT Search, Perplexity, Google AI Overviews and Gemini. Record timestamp, locale, platform, whether the feature appeared, brand mention and linked canonical URL. Keep prompt observations separate from Google’s generative AI impression data.
   1. `best free seo title checker 2026`
   2. `how much does a website cost in 2026`

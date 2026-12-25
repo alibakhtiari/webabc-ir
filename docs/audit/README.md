@@ -15,6 +15,9 @@
 
 | File | Window | Notes |
 |---|---|---|
+| [December 25](GSC-DATA-2026-12-25.json) | Oct 28-Dec 22, 2026 | Adjacent 28-day periods and interior design query pairs. |
+| [December 19](GSC-DATA-2026-12-19.json) | Oct 23-Dec 17, 2026 | Page totals and ten URL inspections. |
+| [December 19 segments](GSC-SEGMENTS-2026-12-19.json) | Oct 23-Dec 17, 2026 | Device, country and selected query comparisons. |
 | [`GSC-DATA-2026-11-29.json`](./GSC-DATA-2026-11-29.json) | 2026-09-25 → 2026-11-28 | Property trend, November page/query rows, and live spot checks. |
 | [`CTR-BASELINE-2026-10-05.json`](./CTR-BASELINE-2026-10-05.json) | 2026-07-03 → 2026-10-02 | 525 queries. Records competitor exclusion (`ctr_exclusion`: 0.45% with vs 0.65% without). |
 | [`DRIFT-BASELINE-2026-10-05.json`](./DRIFT-BASELINE-2026-10-05.json) | 2026-09-07 → 2026-10-02 (28d) | Search Console API drift baseline for core money assets. |
