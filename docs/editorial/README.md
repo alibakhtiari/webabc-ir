@@ -1,9 +1,5 @@
 # Blog release queue
 
-## Pending production
-
-[SEO for Interior Designers in Muscat](../../src/content/blog/en/seo-for-interior-designers-muscat.mdx) is in the local collection in all three languages. The live feed and sitemap checked December 25 still lack this article. Verify all locales and the [worksheet](../../public/downloads/muscat-studio-seo-review.csv) after deployment. Use the actual first publication date if the release moves.
-
 ## Unscheduled drafts
 
 | Article | Remaining check |
@@ -15,7 +11,7 @@
 
 ## Proposed calendar
 
-The Muscat guide takes the December 25 slot. Requeue the Markdown guide separately. Dates below are targets in Tehran time.
+Requeue the Markdown guide separately. Dates below are targets in Tehran time.
 
 | Target Slot | Staged Draft (`en`/`fa`/`ar`) | Primary Intent | Required Internal Links |
 |---|---|---|---|
