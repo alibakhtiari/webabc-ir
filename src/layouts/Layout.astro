@@ -497,6 +497,10 @@ const websiteSchema = createWebsiteSchema(siteUrl, supportedLang);
         document.addEventListener(
           'click',
           (e) => {
+            if (e.target?.closest?.('#book-calculator-consultation-btn')) {
+              window.__webabcTrack('quote_start', { placement: 'cost_calculator' });
+              return;
+            }
             const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
             if (!a) return;
             const href = a.getAttribute('href') || '';
