@@ -148,18 +148,25 @@ Web Search, domain property `sc-domain:webabc.ir`. Dates are inclusive and follo
 
 | When | Remaining action |
 |---|---|
-| At deployment | Verify the new Muscat guide, worksheet and refreshed local SEO and title guides in en/fa/ar. Record the revision and first live date. Recalculate any dates that shift. |
+| Next deployment | Check restaurant guidance and links in all three regional SEO guides. Verify quote starts and accepted submissions against the configured analytics destination. |
 | Dec 30 | Reinspect the three title-rewrite URLs and EN local SEO guide. Check the November 29 batch through Dec 27, excluding the longer Qazvin test. Use the page and query baselines below. |
 | Jan 16 | Review the Dec 16 batch through Jan 13. Check the Persian speed pricing query for position 15 or better and one click per week. Check the EN UTM exact query against 200 impressions in 28 days. Review the title analyzer, regional pages and WordPress brief. |
 | Jan 19 | Compare Dec 19 title troubleshooting and Soheil results with the pre-release baseline. Separate tool queries from troubleshooting and store exits from project inquiries. |
-| Jan 25 if live Dec 25 | Compare Muscat agency and service queries after 28 full days plus three days of lag. Check indexing and referral traffic from the revised guides. |
+| Jan 25 | Compare Muscat agency and service queries after 28 full days plus three days of lag. Check indexing and referral traffic from the revised guides. |
 | Jan 27 | Assess Qazvin through Jan 24. Preserve its eight-week window. |
 | Measurement | Validate GA4 destination, successful form delivery and lead attribution. Complete the GEO sample and portfolio verification in section 4. |
-| Regional follow-up | Recheck Arabic mobile Lighthouse LCP, brand presentation and Dubai versus generic web design intent. After the experiment, clarify cost and timing in regional summaries using verified project scope. |
+| Regional follow-up | Revisit Dubai versus generic web design intent when more city-specific queries appear. After the experiment, clarify cost and timing in regional summaries using verified project scope. |
 
 ## 3. Evidence and release baselines
 
-### December 25 cleanup and inspection
+### December 25 production verification and follow-up
+
+- Verified the production content from e9e8f92, 06d383d, 9530328 and 2ab195b on December 25. Release commit c4794af was the local and remote main reference. HTTP content alone does not identify the Cloudflare build. All nine articles returned 200 with self-canonicals, four language annotations and entries in the 348-URL sitemap. All three feeds led with the Muscat guide. The worksheet matched the repository. Markdown versions of the new guide had noindex and canonical headers. The public AI catalog returned JSON.
+- [Regional GSC rows and Arabic mobile lab check](GSC-REGIONAL-2026-12-25.json). The Arabic homepage led with the Arabic brand and WebABC. Lighthouse mobile LCP measured 1.1 seconds in one lab run. Two Persian Dubai design phrases had four impressions combined, too few to justify splitting a page.
+- Ten restaurant queries on the EN Muscat page received 46 impressions and zero clicks from Nov 26 through Dec 23. Added a bilingual menu and reservation check to the Middle East guide in en/fa/ar locally. Compare informational and agency queries across the guide and service page after 28 full days plus three reporting days. Keep the service page unchanged during its active test.
+- Local form changes require provider acceptance before returning success. Quote, phone, WhatsApp and worksheet events passed simulated mobile checks in three locales. Provider rejection, empty response, exception and acceptance passed mock tests. No live email was sent. Confirm the actual GA4 destination and inbox receipt separately. Never treat a quote click as a confirmed inquiry.
+
+### December 25 pre-release inspection
 
 Both submitted WebABC sitemaps returned zero warnings and errors. Google last downloaded sitemap-0.xml on Dec 21 and sitemap.xml on Dec 20. The public sitemap contained 345 URLs and the English feed led with the title rewrite guide. The Muscat article was absent.
 
@@ -167,11 +174,11 @@ URL Inspection confirmed the English monthly report and technical audit are inde
 
 Local build checks found main-content Qazvin links on the homepage and web-development page in all three languages. The Tehran, Dubai and Muscat pages have regional summaries. These describe scope but leave cost and timeline unclear. Avoid repeating unverified project metrics.
 
-### December 25 local SEO and Muscat release candidate
+### December 25 local SEO and Muscat release
 
 [Final GSC web data](GSC-DATA-2026-12-25.json) shows 21 clicks and 2,843 impressions for Nov 25-Dec 22, compared with 41 and 5,573 for Oct 28-Nov 24. Six reported interior design queries accounted for 139 impressions and no clicks. No matching rows returned in the comparison window. This repeats the signal in the overlapping December 19 report. Do not add the totals together.
 
-The agency selection article covers bilingual project evaluation and includes a proposal worksheet. The general local SEO guide covers profile and branch audits. Keep the Muscat service page focused on hiring. Verify deployment before starting measurement. Compare each URL separately on these queries, including sitewide clicks and the share going to the service page. If live Dec 25, read Dec 26-Jan 22 on Jan 25. Use the actual release date if later.
+The agency selection article covers bilingual project evaluation and includes a proposal worksheet. The general local SEO guide covers profile and branch audits. Keep the Muscat service page focused on hiring. Compare each URL separately on these queries, including sitewide clicks and the share going to the service page. Read Dec 26-Jan 22 on Jan 25.
 
 ### December 19 traffic investigation
 
@@ -187,7 +194,7 @@ The agency selection article covers bilingual project evaluation and includes a 
 [Final web data and ten inspections](GSC-DATA-2026-12-19.json). Nov 20–Dec 17 had 19 clicks and 3,080 impressions against 45 and 5,570 on Oct 23–Nov 19. All ten samples were indexed with matching canonicals. Recheck the EN SEO guide on Dec 30 and UTM builder on Jan 16. These comparison windows span releases and cannot establish cause.
 
 - Soheil Accessory project detail (verified live Dec 19, en/fa/ar, a8d4975). Two exact Persian brand queries contributed 229 and 67 impressions with no clicks. Clarified store versus project intent and removed unsupported performance claims. Compare project inquiries and store exits separately after 28 full days plus three reporting days (Jan 19 for a Dec 19 launch).
-- Six interior design query rows had 139 impressions in aggregate. No matching rows returned previously. See the December 25 release candidate. Compare informational and hiring queries separately from the Muscat page after release.
+- Six interior design query rows had 139 impressions in aggregate. No matching rows returned previously. See the December 25 release. Compare informational and hiring queries separately from the Muscat page after release.
 - Google skill runner on this checkout uses HOME="$PWD/.secrets/gsc" and a read-only authorization separate from older tokens. The temporary runtime used Dec 25 is /private/tmp/webabc1225. Rebuild that runtime with the skill setup if cleared.
 
 ### December 19 title troubleshooting guide (verified live, ebbea88)

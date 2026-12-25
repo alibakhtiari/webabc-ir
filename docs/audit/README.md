@@ -15,6 +15,7 @@
 
 | File | Window | Notes |
 |---|---|---|
+| [December 25 regional follow-up](GSC-REGIONAL-2026-12-25.json) | Nov 26-Dec 23, 2026 | Selected query and page rows plus Arabic mobile Lighthouse lab metrics. |
 | [December 25](GSC-DATA-2026-12-25.json) | Oct 28-Dec 22, 2026 | Adjacent 28-day periods and interior design query pairs. |
 | [December 19](GSC-DATA-2026-12-19.json) | Oct 23-Dec 17, 2026 | Page totals and ten URL inspections. |
 | [December 19 segments](GSC-SEGMENTS-2026-12-19.json) | Oct 23-Dec 17, 2026 | Device, country and selected query comparisons. |
