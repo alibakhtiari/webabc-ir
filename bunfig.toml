@@ -21,9 +21,6 @@ minimumReleaseAgeExcludes = [
 ]
 backend = "clonefile"
 
-[install.cache]
-dir = "/Volumes/MacWorkspace/.bun-cache"
-
 [lint]
 ignorePatterns = ["dist/**", ".astro/**", "node_modules/**", "public/**", "src/generated/**"]
 
