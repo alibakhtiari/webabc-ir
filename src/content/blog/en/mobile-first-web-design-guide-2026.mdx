@@ -1,29 +1,29 @@
 ---
-title: 'Mobile-First Web Design Guide 2026: Usability & Performance'
-description: 'Master mobile-first web design in 2026. Learn touch-target sizing, fluid typography, responsive layout breakpoints, and mobile SEO optimization strategies.'
-date: '2026-08-07'
-updatedDate: '2026-12-20'
-category: 'Web Design'
-author: 'Ali Bakhtiari'
-image: '/images/blog/mobile-first-web-design.webp'
-imageAlt: 'Modern 3D mobile-first web design dashboard displaying smartphone mockups, gesture navigation diagrams, and responsive grids'
-tags: ['Mobile-First', 'Web Design', 'Responsive UI', 'Mobile SEO']
+title: "Mobile-First Web Design Guide 2026: Usability & Performance"
+description: "Master mobile-first web design in 2026. Learn touch-target sizing, fluid typography, responsive layout breakpoints, and mobile SEO optimization strategies."
+date: "2026-08-07"
+updatedDate: "2026-12-20"
+category: "Web Design"
+author: "Ali Bakhtiari"
+image: "/images/blog/mobile-first-web-design.webp"
+imageAlt: "Modern 3D mobile-first web design dashboard displaying smartphone mockups, gesture navigation diagrams, and responsive grids"
+tags: ["Mobile-First", "Web Design", "Responsive UI", "Mobile SEO"]
 readTime: 11
 keyTakeaways:
   - "Mobile-first design is essential for Google's Mobile-First Indexing and core organic ranking."
-  - 'Thumb-friendly navigation, responsive typography, and tap targets above 48px prevent user frustration.'
-  - 'Optimized SVGs, WebP imagery, and minimized JS ensure lightning-fast Core Web Vitals on mobile.'
-  - 'Streamlined checkout and mobile forms drastically increase mobile conversion rates.'
-  - 'Author the single-column base stylesheet first, then layer min-width media queries upward for tablets and desktops.'
+  - "Thumb-friendly navigation, responsive typography, and tap targets above 48px prevent user frustration."
+  - "Optimized SVGs, WebP imagery, and minimized JS ensure lightning-fast Core Web Vitals on mobile."
+  - "Streamlined checkout and mobile forms drastically increase mobile conversion rates."
+  - "Author the single-column base stylesheet first, then layer min-width media queries upward for tablets and desktops."
 faq:
-  - question: 'What is mobile-first web design and why does Google prioritize it?'
-    answer: 'Mobile-first web design creates the user experience for small smartphone viewports before scaling up to desktop screens. Google uses mobile-first indexing to evaluate search rankings.'
-  - question: 'What is the recommended minimum touch target size for mobile web interfaces?'
-    answer: 'Use 48x48 pixels as the implementation floor for interactive targets, with at least 8px of spatial padding between adjacent buttons so a slightly off-centre thumb tap still lands on the control the user meant.'
-  - question: 'How does mobile-first design improve conversion rates?'
-    answer: 'Frictionless thumb navigation, sticky action triggers, fast mobile rendering, and simplified checkout forms reduce cart abandonment and increase conversion rates.'
-  - question: 'What is the correct breakpoint strategy for mobile-first CSS?'
-    answer: 'Start from an unbroken single-column layout with no media queries at all, then add min-width queries at the widths where your content actually breaks — typically one for tablet and one for desktop — rather than copying a device catalogue of breakpoints.'
+  - question: "What is mobile-first web design and why does Google prioritize it?"
+    answer: "Mobile-first web design creates the user experience for small smartphone viewports before scaling up to desktop screens. Google uses mobile-first indexing to evaluate search rankings."
+  - question: "What is the recommended minimum touch target size for mobile web interfaces?"
+    answer: "Use 48x48 pixels as the implementation floor for interactive targets, with at least 8px of spatial padding between adjacent buttons so a slightly off-centre thumb tap still lands on the control the user meant."
+  - question: "How does mobile-first design improve conversion rates?"
+    answer: "Frictionless thumb navigation, sticky action triggers, fast mobile rendering, and simplified checkout forms reduce cart abandonment and increase conversion rates."
+  - question: "What is the correct breakpoint strategy for mobile-first CSS?"
+    answer: "Start from an unbroken single-column layout with no media queries at all, then add min-width queries at the widths where your content actually breaks — typically one for tablet and one for desktop — rather than copying a device catalogue of breakpoints."
 ---
 
 Mobile internet traffic now accounts for over 72% of global web browsing. In 2026, **Mobile-First [Web Design](/en/services/web-design/)** is not a responsive layout technique bolted onto a desktop comp: it is Google's primary indexing standard and the way you build for the device most of your visitors are holding.
@@ -158,8 +158,14 @@ Implementation details that decide whether the controls actually work:
 
 ```html
 <picture>
-  <source type="image/avif" srcset="/img/hero-480.avif 480w, /img/hero-960.avif 960w" />
-  <source type="image/webp" srcset="/img/hero-480.webp 480w, /img/hero-960.webp 960w" />
+  <source
+    type="image/avif"
+    srcset="/img/hero-480.avif 480w, /img/hero-960.avif 960w"
+  />
+  <source
+    type="image/webp"
+    srcset="/img/hero-480.webp 480w, /img/hero-960.webp 960w"
+  />
   <img
     src="/img/hero-960.webp"
     srcset="/img/hero-480.webp 480w, /img/hero-960.webp 960w"

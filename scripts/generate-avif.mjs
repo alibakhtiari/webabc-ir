@@ -15,14 +15,14 @@
  *
  * Requires sharp (already in devDependencies).
  */
-import { readdir, stat, access } from 'node:fs/promises';
-import { join, dirname, relative } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { readdir, stat, access } from "node:fs/promises";
+import { join, dirname, relative } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const PUBLIC = join(__dirname, '..', 'public');
-const CHECK_ONLY = process.argv.includes('--check');
-const FORCE = process.argv.includes('--force');
+const PUBLIC = join(__dirname, "..", "public");
+const CHECK_ONLY = process.argv.includes("--check");
+const FORCE = process.argv.includes("--force");
 
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -31,9 +31,9 @@ async function walk(dir) {
     const full = join(dir, entry.name);
     if (entry.isDirectory()) {
       // Skip folders that are not optimized for picture/avif (og social cards, tools)
-      if (entry.name === 'tools' || entry.name === 'og') continue;
+      if (entry.name === "tools" || entry.name === "og") continue;
       files.push(...(await walk(full)));
-    } else if (entry.name.toLowerCase().endsWith('.webp')) {
+    } else if (entry.name.toLowerCase().endsWith(".webp")) {
       files.push(full);
     }
   }
@@ -41,21 +41,21 @@ async function walk(dir) {
 }
 
 async function main() {
-  const { default: sharp } = await import('sharp');
+  const { default: sharp } = await import("sharp");
 
   // Handle single file argument
-  const targetArg = process.argv.slice(2).find((arg) => !arg.startsWith('--'));
+  const targetArg = process.argv.slice(2).find((arg) => !arg.startsWith("--"));
   const webpFiles = targetArg
-    ? [targetArg.endsWith('.webp') ? targetArg : `${targetArg}.webp`]
-    : await walk(join(PUBLIC, 'images'));
+    ? [targetArg.endsWith(".webp") ? targetArg : `${targetArg}.webp`]
+    : await walk(join(PUBLIC, "images"));
 
   let converted = 0;
   let skipped = 0;
   let failed = 0;
 
   for (const file of webpFiles) {
-    const avifFile = file.replace(/\.webp$/i, '.avif');
-    const rel = relative(join(__dirname, '..'), file);
+    const avifFile = file.replace(/\.webp$/i, ".avif");
+    const rel = relative(join(__dirname, ".."), file);
 
     const avifExists = await access(avifFile)
       .then(() => true)
@@ -63,7 +63,9 @@ async function main() {
 
     if (CHECK_ONLY) {
       if (!avifExists) {
-        console.log(`MISSING: ${rel} -> ${relative(join(__dirname, '..'), avifFile)}`);
+        console.log(
+          `MISSING: ${rel} -> ${relative(join(__dirname, ".."), avifFile)}`,
+        );
         failed++;
       }
       continue;
@@ -75,7 +77,9 @@ async function main() {
     }
 
     try {
-      await sharp(file, { failOn: 'none' }).avif({ quality: 70, effort: 5 }).toFile(avifFile);
+      await sharp(file, { failOn: "none" })
+        .avif({ quality: 70, effort: 5 })
+        .toFile(avifFile);
       converted++;
       const [a, b] = await Promise.all([stat(avifFile), stat(file)]);
       const pct = (a.size / b.size) * 100;
@@ -91,16 +95,18 @@ async function main() {
       console.error(`\navif: ${failed} missing AVIF files detected.`);
       process.exit(1);
     } else {
-      console.log('avif: all AVIF siblings present.');
+      console.log("avif: all AVIF siblings present.");
     }
     return;
   }
 
-  console.log(`avif: ${converted} converted, ${skipped} up-to-date, ${failed} failed`);
+  console.log(
+    `avif: ${converted} converted, ${skipped} up-to-date, ${failed} failed`,
+  );
   if (failed > 0) process.exit(1);
 }
 
 main().catch((err) => {
-  console.error('avif generation error:', err);
+  console.error("avif generation error:", err);
   process.exit(1);
 });

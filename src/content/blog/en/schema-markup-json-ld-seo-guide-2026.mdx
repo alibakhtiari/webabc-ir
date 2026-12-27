@@ -1,33 +1,33 @@
 ---
-title: 'Schema Markup & JSON-LD Guide 2026: Entity SEO & AEO'
-description: 'Implement Schema.org JSON-LD in 2026: build connected @id entity graphs, validate FAQPage and Service markup, and earn Google and AI search citations.'
-date: '2026-11-15'
-updatedDate: '2026-12-20'
-category: 'SEO'
-author: 'Ali Bakhtiari'
-image: '/images/blog/schema-markup-json-ld-seo-guide-2026.webp'
+title: "Schema Markup & JSON-LD Guide 2026: Entity SEO & AEO"
+description: "Implement Schema.org JSON-LD in 2026: build connected @id entity graphs, validate FAQPage and Service markup, and earn Google and AI search citations."
+date: "2026-11-15"
+updatedDate: "2026-12-20"
+category: "SEO"
+author: "Ali Bakhtiari"
+image: "/images/blog/schema-markup-json-ld-seo-guide-2026.webp"
 readTime: 10
 tags:
-  - 'Schema Markup'
-  - 'JSON-LD Structured Data'
-  - 'FAQ Schema Generator'
-  - 'Entity SEO 2026'
-  - 'Speakable Schema'
-  - 'Answer Engine Optimization'
+  - "Schema Markup"
+  - "JSON-LD Structured Data"
+  - "FAQ Schema Generator"
+  - "Entity SEO 2026"
+  - "Speakable Schema"
+  - "Answer Engine Optimization"
 keyTakeaways:
-  - 'Connected JSON-LD @graph nodes with persistent @id URIs outperform isolated per-widget schema snippets because search and AI parsers resolve brand, service, and page ownership without ambiguity.'
-  - 'Google restricts visual FAQ rich results primarily to authoritative government and health domains, yet FAQPage JSON-LD remains high-leverage for Perplexity, ChatGPT Search, and AI Overviews passage extraction.'
-  - 'Every property inside a JSON-LD script must mirror visible on-page HTML text; hidden claims, fabricated ratings, or dangling @id pointers trigger structured data manual actions or silent graph rejection.'
-  - 'Combining WebPage, SpeakableSpecification, BreadcrumbList, and Service or BlogPosting nodes turns each URL into a machine-verifiable entity card ready for both traditional SERPs and generative engines.'
+  - "Connected JSON-LD @graph nodes with persistent @id URIs outperform isolated per-widget schema snippets because search and AI parsers resolve brand, service, and page ownership without ambiguity."
+  - "Google restricts visual FAQ rich results primarily to authoritative government and health domains, yet FAQPage JSON-LD remains high-leverage for Perplexity, ChatGPT Search, and AI Overviews passage extraction."
+  - "Every property inside a JSON-LD script must mirror visible on-page HTML text; hidden claims, fabricated ratings, or dangling @id pointers trigger structured data manual actions or silent graph rejection."
+  - "Combining WebPage, SpeakableSpecification, BreadcrumbList, and Service or BlogPosting nodes turns each URL into a machine-verifiable entity card ready for both traditional SERPs and generative engines."
 faq:
-  - question: 'Does FAQPage schema still help SEO in 2026 after Google reduced visual FAQ snippets?'
-    answer: 'Yes. While Google limits expandable FAQ rich results in classic SERPs to government and healthcare sites, FAQPage JSON-LD explicitly pairs questions with canonical answers for Google AI Overviews, ChatGPT Search, Perplexity, and voice assistants.'
-  - question: 'Why should JSON-LD nodes use @id references instead of nesting duplicate Organization blocks?'
-    answer: 'Stable @id URIs on your primary domain let every WebPage, Service, and BlogPosting node point to one canonical entity definition, preventing conflicting attributes and consolidating Knowledge Graph signals.'
-  - question: 'What is the safest way to generate and validate JSON-LD markup without syntax errors?'
-    answer: 'Build your baseline graph with a client-side Schema Generator or FAQ Schema Generator, validate JSON syntax in a strict formatter, and verify live rendered HTML in Google Rich Results Test and Schema Markup Validator.'
-  - question: 'Which Schema.org types should never be added without verifiable on-page proof?'
-    answer: 'Never inject AggregateRating, Review, HowTo, QAPage, or SearchAction markup unless the page genuinely hosts user-submitted reviews, community Q&A threads, or a working internal search route.'
+  - question: "Does FAQPage schema still help SEO in 2026 after Google reduced visual FAQ snippets?"
+    answer: "Yes. While Google limits expandable FAQ rich results in classic SERPs to government and healthcare sites, FAQPage JSON-LD explicitly pairs questions with canonical answers for Google AI Overviews, ChatGPT Search, Perplexity, and voice assistants."
+  - question: "Why should JSON-LD nodes use @id references instead of nesting duplicate Organization blocks?"
+    answer: "Stable @id URIs on your primary domain let every WebPage, Service, and BlogPosting node point to one canonical entity definition, preventing conflicting attributes and consolidating Knowledge Graph signals."
+  - question: "What is the safest way to generate and validate JSON-LD markup without syntax errors?"
+    answer: "Build your baseline graph with a client-side Schema Generator or FAQ Schema Generator, validate JSON syntax in a strict formatter, and verify live rendered HTML in Google Rich Results Test and Schema Markup Validator."
+  - question: "Which Schema.org types should never be added without verifiable on-page proof?"
+    answer: "Never inject AggregateRating, Review, HowTo, QAPage, or SearchAction markup unless the page genuinely hosts user-submitted reviews, community Q&A threads, or a working internal search route."
 ---
 
 Structured data has evolved from a cosmetic rich-snippet tactic into the primary machine-readable layer between your website, search crawlers, and generative answer engines. When Googlebot or an AI search crawler parses a commercial service page in 2026, clean JSON-LD determines whether your organization is indexed as a verified entity or treated as unstructured prose.
@@ -91,10 +91,10 @@ To keep your `FAQPage` implementation aligned with search spam policies and genu
 In an Astro, Next.js, or TypeScript codebase, isolate identity generation in a dedicated helper module that enforces trailing slashes and deterministic fragment suffixes:
 
 ```typescript
-export const SITE_ORIGIN = 'https://webabc.ir';
+export const SITE_ORIGIN = "https://webabc.ir";
 
 export function canonicalPageUrl(pathname: string): string {
-  const normalized = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  const normalized = pathname.endsWith("/") ? pathname : `${pathname}/`;
   return `${SITE_ORIGIN}${normalized}`;
 }
 

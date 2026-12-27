@@ -4,13 +4,13 @@ export interface FaqItem {
 }
 
 export interface FaqSchema {
-  '@context': 'https://schema.org';
-  '@type': 'FAQPage';
+  "@context": "https://schema.org";
+  "@type": "FAQPage";
   mainEntity: Array<{
-    '@type': 'Question';
+    "@type": "Question";
     name: string;
     acceptedAnswer: {
-      '@type': 'Answer';
+      "@type": "Answer";
       text: string;
     };
   }>;
@@ -21,13 +21,13 @@ export interface FaqSchema {
  */
 export function buildFaqSchema(items: FaqItem[]): FaqSchema {
   return {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
     mainEntity: items.map((item) => ({
-      '@type': 'Question',
+      "@type": "Question",
       name: item.question,
       acceptedAnswer: {
-        '@type': 'Answer',
+        "@type": "Answer",
         text: item.answer,
       },
     })),

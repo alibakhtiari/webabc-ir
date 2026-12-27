@@ -1,28 +1,36 @@
 ---
-title: 'WebMCP and Agent-Ready Websites: Engineering Guide'
-description: 'Learn how WebMCP, llms.txt, /.well-known/ai-catalog.json, and clean HTML make your website agent-ready for AI browsers, Lighthouse audits, and 2027 search.'
-date: '2026-12-14'
-updatedDate: '2026-12-14'
-category: 'Web Development'
-author: 'Ali Bakhtiari'
-image: '/images/blog/webmcp-agent-ready-websites-guide.webp'
-imageAlt: 'Technical architecture diagram of an agent-ready website exposing WebMCP tools, llms.txt, ai-catalog.json, and JSON-LD schema to AI browsers'
+title: "WebMCP and Agent-Ready Websites: Engineering Guide"
+description: "Learn how WebMCP, llms.txt, /.well-known/ai-catalog.json, and clean HTML make your website agent-ready for AI browsers, Lighthouse audits, and 2027 search."
+date: "2026-12-14"
+updatedDate: "2026-12-14"
+category: "Web Development"
+author: "Ali Bakhtiari"
+image: "/images/blog/webmcp-agent-ready-websites-guide.webp"
+imageAlt: "Technical architecture diagram of an agent-ready website exposing WebMCP tools, llms.txt, ai-catalog.json, and JSON-LD schema to AI browsers"
 readTime: 9
-tags: ['WebMCP', 'Agent-Ready Web', 'llms.txt', 'ai-catalog.json', 'GEO 2027', 'Technical SEO']
+tags:
+  [
+    "WebMCP",
+    "Agent-Ready Web",
+    "llms.txt",
+    "ai-catalog.json",
+    "GEO 2027",
+    "Technical SEO",
+  ]
 keyTakeaways:
-  - 'Agent-ready websites expose machine-readable discovery files (llms.txt and /.well-known/ai-catalog.json), clean server-rendered HTML, and structured WebMCP action contracts.'
-  - 'WebMCP shifts AI browser agents from brittle screenshot scraping to explicit, permissioned tool declarations built directly into page markup and browser APIs.'
-  - 'Pairing llms.txt with Markdown negotiation headers and Schema.org JSON-LD reduces token overhead while improving citation accuracy across AI search engines.'
-  - 'Every agent-readiness layer builds on classic technical SEO: crawlable robots.txt rules, fast server response times, deterministic URLs, and verifiable entity data.'
+  - "Agent-ready websites expose machine-readable discovery files (llms.txt and /.well-known/ai-catalog.json), clean server-rendered HTML, and structured WebMCP action contracts."
+  - "WebMCP shifts AI browser agents from brittle screenshot scraping to explicit, permissioned tool declarations built directly into page markup and browser APIs."
+  - "Pairing llms.txt with Markdown negotiation headers and Schema.org JSON-LD reduces token overhead while improving citation accuracy across AI search engines."
+  - "Every agent-readiness layer builds on classic technical SEO: crawlable robots.txt rules, fast server response times, deterministic URLs, and verifiable entity data."
 faq:
-  - question: 'What is WebMCP and how does it differ from backend MCP servers?'
-    answer: 'Backend MCP servers connect AI clients to private APIs over stdio or HTTP, whereas WebMCP lets websites declare interactive browser-side tools and structured inputs directly inside a web page so AI browsers can execute user-approved actions without fragile DOM scraping.'
-  - question: 'Do I still need llms.txt if I already publish JSON-LD and a sitemap?'
-    answer: 'Yes. XML sitemaps list URLs without explaining site hierarchy, and JSON-LD encodes page-level entities. An llms.txt index acts as a compact Markdown directory that points AI crawlers and agents directly to your highest-signal pages, service scopes, and Markdown mirrors.'
-  - question: 'Where should ai-catalog.json live on my domain?'
-    answer: 'Publish the canonical file at /.well-known/ai-catalog.json so automated discovery tools and Lighthouse agent-readiness checks find it immediately, and keep a synchronized mirror at /ai-catalog.json if existing tooling already reads the root path.'
-  - question: 'Does agent-readiness require rebuilding my site on a new framework?'
-    answer: 'No. Most sites can add robots.txt rules for AI search bots, static llms.txt and /.well-known/ai-catalog.json manifests, clean JSON-LD, and progressive WebMCP form annotations without replacing their CMS or backend stack.'
+  - question: "What is WebMCP and how does it differ from backend MCP servers?"
+    answer: "Backend MCP servers connect AI clients to private APIs over stdio or HTTP, whereas WebMCP lets websites declare interactive browser-side tools and structured inputs directly inside a web page so AI browsers can execute user-approved actions without fragile DOM scraping."
+  - question: "Do I still need llms.txt if I already publish JSON-LD and a sitemap?"
+    answer: "Yes. XML sitemaps list URLs without explaining site hierarchy, and JSON-LD encodes page-level entities. An llms.txt index acts as a compact Markdown directory that points AI crawlers and agents directly to your highest-signal pages, service scopes, and Markdown mirrors."
+  - question: "Where should ai-catalog.json live on my domain?"
+    answer: "Publish the canonical file at /.well-known/ai-catalog.json so automated discovery tools and Lighthouse agent-readiness checks find it immediately, and keep a synchronized mirror at /ai-catalog.json if existing tooling already reads the root path."
+  - question: "Does agent-readiness require rebuilding my site on a new framework?"
+    answer: "No. Most sites can add robots.txt rules for AI search bots, static llms.txt and /.well-known/ai-catalog.json manifests, clean JSON-LD, and progressive WebMCP form annotations without replacing their CMS or backend stack."
 ---
 
 AI browsers and automated shopping or research assistants no longer stop at reading blog posts. They compare specifications, fill quote forms, check pricing tiers, and return structured recommendations to buyers who never open a traditional tab. Websites built only for visual clicks force those agents to guess button labels from screenshots and brittle CSS selectors, which breaks whenever a layout shifts.

@@ -16,31 +16,31 @@
  *
  * Re-run if the Google Fonts URL in GOOGLE_CSS changes.
  */
-import fs from 'node:fs/promises';
-import path from 'node:path';
+import fs from "node:fs/promises";
+import path from "node:path";
 
 const ROOT = process.cwd();
-const OUT_DIR = path.join(ROOT, 'public/fonts/ar');
-const OUT_CSS = path.join(ROOT, 'public/fonts/ar-fonts.css');
+const OUT_DIR = path.join(ROOT, "public/fonts/ar");
+const OUT_CSS = path.join(ROOT, "public/fonts/ar-fonts.css");
 
 // The same URL Layout.astro used to load — wght list and display=swap preserved.
 const GOOGLE_CSS =
-  'https://fonts.googleapis.com/css2?' +
-  'family=IBM+Plex+Sans+Arabic:wght@400;500;600;700' +
-  '&family=Cairo:wght@400;600;700;800&display=swap';
+  "https://fonts.googleapis.com/css2?" +
+  "family=IBM+Plex+Sans+Arabic:wght@400;500;600;700" +
+  "&family=Cairo:wght@400;600;700;800&display=swap";
 
 // Google only serves woff2 to a browser-capable UA; a default curl UA gets ttf.
 const UA =
-  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) ' +
-  'AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36';
+  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) " +
+  "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36";
 
 const slugify = (s) =>
   s
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 
-const res = await fetch(GOOGLE_CSS, { headers: { 'User-Agent': UA } });
+const res = await fetch(GOOGLE_CSS, { headers: { "User-Agent": UA } });
 if (!res.ok) throw new Error(`stylesheet fetch failed: ${res.status}`);
 const css = await res.text();
 
@@ -48,7 +48,7 @@ const blocks = [];
 const re = /\/\*\s*([a-z-]+)\s*\*\/\s*@font-face\s*\{([^}]*)\}/g;
 let m;
 while ((m = re.exec(css)) !== null) blocks.push({ subset: m[1], body: m[2] });
-if (blocks.length === 0) throw new Error('no @font-face blocks parsed');
+if (blocks.length === 0) throw new Error("no @font-face blocks parsed");
 
 // Cairo ships as a variable font: Google emits one woff2 per subset and reuses it
 // across every weight, so 28 @font-face blocks resolve to 19 distinct files.
@@ -58,7 +58,8 @@ const parsed = blocks.map((b) => {
   const fam = /font-family:\s*'([^']+)'/.exec(b.body)?.[1];
   const weight = /font-weight:\s*(\d+)/.exec(b.body)?.[1];
   const url = /src:\s*url\(([^)]+)\)/.exec(b.body)?.[1];
-  if (!fam || !weight || !url) throw new Error(`unparsable block: ${b.body.slice(0, 80)}`);
+  if (!fam || !weight || !url)
+    throw new Error(`unparsable block: ${b.body.slice(0, 80)}`);
   return { ...b, fam, weight, url };
 });
 
@@ -108,7 +109,7 @@ const header = `/*
 
 `;
 
-await fs.writeFile(OUT_CSS, header + rendered.join('\n\n') + '\n');
+await fs.writeFile(OUT_CSS, header + rendered.join("\n\n") + "\n");
 
 console.log(`blocks : ${rendered.length}`);
 console.log(`files  : ${byUrl.size} -> public/fonts/ar/`);

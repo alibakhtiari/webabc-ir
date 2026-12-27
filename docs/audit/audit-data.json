@@ -4,7 +4,12 @@
     "date": "2026-09-22",
     "supersedes": "the 2026-09-21 audit (removed from the tree; see git 8e06389)",
     "data_source": "webabc.ir-Performance-on-Search-2026-09-21.xlsx",
-    "gsc_window": { "from": "2026-06-19", "to": "2026-09-18", "days": 92, "search_type": "Web" },
+    "gsc_window": {
+      "from": "2026-06-19",
+      "to": "2026-09-18",
+      "days": 92,
+      "search_type": "Web"
+    },
     "stack": {
       "framework": "Astro 7",
       "output": "static",
@@ -62,8 +67,18 @@
         "impressions": 399,
         "impr_per_day": 33
       },
-      { "month": "2026-07", "clicks": 9, "impressions": 845, "impr_per_day": 27 },
-      { "month": "2026-08", "clicks": 60, "impressions": 17298, "impr_per_day": 558 },
+      {
+        "month": "2026-07",
+        "clicks": 9,
+        "impressions": 845,
+        "impr_per_day": 27
+      },
+      {
+        "month": "2026-08",
+        "clicks": 60,
+        "impressions": 17298,
+        "impr_per_day": 558
+      },
       {
         "month": "2026-09",
         "partial_to": "2026-09-18",
@@ -73,9 +88,27 @@
       }
     ],
     "devices": [
-      { "device": "Desktop", "clicks": 81, "impressions": 18700, "ctr": 0.0043, "position": 18.34 },
-      { "device": "Mobile", "clicks": 43, "impressions": 12768, "ctr": 0.0034, "position": 14.5 },
-      { "device": "Tablet", "clicks": 0, "impressions": 93, "ctr": 0.0, "position": 29.4 }
+      {
+        "device": "Desktop",
+        "clicks": 81,
+        "impressions": 18700,
+        "ctr": 0.0043,
+        "position": 18.34
+      },
+      {
+        "device": "Mobile",
+        "clicks": 43,
+        "impressions": 12768,
+        "ctr": 0.0034,
+        "position": 14.5
+      },
+      {
+        "device": "Tablet",
+        "clicks": 0,
+        "impressions": 93,
+        "ctr": 0.0,
+        "position": 29.4
+      }
     ],
     "countries_top": [
       {
@@ -100,11 +133,34 @@
         "ctr": 0.0,
         "position": 24.32
       },
-      { "country": "India", "clicks": 6, "impressions": 1253, "ctr": 0.0048, "position": 18.6 },
-      { "country": "Germany", "clicks": 0, "impressions": 1160, "ctr": 0.0, "position": 20.59 },
-      { "country": "Canada", "clicks": 1, "impressions": 991, "ctr": 0.001, "position": 14.13 }
+      {
+        "country": "India",
+        "clicks": 6,
+        "impressions": 1253,
+        "ctr": 0.0048,
+        "position": 18.6
+      },
+      {
+        "country": "Germany",
+        "clicks": 0,
+        "impressions": 1160,
+        "ctr": 0.0,
+        "position": 20.59
+      },
+      {
+        "country": "Canada",
+        "clicks": 1,
+        "impressions": 991,
+        "ctr": 0.001,
+        "position": 14.13
+      }
     ],
-    "zero_click": { "queries": 398, "of_queries": 416, "share": 0.96, "impression_share": 0.716 },
+    "zero_click": {
+      "queries": 398,
+      "of_queries": 416,
+      "share": 0.96,
+      "impression_share": 0.716
+    },
     "title_headline_cluster": {
       "queries": 23,
       "impressions": 23814,
@@ -209,7 +265,14 @@
     "tools_note": "plus /tools/ hub; README claims 24, llms.txt claims 23 - both wrong",
     "services": 11,
     "service_areas": 6,
-    "service_area_slugs": ["dubai", "tehran", "muscat", "qazvin", "abu-dhabi", "riyadh"],
+    "service_area_slugs": [
+      "dubai",
+      "tehran",
+      "muscat",
+      "qazvin",
+      "abu-dhabi",
+      "riyadh"
+    ],
     "sitemap": {
       "urls": 306,
       "per_lang": 102,
@@ -219,7 +282,11 @@
       "homepage_included": false
     },
     "markdown_siblings": 205,
-    "content_coverage": { "faq": "108/108", "key_takeaways": "108/108", "updatedDate": "96/108" }
+    "content_coverage": {
+      "faq": "108/108",
+      "key_takeaways": "108/108",
+      "updatedDate": "96/108"
+    }
   },
 
   "content": {
@@ -247,7 +314,11 @@
         "2026-09-05": 1,
         "2025-01-24": 1
       },
-      "updated_date_distribution_en": { "2026-08-18": 26, "2026-09-21": 4, "2026-09-14": 2 },
+      "updated_date_distribution_en": {
+        "2026-08-18": 26,
+        "2026-09-21": 4,
+        "2026-09-14": 2
+      },
       "posts_predating_2026_08_07": 1,
       "risk": "mass-production signal under May 2026 Core Update and March/June 2026 spam provisions"
     },
@@ -270,7 +341,10 @@
         "id": "B",
         "topic": "wordpress vs custom",
         "severity": "medium",
-        "posts": ["wordpress-vs-custom-development", "wordpress-vs-custom-development-guide-2026"],
+        "posts": [
+          "wordpress-vs-custom-development",
+          "wordpress-vs-custom-development-guide-2026"
+        ],
         "body_similarity": 0.037,
         "action": "differentiate titles or merge"
       },
@@ -366,7 +440,13 @@
       "WebSite",
       "FAQPage"
     ],
-    "tool_page_blocks": ["Organization", "WebSite", "WebApplication", "BreadcrumbList", "FAQPage"],
+    "tool_page_blocks": [
+      "Organization",
+      "WebSite",
+      "WebApplication",
+      "BreadcrumbList",
+      "FAQPage"
+    ],
     "blog_page_blocks": [
       "Organization",
       "WebSite",
@@ -573,7 +653,12 @@
         "web design agency qazvin / طراحی سایت در قزوین",
         "best headline analyzer tool"
       ],
-      "surfaces": ["ChatGPT Search", "Perplexity", "Google AI Overviews", "Gemini"],
+      "surfaces": [
+        "ChatGPT Search",
+        "Perplexity",
+        "Google AI Overviews",
+        "Gemini"
+      ],
       "cadence": "monthly"
     },
     "markdown_duplicates_risk": "205 indexable .md URLs split citation attribution between …/post/ and …/post/index.md",
@@ -614,7 +699,11 @@
       "brotli": true,
       "cache": "public, max-age=31536000, immutable"
     },
-    "js": { "files": 1, "bytes": 13828, "note": "near-floor for a 300-page site" },
+    "js": {
+      "files": 1,
+      "bytes": 13828,
+      "note": "near-floor for a 300-page site"
+    },
     "cache": {
       "html_declared": "public, max-age=3600, must-revalidate (/*.html rule)",
       "html_actual": "public, max-age=0, must-revalidate",
@@ -633,7 +722,10 @@
       "en": 0,
       "fa": 0,
       "ar": 2,
-      "ar_origins": ["https://fonts.googleapis.com", "https://fonts.gstatic.com"]
+      "ar_origins": [
+        "https://fonts.googleapis.com",
+        "https://fonts.gstatic.com"
+      ]
     },
     "score_estimated": 75,
     "images_score": 84

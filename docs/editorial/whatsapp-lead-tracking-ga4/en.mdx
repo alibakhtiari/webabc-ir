@@ -1,28 +1,34 @@
 ---
-title: 'Track WhatsApp Leads With GA4 and a Lead Log'
-description: 'Measure WhatsApp button clicks in GA4, confirm sales inquiries in a lead log, and reconcile results without sending phone numbers or chat text to analytics.'
-date: '2026-12-15'
-updatedDate: '2026-12-15'
-category: 'Digital Marketing'
-author: 'Ali Bakhtiari'
-image: '/images/blog/whatsapp-lead-tracking-ga4.webp'
-imageAlt: 'Diagram showing a website button click measured in GA4 and a received inquiry recorded in a private log'
-tags: ['WhatsApp Leads', 'Google Analytics 4', 'Lead Attribution', 'Analytics Privacy']
+title: "Track WhatsApp Leads With GA4 and a Lead Log"
+description: "Measure WhatsApp button clicks in GA4, confirm sales inquiries in a lead log, and reconcile results without sending phone numbers or chat text to analytics."
+date: "2026-12-15"
+updatedDate: "2026-12-15"
+category: "Digital Marketing"
+author: "Ali Bakhtiari"
+image: "/images/blog/whatsapp-lead-tracking-ga4.webp"
+imageAlt: "Diagram showing a website button click measured in GA4 and a received inquiry recorded in a private log"
+tags:
+  [
+    "WhatsApp Leads",
+    "Google Analytics 4",
+    "Lead Attribution",
+    "Analytics Privacy",
+  ]
 readTime: 9
 keyTakeaways:
-  - 'Measure website button clicks as contact intent and separately record messages the team receives.'
-  - 'Send GA4 only approved placement and language labels, with no full destination URL or chat text.'
-  - 'Use an optional shared placement code for aggregate reconciliation and leave unknown sources unknown.'
-  - 'Test opened chats, abandoned chats, opt-outs, received messages and duplicated events before reporting.'
+  - "Measure website button clicks as contact intent and separately record messages the team receives."
+  - "Send GA4 only approved placement and language labels, with no full destination URL or chat text."
+  - "Use an optional shared placement code for aggregate reconciliation and leave unknown sources unknown."
+  - "Test opened chats, abandoned chats, opt-outs, received messages and duplicated events before reporting."
 faq:
-  - question: 'Can GA4 tell whether someone sent the WhatsApp message?'
-    answer: 'A website click event only confirms a button interaction. Record received messages through your authorized inbox or lead workflow.'
-  - question: 'Should a WhatsApp click be a key event?'
-    answer: 'It can be tracked as a contact intent metric if clearly named. Keep the count separate from actual inquiries and qualified leads.'
-  - question: 'What can go into the GA4 payload?'
-    answer: 'Use allowlisted labels for button placement and site language. Avoid full WhatsApp URLs, phone numbers, message text, and CRM identifiers.'
-  - question: 'How should missing source information be recorded?'
-    answer: 'Use unknown unless a visitor voluntarily supplies a valid shared source code or the team has independently verified the source.'
+  - question: "Can GA4 tell whether someone sent the WhatsApp message?"
+    answer: "A website click event only confirms a button interaction. Record received messages through your authorized inbox or lead workflow."
+  - question: "Should a WhatsApp click be a key event?"
+    answer: "It can be tracked as a contact intent metric if clearly named. Keep the count separate from actual inquiries and qualified leads."
+  - question: "What can go into the GA4 payload?"
+    answer: "Use allowlisted labels for button placement and site language. Avoid full WhatsApp URLs, phone numbers, message text, and CRM identifiers."
+  - question: "How should missing source information be recorded?"
+    answer: "Use unknown unless a visitor voluntarily supplies a valid shared source code or the team has independently verified the source."
 ---
 
 When someone taps a WhatsApp button, your website can record the click. Your team can confirm an inquiry only after receiving and reviewing the message. Keep those observations separate, and use a shared placement label to compare them where attribution is available.

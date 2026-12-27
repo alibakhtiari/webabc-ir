@@ -1,32 +1,32 @@
 ---
-title: 'Multilingual SEO, Hreflang & RTL Architecture Guide 2026'
-description: 'Engineer multilingual websites in 2026: configure reciprocal hreflang clusters, build CSS logical RTL/LTR layouts, and scale Arabic, Persian, and English SEO.'
-date: '2026-11-17'
-updatedDate: '2026-12-20'
-category: 'Web Development'
-author: 'Ali Bakhtiari'
-image: '/images/blog/multilingual-seo-hreflang-rtl-guide-2026.webp'
+title: "Multilingual SEO, Hreflang & RTL Architecture Guide 2026"
+description: "Engineer multilingual websites in 2026: configure reciprocal hreflang clusters, build CSS logical RTL/LTR layouts, and scale Arabic, Persian, and English SEO."
+date: "2026-11-17"
+updatedDate: "2026-12-20"
+category: "Web Development"
+author: "Ali Bakhtiari"
+image: "/images/blog/multilingual-seo-hreflang-rtl-guide-2026.webp"
 readTime: 8
 tags:
-  - 'Multilingual SEO'
-  - 'Hreflang Implementation'
-  - 'RTL Web Design'
-  - 'International SEO 2026'
-  - 'Arabic & Persian UX'
-  - 'Astro Multilingual Routing'
+  - "Multilingual SEO"
+  - "Hreflang Implementation"
+  - "RTL Web Design"
+  - "International SEO 2026"
+  - "Arabic & Persian UX"
+  - "Astro Multilingual Routing"
 keyTakeaways:
-  - 'Subdirectory routing (/en/, /fa/, /ar/) consolidates domain authority, edge caching rules, and analytics onto one canonical host far more effectively than split country subdomains.'
-  - 'Every hreflang cluster must be 100% reciprocal, self-referencing, and paired with an x-default fallback URL, while keeping root / geo-routing on an uncached HTTP 302 rather than a 301.'
-  - 'Replacing physical CSS utilities (ml-*, pr-*, left-*) with CSS Logical Properties (ms-*, pe-*, start-*) eliminates fragile RTL overrides across Arabic, Persian, and English interfaces.'
-  - 'True localization adapts typography, numeral systems, regional payment rails, and search intent per market rather than machine-translating English copy word for word.'
+  - "Subdirectory routing (/en/, /fa/, /ar/) consolidates domain authority, edge caching rules, and analytics onto one canonical host far more effectively than split country subdomains."
+  - "Every hreflang cluster must be 100% reciprocal, self-referencing, and paired with an x-default fallback URL, while keeping root / geo-routing on an uncached HTTP 302 rather than a 301."
+  - "Replacing physical CSS utilities (ml-*, pr-*, left-*) with CSS Logical Properties (ms-*, pe-*, start-*) eliminates fragile RTL overrides across Arabic, Persian, and English interfaces."
+  - "True localization adapts typography, numeral systems, regional payment rails, and search intent per market rather than machine-translating English copy word for word."
 faq:
-  - question: 'Should a multilingual website use subdirectories, subdomains, or separate country domains for SEO?'
-    answer: 'Subdirectories such as /en/, /fa/, and /ar/ on a single primary domain are the strongest default for most businesses because backlinks, crawl budget, TLS certificates, and edge Workers share unified authority without fragmenting infrastructure.'
-  - question: 'Why must a root geo-IP redirect use HTTP 302 instead of HTTP 301 on a multilingual site?'
-    answer: 'A permanent 301 redirect gets cached by browsers and search crawlers based on the bot IP location—typically in the United States—trapping international visitors in one locale and hiding sibling language folders from indexation.'
-  - question: 'What breaks hreflang tags most frequently during website redesigns?'
-    answer: 'Non-reciprocal return links, pointing hreflang tags at 301-redirected or non-canonical URLs, missing trailing slashes, and translating a blog slug in one language without publishing its sibling routes cause search engines to ignore the cluster.'
-  - question: 'How do CSS Logical Properties simplify mixed RTL and LTR web development?'
+  - question: "Should a multilingual website use subdirectories, subdomains, or separate country domains for SEO?"
+    answer: "Subdirectories such as /en/, /fa/, and /ar/ on a single primary domain are the strongest default for most businesses because backlinks, crawl budget, TLS certificates, and edge Workers share unified authority without fragmenting infrastructure."
+  - question: "Why must a root geo-IP redirect use HTTP 302 instead of HTTP 301 on a multilingual site?"
+    answer: "A permanent 301 redirect gets cached by browsers and search crawlers based on the bot IP location—typically in the United States—trapping international visitors in one locale and hiding sibling language folders from indexation."
+  - question: "What breaks hreflang tags most frequently during website redesigns?"
+    answer: "Non-reciprocal return links, pointing hreflang tags at 301-redirected or non-canonical URLs, missing trailing slashes, and translating a blog slug in one language without publishing its sibling routes cause search engines to ignore the cluster."
+  - question: "How do CSS Logical Properties simplify mixed RTL and LTR web development?"
     answer: 'Logical properties like margin-inline-start (ms-*), padding-inline-end (pe-*), and border-inline-start (border-s-*) flip automatically based on the HTML dir="rtl" or dir="ltr" attribute without duplicating stylesheets.'
 ---
 
@@ -60,10 +60,26 @@ Every indexable HTML document (or XML sitemap `<url>` entry) in a trilingual sit
 
 ```html
 <link rel="canonical" href="https://webabc.ir/en/export-web-design/" />
-<link rel="alternate" hreflang="en" href="https://webabc.ir/en/export-web-design/" />
-<link rel="alternate" hreflang="fa" href="https://webabc.ir/fa/export-web-design/" />
-<link rel="alternate" hreflang="ar" href="https://webabc.ir/ar/export-web-design/" />
-<link rel="alternate" hreflang="x-default" href="https://webabc.ir/en/export-web-design/" />
+<link
+  rel="alternate"
+  hreflang="en"
+  href="https://webabc.ir/en/export-web-design/"
+/>
+<link
+  rel="alternate"
+  hreflang="fa"
+  href="https://webabc.ir/fa/export-web-design/"
+/>
+<link
+  rel="alternate"
+  hreflang="ar"
+  href="https://webabc.ir/ar/export-web-design/"
+/>
+<link
+  rel="alternate"
+  hreflang="x-default"
+  href="https://webabc.ir/en/export-web-design/"
+/>
 ```
 
 ### Avoiding the HTTP 301 Root Redirect Trap

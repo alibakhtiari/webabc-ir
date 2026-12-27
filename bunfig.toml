@@ -22,7 +22,13 @@ minimumReleaseAgeExcludes = [
 backend = "clonefile"
 
 [lint]
-ignorePatterns = ["dist/**", ".astro/**", "node_modules/**", "public/**", "src/generated/**"]
+ignorePatterns = [
+  "dist/**",
+  ".astro/**",
+  "node_modules/**",
+  "public/**",
+  "src/generated/**",
+]
 
 [lint.categories]
 correctness = "error"

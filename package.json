@@ -5,15 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "manifests": "node scripts/resolve-sitemap-lastmod.mjs && node scripts/generate-og-manifest.mjs",
-    "llms": "node scripts/generate-llms-index.mjs && node scripts/generate-llms-full.mjs",
-    "avif": "node scripts/generate-avif.mjs",
-    "avif:check": "node scripts/generate-avif.mjs --check",
-    "build": "bun run manifests && bun run llms && node scripts/generate-ai-catalog.mjs && astro build && node scripts/generate-markdown-representations.mjs && node scripts/verify-hreflang-parity.mjs",
+    "manifests": "bun scripts/resolve-sitemap-lastmod.mjs && bun scripts/generate-og-manifest.mjs",
+    "llms": "bun scripts/generate-llms-index.mjs && bun scripts/generate-llms-full.mjs",
+    "avif": "bun scripts/generate-avif.mjs",
+    "avif:check": "bun scripts/generate-avif.mjs --check",
+    "build": "bun run manifests && bun run llms && bun scripts/generate-ai-catalog.mjs && astro build && bun scripts/generate-markdown-representations.mjs && bun scripts/verify-hreflang-parity.mjs",
     "preview": "astro preview",
-    "deploy": "bun run build && wrangler deploy",
-    "indexnow": "node scripts/submit-indexnow.mjs",
-    "indexnow:all": "node scripts/submit-indexnow.mjs --all",
+    "deploy": "bun run build && cf deploy dist",
+    "indexnow": "bun scripts/submit-indexnow.mjs",
+    "indexnow:all": "bun scripts/submit-indexnow.mjs --all",
     "lint": "bun lint --no-script",
     "lint:ox": "bun lint --no-script",
     "lint:fix": "bun lint --no-script --fix",
@@ -41,8 +41,7 @@
     "@types/qrcode": "^1.5.6",
     "cf": "^1.4.0",
     "sharp": "^0.35.6",
-    "tailwindcss": "^4.3.5",
-    "wrangler": "^4.177.0"
+    "tailwindcss": "^4.3.5"
   },
   "trustedDependencies": [
     "fsevents",

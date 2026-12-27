@@ -1,4 +1,4 @@
-import { Resend } from 'resend';
+import { Resend } from "resend";
 
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -13,128 +13,132 @@ interface Env {
 // which is what this project's `npm run deploy` (`wrangler deploy`) does. This
 // file replaces both, ported 1:1, so the logic they implemented actually runs.
 
-const PERSIAN_COUNTRIES = ['IR', 'AF', 'TJ'];
+const PERSIAN_COUNTRIES = ["IR", "AF", "TJ"];
 const ARABIC_COUNTRIES = [
-  'SA',
-  'AE',
-  'QA',
-  'KW',
-  'BH',
-  'OM',
-  'IQ',
-  'EG',
-  'LB',
-  'JO',
-  'SY',
-  'YE',
-  'PS',
-  'SD',
-  'LY',
-  'MA',
-  'DZ',
-  'TN',
-  'MR',
+  "SA",
+  "AE",
+  "QA",
+  "KW",
+  "BH",
+  "OM",
+  "IQ",
+  "EG",
+  "LB",
+  "JO",
+  "SY",
+  "YE",
+  "PS",
+  "SD",
+  "LY",
+  "MA",
+  "DZ",
+  "TN",
+  "MR",
 ];
 
 // Only the real production domain should be indexable. Any other hostname this
 // Worker answers on (workers.dev preview URL, staging domains, etc.) gets a
 // noindex header so it can never compete with the canonical site in search.
-const CANONICAL_HOST = 'webabc.ir';
-const CONTENT_SIGNAL = 'ai-train=yes, search=yes, ai-input=yes';
+const CANONICAL_HOST = "webabc.ir";
+const CONTENT_SIGNAL = "ai-train=yes, search=yes, ai-input=yes";
 
 export const STATIC_REDIRECTS: Record<string, string> = {
   // Sitemaps & Feeds
-  '/sitemap.xml': '/sitemap-index.xml',
-  '/sitemap_index.xml': '/sitemap-index.xml',
-  '/post-sitemap.xml': '/sitemap-index.xml',
-  '/page-sitemap.xml': '/sitemap-index.xml',
-  '/product-sitemap.xml': '/sitemap-index.xml',
-  '/category-sitemap.xml': '/sitemap-index.xml',
-  '/product_brand-sitemap.xml': '/sitemap-index.xml',
-  '/product_cat-sitemap.xml': '/sitemap-index.xml',
-  '/author-sitemap.xml': '/sitemap-index.xml',
-  '/video-sitemap.xml': '/sitemap-index.xml',
-  '/local-sitemap.xml': '/sitemap-index.xml',
-  '/locations.kml': '/sitemap-index.xml',
-  '/main-sitemap.xsl': '/sitemap-index.xml',
+  "/sitemap.xml": "/sitemap-index.xml",
+  "/sitemap_index.xml": "/sitemap-index.xml",
+  "/post-sitemap.xml": "/sitemap-index.xml",
+  "/page-sitemap.xml": "/sitemap-index.xml",
+  "/product-sitemap.xml": "/sitemap-index.xml",
+  "/category-sitemap.xml": "/sitemap-index.xml",
+  "/product_brand-sitemap.xml": "/sitemap-index.xml",
+  "/product_cat-sitemap.xml": "/sitemap-index.xml",
+  "/author-sitemap.xml": "/sitemap-index.xml",
+  "/video-sitemap.xml": "/sitemap-index.xml",
+  "/local-sitemap.xml": "/sitemap-index.xml",
+  "/locations.kml": "/sitemap-index.xml",
+  "/main-sitemap.xsl": "/sitemap-index.xml",
 
   // Legacy WordPress Font Assets
-  '/wp-content/uploads/2024/10/IRANSansXFaNum-Regular.woff2': '/fonts/rtl.woff2',
+  "/wp-content/uploads/2024/10/IRANSansXFaNum-Regular.woff2":
+    "/fonts/rtl.woff2",
 
   // Tool legacy slugs
-  '/en/tools/seo-title-analyzer': '/en/tools/headline-analyzer/',
-  '/fa/tools/seo-title-analyzer': '/fa/tools/headline-analyzer/',
-  '/ar/tools/seo-title-analyzer': '/ar/tools/headline-analyzer/',
-  '/en/tools/seo-title-checker': '/en/tools/headline-analyzer/',
-  '/fa/tools/seo-title-checker': '/fa/tools/headline-analyzer/',
-  '/ar/tools/seo-title-checker': '/ar/tools/headline-analyzer/',
-  '/en/tools/serp-preview': '/en/tools/headline-analyzer/',
-  '/fa/tools/serp-preview': '/fa/tools/headline-analyzer/',
-  '/ar/tools/serp-preview': '/ar/tools/headline-analyzer/',
-  '/en/tools/serp-preview/': '/en/tools/headline-analyzer/',
-  '/fa/tools/serp-preview/': '/fa/tools/headline-analyzer/',
-  '/ar/tools/serp-preview/': '/ar/tools/headline-analyzer/',
-  '/en/tools/meta-tag-generator': '/en/tools/meta-generator/',
-  '/fa/tools/meta-tag-generator': '/fa/tools/meta-generator/',
-  '/ar/tools/meta-tag-generator': '/ar/tools/meta-generator/',
+  "/en/tools/seo-title-analyzer": "/en/tools/headline-analyzer/",
+  "/fa/tools/seo-title-analyzer": "/fa/tools/headline-analyzer/",
+  "/ar/tools/seo-title-analyzer": "/ar/tools/headline-analyzer/",
+  "/en/tools/seo-title-checker": "/en/tools/headline-analyzer/",
+  "/fa/tools/seo-title-checker": "/fa/tools/headline-analyzer/",
+  "/ar/tools/seo-title-checker": "/ar/tools/headline-analyzer/",
+  "/en/tools/serp-preview": "/en/tools/headline-analyzer/",
+  "/fa/tools/serp-preview": "/fa/tools/headline-analyzer/",
+  "/ar/tools/serp-preview": "/ar/tools/headline-analyzer/",
+  "/en/tools/serp-preview/": "/en/tools/headline-analyzer/",
+  "/fa/tools/serp-preview/": "/fa/tools/headline-analyzer/",
+  "/ar/tools/serp-preview/": "/ar/tools/headline-analyzer/",
+  "/en/tools/meta-tag-generator": "/en/tools/meta-generator/",
+  "/fa/tools/meta-tag-generator": "/fa/tools/meta-generator/",
+  "/ar/tools/meta-tag-generator": "/ar/tools/meta-generator/",
 
   // Services
-  '/en/services/modern-web-development': '/en/services/web-development/',
-  '/fa/services/modern-web-development': '/fa/services/web-development/',
-  '/ar/services/modern-web-development': '/ar/services/web-development/',
-  '/en/local-seo-services': '/en/services/seo/',
-  '/en/local-seo': '/en/services/seo/',
-  '/fa/local-seo': '/fa/services/seo/',
-  '/ar/local-seo': '/ar/services/seo/',
-  '/en/seo-services': '/en/services/seo/',
-  '/ar/seo-services': '/ar/services/seo/',
-  '/fa/web-design': '/fa/services/web-design/',
-  '/fa/web-development-services': '/fa/services/web-development/',
-  '/ar/web-development-services': '/ar/services/web-development/',
+  "/en/services/modern-web-development": "/en/services/web-development/",
+  "/fa/services/modern-web-development": "/fa/services/web-development/",
+  "/ar/services/modern-web-development": "/ar/services/web-development/",
+  "/en/local-seo-services": "/en/services/seo/",
+  "/en/local-seo": "/en/services/seo/",
+  "/fa/local-seo": "/fa/services/seo/",
+  "/ar/local-seo": "/ar/services/seo/",
+  "/en/seo-services": "/en/services/seo/",
+  "/ar/seo-services": "/ar/services/seo/",
+  "/fa/web-design": "/fa/services/web-design/",
+  "/fa/web-development-services": "/fa/services/web-development/",
+  "/ar/web-development-services": "/ar/services/web-development/",
 
   // Service Areas
-  '/en/dubai': '/en/service-areas/dubai/',
-  '/ar/dubai': '/ar/service-areas/dubai/',
+  "/en/dubai": "/en/service-areas/dubai/",
+  "/ar/dubai": "/ar/service-areas/dubai/",
 
   // Portfolio
-  '/en/case-studies': '/en/portfolio/',
-  '/en/portfolio/1': '/en/portfolio/samake-alpha/',
-  '/ar/portfolio/1': '/ar/portfolio/samake-alpha/',
-  '/en/portfolio/2': '/en/portfolio/samake-bartar/',
-  '/ar/portfolio/2': '/ar/portfolio/samake-bartar/',
-  '/ar/portfolio/4': '/ar/portfolio/zeytoun-masoud/',
-  '/en/portfolio/5': '/en/portfolio/ramzarz-negaran/',
-  '/ar/portfolio/5': '/ar/portfolio/ramzarz-negaran/',
-  '/fa/portfolio/7': '/fa/portfolio/4-seasons-carpet-clean/',
-  '/ar/portfolio/7': '/ar/portfolio/4-seasons-carpet-clean/',
-  '/en/portfolio/10': '/en/portfolio/samake-alpha/',
-  '/ar/portfolio/10': '/ar/portfolio/samake-alpha/',
+  "/en/case-studies": "/en/portfolio/",
+  "/en/portfolio/1": "/en/portfolio/samake-alpha/",
+  "/ar/portfolio/1": "/ar/portfolio/samake-alpha/",
+  "/en/portfolio/2": "/en/portfolio/samake-bartar/",
+  "/ar/portfolio/2": "/ar/portfolio/samake-bartar/",
+  "/ar/portfolio/4": "/ar/portfolio/zeytoun-masoud/",
+  "/en/portfolio/5": "/en/portfolio/ramzarz-negaran/",
+  "/ar/portfolio/5": "/ar/portfolio/ramzarz-negaran/",
+  "/fa/portfolio/7": "/fa/portfolio/4-seasons-carpet-clean/",
+  "/ar/portfolio/7": "/ar/portfolio/4-seasons-carpet-clean/",
+  "/en/portfolio/10": "/en/portfolio/samake-alpha/",
+  "/ar/portfolio/10": "/ar/portfolio/samake-alpha/",
 
   // Blog 2025 legacy slugs
-  '/en/blog/seo-best-practices-2025': '/en/blog/seo-best-practices/',
-  '/fa/blog/seo-best-practices-2025': '/fa/blog/seo-best-practices/',
-  '/ar/blog/seo-best-practices-2025': '/ar/blog/seo-best-practices/',
-  '/en/blog/best-seo-tools-2025': '/en/blog/best-seo-tools/',
-  '/fa/blog/best-seo-tools-2025': '/fa/blog/best-seo-tools/',
-  '/ar/blog/best-seo-tools-2025': '/ar/blog/best-seo-tools/',
-  '/en/blog/mobile-first-design-2025': '/en/blog/mobile-first-design/',
-  '/fa/blog/mobile-first-design-2025': '/fa/blog/mobile-first-design/',
-  '/ar/blog/mobile-first-design-2025': '/ar/blog/mobile-first-design/',
-  '/en/blog/web-design-trends-2025': '/en/blog/web-design-trends/',
-  '/fa/blog/web-design-trends-2025': '/fa/blog/web-design-trends/',
-  '/ar/blog/web-design-trends-2025': '/ar/blog/web-design-trends/',
+  "/en/blog/seo-best-practices-2025": "/en/blog/seo-best-practices/",
+  "/fa/blog/seo-best-practices-2025": "/fa/blog/seo-best-practices/",
+  "/ar/blog/seo-best-practices-2025": "/ar/blog/seo-best-practices/",
+  "/en/blog/best-seo-tools-2025": "/en/blog/best-seo-tools/",
+  "/fa/blog/best-seo-tools-2025": "/fa/blog/best-seo-tools/",
+  "/ar/blog/best-seo-tools-2025": "/ar/blog/best-seo-tools/",
+  "/en/blog/mobile-first-design-2025": "/en/blog/mobile-first-design/",
+  "/fa/blog/mobile-first-design-2025": "/fa/blog/mobile-first-design/",
+  "/ar/blog/mobile-first-design-2025": "/ar/blog/mobile-first-design/",
+  "/en/blog/web-design-trends-2025": "/en/blog/web-design-trends/",
+  "/fa/blog/web-design-trends-2025": "/fa/blog/web-design-trends/",
+  "/ar/blog/web-design-trends-2025": "/ar/blog/web-design-trends/",
 
   // how-to-write-clickable-headlines merged into seo-title-optimization-guide-2026
   // (same "how to write titles" intent, 12 imp vs 24) to stop the two posts
   // cannibalizing the same query cluster. Trailing slash keeps it a single hop.
-  '/en/blog/how-to-write-clickable-headlines': '/en/blog/seo-title-optimization-guide-2026/',
-  '/fa/blog/how-to-write-clickable-headlines': '/fa/blog/seo-title-optimization-guide-2026/',
-  '/ar/blog/how-to-write-clickable-headlines': '/ar/blog/seo-title-optimization-guide-2026/',
+  "/en/blog/how-to-write-clickable-headlines":
+    "/en/blog/seo-title-optimization-guide-2026/",
+  "/fa/blog/how-to-write-clickable-headlines":
+    "/fa/blog/seo-title-optimization-guide-2026/",
+  "/ar/blog/how-to-write-clickable-headlines":
+    "/ar/blog/seo-title-optimization-guide-2026/",
 
   // Legacy unversioned seo-title-optimization-guide redirects directly to headline-analyzer tool
-  '/en/blog/seo-title-optimization-guide': '/en/tools/headline-analyzer/',
-  '/fa/blog/seo-title-optimization-guide': '/fa/tools/headline-analyzer/',
-  '/ar/blog/seo-title-optimization-guide': '/ar/tools/headline-analyzer/',
+  "/en/blog/seo-title-optimization-guide": "/en/tools/headline-analyzer/",
+  "/fa/blog/seo-title-optimization-guide": "/fa/tools/headline-analyzer/",
+  "/ar/blog/seo-title-optimization-guide": "/ar/tools/headline-analyzer/",
 };
 
 // ---------------------------------------------------------------------------
@@ -144,35 +148,39 @@ type AcceptEntry = { type: string; q: number; specificity: number };
 
 function parseAccept(header: string): AcceptEntry[] {
   return header
-    .split(',')
+    .split(",")
     .map((raw) => {
       const parts = raw
         .trim()
-        .split(';')
+        .split(";")
         .map((s) => s.trim());
       const type = parts[0]?.toLowerCase();
       if (!type) return null;
       let q = 1;
       for (const param of parts.slice(1)) {
-        const [name, value] = param.split('=').map((s) => s.trim());
-        if (name === 'q') {
+        const [name, value] = param.split("=").map((s) => s.trim());
+        if (name === "q") {
           const parsed = Number(value);
           if (!Number.isNaN(parsed)) q = Math.max(0, Math.min(1, parsed));
         }
       }
-      const specificity = type === '*/*' ? 0 : type.endsWith('/*') ? 1 : 2;
+      const specificity = type === "*/*" ? 0 : type.endsWith("/*") ? 1 : 2;
       return { type, q, specificity };
     })
     .filter((e): e is AcceptEntry => e !== null);
 }
 
 function matches(entry: AcceptEntry, candidate: string): boolean {
-  if (entry.type === '*/*') return true;
-  if (entry.type.endsWith('/*')) return candidate.startsWith(entry.type.slice(0, -1));
+  if (entry.type === "*/*") return true;
+  if (entry.type.endsWith("/*"))
+    return candidate.startsWith(entry.type.slice(0, -1));
   return entry.type === candidate;
 }
 
-function preferredType(header: string | null, produces: string[]): string | null {
+function preferredType(
+  header: string | null,
+  produces: string[],
+): string | null {
   if (!header) return produces[0] ?? null;
   const entries = parseAccept(header);
   if (entries.length === 0) return produces[0] ?? null;
@@ -200,7 +208,10 @@ function preferredType(header: string | null, produces: string[]): string | null
     const matchedQ: number = matched.q;
     if (matchedQ <= 0) continue; // explicit rejection
 
-    if (matchedQ > bestQ || (matchedQ === bestQ && matchedPosition < bestPosition)) {
+    if (
+      matchedQ > bestQ ||
+      (matchedQ === bestQ && matchedPosition < bestPosition)
+    ) {
       bestQ = matchedQ;
       bestPosition = matchedPosition;
       bestType = candidate;
@@ -211,20 +222,20 @@ function preferredType(header: string | null, produces: string[]): string | null
 }
 
 function appendVaryAccept(headers: Headers): void {
-  const existing = headers.get('vary');
+  const existing = headers.get("vary");
   if (!existing) {
-    headers.set('Vary', 'Accept');
+    headers.set("Vary", "Accept");
     return;
   }
-  const tokens = existing.split(',').map((s) => s.trim().toLowerCase());
-  if (!tokens.includes('accept')) {
-    headers.set('Vary', `${existing}, Accept`);
+  const tokens = existing.split(",").map((s) => s.trim().toLowerCase());
+  if (!tokens.includes("accept")) {
+    headers.set("Vary", `${existing}, Accept`);
   }
 }
 
 function markdownPath(pathname: string): string {
-  const clean = pathname.replace(/\/$/, '') || '/';
-  if (clean === '/') return '/index.md';
+  const clean = pathname.replace(/\/$/, "") || "/";
+  if (clean === "/") return "/index.md";
   return `${clean}/index.md`;
 }
 
@@ -232,9 +243,12 @@ function markdownPath(pathname: string): string {
  *  `/en/contact/index.md` -> `/en/contact/`, `/en/contact.md` -> `/en/contact/`,
  *  `/index.md` -> `/`. */
 function htmlPathFor(mdPathname: string): string {
-  if (mdPathname.endsWith('/index.md')) return `${mdPathname.slice(0, -'/index.md'.length)}/`;
-  const noExt = mdPathname.endsWith('.md') ? mdPathname.slice(0, -3) : mdPathname;
-  return noExt.endsWith('/') ? noExt : `${noExt}/`;
+  if (mdPathname.endsWith("/index.md"))
+    return `${mdPathname.slice(0, -"/index.md".length)}/`;
+  const noExt = mdPathname.endsWith(".md")
+    ? mdPathname.slice(0, -3)
+    : mdPathname;
+  return noExt.endsWith("/") ? noExt : `${noExt}/`;
 }
 
 const MARKDOWN_404_BODY = `# Page Not Found
@@ -260,7 +274,10 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
   const json = (body: unknown, status = 200) =>
     new Response(JSON.stringify(body), {
       status,
-      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+      headers: {
+        "Content-Type": "application/json",
+        "Cache-Control": "no-store",
+      },
     });
 
   let payload: {
@@ -274,39 +291,49 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
   try {
     payload = (await request.json()) as typeof payload;
   } catch {
-    return json({ error: 'Invalid request body', code: 'invalid_input' }, 400);
+    return json({ error: "Invalid request body", code: "invalid_input" }, 400);
   }
 
   // Silent success for bots so they can't probe the endpoint.
-  if (typeof payload.company === 'string' && payload.company.trim() !== '') {
+  if (typeof payload.company === "string" && payload.company.trim() !== "") {
     return json({ success: true });
   }
 
-  const name = typeof payload.name === 'string' ? payload.name.trim() : '';
-  const email = typeof payload.email === 'string' ? payload.email.trim() : '';
-  const phone = typeof payload.phone === 'string' ? payload.phone.trim() : '';
-  const message = typeof payload.message === 'string' ? payload.message.trim() : '';
-  const token = typeof payload.token === 'string' ? payload.token : '';
+  const name = typeof payload.name === "string" ? payload.name.trim() : "";
+  const email = typeof payload.email === "string" ? payload.email.trim() : "";
+  const phone = typeof payload.phone === "string" ? payload.phone.trim() : "";
+  const message =
+    typeof payload.message === "string" ? payload.message.trim() : "";
+  const token = typeof payload.token === "string" ? payload.token : "";
 
   if (name.length < 2 || name.length > 100) {
-    return json({ error: 'Invalid name', code: 'invalid_name' }, 400);
+    return json({ error: "Invalid name", code: "invalid_name" }, 400);
   }
   // Either email or phone must be provided.
   if (!email && !phone) {
-    return json({ error: 'Either email or phone is required', code: 'invalid_contact' }, 400);
+    return json(
+      { error: "Either email or phone is required", code: "invalid_contact" },
+      400,
+    );
   }
-  if (email && (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
-    return json({ error: 'Invalid email', code: 'invalid_email' }, 400);
+  if (
+    email &&
+    (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+  ) {
+    return json({ error: "Invalid email", code: "invalid_email" }, 400);
   }
   if (phone && (phone.length < 5 || phone.length > 30)) {
-    return json({ error: 'Invalid phone', code: 'invalid_phone' }, 400);
+    return json({ error: "Invalid phone", code: "invalid_phone" }, 400);
   }
   if (message.length < 10 || message.length > 5000) {
-    return json({ error: 'Invalid message', code: 'invalid_message' }, 400);
+    return json({ error: "Invalid message", code: "invalid_message" }, 400);
   }
 
   if (!env.RESEND_API_KEY) {
-    return json({ error: 'Missing API Key', code: 'server_misconfigured' }, 500);
+    return json(
+      { error: "Missing API Key", code: "server_misconfigured" },
+      500,
+    );
   }
 
   // Verify captcha when a secret is configured (production). Without a secret
@@ -314,24 +341,27 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
   // Navbar consultation modal does not load Turnstile to preserve performance;
   // it relies on honeypot + phone number requirement.
   if (env.TURNSTILE_SECRET_KEY && !token && !phone) {
-    return json({ error: 'Invalid Captcha', code: 'invalid_captcha' }, 403);
+    return json({ error: "Invalid Captcha", code: "invalid_captcha" }, 403);
   }
   if (env.TURNSTILE_SECRET_KEY && token) {
     try {
       const turnstileResult = await fetch(
-        'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+        "https://challenges.cloudflare.com/turnstile/v0/siteverify",
         {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ secret: env.TURNSTILE_SECRET_KEY, response: token }),
-        }
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            secret: env.TURNSTILE_SECRET_KEY,
+            response: token,
+          }),
+        },
       );
       const outcome = (await turnstileResult.json()) as { success?: boolean };
       if (!outcome.success) {
-        return json({ error: 'Invalid Captcha', code: 'invalid_captcha' }, 403);
+        return json({ error: "Invalid Captcha", code: "invalid_captcha" }, 403);
       }
     } catch {
-      return json({ error: 'Invalid Captcha', code: 'invalid_captcha' }, 403);
+      return json({ error: "Invalid Captcha", code: "invalid_captcha" }, 403);
     }
   }
 
@@ -340,27 +370,34 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
     const esc = (v: string) =>
       v.replace(
         /[&<>"']/g,
-        (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!
+        (c) =>
+          ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          })[c]!,
       );
-    const safeName = esc(name) || 'Website Visitor';
+    const safeName = esc(name) || "Website Visitor";
     const safePhone = esc(phone);
     const safeEmail = esc(email);
     const safeMessage = esc(message);
     const { data, error } = await resend.emails.send({
-      from: 'onboarding@resend.dev', // Update this if you have a verified domain
-      to: env.CONTACT_EMAIL_TO || 'alibakhtiari.dev@gmail.com',
+      from: "onboarding@resend.dev", // Update this if you have a verified domain
+      to: env.CONTACT_EMAIL_TO || "alibakhtiari.dev@gmail.com",
       replyTo: email || undefined,
-      subject: `New Inquiry from ${safeName}${safePhone ? ` (${safePhone})` : ''}`,
-      html: `<p><strong>Name:</strong> ${safeName}</p>${safePhone ? `<p><strong>Phone:</strong> <a href="tel:${safePhone}">${safePhone}</a></p>` : ''}<p><strong>Email:</strong> ${safeEmail ? `<a href="mailto:${safeEmail}">${safeEmail}</a>` : 'Not provided'}</p><p><strong>Message:</strong><br/>${safeMessage || 'N/A'}</p>`,
+      subject: `New Inquiry from ${safeName}${safePhone ? ` (${safePhone})` : ""}`,
+      html: `<p><strong>Name:</strong> ${safeName}</p>${safePhone ? `<p><strong>Phone:</strong> <a href="tel:${safePhone}">${safePhone}</a></p>` : ""}<p><strong>Email:</strong> ${safeEmail ? `<a href="mailto:${safeEmail}">${safeEmail}</a>` : "Not provided"}</p><p><strong>Message:</strong><br/>${safeMessage || "N/A"}</p>`,
     });
 
     // Resend can resolve the request with an error instead of throwing.
     if (error || !data?.id) {
-      return json({ error: 'Failed to send email', code: 'send_failed' }, 502);
+      return json({ error: "Failed to send email", code: "send_failed" }, 502);
     }
     return json({ success: true });
   } catch {
-    return json({ error: 'Failed to send email', code: 'send_failed' }, 502);
+    return json({ error: "Failed to send email", code: "send_failed" }, 502);
   }
 }
 
@@ -369,13 +406,13 @@ export default {
     const url = new URL(request.url);
 
     // 1. www -> non-www
-    if (url.hostname.startsWith('www.')) {
-      url.hostname = url.hostname.replace('www.', '');
+    if (url.hostname.startsWith("www.")) {
+      url.hostname = url.hostname.replace("www.", "");
       return Response.redirect(url.toString(), 301);
     }
 
     // 2. Contact form backend
-    if (url.pathname === '/api/contact' && request.method === 'POST') {
+    if (url.pathname === "/api/contact" && request.method === "POST") {
       return handleContact(request, env);
     }
 
@@ -383,32 +420,38 @@ export default {
     // Must run BEFORE trailing-slash normalization below, so that both barePath
     // and slashed paths are redirected in a single hop and never return 404.
     const barePath =
-      url.pathname.length > 1 && url.pathname.endsWith('/')
+      url.pathname.length > 1 && url.pathname.endsWith("/")
         ? url.pathname.slice(0, -1)
         : url.pathname;
-    const redirectTarget = STATIC_REDIRECTS[barePath] || STATIC_REDIRECTS[url.pathname];
+    const redirectTarget =
+      STATIC_REDIRECTS[barePath] || STATIC_REDIRECTS[url.pathname];
     if (redirectTarget) {
-      return Response.redirect(`${url.origin}${redirectTarget}${url.search}`, 301);
+      return Response.redirect(
+        `${url.origin}${redirectTarget}${url.search}`,
+        301,
+      );
     }
     // Canonical tool URL without slash -> slashed, same single hop.
     if (/^\/(en|fa|ar)\/tools\/headline-analyzer$/.test(url.pathname)) {
-      url.pathname += '/';
+      url.pathname += "/";
       return Response.redirect(url.toString(), 301);
     }
 
     // 2b. Trailing-slash normalization — permanent redirect for valid routes.
     // Only redirect if the path actually exists as a directory/page in assets.
     // Nonexistent paths must return 404 directly, never a 301 redirect hop.
-    const lastSegment = url.pathname.split('/').pop() || '';
+    const lastSegment = url.pathname.split("/").pop() || "";
     if (
-      url.pathname !== '/' &&
-      !url.pathname.endsWith('/') &&
-      lastSegment !== '' &&
+      url.pathname !== "/" &&
+      !url.pathname.endsWith("/") &&
+      lastSegment !== "" &&
       !/\.[a-z0-9]+$/i.test(lastSegment)
     ) {
       const slashedUrl = new URL(url);
-      slashedUrl.pathname += '/';
-      const probe = await env.ASSETS.fetch(new Request(slashedUrl.toString(), { method: 'HEAD' }));
+      slashedUrl.pathname += "/";
+      const probe = await env.ASSETS.fetch(
+        new Request(slashedUrl.toString(), { method: "HEAD" }),
+      );
       if (probe.status === 200) {
         return Response.redirect(slashedUrl.toString(), 301);
       }
@@ -418,11 +461,12 @@ export default {
     // not 301: a permanent redirect that varies by geolocation would (a) poison
     // browser/edge caches for visitors who change regions, and (b) is what Google
     // recommends against for locale routing — the target selection varies by IP.
-    if (url.pathname === '/' || url.pathname === '') {
-      const country = (request as { cf?: { country?: string } }).cf?.country || 'US';
-      let targetLang = 'en';
-      if (PERSIAN_COUNTRIES.includes(country)) targetLang = 'fa';
-      else if (ARABIC_COUNTRIES.includes(country)) targetLang = 'ar';
+    if (url.pathname === "/" || url.pathname === "") {
+      const country =
+        (request as { cf?: { country?: string } }).cf?.country || "US";
+      let targetLang = "en";
+      if (PERSIAN_COUNTRIES.includes(country)) targetLang = "fa";
+      else if (ARABIC_COUNTRIES.includes(country)) targetLang = "ar";
       return Response.redirect(`${url.origin}/${targetLang}/`, 302);
     }
 
@@ -434,24 +478,30 @@ export default {
       // Guarantee /.well-known/ai-catalog.json and /.well-known/ard.json always serve
       // 200 JSON even if dotfile asset routing skips /.well-known/ in Cloudflare Workers Assets.
       if (
-        url.pathname === '/.well-known/ai-catalog.json' ||
-        url.pathname === '/ai-catalog.json' ||
-        url.pathname === '/.well-known/ard.json'
+        url.pathname === "/.well-known/ai-catalog.json" ||
+        url.pathname === "/ai-catalog.json" ||
+        url.pathname === "/.well-known/ard.json"
       ) {
         let catalogRes = await env.ASSETS.fetch(request);
-        if (catalogRes.status !== 200 && url.pathname === '/.well-known/ai-catalog.json') {
+        if (
+          catalogRes.status !== 200 &&
+          url.pathname === "/.well-known/ai-catalog.json"
+        ) {
           catalogRes = await env.ASSETS.fetch(
-            new Request(new URL('/ai-catalog.json', url).toString(), request)
+            new Request(new URL("/ai-catalog.json", url).toString(), request),
           );
         }
         const headers = new Headers(catalogRes.headers);
-        headers.set('Content-Type', 'application/json; charset=utf-8');
-        headers.set('Content-Signal', CONTENT_SIGNAL);
+        headers.set("Content-Type", "application/json; charset=utf-8");
+        headers.set("Content-Signal", CONTENT_SIGNAL);
         if (catalogRes.status === 200) {
-          headers.set('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+          headers.set(
+            "Cache-Control",
+            "public, max-age=3600, stale-while-revalidate=86400",
+          );
         }
         if (!isCanonical) {
-          headers.set('X-Robots-Tag', 'noindex, nofollow');
+          headers.set("X-Robots-Tag", "noindex, nofollow");
         }
         return new Response(catalogRes.body, {
           status: catalogRes.status,
@@ -460,12 +510,19 @@ export default {
         });
       }
       const assetRes = await env.ASSETS.fetch(request);
-      if (assetRes.status === 404 && url.pathname.endsWith('.md')) {
+      if (assetRes.status === 404 && url.pathname.endsWith(".md")) {
         const headers = new Headers();
-        headers.set('Content-Type', 'text/markdown; charset=utf-8');
-        headers.set('X-Robots-Tag', isCanonical ? 'noindex, follow' : 'noindex, nofollow');
+        headers.set("Content-Type", "text/markdown; charset=utf-8");
+        headers.set(
+          "X-Robots-Tag",
+          isCanonical ? "noindex, follow" : "noindex, nofollow",
+        );
         appendVaryAccept(headers);
-        return new Response(MARKDOWN_404_BODY, { status: 404, statusText: 'Not Found', headers });
+        return new Response(MARKDOWN_404_BODY, {
+          status: 404,
+          statusText: "Not Found",
+          headers,
+        });
       }
       // `.md` siblings are alternate representations of an HTML route, not
       // standalone documents. The site-wide `_headers` `/*` rule stamps them
@@ -473,17 +530,23 @@ export default {
       // their HTML twin. Noindex the `.md` URL and point it at that twin; the
       // negotiated markdown served *on the HTML URL* stays fully available and
       // is unaffected here.
-      if (url.pathname.endsWith('.md')) {
+      if (url.pathname.endsWith(".md")) {
         const headers = new Headers(assetRes.headers);
-        headers.set('X-Robots-Tag', isCanonical ? 'noindex, follow' : 'noindex, nofollow');
-        headers.set('Content-Signal', CONTENT_SIGNAL);
+        headers.set(
+          "X-Robots-Tag",
+          isCanonical ? "noindex, follow" : "noindex, nofollow",
+        );
+        headers.set("Content-Signal", CONTENT_SIGNAL);
         const htmlPath = htmlPathFor(url.pathname);
         // `/404.md` maps to `/404/`, which answers 404 — never declare a 4xx
         // as canonical. Its noindex is enough to keep it out of the index.
-        if (htmlPath !== '/404/') {
+        if (htmlPath !== "/404/") {
           const canonical = `<https://${CANONICAL_HOST}${htmlPath}>; rel="canonical"`;
-          const existingLink = headers.get('link');
-          headers.set('Link', existingLink ? `${existingLink}, ${canonical}` : canonical);
+          const existingLink = headers.get("link");
+          headers.set(
+            "Link",
+            existingLink ? `${existingLink}, ${canonical}` : canonical,
+          );
         }
         appendVaryAccept(headers);
         return new Response(assetRes.body, {
@@ -497,18 +560,24 @@ export default {
       // redirects and serves the asset verbatim. Pin an explicit UTF-8 charset
       // so Persian and Arabic (RTL, non-Latin scripts) decode correctly even if
       // the asset binding reports a bare media type.
-      if (url.pathname.endsWith('.txt')) {
+      if (url.pathname.endsWith(".txt")) {
         const headers = new Headers(assetRes.headers);
-        const ct = headers.get('content-type');
+        const ct = headers.get("content-type");
         if (!ct || !/charset=/i.test(ct)) {
-          headers.set('Content-Type', `${ct?.split(';')[0].trim() || 'text/plain'}; charset=utf-8`);
+          headers.set(
+            "Content-Type",
+            `${ct?.split(";")[0].trim() || "text/plain"}; charset=utf-8`,
+          );
         }
-        headers.set('Content-Signal', CONTENT_SIGNAL);
-        if (assetRes.status === 200 && !headers.has('cache-control')) {
-          headers.set('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+        headers.set("Content-Signal", CONTENT_SIGNAL);
+        if (assetRes.status === 200 && !headers.has("cache-control")) {
+          headers.set(
+            "Cache-Control",
+            "public, max-age=3600, stale-while-revalidate=86400",
+          );
         }
         if (!isCanonical) {
-          headers.set('X-Robots-Tag', 'noindex, nofollow');
+          headers.set("X-Robots-Tag", "noindex, nofollow");
         }
         return new Response(assetRes.body, {
           status: assetRes.status,
@@ -518,7 +587,7 @@ export default {
       }
       if (!isCanonical) {
         const headers = new Headers(assetRes.headers);
-        headers.set('X-Robots-Tag', 'noindex, nofollow');
+        headers.set("X-Robots-Tag", "noindex, nofollow");
         return new Response(assetRes.body, {
           status: assetRes.status,
           statusText: assetRes.statusText,
@@ -529,25 +598,28 @@ export default {
     }
 
     // 5. Content negotiation for HTML and Markdown pages (acceptmarkdown.com compliant)
-    const acceptHeader = request.headers.get('accept');
-    const chosen = preferredType(acceptHeader, ['text/html', 'text/markdown']);
+    const acceptHeader = request.headers.get("accept");
+    const chosen = preferredType(acceptHeader, ["text/html", "text/markdown"]);
 
     // Client explicitly rejected all available representations (e.g. q=0 on both html and markdown)
     if (chosen === null && acceptHeader) {
       const headers = new Headers({
-        'Content-Type': 'text/plain; charset=utf-8',
-        'X-Robots-Tag': 'noindex, nofollow',
+        "Content-Type": "text/plain; charset=utf-8",
+        "X-Robots-Tag": "noindex, nofollow",
       });
       appendVaryAccept(headers);
-      return new Response('Not Acceptable\n\nAvailable: text/html, text/markdown\n', {
-        status: 406,
-        statusText: 'Not Acceptable',
-        headers,
-      });
+      return new Response(
+        "Not Acceptable\n\nAvailable: text/html, text/markdown\n",
+        {
+          status: 406,
+          statusText: "Not Acceptable",
+          headers,
+        },
+      );
     }
 
     // Client requested text/markdown representation
-    if (chosen === 'text/markdown') {
+    if (chosen === "text/markdown") {
       const mdPath = markdownPath(url.pathname);
       const mdUrl = new URL(mdPath, url);
       const mdReq = new Request(mdUrl.toString(), request);
@@ -555,28 +627,33 @@ export default {
 
       if (mdRes.status === 200) {
         const headers = new Headers(mdRes.headers);
-        headers.set('Content-Type', 'text/markdown; charset=utf-8');
-        headers.set('Content-Signal', CONTENT_SIGNAL);
-        headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
+        headers.set("Content-Type", "text/markdown; charset=utf-8");
+        headers.set("Content-Signal", CONTENT_SIGNAL);
+        headers.set(
+          "Cache-Control",
+          "public, max-age=300, stale-while-revalidate=86400",
+        );
         appendVaryAccept(headers);
         if (url.hostname !== CANONICAL_HOST) {
-          headers.set('X-Robots-Tag', 'noindex, nofollow');
+          headers.set("X-Robots-Tag", "noindex, nofollow");
         }
         return new Response(mdRes.body, { status: 200, headers });
       }
 
       // If specific /index.md failed, try bare .md (e.g. /en.md)
-      const bareMdPath = `${url.pathname.replace(/\/$/, '')}.md`;
+      const bareMdPath = `${url.pathname.replace(/\/$/, "")}.md`;
       if (bareMdPath !== mdPath) {
         const bareUrl = new URL(bareMdPath, url);
-        const bareRes = await env.ASSETS.fetch(new Request(bareUrl.toString(), request));
+        const bareRes = await env.ASSETS.fetch(
+          new Request(bareUrl.toString(), request),
+        );
         if (bareRes.status === 200) {
           const headers = new Headers(bareRes.headers);
-          headers.set('Content-Type', 'text/markdown; charset=utf-8');
-          headers.set('Content-Signal', CONTENT_SIGNAL);
+          headers.set("Content-Type", "text/markdown; charset=utf-8");
+          headers.set("Content-Signal", CONTENT_SIGNAL);
           appendVaryAccept(headers);
           if (url.hostname !== CANONICAL_HOST) {
-            headers.set('X-Robots-Tag', 'noindex, nofollow');
+            headers.set("X-Robots-Tag", "noindex, nofollow");
           }
           return new Response(bareRes.body, { status: 200, headers });
         }
@@ -585,31 +662,37 @@ export default {
       // Check whether this path is a 404
       const htmlCheck = await env.ASSETS.fetch(request);
       const is404 =
-        htmlCheck.status === 404 || url.pathname.endsWith('/404') || url.pathname.endsWith('/404/');
+        htmlCheck.status === 404 ||
+        url.pathname.endsWith("/404") ||
+        url.pathname.endsWith("/404/");
 
       if (is404) {
         const headers = new Headers({
-          'Content-Type': 'text/markdown; charset=utf-8',
-          'X-Robots-Tag': 'noindex, follow',
+          "Content-Type": "text/markdown; charset=utf-8",
+          "X-Robots-Tag": "noindex, follow",
         });
         appendVaryAccept(headers);
-        return new Response(MARKDOWN_404_BODY, { status: 404, statusText: 'Not Found', headers });
+        return new Response(MARKDOWN_404_BODY, {
+          status: 404,
+          statusText: "Not Found",
+          headers,
+        });
       }
 
       // Page exists in HTML, but no markdown sibling found.
       // If client explicitly rejects HTML, return 406 Not Acceptable.
-      if (!preferredType(acceptHeader, ['text/html'])) {
+      if (!preferredType(acceptHeader, ["text/html"])) {
         const headers = new Headers({
-          'Content-Type': 'text/plain; charset=utf-8',
+          "Content-Type": "text/plain; charset=utf-8",
         });
         appendVaryAccept(headers);
         return new Response(
-          'Not Acceptable\n\nMarkdown sibling missing and HTML is not acceptable.\n',
+          "Not Acceptable\n\nMarkdown sibling missing and HTML is not acceptable.\n",
           {
             status: 406,
-            statusText: 'Not Acceptable',
+            statusText: "Not Acceptable",
             headers,
-          }
+          },
         );
       }
 
@@ -617,7 +700,7 @@ export default {
       const headers = new Headers(htmlCheck.headers);
       appendVaryAccept(headers);
       if (url.hostname !== CANONICAL_HOST) {
-        headers.set('X-Robots-Tag', 'noindex, nofollow');
+        headers.set("X-Robots-Tag", "noindex, nofollow");
       }
       return new Response(htmlCheck.body, {
         status: htmlCheck.status,
@@ -626,38 +709,41 @@ export default {
     }
 
     // 6. Client requested text/html (or default wildcard)
-    const isExplicit404 = url.pathname.endsWith('/404') || url.pathname.endsWith('/404/');
+    const isExplicit404 =
+      url.pathname.endsWith("/404") || url.pathname.endsWith("/404/");
     const mdPath = markdownPath(url.pathname);
     const [response, mdHead] = await Promise.all([
       env.ASSETS.fetch(request),
       isExplicit404
         ? Promise.resolve(null)
-        : env.ASSETS.fetch(new Request(new URL(mdPath, url).toString(), { method: 'HEAD' })),
+        : env.ASSETS.fetch(
+            new Request(new URL(mdPath, url).toString(), { method: "HEAD" }),
+          ),
     ]);
     const is404 = isExplicit404 || response.status === 404;
 
     if (is404) {
-      const rawAccept = (acceptHeader || '').toLowerCase();
-      const userAgent = (request.headers.get('user-agent') || '').toLowerCase();
+      const rawAccept = (acceptHeader || "").toLowerCase();
+      const userAgent = (request.headers.get("user-agent") || "").toLowerCase();
       const isAgentOrCli =
-        !rawAccept.includes('text/html') ||
-        rawAccept.includes('markdown') ||
-        userAgent.includes('curl') ||
-        userAgent.includes('bot') ||
-        userAgent.includes('agent') ||
-        userAgent.includes('crawler') ||
-        userAgent.includes('spider') ||
-        userAgent.includes('ora');
+        !rawAccept.includes("text/html") ||
+        rawAccept.includes("markdown") ||
+        userAgent.includes("curl") ||
+        userAgent.includes("bot") ||
+        userAgent.includes("agent") ||
+        userAgent.includes("crawler") ||
+        userAgent.includes("spider") ||
+        userAgent.includes("ora");
 
       if (isAgentOrCli) {
         const headers = new Headers({
-          'Content-Type': 'text/markdown; charset=utf-8',
-          'X-Robots-Tag': 'noindex, follow',
+          "Content-Type": "text/markdown; charset=utf-8",
+          "X-Robots-Tag": "noindex, follow",
         });
         appendVaryAccept(headers);
         return new Response(MARKDOWN_404_BODY, {
           status: 404,
-          statusText: 'Not Found',
+          statusText: "Not Found",
           headers,
         });
       }
@@ -673,7 +759,9 @@ export default {
         if (locale) {
           try {
             const localized = await env.ASSETS.fetch(
-              new Request(`${url.origin}/${locale}/404/`, { headers: request.headers })
+              new Request(`${url.origin}/${locale}/404/`, {
+                headers: request.headers,
+              }),
             );
             if (localized.ok && localized.body) notFound = localized;
           } catch {
@@ -683,12 +771,12 @@ export default {
       }
 
       const headers = new Headers(notFound.headers);
-      headers.set('X-Robots-Tag', 'noindex, follow');
-      headers.set('Link', '</404.md>; rel="alternate"; type="text/markdown"');
+      headers.set("X-Robots-Tag", "noindex, follow");
+      headers.set("Link", '</404.md>; rel="alternate"; type="text/markdown"');
       appendVaryAccept(headers);
       return new Response(notFound.body, {
         status: 404,
-        statusText: 'Not Found',
+        statusText: "Not Found",
         headers,
       });
     }
@@ -696,39 +784,48 @@ export default {
     // Standard HTML page response: add Vary: Accept, Content-Signal, edge SWR caching, and agentic discovery links
     const headers = new Headers(response.headers);
     appendVaryAccept(headers);
-    headers.set('Content-Signal', CONTENT_SIGNAL);
+    headers.set("Content-Signal", CONTENT_SIGNAL);
     if (response.status === 200) {
-      headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
+      headers.set(
+        "Cache-Control",
+        "public, max-age=300, stale-while-revalidate=86400",
+      );
     }
 
     const isFilterParamPage =
-      (url.pathname.includes('/blog/') || url.pathname.includes('/portfolio/')) &&
-      (url.searchParams.has('tag') ||
-        url.searchParams.has('category') ||
-        url.searchParams.has('q'));
+      (url.pathname.includes("/blog/") ||
+        url.pathname.includes("/portfolio/")) &&
+      (url.searchParams.has("tag") ||
+        url.searchParams.has("category") ||
+        url.searchParams.has("q"));
 
     if (url.hostname !== CANONICAL_HOST) {
-      headers.set('X-Robots-Tag', 'noindex, nofollow');
+      headers.set("X-Robots-Tag", "noindex, nofollow");
     } else if (isFilterParamPage) {
-      headers.set('X-Robots-Tag', 'noindex, follow');
+      headers.set("X-Robots-Tag", "noindex, follow");
     }
 
-    if (headers.get('content-type')?.includes('text/html')) {
+    if (headers.get("content-type")?.includes("text/html")) {
       const links = [];
       if (mdHead && mdHead.status === 200) {
         links.push(`<${mdPath}>; rel="alternate"; type="text/markdown"`);
       }
       // Machine-readable discovery: advertise the canonical per-locale llms.txt
       // and the structured AI catalog so headless and API clients discover both.
-      const locale = url.pathname.split('/')[1];
+      const locale = url.pathname.split("/")[1];
       links.push(
-        `</${locale === 'fa' || locale === 'ar' ? locale : 'en'}/llms.txt>; rel="describedby"`
+        `</${locale === "fa" || locale === "ar" ? locale : "en"}/llms.txt>; rel="describedby"`,
       );
-      links.push('</.well-known/ai-catalog.json>; rel="describedby"; type="application/json"');
+      links.push(
+        '</.well-known/ai-catalog.json>; rel="describedby"; type="application/json"',
+      );
       if (links.length) {
-        const linkValue = links.join(', ');
-        const existingLink = headers.get('link');
-        headers.set('Link', existingLink ? `${existingLink}, ${linkValue}` : linkValue);
+        const linkValue = links.join(", ");
+        const existingLink = headers.get("link");
+        headers.set(
+          "Link",
+          existingLink ? `${existingLink}, ${linkValue}` : linkValue,
+        );
       }
     }
 

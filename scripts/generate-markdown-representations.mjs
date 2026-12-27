@@ -1,11 +1,11 @@
-import fs from 'node:fs';
-import path from 'node:path';
+import fs from "node:fs";
+import path from "node:path";
 
 const root = process.cwd();
-const distDir = path.join(root, 'dist');
+const distDir = path.join(root, "dist");
 
 if (!fs.existsSync(distDir)) {
-  console.error('dist/ does not exist. Run astro build first.');
+  console.error("dist/ does not exist. Run astro build first.");
   process.exit(1);
 }
 
@@ -19,22 +19,22 @@ function ensureDir(filePath) {
 function writeMd(relPath, content) {
   const absPath = path.join(distDir, relPath);
   ensureDir(absPath);
-  fs.writeFileSync(absPath, content.trim() + '\n', 'utf8');
+  fs.writeFileSync(absPath, content.trim() + "\n", "utf8");
 }
 
 function parseMdx(fileContent) {
-  if (!fileContent.startsWith('---')) {
+  if (!fileContent.startsWith("---")) {
     return { frontmatter: {}, body: fileContent };
   }
-  const end = fileContent.indexOf('\n---', 3);
+  const end = fileContent.indexOf("\n---", 3);
   if (end === -1) {
     return { frontmatter: {}, body: fileContent };
   }
   const fmRaw = fileContent.slice(3, end).trim();
   const body = fileContent.slice(end + 4).trim();
   const frontmatter = {};
-  for (const line of fmRaw.split('\n')) {
-    const colonIdx = line.indexOf(':');
+  for (const line of fmRaw.split("\n")) {
+    const colonIdx = line.indexOf(":");
     if (colonIdx > 0) {
       const key = line.slice(0, colonIdx).trim();
       let val = line.slice(colonIdx + 1).trim();
@@ -53,26 +53,30 @@ function parseMdx(fileContent) {
 let generatedCount = 0;
 
 // 1. 404 Markdown
-const public404 = path.join(root, 'public/404.md');
+const public404 = path.join(root, "public/404.md");
 if (fs.existsSync(public404)) {
-  const c404 = fs.readFileSync(public404, 'utf8');
-  writeMd('404.md', c404);
+  const c404 = fs.readFileSync(public404, "utf8");
+  writeMd("404.md", c404);
   generatedCount++;
 }
 
 // 2. Blog Posts
-const blogDir = path.join(root, 'src/content/blog');
+const blogDir = path.join(root, "src/content/blog");
 if (fs.existsSync(blogDir)) {
-  for (const lang of ['en', 'fa', 'ar']) {
+  for (const lang of ["en", "fa", "ar"]) {
     const langDir = path.join(blogDir, lang);
     if (!fs.existsSync(langDir)) continue;
-    const files = fs.readdirSync(langDir).filter((f) => f.endsWith('.mdx') || f.endsWith('.md'));
+    const files = fs
+      .readdirSync(langDir)
+      .filter((f) => f.endsWith(".mdx") || f.endsWith(".md"));
     for (const f of files) {
-      const slug = f.replace(/\.mdx?$/, '');
-      const raw = fs.readFileSync(path.join(langDir, f), 'utf8');
+      const slug = f.replace(/\.mdx?$/, "");
+      const raw = fs.readFileSync(path.join(langDir, f), "utf8");
       const { frontmatter, body } = parseMdx(raw);
       const title = frontmatter.title || slug;
-      const desc = frontmatter.description ? `\n> ${frontmatter.description}\n` : '';
+      const desc = frontmatter.description
+        ? `\n> ${frontmatter.description}\n`
+        : "";
       const md = `# ${title}\n${desc}\n${body}\n\n---\n*WebABC Agency: https://webabc.ir/${lang}/blog/${slug}/*\n`;
 
       writeMd(`${lang}/blog/${slug}/index.md`, md);
@@ -83,18 +87,22 @@ if (fs.existsSync(blogDir)) {
 }
 
 // 3. Portfolio Projects
-const portfolioDir = path.join(root, 'src/content/portfolio');
+const portfolioDir = path.join(root, "src/content/portfolio");
 if (fs.existsSync(portfolioDir)) {
-  for (const lang of ['en', 'fa', 'ar']) {
+  for (const lang of ["en", "fa", "ar"]) {
     const langDir = path.join(portfolioDir, lang);
     if (!fs.existsSync(langDir)) continue;
-    const files = fs.readdirSync(langDir).filter((f) => f.endsWith('.mdx') || f.endsWith('.md'));
+    const files = fs
+      .readdirSync(langDir)
+      .filter((f) => f.endsWith(".mdx") || f.endsWith(".md"));
     for (const f of files) {
-      const slug = f.replace(/\.mdx?$/, '');
-      const raw = fs.readFileSync(path.join(langDir, f), 'utf8');
+      const slug = f.replace(/\.mdx?$/, "");
+      const raw = fs.readFileSync(path.join(langDir, f), "utf8");
       const { frontmatter, body } = parseMdx(raw);
       const title = frontmatter.title || slug;
-      const desc = frontmatter.description ? `\n> ${frontmatter.description}\n` : '';
+      const desc = frontmatter.description
+        ? `\n> ${frontmatter.description}\n`
+        : "";
       const md = `# ${title}\n${desc}\n${body}\n\n---\n*WebABC Case Study: https://webabc.ir/${lang}/portfolio/${slug}/*\n`;
 
       writeMd(`${lang}/portfolio/${slug}/index.md`, md);
@@ -186,149 +194,158 @@ const arHomeMd = `# ويب إيه بي سي (WebABC) — تصميم وتطوير
  - **الفهرس الآلي للموقع**: https://webabc.ir/ar/llms.txt
 `;
 
-writeMd('index.md', enHomeMd);
-writeMd('en/index.md', enHomeMd);
-writeMd('en.md', enHomeMd);
+writeMd("index.md", enHomeMd);
+writeMd("en/index.md", enHomeMd);
+writeMd("en.md", enHomeMd);
 
-writeMd('fa/index.md', faHomeMd);
-writeMd('fa.md', faHomeMd);
+writeMd("fa/index.md", faHomeMd);
+writeMd("fa.md", faHomeMd);
 
-writeMd('ar/index.md', arHomeMd);
-writeMd('ar.md', arHomeMd);
+writeMd("ar/index.md", arHomeMd);
+writeMd("ar.md", arHomeMd);
 generatedCount += 7;
 
 // 5. Hub Pages (Services, Tools, Portfolio, About, Contact, FAQ, Privacy)
 const HUBS = [
   {
-    path: 'services',
-    titleEn: 'Core Web Design & SEO Services',
-    titleFa: 'خدمات تخصصی طراحی سایت و سئو',
-    titleAr: 'خدمات تصميم المواقع والسيو',
+    path: "services",
+    titleEn: "Core Web Design & SEO Services",
+    titleFa: "خدمات تخصصی طراحی سایت و سئو",
+    titleAr: "خدمات تصميم المواقع والسيو",
     descEn:
-      'Comprehensive directory of WebABC services: Web Development, SEO, Local SEO, E-commerce, WordPress, UI/UX Audits, and Speed Optimization.',
+      "Comprehensive directory of WebABC services: Web Development, SEO, Local SEO, E-commerce, WordPress, UI/UX Audits, and Speed Optimization.",
     descFa:
-      'فهرست خدمات وب اِی‌بی‌سی شامل توسعه وب، سئو تکنیکال، سئو محلی، وردپرس، ممیزی تجربه کاربری و بهینه‌سازی سرعت.',
+      "فهرست خدمات وب اِی‌بی‌سی شامل توسعه وب، سئو تکنیکال، سئو محلی، وردپرس، ممیزی تجربه کاربری و بهینه‌سازی سرعت.",
     descAr:
-      'دليل خدمات ويب إيه بي سي: تطوير الويب، السيو، السيو المحلي، المتاجر الإلكترونية، وتدقيق تجربة المستخدم.',
+      "دليل خدمات ويب إيه بي سي: تطوير الويب، السيو، السيو المحلي، المتاجر الإلكترونية، وتدقيق تجربة المستخدم.",
   },
   {
-    path: 'tools',
-    titleEn: 'Free Online Developer & SEO Tools',
-    titleFa: 'ابزارهای آنلاین رایگان سئو و توسعه وب',
-    titleAr: 'أدوات مجانية للمطورين والسيو',
+    path: "tools",
+    titleEn: "Free Online Developer & SEO Tools",
+    titleFa: "ابزارهای آنلاین رایگان سئو و توسعه وب",
+    titleAr: "أدوات مجانية للمطورين والسيو",
     descEn:
-      '21 zero-install client-side utilities including Headline Analyzer & SERP Preview Simulator, Cost Calculator, Schema Generator, and Readability Checker.',
+      "21 zero-install client-side utilities including Headline Analyzer & SERP Preview Simulator, Cost Calculator, Schema Generator, and Readability Checker.",
     descFa:
-      '۲۱ ابزار آنلاین و رایگان شامل تحلیلگر تیتر سئو و پیش‌نمایش گوگل، ماشین‌حساب هزینه طراحی سایت، سازنده اسکیما و چکر خوانایی.',
+      "۲۱ ابزار آنلاین و رایگان شامل تحلیلگر تیتر سئو و پیش‌نمایش گوگل، ماشین‌حساب هزینه طراحی سایت، سازنده اسکیما و چکر خوانایی.",
     descAr:
-      '21 أداة تفاعلية مجانية تشمل محلل عناوين السيو، حاسبة تكلفة المواقع، ومولد ترميز السكيما.',
+      "21 أداة تفاعلية مجانية تشمل محلل عناوين السيو، حاسبة تكلفة المواقع، ومولد ترميز السكيما.",
   },
   {
-    path: 'portfolio',
-    titleEn: 'Client Portfolio & Case Studies',
-    titleFa: 'نمونه کارها و مطالعات موردی',
-    titleAr: 'سجل الأعمال ودراسات الحالة',
+    path: "portfolio",
+    titleEn: "Client Portfolio & Case Studies",
+    titleFa: "نمونه کارها و مطالعات موردی",
+    titleAr: "سجل الأعمال ودراسات الحالة",
     descEn:
-      'Real results and case studies demonstrating organic ranking gains, conversion boosts, and custom web architectures.',
-    descFa: 'نمونه کارهای موفق وب اِی‌بی‌سی با رشد ترافیک ارگانیک، رتبه ۱ گوگل و پلتفرم‌های پرسرعت.',
-    descAr: 'دراسات حالة عملية توضح نمو الزيارات العضوية وتصدر نتائج البحث.',
-  },
-  {
-    path: 'about',
-    titleEn: 'About WebABC Agency',
-    titleFa: 'درباره شرکت وب اِی‌بی‌سی',
-    titleAr: 'عن شركة ويب إيه بي سي',
-    descEn:
-      'Our engineering principles, full-stack tech stack (Astro, TypeScript, Cloudflare), and dedicated team profile.',
-    descFa: 'آشنایی با تیم فنی وب اِی‌بی‌سی، استانداردها و تکنولوژی‌های توسعه وب مدرن.',
-    descAr: 'تعرف على فريق ويب إيه بي سي ومعاييرنا الهندسية في بناء الويب الحديث.',
-  },
-  {
-    path: 'contact',
-    titleEn: 'Contact WebABC & Free Consultation',
-    titleFa: 'تماس با ما و مشاوره رایگان',
-    titleAr: 'تواصل معنا واستشارة مجانية',
-    descEn:
-      'Book a consultation or submit your project details for an itemized timeline and estimate. Direct email: info@webabc.ir',
+      "Real results and case studies demonstrating organic ranking gains, conversion boosts, and custom web architectures.",
     descFa:
-      'جهت دریافت مشاوره رایگان یا استعلام قیمت پروژه خود با کارشناسان وب اِی‌بی‌سی در ارتباط باشید. ایمیل: info@webabc.ir',
-    descAr: 'تواصل مع فريقنا للحصول على استشارة فنية مجانية وعرض سعر مخصص. البريد: info@webabc.ir',
+      "نمونه کارهای موفق وب اِی‌بی‌سی با رشد ترافیک ارگانیک، رتبه ۱ گوگل و پلتفرم‌های پرسرعت.",
+    descAr: "دراسات حالة عملية توضح نمو الزيارات العضوية وتصدر نتائج البحث.",
   },
   {
-    path: 'consultation',
-    titleEn: 'Direct Web Engineering & SEO Consultation',
-    titleFa: 'مشاوره رایگان و مستقیم با تیم فنی و سئو',
-    titleAr: 'استشارة هندسية وتقنية مجانية لتصميم المواقع والسيو',
+    path: "about",
+    titleEn: "About WebABC Agency",
+    titleFa: "درباره شرکت وب اِی‌بی‌سی",
+    titleAr: "عن شركة ويب إيه بي سي",
     descEn:
-      'Direct consultation call with senior web engineers and technical SEO leads. Instant callback within 2 hours.',
+      "Our engineering principles, full-stack tech stack (Astro, TypeScript, Cloudflare), and dedicated team profile.",
     descFa:
-      'مشاوره تلفنی مستقیم و بدون واسطه با مهندسان سئو و توسعه وب اِی‌بی‌سی؛ پاسخگویی سریع زیر ۲ ساعت.',
+      "آشنایی با تیم فنی وب اِی‌بی‌سی، استانداردها و تکنولوژی‌های توسعه وب مدرن.",
     descAr:
-      'استشارة فنية وهندسية مباشرة مع كبار مهندسي الويب وتحسين محركات البحث؛ معاودة الاتصال خلال ساعتين.',
+      "تعرف على فريق ويب إيه بي سي ومعاييرنا الهندسية في بناء الويب الحديث.",
   },
   {
-    path: 'industrial-web-design',
-    titleEn: 'Industrial Web Design & B2B Manufacturing SEO',
-    titleFa: 'طراحی سایت صنعتی و سئوی کارخانجات B2B',
-    titleAr: 'تصميم المواقع الصناعية وسيو المصانع B2B',
+    path: "contact",
+    titleEn: "Contact WebABC & Free Consultation",
+    titleFa: "تماس با ما و مشاوره رایگان",
+    titleAr: "تواصل معنا واستشارة مجانية",
     descEn:
-      'Specialized web design, digital specs catalogs, RFQ quote workflows, and B2B search engine optimization for industrial manufacturers.',
+      "Book a consultation or submit your project details for an itemized timeline and estimate. Direct email: info@webabc.ir",
     descFa:
-      'طراحی سایت تخصصی، کاتالوگ دیجیتال قطعات، سیستم استعلام قیمت RFQ و سئوی B2B کارخانجات و شرکت‌های صنعتی.',
+      "جهت دریافت مشاوره رایگان یا استعلام قیمت پروژه خود با کارشناسان وب اِی‌بی‌سی در ارتباط باشید. ایمیل: info@webabc.ir",
     descAr:
-      'تصميم المواقع الصناعية، الكتالوج الرقمي، نظام طلب عروض الأسعار RFQ والسيو للمصانع والشركات الهندسية.',
+      "تواصل مع فريقنا للحصول على استشارة فنية مجانية وعرض سعر مخصص. البريد: info@webabc.ir",
   },
   {
-    path: 'export-web-design',
-    titleEn: 'Export Web Design & Multilingual International SEO',
-    titleFa: 'طراحی سایت صادراتی و سئو بین‌المللی چندزبانه',
-    titleAr: 'تصميم مواقع التصدير والسيو الدولي متعدد اللغات',
+    path: "consultation",
+    titleEn: "Direct Web Engineering & SEO Consultation",
+    titleFa: "مشاوره رایگان و مستقیم با تیم فنی و سئو",
+    titleAr: "استشارة هندسية وتقنية مجانية لتصميم المواقع والسيو",
     descEn:
-      'Multilingual web design and international target-market SEO for global exporters across the GCC, Europe, and North America.',
+      "Direct consultation call with senior web engineers and technical SEO leads. Instant callback within 2 hours.",
     descFa:
-      'طراحی سایت چندزبانه و سئو بین‌المللی شرکت‌های صادراتی در بازارهای خلیج فارس، اوراسیا و غرب.',
-    descAr: 'تصميم المواقع متعددة اللغات والسيو الدولي لشركات التصدير والتجارة العابرة للحدود.',
-  },
-  {
-    path: 'enterprise-automation',
-    titleEn: 'Enterprise Automation & CRM/ERP Integration',
-    titleFa: 'اتوماسیون سازمانی و یکپارچه‌سازی ERP و CRM',
-    titleAr: 'أتمتة المؤسسات وتكامل أنظمة CRM و ERP',
-    descEn:
-      'Custom ERP and CRM integration (Sepidar, Rahkaran, Zoho, Salesforce), B2B client portals, automated quote-to-invoice pipelines, and workflow automation.',
-    descFa:
-      'یکپارچه‌سازی اختصاصی ERP و CRM (سپیدار، راهکاران، Zoho، Salesforce)، پورتال‌های سازمانی B2B، پایپ‌لاین‌های خودکار استعلام تا فاکتور و اتوماسیون گردش کار.',
+      "مشاوره تلفنی مستقیم و بدون واسطه با مهندسان سئو و توسعه وب اِی‌بی‌سی؛ پاسخگویی سریع زیر ۲ ساعت.",
     descAr:
-      'تكامل مخصص لأنظمة سيبيدار، راهكاران، زوهو، وسيلزفورس، بوابات B2B المؤسسية، خطوط الفوترة المؤتمتة وأتمتة مسارات العمل.',
+      "استشارة فنية وهندسية مباشرة مع كبار مهندسي الويب وتحسين محركات البحث؛ معاودة الاتصال خلال ساعتين.",
   },
   {
-    path: 'faq',
-    titleEn: 'Frequently Asked Questions (FAQ)',
-    titleFa: 'سوالات متداول',
-    titleAr: 'الأسئلة الشائعة',
+    path: "industrial-web-design",
+    titleEn: "Industrial Web Design & B2B Manufacturing SEO",
+    titleFa: "طراحی سایت صنعتی و سئوی کارخانجات B2B",
+    titleAr: "تصميم المواقع الصناعية وسيو المصانع B2B",
     descEn:
-      'Answers regarding our development timelines, pricing formulas, technologies, and post-launch maintenance.',
-    descFa: 'پاسخ به سوالات پرتکرار درباره مدت زمان تحویل، قیمت‌گذاری، تکنولوژی‌ها و پشتیبانی فنی.',
-    descAr: 'إجابات حول الجداول الزمنية لتسليم المشاريع، نماذج التسعير، والتقنيات المستخدمة.',
+      "Specialized web design, digital specs catalogs, RFQ quote workflows, and B2B search engine optimization for industrial manufacturers.",
+    descFa:
+      "طراحی سایت تخصصی، کاتالوگ دیجیتال قطعات، سیستم استعلام قیمت RFQ و سئوی B2B کارخانجات و شرکت‌های صنعتی.",
+    descAr:
+      "تصميم المواقع الصناعية، الكتالوج الرقمي، نظام طلب عروض الأسعار RFQ والسيو للمصانع والشركات الهندسية.",
   },
   {
-    path: 'privacy',
-    titleEn: 'Privacy Policy',
-    titleFa: 'سیاست حفظ حریم خصوصی',
-    titleAr: 'سياسة الخصوصية',
-    descEn: 'GDPR-compliant data protection and privacy policy for WebABC visitors and clients.',
-    descFa: 'خط‌مشی رازداری و حفظ حریم خصوصی کاربران و مشتریان وب اِی‌بی‌سی.',
-    descAr: 'سياسة حماية البيانات والخصوصية المتبعة في ويب إيه بي سي.',
-  },
-  {
-    path: 'service-areas',
-    titleEn: 'Service Areas & Regional Coverage',
-    titleFa: 'مناطق تحت پوشش خدمات',
-    titleAr: 'المناطق والمدن المشمولة',
+    path: "export-web-design",
+    titleEn: "Export Web Design & Multilingual International SEO",
+    titleFa: "طراحی سایت صادراتی و سئو بین‌المللی چندزبانه",
+    titleAr: "تصميم مواقع التصدير والسيو الدولي متعدد اللغات",
     descEn:
-      'Regional service coverage and targeted web services across Dubai, Riyadh, Abu Dhabi, Muscat, Tehran, and Qazvin.',
-    descFa: 'مناطق و شهرهای تحت پوشش خدمات سئو و طراحی سایت در ایران و کشورهای حوزه خلیج فارس.',
-    descAr: 'التغطية الإقليمية لخدماتنا في دبي، الرياض، مسقط، وأبوظبي.',
+      "Multilingual web design and international target-market SEO for global exporters across the GCC, Europe, and North America.",
+    descFa:
+      "طراحی سایت چندزبانه و سئو بین‌المللی شرکت‌های صادراتی در بازارهای خلیج فارس، اوراسیا و غرب.",
+    descAr:
+      "تصميم المواقع متعددة اللغات والسيو الدولي لشركات التصدير والتجارة العابرة للحدود.",
+  },
+  {
+    path: "enterprise-automation",
+    titleEn: "Enterprise Automation & CRM/ERP Integration",
+    titleFa: "اتوماسیون سازمانی و یکپارچه‌سازی ERP و CRM",
+    titleAr: "أتمتة المؤسسات وتكامل أنظمة CRM و ERP",
+    descEn:
+      "Custom ERP and CRM integration (Sepidar, Rahkaran, Zoho, Salesforce), B2B client portals, automated quote-to-invoice pipelines, and workflow automation.",
+    descFa:
+      "یکپارچه‌سازی اختصاصی ERP و CRM (سپیدار، راهکاران، Zoho، Salesforce)، پورتال‌های سازمانی B2B، پایپ‌لاین‌های خودکار استعلام تا فاکتور و اتوماسیون گردش کار.",
+    descAr:
+      "تكامل مخصص لأنظمة سيبيدار، راهكاران، زوهو، وسيلزفورس، بوابات B2B المؤسسية، خطوط الفوترة المؤتمتة وأتمتة مسارات العمل.",
+  },
+  {
+    path: "faq",
+    titleEn: "Frequently Asked Questions (FAQ)",
+    titleFa: "سوالات متداول",
+    titleAr: "الأسئلة الشائعة",
+    descEn:
+      "Answers regarding our development timelines, pricing formulas, technologies, and post-launch maintenance.",
+    descFa:
+      "پاسخ به سوالات پرتکرار درباره مدت زمان تحویل، قیمت‌گذاری، تکنولوژی‌ها و پشتیبانی فنی.",
+    descAr:
+      "إجابات حول الجداول الزمنية لتسليم المشاريع، نماذج التسعير، والتقنيات المستخدمة.",
+  },
+  {
+    path: "privacy",
+    titleEn: "Privacy Policy",
+    titleFa: "سیاست حفظ حریم خصوصی",
+    titleAr: "سياسة الخصوصية",
+    descEn:
+      "GDPR-compliant data protection and privacy policy for WebABC visitors and clients.",
+    descFa: "خط‌مشی رازداری و حفظ حریم خصوصی کاربران و مشتریان وب اِی‌بی‌سی.",
+    descAr: "سياسة حماية البيانات والخصوصية المتبعة في ويب إيه بي سي.",
+  },
+  {
+    path: "service-areas",
+    titleEn: "Service Areas & Regional Coverage",
+    titleFa: "مناطق تحت پوشش خدمات",
+    titleAr: "المناطق والمدن المشمولة",
+    descEn:
+      "Regional service coverage and targeted web services across Dubai, Riyadh, Abu Dhabi, Muscat, Tehran, and Qazvin.",
+    descFa:
+      "مناطق و شهرهای تحت پوشش خدمات سئو و طراحی سایت در ایران و کشورهای حوزه خلیج فارس.",
+    descAr: "التغطية الإقليمية لخدماتنا في دبي، الرياض، مسقط، وأبوظبي.",
   },
 ];
 
@@ -347,11 +364,11 @@ for (const hub of HUBS) {
 }
 
 // 6. Regional service area cities
-const CITIES = ['dubai', 'riyadh', 'abu-dhabi', 'muscat', 'tehran', 'qazvin'];
+const CITIES = ["dubai", "riyadh", "abu-dhabi", "muscat", "tehran", "qazvin"];
 for (const city of CITIES) {
   const name = city.charAt(0).toUpperCase() + city.slice(1);
   const cityEn = `# Web Design & SEO Services in ${name}\n\n> Specialized localized web engineering, Core Web Vitals optimization, and Google Maps 3-Pack SEO in ${name}.\n\nVisit: https://webabc.ir/en/service-areas/${city}/\n`;
-  const cityFa = `# خدمات طراحی سایت و سئو در ${city === 'qazvin' ? 'قزوین' : city === 'tehran' ? 'تهران' : name}\n\n> خدمات تخصصی طراحی پلتفرم وب، سئو تکنیکال و رتبه یک نقشه گوگل در ${city === 'qazvin' ? 'قزوین' : city === 'tehran' ? 'تهران' : name}.\n\nآدرس: https://webabc.ir/fa/service-areas/${city}/\n`;
+  const cityFa = `# خدمات طراحی سایت و سئو در ${city === "qazvin" ? "قزوین" : city === "tehran" ? "تهران" : name}\n\n> خدمات تخصصی طراحی پلتفرم وب، سئو تکنیکال و رتبه یک نقشه گوگل در ${city === "qazvin" ? "قزوین" : city === "tehran" ? "تهران" : name}.\n\nآدرس: https://webabc.ir/fa/service-areas/${city}/\n`;
   const cityAr = `# خدمات تصميم المواقع والسيو في ${name}\n\n> تطوير مواقع مخصصة فائقة السرعة وتصدر خرائط جوجل في ${name}.\n\nالرابط: https://webabc.ir/ar/service-areas/${city}/\n`;
 
   writeMd(`en/service-areas/${city}/index.md`, cityEn);
@@ -367,37 +384,39 @@ for (const city of CITIES) {
 //    link Layout.astro emits at {canonicalPath}index.md. Everything below is read
 //    back out of the HTML Astro just built, so the markdown can only ever restate
 //    what the tool page actually renders (title, meta description, guide, FAQ).
-const TOOL_LOCALES = ['en', 'fa', 'ar'];
-const toolPageDir = path.join(root, 'src/pages/[lang]/tools');
+const TOOL_LOCALES = ["en", "fa", "ar"];
+const toolPageDir = path.join(root, "src/pages/[lang]/tools");
 const toolSlugs = fs.existsSync(toolPageDir)
   ? fs
       .readdirSync(toolPageDir)
-      .filter((f) => f.endsWith('.astro') && f !== 'index.astro')
-      .map((f) => f.replace(/\.astro$/, ''))
+      .filter((f) => f.endsWith(".astro") && f !== "index.astro")
+      .map((f) => f.replace(/\.astro$/, ""))
       .sort()
   : [];
 
 function decodeHtmlEntities(str) {
   return str
-    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) =>
+      String.fromCodePoint(parseInt(hex, 16)),
+    )
     .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
     .replace(/&quot;/g, '"')
     .replace(/&apos;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&amp;/g, '&');
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
 }
 
 function textOf(fragment) {
-  return decodeHtmlEntities(fragment.replace(/<[^>]*>/g, ' '))
-    .replace(/\s+/g, ' ')
+  return decodeHtmlEntities(fragment.replace(/<[^>]*>/g, " "))
+    .replace(/\s+/g, " ")
     .trim();
 }
 
 // JSON-LD payloads are inserted verbatim via set:html, so their strings are raw
 // text already — no tag stripping and no entity decoding.
 function plainText(str) {
-  return String(str).replace(/\s+/g, ' ').trim();
+  return String(str).replace(/\s+/g, " ").trim();
 }
 
 // FAQPage JSON-LD — emitted by ToolFAQ.astro exactly once, immediately before the
@@ -407,7 +426,7 @@ function plainText(str) {
 // (section 8). Callers that ignore them are unaffected.
 function findFaqBlock(html) {
   const scripts = html.matchAll(
-    /<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g
+    /<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,
   );
   for (const m of scripts) {
     let data;
@@ -416,13 +435,13 @@ function findFaqBlock(html) {
     } catch {
       continue;
     }
-    if (data && data['@type'] === 'FAQPage' && Array.isArray(data.mainEntity)) {
+    if (data && data["@type"] === "FAQPage" && Array.isArray(data.mainEntity)) {
       const after = html.slice(m.index + m[0].length);
       const heading = after.match(/<h2[^>]*>([\s\S]*?)<\/h2>/);
-      const sectionEnd = html.indexOf('</section>', m.index + m[0].length);
+      const sectionEnd = html.indexOf("</section>", m.index + m[0].length);
       return {
         items: data.mainEntity,
-        heading: heading ? textOf(heading[1]) : 'FAQ',
+        heading: heading ? textOf(heading[1]) : "FAQ",
         start: m.index,
         end: sectionEnd === -1 ? html.length : sectionEnd,
       };
@@ -435,61 +454,71 @@ function findFaqBlock(html) {
 // page passes a `guide` prop (3 tools today). Section marker is layout-specific;
 // a miss simply drops the section rather than inventing one.
 function findGuideSection(html) {
-  const start = html.indexOf('max-w-4xl space-y-10');
+  const start = html.indexOf("max-w-4xl space-y-10");
   if (start === -1) return null;
-  const end = html.indexOf('</section>', start);
+  const end = html.indexOf("</section>", start);
   const seg = html.slice(start, end === -1 ? undefined : end);
-  const headings = [...seg.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => textOf(m[1]));
+  const headings = [...seg.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) =>
+    textOf(m[1]),
+  );
   if (headings.length === 0) return null;
   return {
     howTitle: headings[0],
-    paragraphs: [...seg.matchAll(/<p class="leading-relaxed[^"]*">([\s\S]*?)<\/p>/g)].map((m) =>
-      textOf(m[1])
+    paragraphs: [
+      ...seg.matchAll(/<p class="leading-relaxed[^"]*">([\s\S]*?)<\/p>/g),
+    ].map((m) => textOf(m[1])),
+    useCasesTitle: headings[1] || "",
+    items: [...seg.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) =>
+      textOf(m[1]),
     ),
-    useCasesTitle: headings[1] || '',
-    items: [...seg.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => textOf(m[1])),
   };
 }
 
 for (const lang of TOOL_LOCALES) {
   for (const slug of toolSlugs) {
-    const htmlPath = path.join(distDir, lang, 'tools', slug, 'index.html');
+    const htmlPath = path.join(distDir, lang, "tools", slug, "index.html");
     if (!fs.existsSync(htmlPath)) continue;
-    const html = fs.readFileSync(htmlPath, 'utf8');
+    const html = fs.readFileSync(htmlPath, "utf8");
 
     const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
     const title = h1 ? textOf(h1[1]) : slug;
     const descMatch = html.match(/<meta name="description" content="([^"]*)"/);
-    const description = descMatch ? decodeHtmlEntities(descMatch[1]) : '';
+    const description = descMatch ? decodeHtmlEntities(descMatch[1]) : "";
 
     const guide = findGuideSection(html);
 
     const faq = findFaqBlock(html);
     const faqItems = (faq?.items || []).filter(
-      (q) => q && q.name && q.acceptedAnswer && q.acceptedAnswer.text
+      (q) => q && q.name && q.acceptedAnswer && q.acceptedAnswer.text,
     );
 
     const lines = [`# ${title}`];
-    if (description) lines.push('', `> ${description}`);
+    if (description) lines.push("", `> ${description}`);
 
     if (guide && guide.howTitle) {
-      lines.push('', `## ${guide.howTitle}`);
-      for (const p of guide.paragraphs) lines.push('', p);
+      lines.push("", `## ${guide.howTitle}`);
+      for (const p of guide.paragraphs) lines.push("", p);
       if (guide.useCasesTitle && guide.items.length > 0) {
-        lines.push('', `## ${guide.useCasesTitle}`);
+        lines.push("", `## ${guide.useCasesTitle}`);
         for (const item of guide.items) lines.push(`- ${item}`);
       }
     }
 
     if (faqItems.length > 0) {
-      lines.push('', `## ${faq.heading}`);
+      lines.push("", `## ${faq.heading}`);
       faqItems.forEach((q, i) => {
-        lines.push(`${i + 1}. **${plainText(q.name)}** ${plainText(q.acceptedAnswer.text)}`);
+        lines.push(
+          `${i + 1}. **${plainText(q.name)}** ${plainText(q.acceptedAnswer.text)}`,
+        );
       });
     }
 
-    lines.push('', '---', `*WebABC Tool: https://webabc.ir/${lang}/tools/${slug}*`);
-    writeMd(`${lang}/tools/${slug}/index.md`, lines.join('\n'));
+    lines.push(
+      "",
+      "---",
+      `*WebABC Tool: https://webabc.ir/${lang}/tools/${slug}*`,
+    );
+    writeMd(`${lang}/tools/${slug}/index.md`, lines.join("\n"));
     generatedCount++;
   }
 }
@@ -500,21 +529,21 @@ for (const lang of TOOL_LOCALES) {
 //    meta description, the visible prose headings/paragraphs/list items and the
 //    FAQPage JSON-LD), so the markdown can only restate what the page renders.
 //    Nothing below writes copy that is not already in the page.
-const MD_PAGE_LOCALES = ['en', 'fa', 'ar'];
+const MD_PAGE_LOCALES = ["en", "fa", "ar"];
 
 const markdownPages = [];
 for (const lang of MD_PAGE_LOCALES) {
   // Service detail pages: dist/<lang>/services/<slug>/index.html
-  const servicesDir = path.join(distDir, lang, 'services');
+  const servicesDir = path.join(distDir, lang, "services");
   if (fs.existsSync(servicesDir)) {
     for (const entry of fs.readdirSync(servicesDir, { withFileTypes: true })) {
       if (!entry.isDirectory()) continue;
       markdownPages.push({
         lang,
-        htmlPath: path.join(servicesDir, entry.name, 'index.html'),
+        htmlPath: path.join(servicesDir, entry.name, "index.html"),
         mdRelPath: `${lang}/services/${entry.name}/index.md`,
         url: `https://webabc.ir/${lang}/services/${entry.name}/`,
-        footer: 'WebABC Service',
+        footer: "WebABC Service",
         fallbackTitle: entry.name,
       });
     }
@@ -523,21 +552,21 @@ for (const lang of MD_PAGE_LOCALES) {
   // Blog index: dist/<lang>/blog/index.html
   markdownPages.push({
     lang,
-    htmlPath: path.join(distDir, lang, 'blog', 'index.html'),
+    htmlPath: path.join(distDir, lang, "blog", "index.html"),
     mdRelPath: `${lang}/blog/index.md`,
     url: `https://webabc.ir/${lang}/blog/`,
-    footer: 'WebABC Agency',
-    fallbackTitle: 'Blog',
+    footer: "WebABC Agency",
+    fallbackTitle: "Blog",
   });
 
   // Founder profile: dist/<lang>/about/ali-bakhtiari/index.html
   markdownPages.push({
     lang,
-    htmlPath: path.join(distDir, lang, 'about', 'ali-bakhtiari', 'index.html'),
+    htmlPath: path.join(distDir, lang, "about", "ali-bakhtiari", "index.html"),
     mdRelPath: `${lang}/about/ali-bakhtiari/index.md`,
     url: `https://webabc.ir/${lang}/about/ali-bakhtiari/`,
-    footer: 'WebABC Agency',
-    fallbackTitle: 'Ali Bakhtiari',
+    footer: "WebABC Agency",
+    fallbackTitle: "Ali Bakhtiari",
   });
 }
 
@@ -565,27 +594,30 @@ function proseBlocks(seg) {
 
 for (const page of markdownPages) {
   if (!fs.existsSync(page.htmlPath)) continue;
-  const html = fs.readFileSync(page.htmlPath, 'utf8');
+  const html = fs.readFileSync(page.htmlPath, "utf8");
 
-  const mainStart = html.indexOf('<main');
-  const mainEnd = html.indexOf('</main>');
-  const seg = mainStart !== -1 && mainEnd > mainStart ? html.slice(mainStart, mainEnd) : html;
+  const mainStart = html.indexOf("<main");
+  const mainEnd = html.indexOf("</main>");
+  const seg =
+    mainStart !== -1 && mainEnd > mainStart
+      ? html.slice(mainStart, mainEnd)
+      : html;
 
   const h1 = seg.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
   const title = h1 ? textOf(h1[1]) : page.fallbackTitle;
   const descMatch = html.match(/<meta name="description" content="([^"]*)"/);
-  const description = descMatch ? decodeHtmlEntities(descMatch[1]) : '';
+  const description = descMatch ? decodeHtmlEntities(descMatch[1]) : "";
 
   const faq = findFaqBlock(seg);
   const faqItems = (faq?.items || []).filter(
-    (q) => q && q.name && q.acceptedAnswer && q.acceptedAnswer.text
+    (q) => q && q.name && q.acceptedAnswer && q.acceptedAnswer.text,
   );
 
   const blocks = [];
   let listBuffer = [];
   const flushList = () => {
     if (listBuffer.length > 0) {
-      blocks.push(listBuffer.join('\n'));
+      blocks.push(listBuffer.join("\n"));
       listBuffer = [];
     }
   };
@@ -595,8 +627,11 @@ for (const page of markdownPages) {
     blocks.push(`## ${faq.heading}`);
     blocks.push(
       faqItems
-        .map((q, i) => `${i + 1}. **${plainText(q.name)}** ${plainText(q.acceptedAnswer.text)}`)
-        .join('\n')
+        .map(
+          (q, i) =>
+            `${i + 1}. **${plainText(q.name)}** ${plainText(q.acceptedAnswer.text)}`,
+        )
+        .join("\n"),
     );
   };
 
@@ -608,23 +643,31 @@ for (const page of markdownPages) {
     }
     if (faq && b.start >= faq.start && b.end <= faq.end) continue;
     if (description && b.text === description) continue;
-    if (b.tag === 'li') {
+    if (b.tag === "li") {
       listBuffer.push(`- ${b.text}`);
       continue;
     }
     flushList();
-    blocks.push(b.tag === 'h2' ? `## ${b.text}` : b.tag === 'h3' ? `### ${b.text}` : b.text);
+    blocks.push(
+      b.tag === "h2"
+        ? `## ${b.text}`
+        : b.tag === "h3"
+          ? `### ${b.text}`
+          : b.text,
+    );
   }
   if (!faqEmitted) emitFaq();
   flushList();
 
   const lines = [`# ${title}`];
-  if (description) lines.push('', `> ${description}`);
-  for (const block of blocks) lines.push('', block);
-  lines.push('', '---', `*${page.footer}: ${page.url}*`);
+  if (description) lines.push("", `> ${description}`);
+  for (const block of blocks) lines.push("", block);
+  lines.push("", "---", `*${page.footer}: ${page.url}*`);
 
-  writeMd(page.mdRelPath, lines.join('\n'));
+  writeMd(page.mdRelPath, lines.join("\n"));
   generatedCount++;
 }
 
-console.log(`Successfully generated ${generatedCount} markdown representations in dist/.`);
+console.log(
+  `Successfully generated ${generatedCount} markdown representations in dist/.`,
+);

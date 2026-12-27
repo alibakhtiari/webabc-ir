@@ -1,38 +1,38 @@
 ---
-title: 'Keyword Density Script in JS: Formula & Copy-Paste Code'
-description: 'Copy a working JavaScript keyword density analyzer script with exact-phrase tokenization, hand-checked math, per-field audits, and a free online check tool.'
-date: '2026-09-19'
-updatedDate: '2026-12-16'
-author: 'Ali Bakhtiari'
-category: 'SEO'
+title: "Keyword Density Script in JS: Formula & Copy-Paste Code"
+description: "Copy a working JavaScript keyword density analyzer script with exact-phrase tokenization, hand-checked math, per-field audits, and a free online check tool."
+date: "2026-09-19"
+updatedDate: "2026-12-16"
+author: "Ali Bakhtiari"
+category: "SEO"
 tags:
   [
-    'Keyword Density',
-    'Keyword Density Analyzer',
-    'On-Page SEO',
-    'SEO Scripts',
-    'Content Optimization',
+    "Keyword Density",
+    "Keyword Density Analyzer",
+    "On-Page SEO",
+    "SEO Scripts",
+    "Content Optimization",
   ]
-image: '/images/blog/keyword-density-analyzer-script.webp'
-imageAlt: 'Keyword density formula and analyzer script output showing word count, phrase count and percentage'
+image: "/images/blog/keyword-density-analyzer-script.webp"
+imageAlt: "Keyword density formula and analyzer script output showing word count, phrase count and percentage"
 readTime: 11
 keyTakeaways:
-  - 'Density is phrase occurrences divided by visible words, times one hundred, and it should be computed per field rather than once per page.'
+  - "Density is phrase occurrences divided by visible words, times one hundred, and it should be computed per field rather than once per page."
   - "Use density to locate passages worth rereading. A percentage by itself cannot tell you whether a phrase sounds repetitive or whether the page answers the reader's question."
-  - 'Normalise before counting: case, punctuation, whitespace, and for Persian and Arabic the letter forms and the zero-width non-joiner, then match on tokens so the word rank does not match inside ranking.'
-  - 'Distribution beats average. Four mentions in the first 150 words and none in the pricing block is the real finding, and the page-level percentage hides it completely.'
-  - 'Density is a monitoring check, not a writing instruction: it never justifies adding a sentence to move a ratio, and it says nothing about whether the page answers the query.'
+  - "Normalise before counting: case, punctuation, whitespace, and for Persian and Arabic the letter forms and the zero-width non-joiner, then match on tokens so the word rank does not match inside ranking."
+  - "Distribution beats average. Four mentions in the first 150 words and none in the pricing block is the real finding, and the page-level percentage hides it completely."
+  - "Density is a monitoring check, not a writing instruction: it never justifies adding a sentence to move a ratio, and it says nothing about whether the page answers the query."
 faq:
-  - question: 'How should I interpret a keyword density result?'
-    answer: 'Compare the same field across drafts using the same tokenizer. Inspect the passages where matches cluster and keep wording that helps readers follow the subject. There is no universal percentage to aim for.'
-  - question: 'How do you count keyword density for a phrase instead of a single word?'
-    answer: 'Normalise the text to lowercase tokens with punctuation stripped, then slide the target phrase across the token array and count each full match once. Six matches of a two-word phrase in 480 words is six divided by 480, times one hundred, which is 1.25 percent. Counting each word of the phrase separately would report double the real density.'
-  - question: 'Does keyword density still affect rankings?'
-    answer: 'No search engine documents density as a ranking input. It remains useful as a diagnostic because it exposes two concrete problems: a page that never names its target phrase, and a page that repeats it until the text reads as manipulation. Rankings still follow intent match, coverage, page quality and links, none of which a percentage measures.'
-  - question: 'How often should you run a keyword density check?'
-    answer: 'On any page you are editing, run it before publishing and again after the edit so you can compare drafts. On a template-driven set, run it in the build once per release to catch fields that regressed. A page nobody is touching does not need a schedule.'
-  - question: 'Should I write my own density script or use an online analyzer?'
-    answer: 'Write the script when density has to run automatically across many pages, inside a build step or a CMS hook, because that is where a single broken template field hides. Use an online analyzer for a one-off draft you have in a text box right now, with no repository and no build.'
+  - question: "How should I interpret a keyword density result?"
+    answer: "Compare the same field across drafts using the same tokenizer. Inspect the passages where matches cluster and keep wording that helps readers follow the subject. There is no universal percentage to aim for."
+  - question: "How do you count keyword density for a phrase instead of a single word?"
+    answer: "Normalise the text to lowercase tokens with punctuation stripped, then slide the target phrase across the token array and count each full match once. Six matches of a two-word phrase in 480 words is six divided by 480, times one hundred, which is 1.25 percent. Counting each word of the phrase separately would report double the real density."
+  - question: "Does keyword density still affect rankings?"
+    answer: "No search engine documents density as a ranking input. It remains useful as a diagnostic because it exposes two concrete problems: a page that never names its target phrase, and a page that repeats it until the text reads as manipulation. Rankings still follow intent match, coverage, page quality and links, none of which a percentage measures."
+  - question: "How often should you run a keyword density check?"
+    answer: "On any page you are editing, run it before publishing and again after the edit so you can compare drafts. On a template-driven set, run it in the build once per release to catch fields that regressed. A page nobody is touching does not need a schedule."
+  - question: "Should I write my own density script or use an online analyzer?"
+    answer: "Write the script when density has to run automatically across many pages, inside a build step or a CMS hook, because that is where a single broken template field hides. Use an online analyzer for a one-off draft you have in a text box right now, with no repository and no build."
 ---
 
 The same page can produce different keyword density figures depending on which fields you count and how you tokenize the text. This guide works through the formula, then shows how to reproduce the count in JavaScript. If you only need a quick browser check on a single draft, open the [keyword density analyzer](/en/tools/keyword-density-analyzer/) directly.
@@ -80,12 +80,12 @@ export function keywordDensity(text, phrase) {
   const tokens = (s) =>
     s
       .toLowerCase()
-      .replace(/ي/g, 'ی')
-      .replace(/ك/g, 'ک')
-      .replace(/[^\p{L}\p{N}\s]/gu, ' ')
-      .replace(/\s+/g, ' ')
+      .replace(/ي/g, "ی")
+      .replace(/ك/g, "ک")
+      .replace(/[^\p{L}\p{N}\s]/gu, " ")
+      .replace(/\s+/g, " ")
       .trim()
-      .split(' ')
+      .split(" ")
       .filter(Boolean);
 
   const words = tokens(text);

@@ -1,12 +1,12 @@
-import { defineCollection } from 'astro:content';
-import { z } from 'astro/zod';
-import { glob } from 'astro/loaders';
+import { defineCollection } from "astro:content";
+import { z } from "astro/zod";
+import { glob } from "astro/loaders";
 
 const blog = defineCollection({
   loader: glob({
-    pattern: '**/*.{md,mdx}',
-    base: './src/content/blog',
-    generateId: ({ entry }) => entry.replace(/\.(md|mdx)$/, ''),
+    pattern: "**/*.{md,mdx}",
+    base: "./src/content/blog",
+    generateId: ({ entry }) => entry.replace(/\.(md|mdx)$/, ""),
   }),
   schema: z.object({
     title: z.string(),
@@ -25,7 +25,7 @@ const blog = defineCollection({
         z.object({
           question: z.string(),
           answer: z.string(),
-        })
+        }),
       )
       .optional(),
   }),
@@ -33,9 +33,9 @@ const blog = defineCollection({
 
 const portfolio = defineCollection({
   loader: glob({
-    pattern: '**/*.{md,mdx}',
-    base: './src/content/portfolio',
-    generateId: ({ entry }) => entry.replace(/\.(md|mdx)$/, ''),
+    pattern: "**/*.{md,mdx}",
+    base: "./src/content/portfolio",
+    generateId: ({ entry }) => entry.replace(/\.(md|mdx)$/, ""),
   }),
   schema: z.object({
     title: z.string(),
@@ -52,7 +52,7 @@ const portfolio = defineCollection({
       z.object({
         value: z.string(),
         label: z.string(),
-      })
+      }),
     ),
     // Optional client testimonial data. Only real, sourced reviews belong
     // here — never fabricate ratings. The template emits Review/
@@ -63,7 +63,7 @@ const portfolio = defineCollection({
           author: z.string(),
           text: z.string(),
           rating: z.number().min(1).max(5).optional(),
-        })
+        }),
       )
       .optional(),
     rating: z
@@ -79,7 +79,7 @@ const portfolio = defineCollection({
         z.object({
           question: z.string(),
           answer: z.string(),
-        })
+        }),
       )
       .optional(),
   }),

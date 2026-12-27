@@ -10,7 +10,17 @@
     },
     "metadata": {
       "type": "object",
-      "required": ["name", "description", "version", "homepage", "canonical", "updated", "locales", "toolsCount", "servicesCount"],
+      "required": [
+        "name",
+        "description",
+        "version",
+        "homepage",
+        "canonical",
+        "updated",
+        "locales",
+        "toolsCount",
+        "servicesCount"
+      ],
       "properties": {
         "name": { "type": "string" },
         "description": { "type": "string" },

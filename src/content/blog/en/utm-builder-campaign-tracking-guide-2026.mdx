@@ -1,40 +1,40 @@
 ---
-title: 'UTM Builder & Campaign URL Tracking Guide 2026'
-description: 'Master UTM parameters, campaign URL building, and GA4 attribution in 2026. Learn parameter taxonomies, avoid tracking mistakes, and track ROI accurately.'
-date: '2026-10-12'
+title: "UTM Builder & Campaign URL Tracking Guide 2026"
+description: "Master UTM parameters, campaign URL building, and GA4 attribution in 2026. Learn parameter taxonomies, avoid tracking mistakes, and track ROI accurately."
+date: "2026-10-12"
 updatedDate: 2026-11-07
-category: 'Digital Marketing'
-author: 'Ali Bakhtiari'
-image: '/images/blog/utm-builder-campaign-tracking-guide-2026.webp'
-imageAlt: 'UTM builder and campaign URL tracking dashboard visualization'
+category: "Digital Marketing"
+author: "Ali Bakhtiari"
+image: "/images/blog/utm-builder-campaign-tracking-guide-2026.webp"
+imageAlt: "UTM builder and campaign URL tracking dashboard visualization"
 readTime: 9
 tags:
   [
-    'UTM Builder',
-    'Campaign Tracking',
-    'Google Analytics 4',
-    'GA4 Attribution',
-    'Digital Marketing',
-    'URL Parameters',
-    'Marketing Analytics',
+    "UTM Builder",
+    "Campaign Tracking",
+    "Google Analytics 4",
+    "GA4 Attribution",
+    "Digital Marketing",
+    "URL Parameters",
+    "Marketing Analytics",
   ]
 keyTakeaways:
-  - 'Use `utm_source`, `utm_medium` and `utm_campaign` for manually tagged acquisition links.'
-  - 'Use `utm_content` to tell two placements apart and `utm_term` when you need to record a paid keyword.'
-  - 'Keep values consistent because Google Analytics treats parameter values as case sensitive.'
-  - 'Track clicks inside your site with events. A new campaign value does not start a new GA4 session.'
-  - 'Verify a tagged visit in GA4 and check the processed Traffic acquisition report before reusing a naming pattern.'
+  - "Use `utm_source`, `utm_medium` and `utm_campaign` for manually tagged acquisition links."
+  - "Use `utm_content` to tell two placements apart and `utm_term` when you need to record a paid keyword."
+  - "Keep values consistent because Google Analytics treats parameter values as case sensitive."
+  - "Track clicks inside your site with events. A new campaign value does not start a new GA4 session."
+  - "Verify a tagged visit in GA4 and check the processed Traffic acquisition report before reusing a naming pattern."
 faq:
-  - question: 'What does a UTM tag measure?'
-    answer: 'A UTM tag labels the source, medium or campaign associated with a click. To measure orders or leads, record the relevant events in Analytics as well.'
-  - question: 'Which UTM parameters should I start with?'
-    answer: 'Use utm_source, utm_medium and utm_campaign. Add utm_content for placements or creatives, and utm_term for paid keywords when useful.'
-  - question: 'Why does GA4 show Unassigned traffic?'
-    answer: 'GA4 uses channel rules that can combine source and medium. Check the actual values against the current definitions. A recognized social source with paid_social can qualify for Paid Social.'
-  - question: 'Do internal UTM links start a new GA4 session?'
-    answer: 'A campaign change does not start a new GA4 session. Values collected mid-session can be associated with events and affect event attribution. Use events to measure clicks inside your site.'
-  - question: 'Where can I verify a tagged visit in GA4?'
-    answer: 'Use Realtime for an initial arrival check. Once reporting data is processed, open Traffic acquisition and check Session source / medium and Session campaign.'
+  - question: "What does a UTM tag measure?"
+    answer: "A UTM tag labels the source, medium or campaign associated with a click. To measure orders or leads, record the relevant events in Analytics as well."
+  - question: "Which UTM parameters should I start with?"
+    answer: "Use utm_source, utm_medium and utm_campaign. Add utm_content for placements or creatives, and utm_term for paid keywords when useful."
+  - question: "Why does GA4 show Unassigned traffic?"
+    answer: "GA4 uses channel rules that can combine source and medium. Check the actual values against the current definitions. A recognized social source with paid_social can qualify for Paid Social."
+  - question: "Do internal UTM links start a new GA4 session?"
+    answer: "A campaign change does not start a new GA4 session. Values collected mid-session can be associated with events and affect event attribution. Use events to measure clicks inside your site."
+  - question: "Where can I verify a tagged visit in GA4?"
+    answer: "Use Realtime for an initial arrival check. Once reporting data is processed, open Traffic acquisition and check Session source / medium and Session campaign."
 ---
 
 A UTM link identifies the source, medium and campaign that brought someone to a page. For a newsletter, set the source to the newsletter name, the medium to `email`, and the campaign to a name your team can recognize later. Test one click before sending the link.

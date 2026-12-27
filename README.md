@@ -14,7 +14,7 @@ A multilingual digital marketing and web development agency site built with **As
 - **Multilingual i18n**: Bidirectional routing and static generation across `/en`, `/fa`, `/ar`, with self-referencing canonicals and `hreflang` alternates injected by the global `<Layout />`.
 - **Edge URL Normalization** (`worker.ts`): trailing-slash requests answer with a permanent `301` (instead of the assets layer's `307`), the root path `/` issues a server-side geo-based locale `302`, and legacy paths are redirected at the edge. Non-existent paths answer `404` directly rather than bouncing through a `301` first.
 - **Content Negotiation**: every page serves both an HTML and a Markdown representation, selected by `Accept` and advertised via `Link: …; rel="alternate"`, with `Vary: Accept` and a `406` when neither representation is acceptable. This is what AI crawlers and LLM agents consume.
-- **Locale-aware 404**: `wrangler.toml` sets `not_found_handling = "404.html"` so unmatched paths always carry a real body; `worker.ts` then swaps in `/{lang}/404/` for locale-prefixed paths, so `/fa/…` and `/ar/…` failures render in the visitor's language. Bots requesting Markdown get a compact `MARKDOWN_404_BODY` instead.
+- **Locale-aware 404**: `cloudflare.config.ts` sets `notFoundHandling: "404-page"` so unmatched paths always carry a real body; `worker.ts` then swaps in `/{lang}/404/` for locale-prefixed paths, so `/fa/…` and `/ar/…` failures render in the visitor's language. Bots requesting Markdown get a compact `MARKDOWN_404_BODY` instead.
 - **Semantic Schema Graph**:
   - `BlogPosting` JSON-LD with `datePublished`, `dateModified`, `wordCount`, and `inLanguage`.
   - `Organization` and `WebSite` entity nodes with `contactPoint`, `PostalAddress`, and `sameAs` authority profiles.
@@ -32,7 +32,7 @@ A multilingual digital marketing and web development agency site built with **As
 - **Framework**: Astro 7 (`astro@^7.2.4`, static output / SSG)
 - **Integrations**: `@astrojs/mdx`, `@astrojs/rss`, `@astrojs/sitemap`
 - **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`, `@tailwindcss/typography`, `tailwind-merge`, `clsx`)
-- **Runtime & Deployment**: Cloudflare Workers (`wrangler`), edge worker in `worker.ts`, config in `wrangler.toml`
+- **Runtime & Deployment**: Cloudflare Workers (`cf` CLI), edge worker in `worker.ts`, config in `cloudflare.config.ts`
 - **Language**: TypeScript (`^5.9.3`)
 - **Utilities**: `qrcode`, `resend` (contact form delivery), `sharp` (image pipeline, dev)
 
@@ -61,7 +61,7 @@ Visit `http://localhost:4321` to view the site locally.
 - `npm run manifests`: Regenerate sitemap `lastmod` and the OG image manifest only.
 - `npm run llms`: Regenerate the per-locale `llms.txt` indexes and all four `llms-full.txt` corpora.
 - `npm run preview`: Preview the production build locally.
-- `npm run deploy`: Build, then `wrangler deploy` to Cloudflare Workers.
+- `bun run deploy`: Build, then `cf deploy dist` to Cloudflare Workers.
 - `npm run lint`: Lint source with Oxlint and type-check with `astro check`.
 - `npm run check`: Run `astro check` (types + template diagnostics).
 - `npm test`: Run `scripts/verify-agentic.mjs` — asserts content negotiation, 404 handling (including that the browser 404 body is a real document, not empty), Organization schema completeness, and the `llms.txt` language-router layout: per-locale index parity, UTF-8 charset on `.txt`, and `Link: rel="describedby"` discovery.

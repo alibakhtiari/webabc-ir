@@ -21,9 +21,9 @@
  * Run: node scripts/generate-og-locale-images.mjs [fa|ar]  (default: both)
  */
 
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 
 /* Repo-local fontconfig: XDG_CONFIG_HOME supplements (never replaces) the
  * host's default fontconfig, adding our dir. This distinction matters:
@@ -33,57 +33,65 @@ import path from 'node:path';
  * is the only mechanism verified to reach our TTFs (hash differs, IRANYekanX
  * letterforms confirmed on render). No host font installation needed. */
 const ROOT = process.cwd();
-const FONTS_DIR = path.join(ROOT, 'assets/og-fonts');
+const FONTS_DIR = path.join(ROOT, "assets/og-fonts");
 const XDG_DIR = path.join(os.tmpdir(), `webabc-og-xdg-${process.pid}`);
-const FC_D_DIR = path.join(XDG_DIR, 'fontconfig');
+const FC_D_DIR = path.join(XDG_DIR, "fontconfig");
 fs.mkdirSync(FC_D_DIR, { recursive: true });
 fs.writeFileSync(
-  path.join(FC_D_DIR, 'fonts.conf'),
-  `<?xml version="1.0"?>\n<!DOCTYPE fontconfig SYSTEM "fonts.dtd">\n<fontconfig><dir>${FONTS_DIR}</dir></fontconfig>\n`
+  path.join(FC_D_DIR, "fonts.conf"),
+  `<?xml version="1.0"?>\n<!DOCTYPE fontconfig SYSTEM "fonts.dtd">\n<fontconfig><dir>${FONTS_DIR}</dir></fontconfig>\n`,
 );
 process.env.XDG_CONFIG_HOME = XDG_DIR;
 
-const { default: sharp } = await import('sharp');
+const { default: sharp } = await import("sharp");
 
-const OUT_ROOT = path.join(ROOT, 'public/images/og');
+const OUT_ROOT = path.join(ROOT, "public/images/og");
 const W = 1200;
 const H = 630;
 
 /** Dark-theme tokens shared with the EN tool cards. */
 const C = {
-  bg: '#030711',
-  fg: '#F8FAFC',
-  muted: '#A3B0C2',
-  primary: '#3C83F6',
-  primarySoft: '#5B9DFF',
-  border: '#1F2A3D',
+  bg: "#030711",
+  fg: "#F8FAFC",
+  muted: "#A3B0C2",
+  primary: "#3C83F6",
+  primarySoft: "#5B9DFF",
+  border: "#1F2A3D",
 };
 
-const FONT = "'IRANYekanXFaNum', 'Helvetica Neue', Helvetica, Arial, sans-serif";
+const FONT =
+  "'IRANYekanXFaNum', 'Helvetica Neue', Helvetica, Arial, sans-serif";
 
 const TOOL_CATEGORY = {
   fa: {
-    BusinessApplication: 'ابزار کسب‌وکار',
-    DeveloperApplication: 'ابزار توسعه‌دهنده',
-    DesignApplication: 'ابزار طراحی',
-    UtilityApplication: 'ابزار کاربردی',
+    BusinessApplication: "ابزار کسب‌وکار",
+    DeveloperApplication: "ابزار توسعه‌دهنده",
+    DesignApplication: "ابزار طراحی",
+    UtilityApplication: "ابزار کاربردی",
   },
   ar: {
-    BusinessApplication: 'أداة أعمال',
-    DeveloperApplication: 'أداة للمطورين',
-    DesignApplication: 'أداة تصميم',
-    UtilityApplication: 'أداة مساعدة',
+    BusinessApplication: "أداة أعمال",
+    DeveloperApplication: "أداة للمطورين",
+    DesignApplication: "أداة تصميم",
+    UtilityApplication: "أداة مساعدة",
   },
 };
 
 const EYEBROW = {
-  services: { fa: 'خدمات', ar: 'خدمات' },
-  portfolio: { fa: 'مطالعه موردی', ar: 'دراسة حالة' },
-  home: { fa: 'وب اِی‌بی‌سی', ar: 'ويب إيه بي سي' },
-  areas: { fa: 'خدمات منطقه‌ای', ar: 'خدمات المناطق' },
+  services: { fa: "خدمات", ar: "خدمات" },
+  portfolio: { fa: "مطالعه موردی", ar: "دراسة حالة" },
+  home: { fa: "وب اِی‌بی‌سی", ar: "ويب إيه بي سي" },
+  areas: { fa: "خدمات منطقه‌ای", ar: "خدمات المناطق" },
 };
 
-const AREA_SLUGS = ['muscat', 'dubai', 'tehran', 'qazvin', 'abu-dhabi', 'riyadh'];
+const AREA_SLUGS = [
+  "muscat",
+  "dubai",
+  "tehran",
+  "qazvin",
+  "abu-dhabi",
+  "riyadh",
+];
 
 const PATH_LABEL = {
   tools: (lang, slug) => `/${lang}/tools/${slug}/`,
@@ -104,14 +112,14 @@ const ARABIC = /[؀-ۿ]/;
  * glyphs average ~0.5em; 0.62 keeps every line inside the frame even when the
  * host resolves fallback metrics. shrunk, never re-wrapped. */
 
-const NARROW = 'iIljtfr!.,;:\'"|()[]{} ';
+const NARROW = "iIljtfr!.,;:'\"|()[]{} ";
 
 function charWidth(ch, size) {
   if (ARABIC.test(ch)) return size * 0.62;
   if (NARROW.includes(ch)) return size * 0.3;
-  if (ch === ' ') return size * 0.3;
-  if (ch >= 'A' && ch <= 'Z') return size * 0.66;
-  if ('mMW@%&'.includes(ch)) return size * 0.86;
+  if (ch === " ") return size * 0.3;
+  if (ch >= "A" && ch <= "Z") return size * 0.66;
+  if ("mMW@%&".includes(ch)) return size * 0.86;
   return size * 0.54;
 }
 
@@ -124,13 +132,13 @@ function textWidth(str, size) {
 /** Em dash / en dash have no IRANYekanXFaNum glyph (verified via fc charset);
  * a hyphen keeps the cadence without tofu. Applied to card text only. */
 function sanitize(str) {
-  return String(str).replace(/[—–]/g, '-');
+  return String(str).replace(/[—–]/g, "-");
 }
 
 function wrap(str, size, maxWidth) {
   const words = sanitize(str).split(/\s+/).filter(Boolean);
   const lines = [];
-  let line = '';
+  let line = "";
   for (const word of words) {
     const candidate = line ? `${line} ${word}` : word;
     if (textWidth(candidate, size) <= maxWidth || !line) {
@@ -157,7 +165,7 @@ function fitLines(text, sizes, maxWidth, maxLines) {
 
 async function renderPng(svg) {
   const hi = await sharp(Buffer.from(svg), { density: 144 }).png().toBuffer();
-  return sharp(hi).resize(W, H, { fit: 'fill' }).png().toBuffer();
+  return sharp(hi).resize(W, H, { fit: "fill" }).png().toBuffer();
 }
 
 /**
@@ -203,13 +211,16 @@ async function measureDescMinX(png, top, height) {
 
 function esc(s) {
   return String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
-function renderSvg({ pathLabel, eyebrow, title, description }, widthFactor = 1) {
+function renderSvg(
+  { pathLabel, eyebrow, title, description },
+  widthFactor = 1,
+) {
   const maxTextW = W - PAD_X * 2;
 
   const titleFit = fitLines(title, [78, 70, 62, 56, 50, 45], maxTextW, 2);
@@ -217,7 +228,12 @@ function renderSvg({ pathLabel, eyebrow, title, description }, widthFactor = 1) 
   const titleLineH = Math.round(titleSize * 1.18);
   const titleTop = 272;
 
-  const descFit = fitLines(description, [28, 26, 24, 22], Math.round(maxTextW * 0.86), 2);
+  const descFit = fitLines(
+    description,
+    [28, 26, 24, 22],
+    Math.round(maxTextW * 0.86),
+    2,
+  );
   const descSize = descFit.size;
   const descLineH = Math.round(descSize * 1.45);
   const descTop = titleTop + (titleFit.lines.length - 1) * titleLineH + 54;
@@ -228,16 +244,16 @@ function renderSvg({ pathLabel, eyebrow, title, description }, widthFactor = 1) 
   const titleNodes = titleFit.lines
     .map(
       (line, i) =>
-        `<text x="${RIGHT}" y="${titleTop + i * titleLineH}" fill="${C.fg}" font-family="${FONT}" font-size="${titleSize}" font-weight="700" text-anchor="end">${esc(line)}</text>`
+        `<text x="${RIGHT}" y="${titleTop + i * titleLineH}" fill="${C.fg}" font-family="${FONT}" font-size="${titleSize}" font-weight="700" text-anchor="end">${esc(line)}</text>`,
     )
-    .join('\n  ');
+    .join("\n  ");
 
   const descNodes = descFit.lines
     .map(
       (line, i) =>
-        `<text x="${RIGHT}" y="${descTop + i * descLineH}" fill="${C.muted}" font-family="${FONT}" font-size="${descSize}" font-weight="400" text-anchor="end">${esc(line)}</text>`
+        `<text x="${RIGHT}" y="${descTop + i * descLineH}" fill="${C.muted}" font-family="${FONT}" font-size="${descSize}" font-weight="400" text-anchor="end">${esc(line)}</text>`,
     )
-    .join('\n  ');
+    .join("\n  ");
 
   const pillText = eyebrow;
   const pillW = Math.ceil(textWidth(pillText, 21)) + 56;
@@ -304,7 +320,10 @@ async function renderFitting(card) {
 /* ------------------------------------------------------------------ page sources */
 
 function readNamespaces() {
-  const src = fs.readFileSync(path.join(ROOT, 'src/i18n/get-dictionary.ts'), 'utf8');
+  const src = fs.readFileSync(
+    path.join(ROOT, "src/i18n/get-dictionary.ts"),
+    "utf8",
+  );
   const map = new Map();
   for (const m of src.matchAll(/^\s{2}'?([\w-]+)'?:\s*'([^']+)'/gm)) {
     map.set(m[1], m[2]);
@@ -313,44 +332,58 @@ function readNamespaces() {
 }
 
 function lookup(obj, dotted) {
-  return dotted.split('.').reduce((acc, k) => (acc == null ? acc : acc[k]), obj);
+  return dotted
+    .split(".")
+    .reduce((acc, k) => (acc == null ? acc : acc[k]), obj);
 }
 
 /** Same t(key, {fallback}) the .astro page calls, resolved in `lang`. */
 function resolveFromPage(pageSrc, varName, lang, namespaces) {
   const re = new RegExp(
-    `const ${varName}\\s*=\\s*t\\(\\s*'([^']+)'[\\s\\S]*?fallback:\\s*'([^']*)'`
+    `const ${varName}\\s*=\\s*t\\(\\s*'([^']+)'[\\s\\S]*?fallback:\\s*'([^']*)'`,
   );
   const m = pageSrc.match(re);
   if (!m) return null;
   const [, key, fallback] = m;
-  const dot = key.indexOf('.');
+  const dot = key.indexOf(".");
   const file = namespaces.get(key.slice(0, dot));
   if (file) {
-    const jsonPath = path.join(ROOT, 'src/i18n', lang, `${file}.json`);
+    const jsonPath = path.join(ROOT, "src/i18n", lang, `${file}.json`);
     if (fs.existsSync(jsonPath)) {
-      const value = lookup(JSON.parse(fs.readFileSync(jsonPath, 'utf8')), key.slice(dot + 1));
-      if (typeof value === 'string' && value.trim()) return value.trim();
+      const value = lookup(
+        JSON.parse(fs.readFileSync(jsonPath, "utf8")),
+        key.slice(dot + 1),
+      );
+      if (typeof value === "string" && value.trim()) return value.trim();
     }
   }
   return fallback;
 }
 
 function parseFrontmatter(file) {
-  const txt = fs.readFileSync(file, 'utf8');
+  const txt = fs.readFileSync(file, "utf8");
   const get = (k) => {
-    const m = txt.match(new RegExp(`^${k}:\\s*['"](.*)['"]\\s*$`, 'm'));
+    const m = txt.match(new RegExp(`^${k}:\\s*['"](.*)['"]\\s*$`, "m"));
     if (m) return m[1];
-    const bare = txt.match(new RegExp(`^${k}:\\s*(.+?)\\s*$`, 'm'));
-    return bare ? bare[1] : '';
+    const bare = txt.match(new RegExp(`^${k}:\\s*(.+?)\\s*$`, "m"));
+    return bare ? bare[1] : "";
   };
-  return { title: get('title'), description: get('description'), category: get('category') };
+  return {
+    title: get("title"),
+    description: get("description"),
+    category: get("category"),
+  };
 }
 
 function readServiceSlugs() {
-  const src = fs.readFileSync(path.join(ROOT, 'src/config/services.ts'), 'utf8');
+  const src = fs.readFileSync(
+    path.join(ROOT, "src/config/services.ts"),
+    "utf8",
+  );
   const info = {};
-  for (const m of src.matchAll(/^ {2}'?([a-z-]+)'?: \{\n([\s\S]*?)^ {2}\},?$/gm)) {
+  for (const m of src.matchAll(
+    /^ {2}'?([a-z-]+)'?: \{\n([\s\S]*?)^ {2}\},?$/gm,
+  )) {
     const slug = m[1];
     const titleKey = (m[2].match(/titleKey:\s*'([^']+)'/) || [])[1];
     const subtitleKey = (m[2].match(/subtitleKey:\s*'([^']+)'/) || [])[1];
@@ -360,13 +393,16 @@ function readServiceSlugs() {
 }
 
 function resolveServiceKey(key, lang, namespaces) {
-  const dot = key.indexOf('.');
+  const dot = key.indexOf(".");
   const file = namespaces.get(key.slice(0, dot));
-  if (!file) return '';
-  const jsonPath = path.join(ROOT, 'src/i18n', lang, `${file}.json`);
-  if (!fs.existsSync(jsonPath)) return '';
-  const value = lookup(JSON.parse(fs.readFileSync(jsonPath, 'utf8')), key.slice(dot + 1));
-  return typeof value === 'string' ? value.trim() : '';
+  if (!file) return "";
+  const jsonPath = path.join(ROOT, "src/i18n", lang, `${file}.json`);
+  if (!fs.existsSync(jsonPath)) return "";
+  const value = lookup(
+    JSON.parse(fs.readFileSync(jsonPath, "utf8")),
+    key.slice(dot + 1),
+  );
+  return typeof value === "string" ? value.trim() : "";
 }
 
 function collectCards(lang) {
@@ -374,7 +410,9 @@ function collectCards(lang) {
   const cards = [];
 
   // 1. Homepage
-  const home = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/i18n', lang, 'home.json'), 'utf8'));
+  const home = JSON.parse(
+    fs.readFileSync(path.join(ROOT, "src/i18n", lang, "home.json"), "utf8"),
+  );
   cards.push({
     out: `public/images/og/${lang}/home.webp`,
     pathLabel: PATH_LABEL.home(lang),
@@ -384,24 +422,33 @@ function collectCards(lang) {
   });
 
   // 2. Tools (all 21, same slugs as the EN batch)
-  const toolConfig = fs.readFileSync(path.join(ROOT, 'src/config/tools.ts'), 'utf8');
-  for (const m of toolConfig.matchAll(/^ {2}'([a-z0-9-]+)': \{([\s\S]*?)^ {2}\},?$/gm)) {
+  const toolConfig = fs.readFileSync(
+    path.join(ROOT, "src/config/tools.ts"),
+    "utf8",
+  );
+  for (const m of toolConfig.matchAll(
+    /^ {2}'([a-z0-9-]+)': \{([\s\S]*?)^ {2}\},?$/gm,
+  )) {
     const slug = m[1];
-    const cat = (m[2].match(/category:\s*'([^']+)'/) || [])[1] || 'UtilityApplication';
-    const pagePath = path.join(ROOT, 'src/pages/[lang]/tools', `${slug}.astro`);
+    const cat =
+      (m[2].match(/category:\s*'([^']+)'/) || [])[1] || "UtilityApplication";
+    const pagePath = path.join(ROOT, "src/pages/[lang]/tools", `${slug}.astro`);
     if (!fs.existsSync(pagePath)) continue;
-    const page = fs.readFileSync(pagePath, 'utf8');
+    const page = fs.readFileSync(pagePath, "utf8");
     cards.push({
       out: `public/images/og/${lang}/tools/${slug}.webp`,
       pathLabel: PATH_LABEL.tools(lang, slug),
       eyebrow: (TOOL_CATEGORY[lang] || {})[cat] || cat,
-      title: resolveFromPage(page, 'titleText', lang, namespaces) || slug,
-      description: resolveFromPage(page, 'descriptionText', lang, namespaces) || '',
+      title: resolveFromPage(page, "titleText", lang, namespaces) || slug,
+      description:
+        resolveFromPage(page, "descriptionText", lang, namespaces) || "",
     });
   }
 
   // 3. Services (all slugInfoMap entries with resolvable keys)
-  for (const [slug, { titleKey, subtitleKey }] of Object.entries(readServiceSlugs())) {
+  for (const [slug, { titleKey, subtitleKey }] of Object.entries(
+    readServiceSlugs(),
+  )) {
     const title = resolveServiceKey(titleKey, lang, namespaces);
     const description = resolveServiceKey(subtitleKey, lang, namespaces);
     if (!title || !description) continue;
@@ -415,8 +462,15 @@ function collectCards(lang) {
   }
 
   // 4. Portfolio — top-4 click earners (ACTION-PLAN §3.1 evidence)
-  for (const slug of ['ramzarz-negaran', 'remido', 'behrad-dc', 'zeytoun-masoud']) {
-    const fm = parseFrontmatter(path.join(ROOT, 'src/content/portfolio', lang, `${slug}.mdx`));
+  for (const slug of [
+    "ramzarz-negaran",
+    "remido",
+    "behrad-dc",
+    "zeytoun-masoud",
+  ]) {
+    const fm = parseFrontmatter(
+      path.join(ROOT, "src/content/portfolio", lang, `${slug}.mdx`),
+    );
     if (!fm.title || !fm.description) continue;
     cards.push({
       out: `public/images/og/${lang}/portfolio/${slug}.webp`,
@@ -429,17 +483,17 @@ function collectCards(lang) {
 
   // 5. Blog — all 38 slugs. Eyebrow is the post `category`, which stays
   // English in all 3 locales by project convention, so it is reused verbatim.
-  const blogDir = path.join(ROOT, 'src/content/blog', lang);
+  const blogDir = path.join(ROOT, "src/content/blog", lang);
   if (fs.existsSync(blogDir)) {
     for (const f of fs.readdirSync(blogDir)) {
-      if (!f.endsWith('.mdx')) continue;
-      const slug = f.replace('.mdx', '');
+      if (!f.endsWith(".mdx")) continue;
+      const slug = f.replace(".mdx", "");
       const fm = parseFrontmatter(path.join(blogDir, f));
       if (!fm.title || !fm.description) continue;
       cards.push({
         out: `public/images/og/${lang}/blog/${slug}.webp`,
         pathLabel: PATH_LABEL.blog(lang, slug),
-        eyebrow: fm.category || 'Blog',
+        eyebrow: fm.category || "Blog",
         title: fm.title,
         description: fm.description,
       });
@@ -449,9 +503,13 @@ function collectCards(lang) {
   // 6. Service areas — all 6 locations, title/description from the locale's
   // service-areas.json (the same strings the area pages render).
   const areasJson = JSON.parse(
-    fs.readFileSync(path.join(ROOT, 'src/i18n', lang, 'service-areas.json'), 'utf8')
+    fs.readFileSync(
+      path.join(ROOT, "src/i18n", lang, "service-areas.json"),
+      "utf8",
+    ),
   );
-  const locations = areasJson.locations || areasJson['service-areas']?.locations || [];
+  const locations =
+    areasJson.locations || areasJson["service-areas"]?.locations || [];
   for (const slug of AREA_SLUGS) {
     const loc = locations.find((l) => l.slug === slug);
     if (!loc?.title || !loc?.description) continue;
@@ -478,10 +536,10 @@ function collectCards(lang) {
  * differ from fallback, and weight 700 must differ from 400 (Bold file).
  */
 async function verifyFontStack() {
-  const probe = 'گچپژ ۱۲۳';
+  const probe = "گچپژ ۱۲۳";
   const render = (fam, weight) =>
     renderPng(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="160"><rect width="800" height="160" fill="#030711"/><text x="750" y="110" fill="#F8FAFC" font-family="${fam}" font-size="80" font-weight="${weight}" text-anchor="end">${probe}</text></svg>`
+      `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="160"><rect width="800" height="160" fill="#030711"/><text x="750" y="110" fill="#F8FAFC" font-family="${fam}" font-size="80" font-weight="${weight}" text-anchor="end">${probe}</text></svg>`,
     );
   const [real, bogus, bold, regular] = await Promise.all([
     render("'IRANYekanXFaNum'", 400),
@@ -491,25 +549,25 @@ async function verifyFontStack() {
   ]);
   if (real.equals(bogus)) {
     console.error(
-      'Font stack check failed: IRANYekanXFaNum renders byte-identical to a bogus family — custom fonts are not reaching the renderer. Refusing to write.'
+      "Font stack check failed: IRANYekanXFaNum renders byte-identical to a bogus family — custom fonts are not reaching the renderer. Refusing to write.",
     );
     process.exit(1);
   }
   if (bold.equals(regular)) {
     console.error(
-      'Font stack check failed: weight 700 renders byte-identical to 400 — the Bold file is not reached. Refusing to write.'
+      "Font stack check failed: weight 700 renders byte-identical to 400 — the Bold file is not reached. Refusing to write.",
     );
     process.exit(1);
   }
-  console.log('  font stack: IRANYekanXFaNum Regular + Bold resolve in-render');
+  console.log("  font stack: IRANYekanXFaNum Regular + Bold resolve in-render");
 }
 
 async function main() {
   await verifyFontStack();
   const only = process.argv[2];
-  const langs = only ? [only] : ['fa', 'ar'];
+  const langs = only ? [only] : ["fa", "ar"];
   for (const l of langs) {
-    if (!['fa', 'ar'].includes(l)) {
+    if (!["fa", "ar"].includes(l)) {
       console.error(`Unknown locale ${l} — want fa or ar.`);
       process.exit(1);
     }
@@ -524,7 +582,8 @@ async function main() {
       process.exit(1);
     }
     for (const card of cards) {
-      const { png, extent, overflows, descTop, descBandH } = await renderFitting(card);
+      const { png, extent, overflows, descTop, descBandH } =
+        await renderFitting(card);
       const out = path.join(ROOT, card.out);
       fs.mkdirSync(path.dirname(out), { recursive: true });
       await sharp(png).webp({ quality: 90 }).toFile(out);
@@ -533,29 +592,39 @@ async function main() {
       const bytes = fs.statSync(out).size;
       const rel = path.relative(ROOT, out);
       if (meta.width !== W || meta.height !== H) {
-        problems.push(`${rel}: ${meta.width}x${meta.height}, expected ${W}x${H}`);
+        problems.push(
+          `${rel}: ${meta.width}x${meta.height}, expected ${W}x${H}`,
+        );
       }
       if (bytes < 12_000) {
-        problems.push(`${rel}: only ${bytes} bytes — text likely did not render`);
+        problems.push(
+          `${rel}: only ${bytes} bytes — text likely did not render`,
+        );
       }
       if (extent < 0) {
         problems.push(`${rel}: no title pixels found — font did not render`);
       } else if (overflows) {
-        problems.push(`${rel}: title still crosses the left frame (measured x=${extent})`);
+        problems.push(
+          `${rel}: title still crosses the left frame (measured x=${extent})`,
+        );
       } else {
         const descMinX = await measureDescMinX(png, descTop, descBandH);
         if (descMinX >= 0 && descMinX < PAD_X - 12) {
-          problems.push(`${rel}: description crosses the left frame (measured x=${descMinX})`);
+          problems.push(
+            `${rel}: description crosses the left frame (measured x=${descMinX})`,
+          );
         }
       }
       total++;
-      console.log(`  ${rel}  ${String(bytes).padStart(7)} B  minX=${String(extent).padStart(4)}`);
+      console.log(
+        `  ${rel}  ${String(bytes).padStart(7)} B  minX=${String(extent).padStart(4)}`,
+      );
     }
   }
 
   console.log(`\nWrote ${total} cards.`);
   if (problems.length) {
-    console.error('\nProblems:');
+    console.error("\nProblems:");
     for (const p of problems) console.error(`  - ${p}`);
     process.exit(1);
   }

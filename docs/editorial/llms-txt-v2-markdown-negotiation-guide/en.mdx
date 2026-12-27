@@ -1,28 +1,36 @@
 ---
-title: 'llms.txt v2 & Markdown Content Negotiation Guide'
-description: 'Implement llms.txt v2, clean .md mirrors, HTTP Link headers, and X-Robots-Tag noindex rules so AI crawlers cite your site without hurting classic SEO.'
-date: '2026-12-14'
-updatedDate: '2026-12-14'
-category: 'SEO'
-author: 'Ali Bakhtiari'
-image: '/images/blog/llms-txt-v2-markdown-negotiation-guide.webp'
-imageAlt: '3D optical prism splitting a glowing document slab into parallel HTML and Markdown streams for AI content negotiation'
+title: "llms.txt v2 & Markdown Content Negotiation Guide"
+description: "Implement llms.txt v2, clean .md mirrors, HTTP Link headers, and X-Robots-Tag noindex rules so AI crawlers cite your site without hurting classic SEO."
+date: "2026-12-14"
+updatedDate: "2026-12-14"
+category: "SEO"
+author: "Ali Bakhtiari"
+image: "/images/blog/llms-txt-v2-markdown-negotiation-guide.webp"
+imageAlt: "3D optical prism splitting a glowing document slab into parallel HTML and Markdown streams for AI content negotiation"
 readTime: 8
-tags: ['llms.txt', 'Markdown Negotiation', 'AI Crawlers', 'Technical SEO', 'GEO', 'Edge Workers']
+tags:
+  [
+    "llms.txt",
+    "Markdown Negotiation",
+    "AI Crawlers",
+    "Technical SEO",
+    "GEO",
+    "Edge Workers",
+  ]
 keyTakeaways:
-  - 'The llms.txt specification pairs a curated root directory with optional Markdown mirrors so AI retrieval bots extract page facts without parsing heavy HTML chrome.'
+  - "The llms.txt specification pairs a curated root directory with optional Markdown mirrors so AI retrieval bots extract page facts without parsing heavy HTML chrome."
   - 'Late-2026 conventions (llms.txt v2 and v2.1) standardize HTML-to-Markdown discovery via <link rel="alternate" type="text/markdown"> tags and HTTP Link response headers.'
-  - 'Every .md mirror must return X-Robots-Tag: noindex, follow and a canonical Link header pointing to its HTML URL so search engines never index duplicate Markdown files.'
-  - 'Automate llms.txt, llms-full.txt, and .md mirror generation during your build pipeline so routes, prices, and multilingual paths never drift out of sync.'
+  - "Every .md mirror must return X-Robots-Tag: noindex, follow and a canonical Link header pointing to its HTML URL so search engines never index duplicate Markdown files."
+  - "Automate llms.txt, llms-full.txt, and .md mirror generation during your build pipeline so routes, prices, and multilingual paths never drift out of sync."
 faq:
-  - question: 'What is the difference between llms.txt, llms-full.txt, and Markdown mirrors?'
-    answer: 'An llms.txt file acts as a lightweight Markdown index pointing to your priority URLs and summaries. An llms-full.txt file bundles full text for small documentation sets, while per-page .md mirrors serve clean Markdown for individual URLs on demand.'
-  - question: 'Will serving .md mirrors create duplicate content penalties in Google Search?'
-    answer: 'Not when configured properly. Attach an HTTP X-Robots-Tag: noindex, follow header and a canonical Link header pointing to the primary HTML page on every .md endpoint so Googlebot keeps the HTML URL as canonical.'
-  - question: 'How do multilingual websites structure llms.txt for English, Persian, and Arabic?'
-    answer: 'Publish a root /llms.txt index that routes crawlers to locale-specific directories such as /en/llms.txt, /fa/llms.txt, and /ar/llms.txt, and keep every localized Markdown mirror linked directly to its matching localized HTML canonical URL.'
-  - question: 'Does llms.txt replace robots.txt or XML sitemaps?'
-    answer: 'No. robots.txt governs crawler access permissions, XML sitemaps feed search engine URL discovery at scale, and llms.txt curates high-signal Markdown entry points for AI assistants and agentic browsers.'
+  - question: "What is the difference between llms.txt, llms-full.txt, and Markdown mirrors?"
+    answer: "An llms.txt file acts as a lightweight Markdown index pointing to your priority URLs and summaries. An llms-full.txt file bundles full text for small documentation sets, while per-page .md mirrors serve clean Markdown for individual URLs on demand."
+  - question: "Will serving .md mirrors create duplicate content penalties in Google Search?"
+    answer: "Not when configured properly. Attach an HTTP X-Robots-Tag: noindex, follow header and a canonical Link header pointing to the primary HTML page on every .md endpoint so Googlebot keeps the HTML URL as canonical."
+  - question: "How do multilingual websites structure llms.txt for English, Persian, and Arabic?"
+    answer: "Publish a root /llms.txt index that routes crawlers to locale-specific directories such as /en/llms.txt, /fa/llms.txt, and /ar/llms.txt, and keep every localized Markdown mirror linked directly to its matching localized HTML canonical URL."
+  - question: "Does llms.txt replace robots.txt or XML sitemaps?"
+    answer: "No. robots.txt governs crawler access permissions, XML sitemaps feed search engine URL discovery at scale, and llms.txt curates high-signal Markdown entry points for AI assistants and agentic browsers."
 ---
 
 When an AI crawler fetches a typical marketing page, most of the raw HTML payload consists of navigation menus, SVG sprites, cookie banners, footer links, and hydration scripts. Stripping that noise burns context tokens, slows retrieval pipelines, and occasionally causes answer engines to pull footer disclaimers instead of your core service specifications.

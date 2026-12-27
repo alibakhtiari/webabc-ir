@@ -22,33 +22,34 @@
  * Run: node scripts/generate-og-tool-images.mjs
  */
 
-import fs from 'node:fs';
-import path from 'node:path';
-import sharp from 'sharp';
+import fs from "node:fs";
+import path from "node:path";
+import sharp from "sharp";
 
 const ROOT = process.cwd();
-const OUT_DIR = path.join(ROOT, 'public/images/og/tools');
+const OUT_DIR = path.join(ROOT, "public/images/og/tools");
 const W = 1200;
 const H = 630;
 
 /** Dark-theme tokens from src/styles/globals.css (.dark block). */
 const C = {
-  bg: '#030711',
-  fg: '#F8FAFC',
-  muted: '#A3B0C2',
-  primary: '#3C83F6',
-  primarySoft: '#5B9DFF',
-  border: '#1F2A3D',
+  bg: "#030711",
+  fg: "#F8FAFC",
+  muted: "#A3B0C2",
+  primary: "#3C83F6",
+  primarySoft: "#5B9DFF",
+  border: "#1F2A3D",
 };
 
-const FONT = "'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif";
+const FONT =
+  "'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif";
 const MONO = "'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace";
 
 const CATEGORY_LABEL = {
-  BusinessApplication: 'Business tool',
-  DeveloperApplication: 'Developer tool',
-  DesignApplication: 'Design tool',
-  UtilityApplication: 'Utility tool',
+  BusinessApplication: "Business tool",
+  DeveloperApplication: "Developer tool",
+  DesignApplication: "Design tool",
+  UtilityApplication: "Utility tool",
 };
 
 const PAD_X = 100;
@@ -59,14 +60,14 @@ const FRAME = 44;
  * generator without loading a shaping engine. This width model is deliberately
  * conservative (it over-estimates) so lines wrap early rather than overrun.      */
 
-const NARROW = 'iIljtfr!.,;:\'"|()[]{} ';
-const WIDE = 'mMW@%&';
+const NARROW = "iIljtfr!.,;:'\"|()[]{} ";
+const WIDE = "mMW@%&";
 
 function charWidth(ch, size) {
   if (NARROW.includes(ch)) return size * 0.3;
   if (WIDE.includes(ch)) return size * 0.86;
-  if (ch >= 'A' && ch <= 'Z') return size * 0.66;
-  if (ch === ' ') return size * 0.3;
+  if (ch >= "A" && ch <= "Z") return size * 0.66;
+  if (ch === " ") return size * 0.3;
   return size * 0.54;
 }
 
@@ -80,7 +81,7 @@ function textWidth(str, size) {
 function wrap(str, size, maxWidth) {
   const words = String(str).split(/\s+/).filter(Boolean);
   const lines = [];
-  let line = '';
+  let line = "";
   for (const word of words) {
     const candidate = line ? `${line} ${word}` : word;
     if (textWidth(candidate, size) <= maxWidth || !line) {
@@ -116,7 +117,7 @@ function fitTitle(title, maxWidth, maxLines) {
 /** Rasterise at 2x for smooth glyphs, then normalise to the shipped size. */
 async function renderPng(svg) {
   const hi = await sharp(Buffer.from(svg), { density: 144 }).png().toBuffer();
-  return sharp(hi).resize(W, H, { fit: 'fill' }).png().toBuffer();
+  return sharp(hi).resize(W, H, { fit: "fill" }).png().toBuffer();
 }
 
 /**
@@ -166,17 +167,20 @@ async function renderFitting(tool) {
 
 function esc(s) {
   return String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 /* ------------------------------------------------------------------ page sources */
 
 /** Parse the `namespaces` map out of get-dictionary.ts (namespace -> file). */
 function readNamespaces() {
-  const src = fs.readFileSync(path.join(ROOT, 'src/i18n/get-dictionary.ts'), 'utf8');
+  const src = fs.readFileSync(
+    path.join(ROOT, "src/i18n/get-dictionary.ts"),
+    "utf8",
+  );
   const map = new Map();
   for (const m of src.matchAll(/^\s{2}'?([\w-]+)'?:\s*'([^']+)'/gm)) {
     map.set(m[1], m[2]);
@@ -186,7 +190,9 @@ function readNamespaces() {
 
 /** Resolve a dotted path (`a.b.c`) inside a nested object. */
 function lookup(obj, dotted) {
-  return dotted.split('.').reduce((acc, k) => (acc == null ? acc : acc[k]), obj);
+  return dotted
+    .split(".")
+    .reduce((acc, k) => (acc == null ? acc : acc[k]), obj);
 }
 
 /**
@@ -195,47 +201,52 @@ function lookup(obj, dotted) {
  */
 function resolveFromPage(pageSrc, varName, namespaces) {
   const re = new RegExp(
-    `const ${varName}\\s*=\\s*t\\(\\s*'([^']+)'[\\s\\S]*?fallback:\\s*'([^']*)'`
+    `const ${varName}\\s*=\\s*t\\(\\s*'([^']+)'[\\s\\S]*?fallback:\\s*'([^']*)'`,
   );
   const m = pageSrc.match(re);
   if (!m) return null;
   const [, key, fallback] = m;
-  const dot = key.indexOf('.');
+  const dot = key.indexOf(".");
   const ns = key.slice(0, dot);
   const rest = key.slice(dot + 1);
   const file = namespaces.get(ns);
   if (file) {
-    const jsonPath = path.join(ROOT, 'src/i18n/en', `${file}.json`);
+    const jsonPath = path.join(ROOT, "src/i18n/en", `${file}.json`);
     if (fs.existsSync(jsonPath)) {
-      const value = lookup(JSON.parse(fs.readFileSync(jsonPath, 'utf8')), rest);
-      if (typeof value === 'string' && value.trim()) return value.trim();
+      const value = lookup(JSON.parse(fs.readFileSync(jsonPath, "utf8")), rest);
+      if (typeof value === "string" && value.trim()) return value.trim();
     }
   }
   return fallback;
 }
 
 function readToolSources() {
-  const config = fs.readFileSync(path.join(ROOT, 'src/config/tools.ts'), 'utf8');
+  const config = fs.readFileSync(
+    path.join(ROOT, "src/config/tools.ts"),
+    "utf8",
+  );
   const namespaces = readNamespaces();
-  const pagesDir = path.join(ROOT, 'src/pages/[lang]/tools');
+  const pagesDir = path.join(ROOT, "src/pages/[lang]/tools");
 
   const entries = [];
-  for (const m of config.matchAll(/^ {2}'([a-z0-9-]+)': \{([\s\S]*?)^ {2}\},?$/gm)) {
+  for (const m of config.matchAll(
+    /^ {2}'([a-z0-9-]+)': \{([\s\S]*?)^ {2}\},?$/gm,
+  )) {
     const slug = m[1];
     const block = m[2];
     const cat = block.match(/category:\s*'([^']+)'/);
     const pagePath = path.join(pagesDir, `${slug}.astro`);
     if (!fs.existsSync(pagePath)) continue;
-    const page = fs.readFileSync(pagePath, 'utf8');
+    const page = fs.readFileSync(pagePath, "utf8");
 
-    const title = resolveFromPage(page, 'titleText', namespaces);
-    const description = resolveFromPage(page, 'descriptionText', namespaces);
+    const title = resolveFromPage(page, "titleText", namespaces);
+    const description = resolveFromPage(page, "descriptionText", namespaces);
 
     entries.push({
       slug,
-      category: cat ? cat[1] : 'UtilityApplication',
+      category: cat ? cat[1] : "UtilityApplication",
       title: title || slug,
-      description: description || '',
+      description: description || "",
     });
   }
   return entries;
@@ -246,7 +257,7 @@ function readToolSources() {
 function renderSvg({ slug, category, title, description }, widthFactor = 1) {
   const maxTextW = W - PAD_X * 2;
 
-  const eyebrow = CATEGORY_LABEL[category] || 'Web tool';
+  const eyebrow = CATEGORY_LABEL[category] || "Web tool";
   // Break the lines at the nominal size, then paint them smaller. The words in
   // the title are therefore fixed; only their rendered width shrinks.
   const { size: fittedSize, lines: titleLines } = fitTitle(title, maxTextW, 2);
@@ -257,7 +268,11 @@ function renderSvg({ slug, category, title, description }, widthFactor = 1) {
   const descSize = 28;
   const descLineH = 40;
   const descTop = titleTop + (titleLines.length - 1) * titleLineH + 54;
-  const descLines = wrap(description, descSize, Math.round(maxTextW * 0.86)).slice(0, 2);
+  const descLines = wrap(
+    description,
+    descSize,
+    Math.round(maxTextW * 0.86),
+  ).slice(0, 2);
 
   // Anchor the trailing accent rule to the bottom so short cards still read full.
   const ruleY = 548;
@@ -265,16 +280,16 @@ function renderSvg({ slug, category, title, description }, widthFactor = 1) {
   const titleNodes = titleLines
     .map(
       (line, i) =>
-        `<text x="${PAD_X}" y="${titleTop + i * titleLineH}" fill="${C.fg}" font-family="${FONT}" font-size="${titleSize}" font-weight="700">${esc(line)}</text>`
+        `<text x="${PAD_X}" y="${titleTop + i * titleLineH}" fill="${C.fg}" font-family="${FONT}" font-size="${titleSize}" font-weight="700">${esc(line)}</text>`,
     )
-    .join('\n  ');
+    .join("\n  ");
 
   const descNodes = descLines
     .map(
       (line, i) =>
-        `<text x="${PAD_X}" y="${descTop + i * descLineH}" fill="${C.muted}" font-family="${FONT}" font-size="${descSize}" font-weight="400">${esc(line)}</text>`
+        `<text x="${PAD_X}" y="${descTop + i * descLineH}" fill="${C.muted}" font-family="${FONT}" font-size="${descSize}" font-weight="400">${esc(line)}</text>`,
     )
-    .join('\n  ');
+    .join("\n  ");
 
   const pillText = eyebrow.toUpperCase();
   const pillW = Math.ceil(textWidth(pillText, 21)) + 48;
@@ -325,7 +340,9 @@ function renderSvg({ slug, category, title, description }, widthFactor = 1) {
 async function main() {
   const tools = readToolSources();
   if (tools.length === 0) {
-    console.error('No tool entries parsed from src/config/tools.ts — refusing to write.');
+    console.error(
+      "No tool entries parsed from src/config/tools.ts — refusing to write.",
+    );
     process.exit(1);
   }
 
@@ -340,26 +357,34 @@ async function main() {
     const meta = await sharp(out).metadata();
     const bytes = fs.statSync(out).size;
     if (meta.width !== W || meta.height !== H) {
-      problems.push(`${tool.slug}: ${meta.width}x${meta.height}, expected ${W}x${H}`);
+      problems.push(
+        `${tool.slug}: ${meta.width}x${meta.height}, expected ${W}x${H}`,
+      );
     }
     if (bytes < 12_000) {
       // A card this flat almost certainly means the font did not resolve and the
       // text never painted. Fail loudly rather than ship a blank social card.
-      problems.push(`${tool.slug}: only ${bytes} bytes — text likely did not render`);
+      problems.push(
+        `${tool.slug}: only ${bytes} bytes — text likely did not render`,
+      );
     }
     if (extent < 0) {
-      problems.push(`${tool.slug}: no title pixels found — font did not render`);
+      problems.push(
+        `${tool.slug}: no title pixels found — font did not render`,
+      );
     } else if (overflows) {
-      problems.push(`${tool.slug}: title still overruns the frame (measured x=${extent})`);
+      problems.push(
+        `${tool.slug}: title still overruns the frame (measured x=${extent})`,
+      );
     }
     console.log(
-      `  ${tool.slug.padEnd(28)} ${String(bytes).padStart(7)} B  x=${String(extent).padStart(4)}  ${tool.title.slice(0, 42)}`
+      `  ${tool.slug.padEnd(28)} ${String(bytes).padStart(7)} B  x=${String(extent).padStart(4)}  ${tool.title.slice(0, 42)}`,
     );
   }
 
   console.log(`\nWrote ${tools.length} cards to public/images/og/tools/`);
   if (problems.length) {
-    console.error('\nProblems:');
+    console.error("\nProblems:");
     for (const p of problems) console.error(`  - ${p}`);
     process.exit(1);
   }

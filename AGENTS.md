@@ -19,7 +19,7 @@ npm run dev          # local dev server
 npm run build        # the real pipeline — see below, do not shortcut to `astro build`
 npm run lint         # oxlint + astro check (templates + TypeScript across all files)
 npm test             # verify-agentic.mjs (content negotiation, 404, schema, llms.txt, ai-catalog)
-npm run deploy       # manual fallback: build + wrangler deploy
+bun run deploy       # manual fallback: build + cf deploy dist
 ```
 
 `npm run build` is an **ordered pipeline**, and the order is load-bearing:
