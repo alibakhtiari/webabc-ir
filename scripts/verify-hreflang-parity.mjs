@@ -95,7 +95,9 @@ for (const [loc, want] of sitemap) {
     continue;
   }
   if (have.size === 0) {
-    problems.push(`${loc}\n    sitemap declares [${[...want.keys()]}] but the page emits no hreflang (noindex page in the sitemap?)`);
+    problems.push(
+      `${loc}\n    sitemap declares [${[...want.keys()]}] but the page emits no hreflang (noindex page in the sitemap?)`
+    );
     continue;
   }
 

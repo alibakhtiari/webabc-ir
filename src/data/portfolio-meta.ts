@@ -12,24 +12,24 @@ export interface ProjectMetaItem {
 
 export const PILLAR_LABELS: Record<SupportedLanguage, Record<PortfolioPillar, string>> = {
   en: {
-    'all': 'All Projects',
+    all: 'All Projects',
     'web-dev': 'Web Design & Dev',
-    'ecommerce': 'E-Commerce',
-    'seo': 'SEO & Growth',
+    ecommerce: 'E-Commerce',
+    seo: 'SEO & Growth',
     'local-seo': 'Local SEO',
   },
   fa: {
-    'all': 'همه پروژه‌ها',
+    all: 'همه پروژه‌ها',
     'web-dev': 'طراحی و توسعه وب',
-    'ecommerce': 'تجارت الکترونیک',
-    'seo': 'سئو و رشد ارگانیک',
+    ecommerce: 'تجارت الکترونیک',
+    seo: 'سئو و رشد ارگانیک',
     'local-seo': 'سئو محلی',
   },
   ar: {
-    'all': 'جميع المشاريع',
+    all: 'جميع المشاريع',
     'web-dev': 'تصميم وتطوير المواقع',
-    'ecommerce': 'التجارة الإلكترونية',
-    'seo': 'تحسين محركات البحث',
+    ecommerce: 'التجارة الإلكترونية',
+    seo: 'تحسين محركات البحث',
     'local-seo': 'السيو المحلي',
   },
 };
@@ -37,11 +37,11 @@ export const PILLAR_LABELS: Record<SupportedLanguage, Record<PortfolioPillar, st
 export const projectToPillar: Record<string, Exclude<PortfolioPillar, 'all'>> = {
   '4-seasons-carpet-clean': 'local-seo',
   'london-rug-cleaning': 'local-seo',
-  'chocoreto': 'ecommerce',
-  'odyps': 'ecommerce',
+  chocoreto: 'ecommerce',
+  odyps: 'ecommerce',
   'ramzarz-negaran': 'ecommerce',
-  'remido': 'ecommerce',
-  'rostateb': 'ecommerce',
+  remido: 'ecommerce',
+  rostateb: 'ecommerce',
   'soheil-accessory': 'ecommerce',
   'zeytoun-masoud': 'ecommerce',
   'samake-alpha': 'seo',
@@ -49,7 +49,7 @@ export const projectToPillar: Record<string, Exclude<PortfolioPillar, 'all'>> = 
   'tahami-clinic': 'seo',
   'behrad-dc': 'web-dev',
   'mahsun-visa': 'web-dev',
-  'mapfan': 'web-dev',
+  mapfan: 'web-dev',
   'mehromah-qazvin': 'web-dev',
   'tehran-enamel': 'web-dev',
 };
@@ -68,13 +68,13 @@ export const rawCategoryToPillar: Record<string, Exclude<PortfolioPillar, 'all'>
   'E-commerce & Logistics': 'ecommerce',
   'Healthcare SEO & Web Design': 'seo',
   'CMS Migration & SEO': 'seo',
-  'SEO': 'seo',
+  SEO: 'seo',
   'SEO Projects': 'seo',
 
   // Persian
   'سئو محلی و بازاریابی خودکار': 'local-seo',
   'سئو محلی': 'local-seo',
-  'سئو': 'seo',
+  سئو: 'seo',
   'تجارت الکترونیک و توسعه اختصاصی': 'ecommerce',
   'تجارت الکترونیک و لجستیک': 'ecommerce',
   'سئو پزشکی و طراحی وب': 'seo',
@@ -99,7 +99,10 @@ export const rawCategoryToPillar: Record<string, Exclude<PortfolioPillar, 'all'>
   'تصميم الويب': 'web-dev',
 };
 
-export function getProjectPillar(slug: string, rawCategory?: string): Exclude<PortfolioPillar, 'all'> {
+export function getProjectPillar(
+  slug: string,
+  rawCategory?: string
+): Exclude<PortfolioPillar, 'all'> {
   if (projectToPillar[slug]) {
     return projectToPillar[slug];
   }
@@ -220,8 +223,7 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
         },
         {
           question: 'سیستم استعلام قیمت چه اثری بر ثبت سفارشات داشت؟',
-          answer:
-            'فرم محاسبه‌گر چندمرحله‌ای قیمت، ثبت درخواست استعلام را تا ۲۴۰٪ ارتقا داد.',
+          answer: 'فرم محاسبه‌گر چندمرحله‌ای قیمت، ثبت درخواست استعلام را تا ۲۴۰٪ ارتقا داد.',
         },
       ],
       ar: [
@@ -237,14 +239,13 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
         },
         {
           question: 'ما هو تأثير حاسبة الأسعار على جذب العملاء؟',
-          answer:
-            'أدت حاسبة عروض الأسعار التفاعلية إلى زيادة طلبات العملاء بنسبة +٢٤٠٪.',
+          answer: 'أدت حاسبة عروض الأسعار التفاعلية إلى زيادة طلبات العملاء بنسبة +٢٤٠٪.',
         },
       ],
     },
   },
 
-  'chocoreto': {
+  chocoreto: {
     pillar: 'ecommerce',
     market: {
       en: 'Toronto & Markham, Canada',
@@ -287,8 +288,7 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
         },
         {
           question: 'تاثیر طراحی جدید بر فروش چه میزان بود؟',
-          answer:
-            'نرخ تبدیل فروشگاه در ایام مناسبتی مانند ولنتاین و روز مادر تا ۱۸۵٪ افزایش یافت.',
+          answer: 'نرخ تبدیل فروشگاه در ایام مناسبتی مانند ولنتاین و روز مادر تا ۱۸۵٪ افزایش یافت.',
         },
       ],
       ar: [
@@ -299,19 +299,17 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
         },
         {
           question: 'كيف تتم إدارة التوصيل المحلي في منطقة تورنتو الكبرى؟',
-          answer:
-            'عبر التكامل مع واجهة بريد كندا وتحديد مواعيد التسليم وفق الرمز البريدي بدقة.',
+          answer: 'عبر التكامل مع واجهة بريد كندا وتحديد مواعيد التسليم وفق الرمز البريدي بدقة.',
         },
         {
           question: 'ما هو التأثير على المبيعات ونسبة التحويل؟',
-          answer:
-            'ارتفعت نسبة التحويل الإجمالية بأكثر من +١٨٥٪ في المواسم والمناسبات الخاصة.',
+          answer: 'ارتفعت نسبة التحويل الإجمالية بأكثر من +١٨٥٪ في المواسم والمناسبات الخاصة.',
         },
       ],
     },
   },
 
-  'odyps': {
+  odyps: {
     pillar: 'ecommerce',
     market: {
       en: 'Stockholm, Sweden',
@@ -421,8 +419,7 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
         },
         {
           question: 'سئوی تخصصی چه رتبه‌هایی برای فروشگاه ایجاد کرد؟',
-          answer:
-            'رتبه ۱ گوگل در «ماینر قانونی» با صفحه ماشین‌حساب ماینر به‌عنوان برترین نقطه ورود.',
+          answer: 'رتبه ۱ گوگل در «ماینر قانونی» با صفحه ماشین‌حساب ماینر به‌عنوان برترین نقطه ورود.',
         },
       ],
       ar: [
@@ -438,14 +435,13 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
         },
         {
           question: 'ما هي نتائج السيو العضوي للكلمات التنافسية؟',
-          answer:
-            'التصنيف ١ لكلمة تعدين قانوني مع صفحة حاسبة التعدين كنقطة دخول رئيسية.',
+          answer: 'التصنيف ١ لكلمة تعدين قانوني مع صفحة حاسبة التعدين كنقطة دخول رئيسية.',
         },
       ],
     },
   },
 
-  'remido': {
+  remido: {
     pillar: 'ecommerce',
     market: {
       en: 'Tehran, Iran',
@@ -471,8 +467,7 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
         },
         {
           question: 'How much did mobile checkout completion improve?',
-          answer:
-            'Streamlined single-page checkout improved mobile purchase completion by +85%.',
+          answer: 'Streamlined single-page checkout improved mobile purchase completion by +85%.',
         },
       ],
       fa: [
@@ -488,8 +483,7 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
         },
         {
           question: 'بهبود فرآیند تسویه‌حساب موبایلی چقدر بود؟',
-          answer:
-            'تسویه‌حساب تک‌مرحله‌ای سریع، نرخ تکمیل خرید در گوشی‌های هوشمند را ۸۵٪ ارتقا داد.',
+          answer: 'تسویه‌حساب تک‌مرحله‌ای سریع، نرخ تکمیل خرید در گوشی‌های هوشمند را ۸۵٪ ارتقا داد.',
         },
       ],
       ar: [
@@ -512,7 +506,7 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
     },
   },
 
-  'rostateb': {
+  rostateb: {
     pillar: 'ecommerce',
     market: {
       en: 'Tehran, Iran',
@@ -555,8 +549,7 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
         },
         {
           question: 'رشد جذب مشتریان کارخانه‌ای چه میزان بود؟',
-          answer:
-            'استعلام‌های عمده از برندهای آرایشی و بهداشتی در ۴ ماه ۱۹۰٪ رشد کرد.',
+          answer: 'استعلام‌های عمده از برندهای آرایشی و بهداشتی در ۴ ماه ۱۹۰٪ رشد کرد.',
         },
       ],
       ar: [
@@ -572,8 +565,7 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
         },
         {
           question: 'ما هي نسبة زيادة استفسارات المصانع والشركات؟',
-          answer:
-            'زيادة طلبات الجملة من شركات التجميل والأدوية بنسبة ۱۹۰٪ خلال ۴ أشهر.',
+          answer: 'زيادة طلبات الجملة من شركات التجميل والأدوية بنسبة ۱۹۰٪ خلال ۴ أشهر.',
         },
       ],
     },
@@ -605,8 +597,7 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
         },
         {
           question: 'What was the recorded increase in online transactions?',
-          answer:
-            'Mobile conversion rates grew by +210% within 3 months of website launch.',
+          answer: 'Mobile conversion rates grew by +210% within 3 months of website launch.',
         },
       ],
       fa: [
@@ -622,8 +613,7 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
         },
         {
           question: 'میزان رشد تراکنش‌های آنلاین فروشگاه چقدر بوده است؟',
-          answer:
-            'فروش موبایل در ۳ ماه پس از لانچ رشد ۲۱۰ درصدی را تجربه کرد.',
+          answer: 'فروش موبایل در ۳ ماه پس از لانچ رشد ۲۱۰ درصدی را تجربه کرد.',
         },
       ],
       ar: [
@@ -639,8 +629,7 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
         },
         {
           question: 'ما هي نسبة الزيادة في المبيعات الإلكترونية؟',
-          answer:
-            'نما التحويل عبر الجوال بنسبة +٢١٠٪ خلال ٣ أشهر من إطلاق الموقع.',
+          answer: 'نما التحويل عبر الجوال بنسبة +٢١٠٪ خلال ٣ أشهر من إطلاق الموقع.',
         },
       ],
     },
@@ -818,8 +807,7 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
         },
         {
           question: 'سیستم مدیریت محتوای قبلی با چه پلتفرمی جایگزین شد؟',
-          answer:
-            'وردپرس مدرن با ساختار دسته‌بندی استاندارد، تم سبک و رابط کاربری واکنش‌گرا و سریع.',
+          answer: 'وردپرس مدرن با ساختار دسته‌بندی استاندارد، تم سبک و رابط کاربری واکنش‌گرا و سریع.',
         },
         {
           question: 'نتیجه ملموس این پروژه پس از لانچ چه بود؟',
@@ -840,8 +828,7 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
         },
         {
           question: 'ما هي النتيجة بعد إطلاق الموقع المحدث؟',
-          answer:
-            'استعادة كاملة للمراكز التنافسية خلال ٤٥ يوماً وزيادة الاستشارات بنسبة +١٤٠٪.',
+          answer: 'استعادة كاملة للمراكز التنافسية خلال ٤٥ يوماً وزيادة الاستشارات بنسبة +١٤٠٪.',
         },
       ],
     },
@@ -862,7 +849,8 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
     faqs: {
       en: [
         {
-          question: 'How did Tahami Clinic achieve #1 Google rankings in competitive aesthetic surgery in Tehran?',
+          question:
+            'How did Tahami Clinic achieve #1 Google rankings in competitive aesthetic surgery in Tehran?',
           answer:
             'By structuring localized aesthetic topic clusters (blepharoplasty, submental liposuction), strict medical E-E-A-T compliance with surgeon medical council licensing, Google Maps 3-pack dominance in northern Tehran, and technical Core Web Vitals optimization.',
         },
@@ -1001,7 +989,8 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
             'Interactive visa assessment eligibility quizzes, comprehensive country destination guides, and seamless booking for immigration consultants.',
         },
         {
-          question: 'How does the portal maintain high organic search rankings for immigration terms?',
+          question:
+            'How does the portal maintain high organic search rankings for immigration terms?',
           answer:
             'A targeted content strategy targeting study abroad and residency keywords backed by technical SEO and multi-language architecture.',
         },
@@ -1024,8 +1013,7 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
         },
         {
           question: 'رشد درخواست‌های مشاوره پس از راه‌اندازی چقدر بود؟',
-          answer:
-            'رشد ۳۲۰ درصدی درخواست‌های مشاوره مهاجرت با بیش از ۱۰٬۰۰۰ رزرو.',
+          answer: 'رشد ۳۲۰ درصدی درخواست‌های مشاوره مهاجرت با بیش از ۱۰٬۰۰۰ رزرو.',
         },
       ],
       ar: [
@@ -1041,14 +1029,13 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
         },
         {
           question: 'ما هي نسبة نمو طلبات الاستشارة؟',
-          answer:
-            'زيادة طلبات الاستشارات بنسبة ۳۲۰٪ مع أكثر من ۱۰,۰۰۰ تقييم مكتمل.',
+          answer: 'زيادة طلبات الاستشارات بنسبة ۳۲۰٪ مع أكثر من ۱۰,۰۰۰ تقييم مكتمل.',
         },
       ],
     },
   },
 
-  'mapfan': {
+  mapfan: {
     pillar: 'web-dev',
     market: {
       en: 'Tehran, Iran',
@@ -1074,8 +1061,7 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
         },
         {
           question: 'What improvements were recorded in B2B inquiries?',
-          answer:
-            'Industrial RFQ (Request for Quote) submissions increased by +160%.',
+          answer: 'Industrial RFQ (Request for Quote) submissions increased by +160%.',
         },
       ],
       fa: [
@@ -1091,8 +1077,7 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
         },
         {
           question: 'تاثیر سایت بر دریافت استعلام‌های قیمت شرکتی چه بود؟',
-          answer:
-            'ثبت پیش‌فاکتور و استعلام‌های B2B توسط کارخانجات و پروژه‌های صنعتی ۱۶۰٪ افزایش یافت.',
+          answer: 'ثبت پیش‌فاکتور و استعلام‌های B2B توسط کارخانجات و پروژه‌های صنعتی ۱۶۰٪ افزایش یافت.',
         },
       ],
       ar: [
@@ -1108,8 +1093,7 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
         },
         {
           question: 'ما مدى ارتفاع طلبات التسعير B2B؟',
-          answer:
-            'ارتفعت طلبات التسعير من الشركات والمصانع بنسبة +١٦٠٪.',
+          answer: 'ارتفعت طلبات التسعير من الشركات والمصانع بنسبة +١٦٠٪.',
         },
       ],
     },
@@ -1175,8 +1159,7 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
         },
         {
           question: 'ما التقنيات المستخدمة في بناء المنصة؟',
-          answer:
-            'تم بناؤها بواسطة Astro وTailwind CSS لضمان سرعة تصفح فائقة على هواتف الزوار.',
+          answer: 'تم بناؤها بواسطة Astro وTailwind CSS لضمان سرعة تصفح فائقة على هواتف الزوار.',
         },
       ],
     },
@@ -1208,8 +1191,7 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
         },
         {
           question: 'What results were observed in export and B2B requests?',
-          answer:
-            'Industrial contract inquiries increased by +175% from major manufacturers.',
+          answer: 'Industrial contract inquiries increased by +175% from major manufacturers.',
         },
       ],
       fa: [
@@ -1225,8 +1207,7 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
         },
         {
           question: 'تاثیر سایت بر قراردادهای تولیدی و صادراتی چه بود؟',
-          answer:
-            'استعلام‌های صنعتی از کارخانجات بزرگ ۱۷۵٪ رشد کرد.',
+          answer: 'استعلام‌های صنعتی از کارخانجات بزرگ ۱۷۵٪ رشد کرد.',
         },
       ],
       ar: [
@@ -1242,8 +1223,7 @@ export const projectMeta: Record<string, ProjectMetaItem> = {
         },
         {
           question: 'ما هو حجم النمو في طلبات التصدير والتعاقدات؟',
-          answer:
-            'زيادة استعلامات المشاريع الصناعية بنسبة ۱۷۵٪ من كبرى الشركات المصنعة.',
+          answer: 'زيادة استعلامات المشاريع الصناعية بنسبة ۱۷۵٪ من كبرى الشركات المصنعة.',
         },
       ],
     },

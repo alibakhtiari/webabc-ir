@@ -6,12 +6,12 @@ November 29, 2026 · Baseline snapshot · Google Search Console domain property 
 
 ## 1. Search Console baseline
 
-| Property metric | Oct 4–31 | Nov 1–28 | Change |
-|---|---:|---:|---:|
-| Clicks | 40 | 40 | 0 |
-| Impressions | 3,818 | 5,242 | +37.3% |
-| CTR | 1.05% | 0.76% | −0.28 percentage points |
-| Average position | 27.44 | 20.66 | 6.78 positions better |
+| Property metric  | Oct 4–31 | Nov 1–28 |                  Change |
+| ---------------- | -------: | -------: | ----------------------: |
+| Clicks           |       40 |       40 |                       0 |
+| Impressions      |    3,818 |    5,242 |                  +37.3% |
+| CTR              |    1.05% |    0.76% | −0.28 percentage points |
+| Average position |    27.44 |    20.66 |   6.78 positions better |
 
 Dates are inclusive in Search Console’s Pacific reporting calendar. CTR change uses unrounded rates. November 28 was the latest day returned. The connector does not expose data state, so the most recent rows may revise. Dropping November 27–28 and comparing equal windows (Oct 2–29 vs Oct 30–Nov 26) gives 41 → 40 clicks, 3,731 → 5,449 impressions, and 1.10% → 0.73% CTR. The direction holds.
 
@@ -22,15 +22,15 @@ Dates are inclusive in Search Console’s Pacific reporting calendar. CTR change
 
 ## 2. Existing tests and decisions
 
-| Audit item | Latest read | Decision |
-|---|---|---|
-| WordPress cost calculator | Exact query reached 16.3 on 108 impressions, meeting the ≤20 threshold. | Keep query ownership with the tool. Test the quote handoff after measuring events. |
-| Qazvin, Tehran and EN web design | Qazvin page 58.2 → 58.8. Tehran FA 79.4 → 65.2, still under a 20-place improvement. EN web design 29.0 → 52.2 in the adjacent windows. It is 35.7 places ahead of the older 87.9 checkpoint, with no clicks in either adjacent window. | Start with Qazvin. Map `web design dubai` (52 impressions at 54.9 on the generic EN service) against the Dubai page before editing broad service metadata. |
-| Headline analyzer / Moz | EN tool 1 click / 281 impressions, about 10 impressions/day. `title tag tester` and `title tag preview` had 13 and 12 impressions at 14.8 and 12.3. The Moz alternatives post had 6 EN impressions over 70 days. | Prior test’s >100 impressions/day threshold was unmet. Check ownership across the tool and support articles. Legacy title-checker URL already redirects directly to the tool. |
-| UTM builder | Exact `url builder` fell from 319 to 194 impressions, with zero clicks and position 31.1 → 39.7. | Below the existing 200-impression trigger. Keep tool and guide ownership. Read the refresh after its full observation window. |
-| Persian speed pricing | Exact phrase had 23 impressions / position 19.5 on the guide and 11 / 46.1 on the service, both zero clicks. | Keep pricing explanation with the guide and implementation intent with the service. Re-read after the refresh clock. |
-| Brand and pricing | AR `ويب سي` 96 impressions, zero clicks, position 4.9. No exact `remido` or SEO pricing guide page/query evidence returned in the focused cuts. | Check Arabic brand identity in results before changing the homepage. Treat low-volume clocks as inconclusive. Inspect pricing guide coverage and hold expansion of generic pricing posts. |
-| November schema and hreflang guides | EN pages return live indexable HTML. No page rows returned across their three locales in the 70-day pull. | Inspect coverage and allow the deployment a full 28 days before judging demand. |
+| Audit item                          | Latest read                                                                                                                                                                                                                            | Decision                                                                                                                                                                                  |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| WordPress cost calculator           | Exact query reached 16.3 on 108 impressions, meeting the ≤20 threshold.                                                                                                                                                                | Keep query ownership with the tool. Test the quote handoff after measuring events.                                                                                                        |
+| Qazvin, Tehran and EN web design    | Qazvin page 58.2 → 58.8. Tehran FA 79.4 → 65.2, still under a 20-place improvement. EN web design 29.0 → 52.2 in the adjacent windows. It is 35.7 places ahead of the older 87.9 checkpoint, with no clicks in either adjacent window. | Start with Qazvin. Map `web design dubai` (52 impressions at 54.9 on the generic EN service) against the Dubai page before editing broad service metadata.                                |
+| Headline analyzer / Moz             | EN tool 1 click / 281 impressions, about 10 impressions/day. `title tag tester` and `title tag preview` had 13 and 12 impressions at 14.8 and 12.3. The Moz alternatives post had 6 EN impressions over 70 days.                       | Prior test’s >100 impressions/day threshold was unmet. Check ownership across the tool and support articles. Legacy title-checker URL already redirects directly to the tool.             |
+| UTM builder                         | Exact `url builder` fell from 319 to 194 impressions, with zero clicks and position 31.1 → 39.7.                                                                                                                                       | Below the existing 200-impression trigger. Keep tool and guide ownership. Read the refresh after its full observation window.                                                             |
+| Persian speed pricing               | Exact phrase had 23 impressions / position 19.5 on the guide and 11 / 46.1 on the service, both zero clicks.                                                                                                                           | Keep pricing explanation with the guide and implementation intent with the service. Re-read after the refresh clock.                                                                      |
+| Brand and pricing                   | AR `ويب سي` 96 impressions, zero clicks, position 4.9. No exact `remido` or SEO pricing guide page/query evidence returned in the focused cuts.                                                                                        | Check Arabic brand identity in results before changing the homepage. Treat low-volume clocks as inconclusive. Inspect pricing guide coverage and hold expansion of generic pricing posts. |
+| November schema and hreflang guides | EN pages return live indexable HTML. No page rows returned across their three locales in the 70-day pull.                                                                                                                              | Inspect coverage and allow the deployment a full 28 days before judging demand.                                                                                                           |
 
 The November 7 refresh entries call for 28 full days after **actual live deployment**, plus reporting lag. Confirm deployment before setting the read date. If the changes went live November 7, read around December 8. For the November release, start with the November 18 remote commit and verify its deployment time. If live November 18, review the November 19–December 16 window around December 19. Local `main` was three commits ahead of `origin/main`, so the November 24 local changes need independent deployment verification before opening measurement clocks.
 

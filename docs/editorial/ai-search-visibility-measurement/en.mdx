@@ -37,11 +37,11 @@ Open the Search Generative AI performance report for the same property each time
 
 As of December 1, 2026, Google expanded this report beyond impressions to include **clicks and CTR** across AI Overviews and AI Mode, alongside rolling **AI query groups** (top, trending up, and trending down) and **AI impression share ranges** (`0-20%` through `80-100%` for groups above 100 impressions), reported via manual UI export while API support remains pending ([Search Engine Journal coverage](https://www.searchenginejournal.com/google-search-console-ai-overviews-ai-mode-clicks/599547/) and [Semrush breakdown](https://www.semrush.com/blog/google-search-console-reports-ai-search-clicks/)). Pair those exports with [Google Search Console documentation](https://support.google.com/webmasters/answer/16984139) and choose a fixed 28-day window.
 
-| Measurement Layer | Primary Source | Metrics Captured | Known Limitation |
-|---|---|---|---|
-| **Google AI Features** | GSC Search Generative AI report | Impressions, clicks, CTR, AI query groups, impression share ranges | Manual UI export only; no verbatim prompt logs |
-| **Repeatable Prompt Sample** | Fixed dated test set across engines | Brand mention, linked citation URL, claim accuracy | Reflects observed sample conditions, not all users |
-| **Measurable Visits & Leads** | GA4 / Server analytics + CRM | Detectable assistant referrals, verified inquiries | Privacy rules and apps strip some referral headers |
+| Measurement Layer             | Primary Source                      | Metrics Captured                                                   | Known Limitation                                   |
+| ----------------------------- | ----------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------- |
+| **Google AI Features**        | GSC Search Generative AI report     | Impressions, clicks, CTR, AI query groups, impression share ranges | Manual UI export only; no verbatim prompt logs     |
+| **Repeatable Prompt Sample**  | Fixed dated test set across engines | Brand mention, linked citation URL, claim accuracy                 | Reflects observed sample conditions, not all users |
+| **Measurable Visits & Leads** | GA4 / Server analytics + CRM        | Detectable assistant referrals, verified inquiries                 | Privacy rules and apps strip some referral headers |
 
 The charts and page rows use different aggregation. A property total counts an appearance for the site under Google's rules, while rows grouped by page can attribute appearances to more than one URL. Use the total for the site trend and page rows to prioritize individual URLs. Those impressions and clicks also appear in the main Search results report. Adding figures from the two reports double counts performance. [Google's report announcement](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports).
 

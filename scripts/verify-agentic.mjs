@@ -11,7 +11,7 @@ const mockAssets = {
   async fetch(req) {
     const url = new URL(req.url);
     let pathname = decodeURIComponent(url.pathname);
-    
+
     // Exact file match
     let filePath = path.join(distDir, pathname);
     if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
@@ -21,7 +21,7 @@ const mockAssets = {
     if (fs.existsSync(pubPath) && fs.statSync(pubPath).isFile()) {
       return respondWithFile(pubPath, req.method);
     }
-    
+
     // Slashed or directory match -> look for index.html
     if (pathname.endsWith('/')) {
       const idxPath = path.join(distDir, pathname, 'index.html');
@@ -51,7 +51,7 @@ const mockAssets = {
     }
 
     return new Response('Not Found', { status: 404 });
-  }
+  },
 };
 
 function respondWithFile(filePath, method) {
@@ -100,13 +100,25 @@ async function test() {
         if (body === null) throw new Error('offline');
         return Response.json(body, { status });
       };
-      const response = await worker.fetch(new Request('https://webabc.ir/api/contact', {
-        method: 'POST',
-        body: JSON.stringify({ name: 'Test', email: 'demo@example.com', message: 'Example inquiry' }),
-      }), env);
+      const response = await worker.fetch(
+        new Request('https://webabc.ir/api/contact', {
+          method: 'POST',
+          body: JSON.stringify({
+            name: 'Test',
+            email: 'demo@example.com',
+            message: 'Example inquiry',
+          }),
+        }),
+        env
+      );
       const result = await response.json();
-      assert(response.status === expected && (expected === 200 ? result.success === true : result.code === 'send_failed' && !result.success),
-        `Contact provider response ${status} maps to ${expected}`);
+      assert(
+        response.status === expected &&
+          (expected === 200
+            ? result.success === true
+            : result.code === 'send_failed' && !result.success),
+        `Contact provider response ${status} maps to ${expected}`
+      );
       assert(!result.data && !result.details, 'Provider details stay private');
     }
   } finally {
@@ -272,25 +284,51 @@ async function test() {
   // 8. Organization Schema Completeness in dist/en/index.html
   console.log('\n8. Testing Organization schema completeness:');
   const enHtml = fs.readFileSync(path.join(distDir, 'en/index.html'), 'utf8');
-  assert(enHtml.includes('name="is-agentic-site-type" content="business"'), 'Has is-agentic-site-type meta tag');
-  assert(enHtml.includes('rel="alternate" type="text/markdown"'), 'Has markdown alternate link tag in DOM');
-  
+  assert(
+    enHtml.includes('name="is-agentic-site-type" content="business"'),
+    'Has is-agentic-site-type meta tag'
+  );
+  assert(
+    enHtml.includes('rel="alternate" type="text/markdown"'),
+    'Has markdown alternate link tag in DOM'
+  );
+
   // Parse LD+JSON scripts in en/index.html
-  const ldJsonMatches = [...enHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  const ldJsonMatches = [
+    ...enHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
+  ];
   let foundOrg = false;
   for (const match of ldJsonMatches) {
     try {
       const data = JSON.parse(match[1]);
-      const org = data['@graph']?.find(e => e['@type'] === 'Organization' || e['@type']?.includes('Organization')) ||
-                  (data['@type'] === 'Organization' || data['@type']?.includes('Organization') ? data : null);
+      const org =
+        data['@graph']?.find(
+          (e) => e['@type'] === 'Organization' || e['@type']?.includes('Organization')
+        ) ||
+        (data['@type'] === 'Organization' || data['@type']?.includes('Organization') ? data : null);
       if (org) {
         foundOrg = true;
-        assert(org.contactPoint && org.contactPoint.length > 0, 'Organization has contactPoint array');
-        assert(org.contactPoint[0].telephone && org.contactPoint[0].email, 'contactPoint has telephone and email');
-        assert(org.contactPoint[0].contactType, `contactPoint has contactType (${org.contactPoint[0].contactType})`);
+        assert(
+          org.contactPoint && org.contactPoint.length > 0,
+          'Organization has contactPoint array'
+        );
+        assert(
+          org.contactPoint[0].telephone && org.contactPoint[0].email,
+          'contactPoint has telephone and email'
+        );
+        assert(
+          org.contactPoint[0].contactType,
+          `contactPoint has contactType (${org.contactPoint[0].contactType})`
+        );
         assert(org.address && org.address['@type'] === 'PostalAddress', 'address is PostalAddress');
-        assert(org.address.streetAddress && org.address.addressLocality, 'address has streetAddress and locality');
-        assert(org.address.addressRegion && org.address.postalCode, `address has region (${org.address.addressRegion}) and postalCode (${org.address.postalCode})`);
+        assert(
+          org.address.streetAddress && org.address.addressLocality,
+          'address has streetAddress and locality'
+        );
+        assert(
+          org.address.addressRegion && org.address.postalCode,
+          `address has region (${org.address.addressRegion}) and postalCode (${org.address.postalCode})`
+        );
         assert(org.sameAs && org.sameAs.length > 0, 'Organization has sameAs array');
       }
     } catch (e) {}
@@ -308,11 +346,23 @@ async function test() {
   }
   // ...and it still works as an English fallback if a crawler stops there.
   assert(llmsTxt.includes('## Core Global Content (English)'), 'Root keeps a curated English core');
-  assert(llmsTxt.includes('## When to Use This (Agent Guidance)'), 'Contains "## When to Use This" section');
+  assert(
+    llmsTxt.includes('## When to Use This (Agent Guidance)'),
+    'Contains "## When to Use This" section'
+  );
   assert(llmsTxt.includes('Jobs WebABC Excels At'), 'Details jobs WebABC excels at');
-  assert(llmsTxt.includes('When to Pick WebABC Over Alternatives'), 'Details when to pick over alternatives');
-  assert(llmsTxt.includes('When NOT to Use / Prerequisite Conditions'), 'Details prerequisites and when not to use');
-  assert(llmsTxt.includes('Agent Invocation & Consumption Instructions'), 'Details agent consumption instructions');
+  assert(
+    llmsTxt.includes('When to Pick WebABC Over Alternatives'),
+    'Details when to pick over alternatives'
+  );
+  assert(
+    llmsTxt.includes('When NOT to Use / Prerequisite Conditions'),
+    'Details prerequisites and when not to use'
+  );
+  assert(
+    llmsTxt.includes('Agent Invocation & Consumption Instructions'),
+    'Details agent consumption instructions'
+  );
   const rootLinks = (llmsTxt.match(/^- \[/gm) || []).length;
   assert(rootLinks >= 20 && rootLinks <= 50, `Root stays curated at 20-50 URLs (got ${rootLinks})`);
 
@@ -329,7 +379,11 @@ async function test() {
     const t = fs.readFileSync(p, 'utf8');
     assert(t.includes(GUIDANCE[l]), `/${l}/llms.txt carries localized guidance`);
     assert(t.includes(`/${l}/llms-full.txt`), `/${l}/llms.txt points at its own corpus`);
-    shape.push({ l, links: (t.match(/^- \[/gm) || []).length, sections: (t.match(/^## /gm) || []).length });
+    shape.push({
+      l,
+      links: (t.match(/^- \[/gm) || []).length,
+      sections: (t.match(/^## /gm) || []).length,
+    });
   }
   assert(
     new Set(shape.map((s) => s.links)).size === 1,
@@ -348,7 +402,10 @@ async function test() {
   };
   for (const l of ['en', 'fa', 'ar']) {
     const size = corpusSize(`${l}/llms-full.txt`);
-    assert(size <= 500 * 1024, `/${l}/llms-full.txt within 500KB hard cap (${size.toLocaleString('en-US')} bytes)`);
+    assert(
+      size <= 500 * 1024,
+      `/${l}/llms-full.txt within 500KB hard cap (${size.toLocaleString('en-US')} bytes)`
+    );
   }
   const rootCorpusSize = corpusSize('llms-full.txt');
   assert(
@@ -369,12 +426,18 @@ async function test() {
   }
 
   // Machine-readable discovery on rendered pages.
-  const faPage = await worker.fetch(new Request('https://webabc.ir/fa/', { headers: { Accept: 'text/html' } }), env);
+  const faPage = await worker.fetch(
+    new Request('https://webabc.ir/fa/', { headers: { Accept: 'text/html' } }),
+    env
+  );
   assert(
     (faPage.headers.get('link') || '').includes('</fa/llms.txt>; rel="describedby"'),
     `Persian pages advertise their own index via Link describedby (got ${faPage.headers.get('link')})`
   );
-  const enPage = await worker.fetch(new Request('https://webabc.ir/en/', { headers: { Accept: 'text/html' } }), env);
+  const enPage = await worker.fetch(
+    new Request('https://webabc.ir/en/', { headers: { Accept: 'text/html' } }),
+    env
+  );
   assert(
     (enPage.headers.get('link') || '').includes('</en/llms.txt>; rel="describedby"'),
     `English pages advertise their own index via Link describedby (got ${enPage.headers.get('link')})`
@@ -429,7 +492,10 @@ async function test() {
     }),
     env
   );
-  assert(negotiated.status === 200, `negotiated markdown on the HTML URL still 200 (got ${negotiated.status})`);
+  assert(
+    negotiated.status === 200,
+    `negotiated markdown on the HTML URL still 200 (got ${negotiated.status})`
+  );
   assert(
     (negotiated.headers.get('content-type') || '').includes('text/markdown'),
     `negotiated markdown on the HTML URL is text/markdown (got ${negotiated.headers.get('content-type')})`
@@ -460,7 +526,10 @@ async function test() {
   for (const { src, dst, code } of redirectRules) {
     assert(code === '301', `_redirects rule ${src} stays 301 (got ${code})`);
     const res = await worker.fetch(new Request(`https://webabc.ir${src}`), env);
-    assert(res.status === 301, `_redirects source ${src} resolves 301 through the worker (got ${res.status})`);
+    assert(
+      res.status === 301,
+      `_redirects source ${src} resolves 301 through the worker (got ${res.status})`
+    );
     assert(
       res.headers.get('location') === `https://webabc.ir${dst}`,
       `_redirects source ${src} lands on ${dst} (got ${res.headers.get('location')})`
@@ -485,7 +554,9 @@ async function test() {
       `worker redirect ${src} targets ${STATIC_REDIRECTS[src]} in both places (file has ${fileMap.get(k)})`
     );
   }
-  console.log(`  parity: ${redirectRules.length} file rules resolve via worker, ${mapKeys.length} map entries mirrored in file`);
+  console.log(
+    `  parity: ${redirectRules.length} file rules resolve via worker, ${mapKeys.length} map entries mirrored in file`
+  );
 
   // 12. Same-document @id graph integrity (§4.2) + per-language WebSite (§4.3).
   // Every @id referenced by isPartOf/mainEntityOfPage/breadcrumb/publisher must
@@ -531,7 +602,10 @@ async function test() {
   // Blog post: the full chain BlogPosting -> WebPage <- FAQPage, WebPage ->
   // WebSite + BreadcrumbList.
   const postUrl = 'https://webabc.ir/en/blog/seo-checklist-2026/';
-  const { nodes: postNodes } = assertLocalRefs('sample post', await pageHtml('/en/blog/seo-checklist-2026/'));
+  const { nodes: postNodes } = assertLocalRefs(
+    'sample post',
+    await pageHtml('/en/blog/seo-checklist-2026/')
+  );
   const byType = (t) => postNodes.find((n) => n['@type'] === t);
   assert(
     byType('BlogPosting')?.mainEntityOfPage?.['@id'] === `${postUrl}#webpage`,
@@ -559,8 +633,14 @@ async function test() {
   const svcHtml = await pageHtml('/en/services/web-development/');
   const { nodes: svcNodes } = assertLocalRefs('service page', svcHtml);
   const svcWp = svcNodes.find((n) => n['@type'] === 'WebPage');
-  assert(svcWp?.isPartOf?.['@id'] === 'https://webabc.ir/en/#website', `service WebPage joins the WebSite`);
-  assert(!('breadcrumb' in (svcWp || {})), `service WebPage declares no breadcrumb link (no BreadcrumbList there)`);
+  assert(
+    svcWp?.isPartOf?.['@id'] === 'https://webabc.ir/en/#website',
+    `service WebPage joins the WebSite`
+  );
+  assert(
+    !('breadcrumb' in (svcWp || {})),
+    `service WebPage declares no breadcrumb link (no BreadcrumbList there)`
+  );
   assert(
     svcNodes.find((n) => n['@type'] === 'FAQPage')?.isPartOf?.['@id'] === svcWp?.['@id'],
     `service FAQPage.isPartOf resolves to the page WebPage node`
@@ -570,8 +650,14 @@ async function test() {
   for (const lang of ['en', 'fa', 'ar']) {
     const nodes = blocksOf(await pageHtml(`/${lang}/`));
     const site = nodes.find((n) => n['@type'] === 'WebSite');
-    assert(site?.['@id'] === `https://webabc.ir/${lang}/#website`, `/${lang}/ WebSite @id is per-language`);
-    assert(site?.url === `https://webabc.ir/${lang}/`, `/${lang}/ WebSite url matches its @id language`);
+    assert(
+      site?.['@id'] === `https://webabc.ir/${lang}/#website`,
+      `/${lang}/ WebSite @id is per-language`
+    );
+    assert(
+      site?.url === `https://webabc.ir/${lang}/`,
+      `/${lang}/ WebSite url matches its @id language`
+    );
   }
 
   // Dist sweep: every blog HTML carrying an FAQPage must carry its WebPage node
@@ -590,7 +676,10 @@ async function test() {
       }
       if (!html.includes('"@type":"FAQPage"')) continue;
       swept++;
-      assert(html.includes('"@type":"WebPage"'), `${lang}/${entry} carries a WebPage node next to its FAQPage`);
+      assert(
+        html.includes('"@type":"WebPage"'),
+        `${lang}/${entry} carries a WebPage node next to its FAQPage`
+      );
       assert(
         html.includes('#webpage'),
         `${lang}/${entry} WebPage node uses the #webpage identity mainEntityOfPage points at`
@@ -613,7 +702,10 @@ async function test() {
 
   if (catalog) {
     const expectedToolSlugs = new Set(Object.keys(toolConfigMap));
-    assert(expectedToolSlugs.size === 21, `toolConfigMap defines 21 tools (got ${expectedToolSlugs.size})`);
+    assert(
+      expectedToolSlugs.size === 21,
+      `toolConfigMap defines 21 tools (got ${expectedToolSlugs.size})`
+    );
 
     for (const lang of ['en', 'fa', 'ar']) {
       const localeTools = catalog.tools?.[lang];
@@ -669,7 +761,10 @@ async function test() {
     assert(fs.existsSync(ardPath), 'public/.well-known/ard.json exists');
     const ard = JSON.parse(fs.readFileSync(ardPath, 'utf8'));
     assert(ard.specVersion === '0.91', `ard.json specVersion is 0.91 (got ${ard.specVersion})`);
-    assert(Array.isArray(ard.entries) && ard.entries.length >= 7, `ard.json exposes >=7 agentic resources (got ${ard.entries?.length})`);
+    assert(
+      Array.isArray(ard.entries) && ard.entries.length >= 7,
+      `ard.json exposes >=7 agentic resources (got ${ard.entries?.length})`
+    );
   }
 
   // 14. Static image format parity (AVIF siblings for WebP content images)
@@ -701,7 +796,9 @@ async function test() {
   // 15. Sitemap image resolution parity (T-01 assertion)
   // Verify images against the same dist directory deployed to Cloudflare.
   console.log('\n15. Testing sitemap <image:loc> disk existence:');
-  const sitemapFiles = fs.readdirSync(distDir).filter((f) => f.startsWith('sitemap-') && f.endsWith('.xml'));
+  const sitemapFiles = fs
+    .readdirSync(distDir)
+    .filter((f) => f.startsWith('sitemap-') && f.endsWith('.xml'));
   let totalSitemapImagesChecked = 0;
   for (const sf of sitemapFiles) {
     const sxml = fs.readFileSync(path.join(distDir, sf), 'utf8');
@@ -710,7 +807,10 @@ async function test() {
       totalSitemapImagesChecked++;
       const rel = loc.replace('https://webabc.ir/', '').replace(/^\//, '');
       const localPath = path.join(distDir, rel);
-      assert(fs.statSync(localPath, { throwIfNoEntry: false })?.isFile(), `sitemap image ${loc} exists in dist`);
+      assert(
+        fs.statSync(localPath, { throwIfNoEntry: false })?.isFile(),
+        `sitemap image ${loc} exists in dist`
+      );
     }
   }
   assert(totalSitemapImagesChecked > 0, 'sitemap contains image entries');
@@ -733,7 +833,9 @@ async function test() {
   const keyBody = (await keyRes.text()).trim();
   assert(keyBody === indexNowKey, `IndexNow key body matches filename (${keyBody})`);
 
-  console.log(`\n--- Verification Suite Completed: ${failures === 0 ? 'ALL CHECKS PASSED (100% Score)' : `${failures} FAILURES`} ---`);
+  console.log(
+    `\n--- Verification Suite Completed: ${failures === 0 ? 'ALL CHECKS PASSED (100% Score)' : `${failures} FAILURES`} ---`
+  );
   if (failures > 0) process.exit(1);
 }
 

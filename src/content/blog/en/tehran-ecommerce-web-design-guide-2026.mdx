@@ -60,37 +60,83 @@ Ask every vendor the same scoping questions and the quotes become comparable: ho
 
 Don't collect three quotes and pick the cheapest: compare them line by line against these drivers using our free [cost calculator](/en/tools/cost-calculator/) first, and read the full pricing breakdown in our [development cost guide](/en/blog/website-development-cost-guide-2026/). Which platform should that budget buy? Our [WordPress vs custom development comparison](/en/blog/wordpress-vs-custom-development-guide-2026/) settles it by integration complexity, timeline, and 3-year total cost.
 
-| Store Tier | SKU & Traffic Profile | Recommended Stack | Core Integrations Included |
-| :--- | :--- | :--- | :--- |
-| **Boutique Store** | `Under 200 SKUs`, single warehouse | Optimized WooCommerce | Shetab gateway, SMS OTP, Tehran courier zones |
-| **Growth Retailer** | `200 – 2,500 SKUs`, faceted filters | Custom WooCommerce + Redis | Multi-zone shipping, price-comparison feeds, Schema |
-| **ERP-Synced Brand** | `2,500+ SKUs`, live stock & B2B tiers | Next.js / Astro + Headless API | Sepidar/Rahkaran ERP sync, automated invoicing |
+| Store Tier           | SKU & Traffic Profile                 | Recommended Stack              | Core Integrations Included                          |
+| :------------------- | :------------------------------------ | :----------------------------- | :-------------------------------------------------- |
+| **Boutique Store**   | `Under 200 SKUs`, single warehouse    | Optimized WooCommerce          | Shetab gateway, SMS OTP, Tehran courier zones       |
+| **Growth Retailer**  | `200 – 2,500 SKUs`, faceted filters   | Custom WooCommerce + Redis     | Multi-zone shipping, price-comparison feeds, Schema |
+| **ERP-Synced Brand** | `2,500+ SKUs`, live stock & B2B tiers | Next.js / Astro + Headless API | Sepidar/Rahkaran ERP sync, automated invoicing      |
 
 ## Why does checkout UX decide your revenue?
 
 Because the losses are concentrated where design can fix them. Baymard's analysis of non-browsing abandonment reasons found extra costs too high at 39%, delivery too slow at 21%, forced account creation at 19%, and long checkouts at 18%. Each is a design or copy decision: show totals early, offer guest checkout, and surface delivery dates before the payment step.
 
-<figure role="img" aria-labelledby="abandon-title" aria-describedby="abandon-desc" style="margin:2rem 0;text-align:center">
-<svg viewBox="0 0 560 360" style="max-width:100%;height:auto" role="presentation">
-<title id="abandon-title">Top fixable reasons shoppers abandon checkout</title>
-<desc id="abandon-desc">Horizontal bar chart of Baymard abandonment reasons: extra costs 39 percent, slow delivery 21, forced accounts 19, card distrust 19, long checkout 18, poor returns 15.</desc>
-<text x="16" y="28" font-size="15" font-weight="bold" fill="#6b7280">Fixable cart-abandonment reasons (Baymard)</text>
-<text x="16" y="66" font-size="12" fill="#6b7280">Extra costs too high</text>
-<rect x="215" y="50" width="284" height="20" rx="6" fill="#6366f1"/><text x="505" y="65" font-size="12" fill="#6b7280">39%</text>
-<text x="16" y="104" font-size="12" fill="#6b7280">Delivery too slow</text>
-<rect x="215" y="88" width="153" height="20" rx="6" fill="#8b5cf6"/><text x="374" y="103" font-size="12" fill="#6b7280">21%</text>
-<text x="16" y="142" font-size="12" fill="#6b7280">Forced account creation</text>
-<rect x="215" y="126" width="138" height="20" rx="6" fill="#a855f7"/><text x="359" y="141" font-size="12" fill="#6b7280">19%</text>
-<text x="16" y="180" font-size="12" fill="#6b7280">Card-trust worries</text>
-<rect x="215" y="164" width="138" height="20" rx="6" fill="#d946ef"/><text x="359" y="179" font-size="12" fill="#6b7280">19%</text>
-<text x="16" y="218" font-size="12" fill="#6b7280">Checkout too long</text>
-<rect x="215" y="202" width="131" height="20" rx="6" fill="#22d3ee"/><text x="352" y="217" font-size="12" fill="#6b7280">18%</text>
-<text x="16" y="256" font-size="12" fill="#6b7280">Poor return policy</text>
-<rect x="215" y="240" width="109" height="20" rx="6" fill="#34d399"/><text x="330" y="255" font-size="12" fill="#6b7280">15%</text>
-<text x="16" y="300" font-size="11" fill="#9ca3af">Excluding "just browsing" (Baymard quantitative study, % of abandoners).</text>
-<text x="16" y="322" font-size="11" fill="#9ca3af">Source: Baymard Institute, UX statistics (updated Sep 2025).</text>
-</svg>
-<figcaption style="font-size:0.8rem;color:#6b7280">Every bar is a fixable design decision: not a traffic problem. Source: Baymard Institute (2025).</figcaption>
+<figure
+  role="img"
+  aria-labelledby="abandon-title"
+  aria-describedby="abandon-desc"
+  style="margin:2rem 0;text-align:center"
+>
+  <svg viewBox="0 0 560 360" style="max-width:100%;height:auto" role="presentation">
+    <title id="abandon-title">Top fixable reasons shoppers abandon checkout</title>
+    <desc id="abandon-desc">
+      Horizontal bar chart of Baymard abandonment reasons: extra costs 39 percent, slow delivery 21,
+      forced accounts 19, card distrust 19, long checkout 18, poor returns 15.
+    </desc>
+    <text x="16" y="28" font-size="15" font-weight="bold" fill="#6b7280">
+      Fixable cart-abandonment reasons (Baymard)
+    </text>
+    <text x="16" y="66" font-size="12" fill="#6b7280">
+      Extra costs too high
+    </text>
+    <rect x="215" y="50" width="284" height="20" rx="6" fill="#6366f1" />
+    <text x="505" y="65" font-size="12" fill="#6b7280">
+      39%
+    </text>
+    <text x="16" y="104" font-size="12" fill="#6b7280">
+      Delivery too slow
+    </text>
+    <rect x="215" y="88" width="153" height="20" rx="6" fill="#8b5cf6" />
+    <text x="374" y="103" font-size="12" fill="#6b7280">
+      21%
+    </text>
+    <text x="16" y="142" font-size="12" fill="#6b7280">
+      Forced account creation
+    </text>
+    <rect x="215" y="126" width="138" height="20" rx="6" fill="#a855f7" />
+    <text x="359" y="141" font-size="12" fill="#6b7280">
+      19%
+    </text>
+    <text x="16" y="180" font-size="12" fill="#6b7280">
+      Card-trust worries
+    </text>
+    <rect x="215" y="164" width="138" height="20" rx="6" fill="#d946ef" />
+    <text x="359" y="179" font-size="12" fill="#6b7280">
+      19%
+    </text>
+    <text x="16" y="218" font-size="12" fill="#6b7280">
+      Checkout too long
+    </text>
+    <rect x="215" y="202" width="131" height="20" rx="6" fill="#22d3ee" />
+    <text x="352" y="217" font-size="12" fill="#6b7280">
+      18%
+    </text>
+    <text x="16" y="256" font-size="12" fill="#6b7280">
+      Poor return policy
+    </text>
+    <rect x="215" y="240" width="109" height="20" rx="6" fill="#34d399" />
+    <text x="330" y="255" font-size="12" fill="#6b7280">
+      15%
+    </text>
+    <text x="16" y="300" font-size="11" fill="#9ca3af">
+      Excluding "just browsing" (Baymard quantitative study, % of abandoners).
+    </text>
+    <text x="16" y="322" font-size="11" fill="#9ca3af">
+      Source: Baymard Institute, UX statistics (updated Sep 2025).
+    </text>
+  </svg>
+  <figcaption style="font-size:0.8rem;color:#6b7280">
+    Every bar is a fixable design decision: not a traffic problem. Source: Baymard Institute (2025).
+  </figcaption>
 </figure>
 
 {/* [UNIQUE INSIGHT] */}

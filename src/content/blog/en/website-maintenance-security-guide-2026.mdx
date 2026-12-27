@@ -65,13 +65,13 @@ Monitoring without an assigned responder is decoration. Every alert needs an own
 
 A maintenance cadence assigns every task to a fixed interval so nothing depends on remembering it. Work not on a calendar does not happen: it is deferred through one busy week, then another, until the site is months behind on patches and backups nobody has verified. Use this schedule as the default, adjusted for traffic and risk.
 
-| Interval   | Tasks                                                                                                                                    |
-| :--------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
-| **Daily**      | Off-site database and file backup; uptime and SSL monitoring; review of failed jobs and alert history                                    |
-| **Weekly**     | Malware and vulnerability scan; CMS, plugin, and theme updates; contact form and payment gateway tests                                   |
-| **Monthly**    | Database optimization and overhead cleanup; broken-link and 404 audit; admin account and permission review                              |
-| **Quarterly**  | Full restore test on staging; dependency and vulnerability review; performance baseline; disaster-recovery drill                          |
-| **Annually**   | Certificate, DNS, and hosting contract audit; policy page review; whole-site rebuild from backups alone                                  |
+| Interval      | Tasks                                                                                                            |
+| :------------ | :--------------------------------------------------------------------------------------------------------------- |
+| **Daily**     | Off-site database and file backup; uptime and SSL monitoring; review of failed jobs and alert history            |
+| **Weekly**    | Malware and vulnerability scan; CMS, plugin, and theme updates; contact form and payment gateway tests           |
+| **Monthly**   | Database optimization and overhead cleanup; broken-link and 404 audit; admin account and permission review       |
+| **Quarterly** | Full restore test on staging; dependency and vulnerability review; performance baseline; disaster-recovery drill |
+| **Annually**  | Certificate, DNS, and hosting contract audit; policy page review; whole-site rebuild from backups alone          |
 
 When a cadence slips, restart it at the highest interval first: restore test, then patches, then cleanup. Recovering the guarantee matters more than catching up on the chore list.
 

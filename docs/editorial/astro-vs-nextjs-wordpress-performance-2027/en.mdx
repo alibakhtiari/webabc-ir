@@ -54,14 +54,14 @@ Teams migrating content-heavy corporate sites from bloated page builders routine
 
 **Selecting between Astro 7, Next.js, and WordPress comes down to four operational axes: default client JavaScript payload, editorial autonomy for non-developers, dynamic application complexity, and three-year maintenance overhead.** Comparing all three side by side prevents over-engineering simple sites or under-engineering complex apps.
 
-| Evaluation Criteria | Astro 7 (Islands / Edge) | Next.js (React Full-Stack) | WordPress (PHP / Block CMS) |
-| :------------------ | :----------------------- | :------------------------- | :-------------------------- |
-| Default Client JS | Zero JS unless island hydrated | React runtime + component hydration | Varies widely; heavy with page builders |
-| Mobile LCP & INP Baseline | Consistently green out of the box | Strong with disciplined RSC; easy to regress | Strong on custom themes; weak on plugin stacks |
-| Non-Technical Editing | Git/MDX or headless CMS integration | Requires external headless CMS | Built-in Gutenberg + familiar admin UI |
-| AI Crawler & Markdown Readiness | Native build-time `llms.txt` & `.md` mirrors | Supported via SSR/route handlers | Supported via plugins or edge workers |
-| Best Workload Fit | Corporate, multilingual SEO, B2B, docs, tools | SaaS dashboards, authenticated apps, portals | High-volume editorial newsrooms, quick WooCommerce |
-| Security & Patch Burden | Minimal attack surface on static/edge builds | Moderate npm dependency maintenance | High recurring core/plugin/theme patching |
+| Evaluation Criteria             | Astro 7 (Islands / Edge)                      | Next.js (React Full-Stack)                   | WordPress (PHP / Block CMS)                        |
+| :------------------------------ | :-------------------------------------------- | :------------------------------------------- | :------------------------------------------------- |
+| Default Client JS               | Zero JS unless island hydrated                | React runtime + component hydration          | Varies widely; heavy with page builders            |
+| Mobile LCP & INP Baseline       | Consistently green out of the box             | Strong with disciplined RSC; easy to regress | Strong on custom themes; weak on plugin stacks     |
+| Non-Technical Editing           | Git/MDX or headless CMS integration           | Requires external headless CMS               | Built-in Gutenberg + familiar admin UI             |
+| AI Crawler & Markdown Readiness | Native build-time `llms.txt` & `.md` mirrors  | Supported via SSR/route handlers             | Supported via plugins or edge workers              |
+| Best Workload Fit               | Corporate, multilingual SEO, B2B, docs, tools | SaaS dashboards, authenticated apps, portals | High-volume editorial newsrooms, quick WooCommerce |
+| Security & Patch Burden         | Minimal attack surface on static/edge builds  | Moderate npm dependency maintenance          | High recurring core/plugin/theme patching          |
 
 This matrix explains why hybrid architectures are growing popular: many companies run their public marketing, multilingual SEO blog, and interactive tools on Astro 7 at the edge while keeping authenticated customer dashboards on Next.js or internal catalogs synchronized via APIs.
 

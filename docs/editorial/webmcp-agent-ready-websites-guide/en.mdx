@@ -58,13 +58,13 @@ Security remains human-in-the-loop by design. Because WebMCP executes inside the
 
 **Four complementary files form the discovery stack for AI crawlers and browser agents: `robots.txt` for access policy, `llms.txt` for curated Markdown routing, `/.well-known/ai-catalog.json` for structured capabilities, and Schema.org JSON-LD for page-level entity facts.** Each file solves a distinct parsing job without duplicating the others.
 
-| Standard / File | Location | Primary Consumer | Engineering Role |
-| :-------------- | :------- | :--------------- | :--------------- |
-| `robots.txt` | `/robots.txt` | All search & AI crawlers | Explicitly permits search/citation bots and blocks private routes |
-| `llms.txt` | `/llms.txt` (and locale paths) | LLM fetchers & doc readers | Curated Markdown map of canonical guides, services, and tools |
-| `ai-catalog.json` | `/.well-known/ai-catalog.json` | Agent browsers & Lighthouse | Structured JSON catalog of services, tools, and locale endpoints |
-| JSON-LD Schema | Inline `<script>` in HTML | Search engines & RAG graphs | Verified [Schema.org](https://schema.org/) entities, authors, and FAQs |
-| WebMCP Contracts | HTML forms & browser API | Interactive AI browsers | Typed parameters for safe, user-confirmed in-page actions |
+| Standard / File   | Location                       | Primary Consumer            | Engineering Role                                                       |
+| :---------------- | :----------------------------- | :-------------------------- | :--------------------------------------------------------------------- |
+| `robots.txt`      | `/robots.txt`                  | All search & AI crawlers    | Explicitly permits search/citation bots and blocks private routes      |
+| `llms.txt`        | `/llms.txt` (and locale paths) | LLM fetchers & doc readers  | Curated Markdown map of canonical guides, services, and tools          |
+| `ai-catalog.json` | `/.well-known/ai-catalog.json` | Agent browsers & Lighthouse | Structured JSON catalog of services, tools, and locale endpoints       |
+| JSON-LD Schema    | Inline `<script>` in HTML      | Search engines & RAG graphs | Verified [Schema.org](https://schema.org/) entities, authors, and FAQs |
+| WebMCP Contracts  | HTML forms & browser API       | Interactive AI browsers     | Typed parameters for safe, user-confirmed in-page actions              |
 
 ### Configuring robots.txt Without Blocking Discovery
 
@@ -98,12 +98,12 @@ Follow five architectural rules across every commercial and editorial template:
 
 **You can make an existing WordPress, Shopify, or custom site agent-ready in four incremental sprints without a risky redesign.** Sequence the rollout from passive crawl access to structured discovery, then semantic HTML cleanup, and finally interactive WebMCP instrumentation on high-value conversion forms.
 
-| Sprint | Focus Area | Concrete Deliverable | Verification Method |
-| :----- | :--------- | :------------------- | :------------------ |
-| Sprint 1 | Crawl & Indexing | Updated `robots.txt`, verified XML sitemap, clean 200/301 status codes | HTTP header check + Search Console |
-| Sprint 2 | Discovery Manifests | Root + locale `llms.txt` and `/.well-known/ai-catalog.json` in build pipeline | JSON validation + `curl` HTTP 200 check |
-| Sprint 3 | Semantic & Schema Audit | Validated `Organization`/`Person`/`Service` JSON-LD + semantic HTML tables/forms | Schema validator + raw HTML curl test |
-| Sprint 4 | Interactive WebMCP Prep | Explicit labels, typed form constraints, deterministic calculator schemas | Automated E2E + agentic browser testing |
+| Sprint   | Focus Area              | Concrete Deliverable                                                             | Verification Method                     |
+| :------- | :---------------------- | :------------------------------------------------------------------------------- | :-------------------------------------- |
+| Sprint 1 | Crawl & Indexing        | Updated `robots.txt`, verified XML sitemap, clean 200/301 status codes           | HTTP header check + Search Console      |
+| Sprint 2 | Discovery Manifests     | Root + locale `llms.txt` and `/.well-known/ai-catalog.json` in build pipeline    | JSON validation + `curl` HTTP 200 check |
+| Sprint 3 | Semantic & Schema Audit | Validated `Organization`/`Person`/`Service` JSON-LD + semantic HTML tables/forms | Schema validator + raw HTML curl test   |
+| Sprint 4 | Interactive WebMCP Prep | Explicit labels, typed form constraints, deterministic calculator schemas        | Automated E2E + agentic browser testing |
 
 Do not invent unsupported claims inside discovery files. Every service description, tool count, response timeframe, or locale listed in `llms.txt` and `/.well-known/ai-catalog.json` must match the visible HTML page verbatim. Mismatches between machine manifests and human-visible pages erode trust in both automated evaluations and manual reviews.
 

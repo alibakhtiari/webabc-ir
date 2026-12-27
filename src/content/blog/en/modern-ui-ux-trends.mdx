@@ -1,6 +1,6 @@
 ---
 title: 'Modern UI/UX Trends in High-Performance Web Design'
-description: "Explore the top interaction and product design trends in 2026: how micro-animations, glassmorphism, accessibility, and dark modes improve user experience."
+description: 'Explore the top interaction and product design trends in 2026: how micro-animations, glassmorphism, accessibility, and dark modes improve user experience.'
 date: '2026-08-07'
 updatedDate: '2026-12-16'
 author: 'Ali Bakhtiari'
@@ -45,7 +45,14 @@ Build and copy production-ready glass card CSS with our free [Glassmorphism Gene
 
 A micro-interaction is a single-purpose animation attached to one user action, a button that compresses, a field that shakes on invalid input, and its job is feedback, not decoration. Interfaces without feedback feel broken, so these belong on press, validation, loading, and success states before anything ornamental.
 
-<img src="/images/blog/ui-ux-trends.webp" alt="Modern UI/UX trends overview" width="1200" height="630" loading="lazy" class="rounded-xl" />
+<img
+  src="/images/blog/ui-ux-trends.webp"
+  alt="Modern UI/UX trends overview"
+  width="1200"
+  height="630"
+  loading="lazy"
+  class="rounded-xl"
+/>
 
 High-value micro-interactions to prioritize:
 
@@ -134,12 +141,12 @@ Product interfaces win by getting users to first value fast: show the minimum ne
 
 The failure mode is the modal stack, three welcome dialogs before the product loads, each dismissable, none remembered, which spends the user's first minute on your interface apologizing for itself instead of showing value.
 
-| UI Pattern | Performance & Core Web Vitals Guardrail | Primary Conversion Role |
-| :--- | :--- | :--- |
-| **Glassmorphism** | 8-20px blur cap; max 1 glass layer per viewport | Visual hierarchy without heavy background images |
-| **Micro-Interactions** | GPU-only `transform`/`opacity` under 300ms | Eliminates double form submits and dead clicks |
-| **Accessible Dark Mode** | WCAG 2.2 AA contrast (`>= 4.5:1` body text) | Comfort for prolonged B2B dashboard sessions |
-| **Design Tokens** | Single semantic stylesheet, zero runtime CSS-in-JS | Predictable CLS and multi-theme maintainability |
+| UI Pattern               | Performance & Core Web Vitals Guardrail            | Primary Conversion Role                          |
+| :----------------------- | :------------------------------------------------- | :----------------------------------------------- |
+| **Glassmorphism**        | 8-20px blur cap; max 1 glass layer per viewport    | Visual hierarchy without heavy background images |
+| **Micro-Interactions**   | GPU-only `transform`/`opacity` under 300ms         | Eliminates double form submits and dead clicks   |
+| **Accessible Dark Mode** | WCAG 2.2 AA contrast (`>= 4.5:1` body text)        | Comfort for prolonged B2B dashboard sessions     |
+| **Design Tokens**        | Single semantic stylesheet, zero runtime CSS-in-JS | Predictable CLS and multi-theme maintainability  |
 
 ## Conclusion
 

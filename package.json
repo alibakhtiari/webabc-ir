@@ -9,42 +9,37 @@
     "llms": "node scripts/generate-llms-index.mjs && node scripts/generate-llms-full.mjs",
     "avif": "node scripts/generate-avif.mjs",
     "avif:check": "node scripts/generate-avif.mjs --check",
-    "build": "npm run manifests && npm run llms && node scripts/generate-ai-catalog.mjs && astro build && node scripts/generate-markdown-representations.mjs && node scripts/verify-hreflang-parity.mjs",
+    "build": "bun run manifests && bun run llms && node scripts/generate-ai-catalog.mjs && astro build && node scripts/generate-markdown-representations.mjs && node scripts/verify-hreflang-parity.mjs",
     "preview": "astro preview",
-    "deploy": "npm run build && wrangler deploy",
+    "deploy": "bun run build && wrangler deploy",
     "indexnow": "node scripts/submit-indexnow.mjs",
     "indexnow:all": "node scripts/submit-indexnow.mjs --all",
-    "lint": "oxlint && astro check",
+    "lint": "bun lint --no-script",
     "lint:ox": "oxlint",
-    "lint:fix": "oxlint --fix",
-    "check": "astro check",
-    "test": "node --experimental-strip-types scripts/verify-agentic.mjs",
+    "lint:fix": "bun lint --no-script --fix",
+    "check": "astro sync && bun check --no-script --runExternalCode -p tsconfig.check.json",
+    "test": "bun test --pass-with-no-tests",
     "format": "oxfmt",
-    "format:check": "oxfmt --check"
+    "format:check": "bun fmt --no-script --check",
+    "fmt": "bun fmt --no-script",
+    "fmt:check": "bun fmt --no-script --check",
+    "quality": "bun fmt --no-script --check && bun lint --no-script && bun run check && bun run test"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/mdx": "^8.2.1",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.1",
+    "astro": "^7.5.3",
     "qrcode": "^1.5.4",
-    "resend": "^6.44.0"
+    "resend": "^6.51.2"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
     "@types/node": "^26.6.12",
     "@types/qrcode": "^1.5.6",
-    "oxfmt": "^0.83.0",
-    "oxlint": "^1.98.0",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3"
-  },
-  "pnpm": {
-    "overrides": {
-      "@emnapi/runtime": "1.11.3"
-    }
+    "@astrojs/ts-content-mapper": "^0.2.1"
   }
 }

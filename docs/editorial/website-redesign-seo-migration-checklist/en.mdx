@@ -55,12 +55,12 @@ Map each old locale to the matching new page and test the alternate-language clu
 
 The following is a fictional migration for a maintenance offer. Paths are on the same example host. The English service stays at its current address, while the Persian and Arabic service pages move. A short-lived Persian offer is removed after its terms end.
 
-| Locale | Old path | First status | Expected final path |
-| --- | --- | --- | --- |
-| en | `/en/services/maintenance/` | 200 | `/en/services/maintenance/` |
-| fa | `/fa/maintenance/` | 301 | `/fa/services/maintenance/` |
-| ar | `/ar/maintenance/` | 301 | `/ar/services/maintenance/` |
-| fa | `/fa/maintenance-offer/` | 410 | No replacement |
+| Locale | Old path                    | First status | Expected final path         |
+| ------ | --------------------------- | ------------ | --------------------------- |
+| en     | `/en/services/maintenance/` | 200          | `/en/services/maintenance/` |
+| fa     | `/fa/maintenance/`          | 301          | `/fa/services/maintenance/` |
+| ar     | `/ar/maintenance/`          | 301          | `/ar/services/maintenance/` |
+| fa     | `/fa/maintenance-offer/`    | 410          | No replacement              |
 
 Copy the [redirect QA worksheet](/downloads/website-redesign-redirect-qa.csv) and replace the example addresses with yours. The three service destinations should report the same set of en, fa and ar alternates. The English page needs updated alternate links even though its address remains stable. Test each destination from each locale. A link from Persian to Arabic without a link back leaves an incomplete pair. [Google localized-page guidance](https://developers.google.com/search/docs/specialty/international/localized-versions).
 

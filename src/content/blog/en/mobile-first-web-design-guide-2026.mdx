@@ -67,22 +67,29 @@ Loading minimal HTML skeleton structures and deferred CSS styles first on mobile
 
 /* Enhance upward only where the content breaks */
 @media (min-width: 768px) {
-  .layout { grid-template-columns: repeat(2, 1fr); padding-inline: 2rem; }
+  .layout {
+    grid-template-columns: repeat(2, 1fr);
+    padding-inline: 2rem;
+  }
 }
 
 @media (min-width: 1024px) {
-  .layout { grid-template-columns: 240px 1fr; max-width: 72rem; margin-inline: auto; }
+  .layout {
+    grid-template-columns: 240px 1fr;
+    max-width: 72rem;
+    margin-inline: auto;
+  }
 }
 ```
 
-| Viewport Tier | Width Breakpoint | Layout & Touch Rule | Mobile-First QA Gate |
-| :--- | :--- | :--- | :--- |
-| **Compact Phone** | `320px – 480px` | Single-column flow, `≥48×48px` tap targets | Full DOM parity under mobile-first indexing |
-| **Large Phone** | `481px – 767px` | Fluid `clamp()` type, sticky thumb-zone CTA | Zero horizontal overflow, `LCP ≤ 2.5s` |
-| **Tablet** | `768px – 1023px` | 2-column CSS Grid via `min-width` media query | Collapsible filters without layout shift (`CLS ≤ 0.1`) |
-| **Desktop** | `1024px+` | Sidebar + main rail (`max-width: 72rem`) | Pointer hover layered over touch defaults |
+| Viewport Tier     | Width Breakpoint | Layout & Touch Rule                           | Mobile-First QA Gate                                   |
+| :---------------- | :--------------- | :-------------------------------------------- | :----------------------------------------------------- |
+| **Compact Phone** | `320px – 480px`  | Single-column flow, `≥48×48px` tap targets    | Full DOM parity under mobile-first indexing            |
+| **Large Phone**   | `481px – 767px`  | Fluid `clamp()` type, sticky thumb-zone CTA   | Zero horizontal overflow, `LCP ≤ 2.5s`                 |
+| **Tablet**        | `768px – 1023px` | 2-column CSS Grid via `min-width` media query | Collapsible filters without layout shift (`CLS ≤ 0.1`) |
+| **Desktop**       | `1024px+`        | Sidebar + main rail (`max-width: 72rem`)      | Pointer hover layered over touch defaults              |
 
-Breakpoint discipline: pick the two or three widths where *your* content breaks, not a catalogue of device dimensions. New phones ship weekly; the space between your breakpoints is fluid, so a query added for a device that no longer exists costs nothing: but a stylesheet with fourteen of them costs every future maintainer an afternoon.
+Breakpoint discipline: pick the two or three widths where _your_ content breaks, not a catalogue of device dimensions. New phones ship weekly; the space between your breakpoints is fluid, so a query added for a device that no longer exists costs nothing: but a stylesheet with fourteen of them costs every future maintainer an afternoon.
 
 ## 3. Fluid Typography and Elastic Layouts in Practice
 
@@ -91,12 +98,19 @@ Breakpoint discipline: pick the two or three widths where *your* content breaks,
 ```css
 :root {
   --text-base: clamp(1rem, 0.95rem + 0.4vw, 1.125rem);
-  --text-h2:   clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  --text-h2: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
   --space-section: clamp(2rem, 1rem + 4vw, 5rem);
 }
 
-body { font-size: var(--text-base); line-height: 1.6; }
-h2   { font-size: var(--text-h2); line-height: 1.2; margin-block-end: 1rem; }
+body {
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+h2 {
+  font-size: var(--text-h2);
+  line-height: 1.2;
+  margin-block-end: 1rem;
+}
 ```
 
 Rules that keep this maintainable:
@@ -125,7 +139,9 @@ Layouts get the same treatment: `gap`, `fr` units and `minmax()` replace most br
   -webkit-tap-highlight-color: transparent;
 }
 
-.tap + .tap { margin-block-start: 8px; } /* never stack targets flush */
+.tap + .tap {
+  margin-block-start: 8px;
+} /* never stack targets flush */
 ```
 
 Implementation details that decide whether the controls actually work:
@@ -144,11 +160,16 @@ Implementation details that decide whether the controls actually work:
 <picture>
   <source type="image/avif" srcset="/img/hero-480.avif 480w, /img/hero-960.avif 960w" />
   <source type="image/webp" srcset="/img/hero-480.webp 480w, /img/hero-960.webp 960w" />
-  <img src="/img/hero-960.webp"
-       srcset="/img/hero-480.webp 480w, /img/hero-960.webp 960w"
-       sizes="(min-width: 1024px) 72rem, 100vw"
-       width="960" height="540" alt="Dashboard showing responsive layout breakpoints"
-       loading="lazy" decoding="async" />
+  <img
+    src="/img/hero-960.webp"
+    srcset="/img/hero-480.webp 480w, /img/hero-960.webp 960w"
+    sizes="(min-width: 1024px) 72rem, 100vw"
+    width="960"
+    height="540"
+    alt="Dashboard showing responsive layout breakpoints"
+    loading="lazy"
+    decoding="async"
+  />
 </picture>
 ```
 

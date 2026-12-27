@@ -8,7 +8,15 @@ author: 'Ali Bakhtiari'
 image: '/images/blog/ai-commerce-product-feeds-mena-2027.webp'
 imageAlt: '3D geometric shopping cube and faceted product pedestals connected by glowing optical data streams for MENA AI commerce'
 readTime: 8
-tags: ['AI Commerce', 'Product Feeds', 'MENA E-Commerce', 'Product Schema', 'ChatGPT Shopping', 'Conversion Optimization']
+tags:
+  [
+    'AI Commerce',
+    'Product Feeds',
+    'MENA E-Commerce',
+    'Product Schema',
+    'ChatGPT Shopping',
+    'Conversion Optimization',
+  ]
 keyTakeaways:
   - 'AI shopping referrals grew rapidly in late 2026, with Adobe Analytics Cyber Monday 2026 data showing a 91% year-over-year rise in AI retail traffic and a 72% conversion lift.'
   - 'Structured product feeds, synchronized Product JSON-LD markup, and crisp HTML specification tables determine whether AI assistants shortlist your SKU or skip to a marketplace.'
@@ -41,12 +49,12 @@ For MENA retailers competing against regional mega-marketplaces, AI shopping cre
 
 **Every SKU in an AI-ready store must maintain one single source of truth across three layers: merchant product feeds, inline Schema.org `Product` JSON-LD, and server-rendered HTML specification tables.** Whenever price, stock count, or shipping cost drifts between those layers, both Google Merchant systems and AI crawlers demote or drop the product.
 
-| Catalog Layer | Primary Consumer | Mandatory Synchronized Fields | Common Breakage Risk |
-| :------------ | :--------------- | :---------------------------- | :------------------- |
-| Merchant Product Feed | Google Merchant Center & AI shopping integrations | ID/SKU, GTIN/MPN, title, exact price, currency, availability, shipping | Stale nightly cron leaving out-of-stock SKUs active |
-| `Product` JSON-LD | Google Search, AI Overviews, ChatGPT, Perplexity | `name`, `sku`, `offers` (`price`, `priceCurrency`, `availability`), `aggregateRating`, `merchantReturnPolicy` | Price formatted without valid ISO currency code |
-| Server-Rendered HTML Table | Human buyers & LLM retrieval parsers | Dimensions, materials, compatibility, warranty period, delivery window | Specs locked inside unindexed JPEG graphics |
-| Discovery Manifest (`llms.txt`) | AI research & shopping agents | Top categories, warranty policy, shipping zones, B2B bulk rules | Missing localized category URLs for AR/FA/EN |
+| Catalog Layer                   | Primary Consumer                                  | Mandatory Synchronized Fields                                                                                 | Common Breakage Risk                                |
+| :------------------------------ | :------------------------------------------------ | :------------------------------------------------------------------------------------------------------------ | :-------------------------------------------------- |
+| Merchant Product Feed           | Google Merchant Center & AI shopping integrations | ID/SKU, GTIN/MPN, title, exact price, currency, availability, shipping                                        | Stale nightly cron leaving out-of-stock SKUs active |
+| `Product` JSON-LD               | Google Search, AI Overviews, ChatGPT, Perplexity  | `name`, `sku`, `offers` (`price`, `priceCurrency`, `availability`), `aggregateRating`, `merchantReturnPolicy` | Price formatted without valid ISO currency code     |
+| Server-Rendered HTML Table      | Human buyers & LLM retrieval parsers              | Dimensions, materials, compatibility, warranty period, delivery window                                        | Specs locked inside unindexed JPEG graphics         |
+| Discovery Manifest (`llms.txt`) | AI research & shopping agents                     | Top categories, warranty policy, shipping zones, B2B bulk rules                                               | Missing localized category URLs for AR/FA/EN        |
 
 Follow [Google Search Central's Product structured data documentation](https://developers.google.com/search/docs/appearance/structured-data/product) strictly for Merchant listings, including explicit `shippingDetails` and `hasMerchantReturnPolicy` objects. Meanwhile, [Search Engine Journal's analysis of ChatGPT Business Hub](https://www.searchenginejournal.com/google-business-profile-vs-chatgpt-business-hub-what-changes/597852/) notes that optional product feeds are becoming a core input for conversational shopping experiences, meaning clean feed discipline today feeds multiple ecosystems at once. Validate your product templates regularly using our [Schema generator](/en/tools/schema-generator/) and inspect feed payloads with our [JSON formatter](/en/tools/json-formatter/).
 

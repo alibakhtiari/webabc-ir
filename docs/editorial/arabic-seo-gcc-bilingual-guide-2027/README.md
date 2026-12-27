@@ -14,6 +14,7 @@ Live Search Console & AsreSEO data shows WebABC gaining regional traction across
 ## Release Checklist (Jan 15, 2027)
 
 On release day:
+
 1. Move `en.mdx`, `fa.mdx`, and `ar.mdx` into `src/content/blog/{en,fa,ar}/arabic-seo-gcc-bilingual-guide-2027.mdx`.
 2. Verify `date` and `updatedDate` match the live publish date (`2027-01-15`).
 3. Confirm `public/images/blog/arabic-seo-gcc-bilingual-guide-2027.{webp,avif}` are already present and tracked.

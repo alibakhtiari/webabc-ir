@@ -94,7 +94,9 @@ async function main() {
     urlList,
   };
 
-  console.log(`[IndexNow] Prepared ${urlList.length} canonical URLs (out of ${allUrls.length} in sitemap).`);
+  console.log(
+    `[IndexNow] Prepared ${urlList.length} canonical URLs (out of ${allUrls.length} in sitemap).`
+  );
 
   if (isDryRun) {
     console.log(`[IndexNow Dry Run] Endpoint: POST ${ENDPOINT}`);

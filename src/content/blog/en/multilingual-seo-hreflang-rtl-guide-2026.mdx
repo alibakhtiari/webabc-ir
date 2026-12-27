@@ -40,11 +40,11 @@ Across our regional deployments and Search Console data—spanning queries on Ar
 
 Before committing your engineering team to a routing model, compare the three standard international URL topologies against your operational and compliance requirements:
 
-| URL Topology | Example Pattern | Domain Authority Sharing | Engineering & Edge Ops | Best Commercial Fit |
-| :--- | :--- | :--- | :--- | :--- |
-| **Language Subdirectories** | `webabc.ir/en/`, `/fa/`, `/ar/` | Unified domain authority across all locales | Single Worker, single build & SSL pipeline | Export brands, B2B SaaS, regional agencies |
-| **Language Subdomains** | `ar.webabc.ir`, `en.webabc.ir` | Partially split; crawlers often treat separately | Separate DNS, cookie scoping & Search Console setups | Legacy monoliths isolating regional teams |
-| **Country ccTLDs** | `.ae`, `.sa`, `.om`, `.co.uk` | Zero shared authority; separate link building per TLD | Highest legal, renewal & multi-repo overhead | Regulated banks or state-mandated local entities |
+| URL Topology                | Example Pattern                 | Domain Authority Sharing                              | Engineering & Edge Ops                               | Best Commercial Fit                              |
+| :-------------------------- | :------------------------------ | :---------------------------------------------------- | :--------------------------------------------------- | :----------------------------------------------- |
+| **Language Subdirectories** | `webabc.ir/en/`, `/fa/`, `/ar/` | Unified domain authority across all locales           | Single Worker, single build & SSL pipeline           | Export brands, B2B SaaS, regional agencies       |
+| **Language Subdomains**     | `ar.webabc.ir`, `en.webabc.ir`  | Partially split; crawlers often treat separately      | Separate DNS, cookie scoping & Search Console setups | Legacy monoliths isolating regional teams        |
+| **Country ccTLDs**          | `.ae`, `.sa`, `.om`, `.co.uk`   | Zero shared authority; separate link building per TLD | Highest legal, renewal & multi-repo overhead         | Regulated banks or state-mandated local entities |
 
 ### Why Slug Parity Across Locales Prevents Indexation Drift
 
@@ -124,13 +124,13 @@ Pair those machine-readable manifests with explicit crawler permissions inside `
 
 Watch for these five recurring engineering pitfalls during ongoing site operations:
 
-| Multilingual Pitfall | Search & UX Consequence | Engineering Prevention |
-| :--- | :--- | :--- |
-| **Orphaned Single-Locale Blog Posts** | Breaks `hreflang` cluster symmetry; triggers build or 404 errors on language switcher | Require simultaneous `en`, `fa`, and `ar` MDX files per slug in CI |
-| **Hardcoded Single-Script Font Classes** | Applying a Persian font class globally distorts English kerning or Arabic glyph shaping | Compute `fontClass` dynamically from the active `lang` parameter |
-| **Mixed-Language JSON-LD Nodes** | Arabic URL emits English `inLanguage: "en-US"` or English breadcrumb labels | Bind all schema strings and BCP-47 tags to the route's locale dictionary |
-| **Third-Party Font CDN Blocking** | External font requests increase TTFB and fail on restricted regional networks | Self-host subsetted WOFF2 variable fonts directly under `/fonts/` |
-| **Identical Global Sitemap `lastmod`** | Overwriting every locale's `<lastmod>` on minor CSS edits dilutes crawl priority | Resolve `lastmod` per locale file from actual content git history |
+| Multilingual Pitfall                     | Search & UX Consequence                                                                 | Engineering Prevention                                                   |
+| :--------------------------------------- | :-------------------------------------------------------------------------------------- | :----------------------------------------------------------------------- |
+| **Orphaned Single-Locale Blog Posts**    | Breaks `hreflang` cluster symmetry; triggers build or 404 errors on language switcher   | Require simultaneous `en`, `fa`, and `ar` MDX files per slug in CI       |
+| **Hardcoded Single-Script Font Classes** | Applying a Persian font class globally distorts English kerning or Arabic glyph shaping | Compute `fontClass` dynamically from the active `lang` parameter         |
+| **Mixed-Language JSON-LD Nodes**         | Arabic URL emits English `inLanguage: "en-US"` or English breadcrumb labels             | Bind all schema strings and BCP-47 tags to the route's locale dictionary |
+| **Third-Party Font CDN Blocking**        | External font requests increase TTFB and fail on restricted regional networks           | Self-host subsetted WOFF2 variable fonts directly under `/fonts/`        |
+| **Identical Global Sitemap `lastmod`**   | Overwriting every locale's `<lastmod>` on minor CSS edits dilutes crawl priority        | Resolve `lastmod` per locale file from actual content git history        |
 
 Audit XML sitemaps and edge response headers alongside those manifests so every localized route returns consistent `Content-Language` metadata, clean canonical tags, and fast edge cache hits across Dubai, Riyadh, Muscat, Tehran, and European points of presence.
 

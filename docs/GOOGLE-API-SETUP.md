@@ -5,7 +5,7 @@ GitHub: `docs/GOOGLE-API-SETUP.md`
 These credentials power the `seo-google` / `blog-google` skills: PageSpeed Insights,
 CrUX, Search Console, URL Inspection, Indexing API, GA4.
 
-**No secret is committed to this repo.** This file documents *how to restore* the
+**No secret is committed to this repo.** This file documents _how to restore_ the
 config, never the values.
 
 ---
@@ -31,15 +31,15 @@ the gitignored folder automatically. One copy, one location.
 
 **Credential tier 1** — API key + OAuth token.
 
-| API | Status | Evidence |
-|---|---|---|
-| PageSpeed Insights v5 | working | `/en/` → mobile 95 perf / 100 a11y / 100 SEO; desktop 100. `/en/tools/headline-analyzer/` → mobile 98 / desktop 100 |
-| Chrome UX Report | reachable, **no data** | direct query returns `404 NOT_FOUND` — origin not in the CrUX dataset |
-| Search Console | working | `sc-domain:webabc.ir` → 396 query rows, 37 clicks / 9,880 impressions over 28d |
-| URL Inspection | working | `/en/tools/headline-analyzer/` → `PASS`, *Submitted and indexed*, crawled 2026-10-03 |
-| Sitemaps | working | `sitemap-0.xml` + `sitemap.xml`, 0 errors, 0 warnings |
-| Indexing API | credentialed, restricted | Google sanctions it for `JobPosting` / livestream video only — do not use it for normal pages |
-| GA4 | not configured | add `ga4_property_id` to unlock organic-traffic reports |
+| API                   | Status                   | Evidence                                                                                                            |
+| --------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| PageSpeed Insights v5 | working                  | `/en/` → mobile 95 perf / 100 a11y / 100 SEO; desktop 100. `/en/tools/headline-analyzer/` → mobile 98 / desktop 100 |
+| Chrome UX Report      | reachable, **no data**   | direct query returns `404 NOT_FOUND` — origin not in the CrUX dataset                                               |
+| Search Console        | working                  | `sc-domain:webabc.ir` → 396 query rows, 37 clicks / 9,880 impressions over 28d                                      |
+| URL Inspection        | working                  | `/en/tools/headline-analyzer/` → `PASS`, _Submitted and indexed_, crawled 2026-10-03                                |
+| Sitemaps              | working                  | `sitemap-0.xml` + `sitemap.xml`, 0 errors, 0 warnings                                                               |
+| Indexing API          | credentialed, restricted | Google sanctions it for `JobPosting` / livestream video only — do not use it for normal pages                       |
+| GA4                   | not configured           | add `ga4_property_id` to unlock organic-traffic reports                                                             |
 
 CrUX returning `404` is **not** an auth failure. A disabled API returns
 `403 SERVICE_DISABLED` and a bad key returns `400/403`. `404 NOT_FOUND` means the

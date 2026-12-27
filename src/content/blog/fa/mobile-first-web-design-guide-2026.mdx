@@ -67,22 +67,29 @@ faq:
 
 /* Enhance upward only where the content breaks */
 @media (min-width: 768px) {
-  .layout { grid-template-columns: repeat(2, 1fr); padding-inline: 2rem; }
+  .layout {
+    grid-template-columns: repeat(2, 1fr);
+    padding-inline: 2rem;
+  }
 }
 
 @media (min-width: 1024px) {
-  .layout { grid-template-columns: 240px 1fr; max-width: 72rem; margin-inline: auto; }
+  .layout {
+    grid-template-columns: 240px 1fr;
+    max-width: 72rem;
+    margin-inline: auto;
+  }
 }
 ```
 
-| رده نمایشگر | بازه عرض صفحه | قاعده چیدمان و لمس | دروازه کنترل کیفیت موبایل‌محور |
-| :--- | :--- | :--- | :--- |
-| **موبایل فشرده** | `320px – 480px` | چیدمان تک‌ستونی و هدف لمسی حداقل ۴۸×۴۸ پیکسل | برابری کامل DOM در ایندکس موبایل‌محور گوگل |
-| **موبایل بزرگ** | `481px – 767px` | تایپوگرافی سیال `clamp()` و دکمه اقدام در ناحیه شست | بدون اسکرول افقی و `LCP ≤ 2.5s` |
-| **تبلت** | `768px – 1023px` | شبکه ۲ ستونی با مدیاکوئری استاندارد `min-width` | فیلترهای جمع‌شونده با `CLS ≤ 0.1` |
-| **دسکتاپ** | `1024px+` | ستون کناری + محتوای اصلی (`max-width: 72rem`) | افزودن تعامل‌های ماوس روی پایه لمسی |
+| رده نمایشگر      | بازه عرض صفحه    | قاعده چیدمان و لمس                                  | دروازه کنترل کیفیت موبایل‌محور             |
+| :--------------- | :--------------- | :-------------------------------------------------- | :----------------------------------------- |
+| **موبایل فشرده** | `320px – 480px`  | چیدمان تک‌ستونی و هدف لمسی حداقل ۴۸×۴۸ پیکسل        | برابری کامل DOM در ایندکس موبایل‌محور گوگل |
+| **موبایل بزرگ**  | `481px – 767px`  | تایپوگرافی سیال `clamp()` و دکمه اقدام در ناحیه شست | بدون اسکرول افقی و `LCP ≤ 2.5s`            |
+| **تبلت**         | `768px – 1023px` | شبکه ۲ ستونی با مدیاکوئری استاندارد `min-width`     | فیلترهای جمع‌شونده با `CLS ≤ 0.1`          |
+| **دسکتاپ**       | `1024px+`        | ستون کناری + محتوای اصلی (`max-width: 72rem`)       | افزودن تعامل‌های ماوس روی پایه لمسی        |
 
-انضباط بریک‌پوینت: دو یا سه عرضی را انتخاب کنید که *محتوای شما* در آن‌ها می‌شکند، نه کاتالوگی از ابعاد دستگاه. هفته‌ای گوشی جدید عرضه می‌شود؛ فضای میان بریک‌پوینت‌های شما سیال است، پس کوئری‌ای که برای دستگاهی دیگر وجود ندارد هیچ هزینه‌ای ندارد؛ اما استایل‌شیتی با چهارده کوئری، هر نگهدارنده آینده را یک بعد کامل هزینه می‌دهد.
+انضباط بریک‌پوینت: دو یا سه عرضی را انتخاب کنید که _محتوای شما_ در آن‌ها می‌شکند، نه کاتالوگی از ابعاد دستگاه. هفته‌ای گوشی جدید عرضه می‌شود؛ فضای میان بریک‌پوینت‌های شما سیال است، پس کوئری‌ای که برای دستگاهی دیگر وجود ندارد هیچ هزینه‌ای ندارد؛ اما استایل‌شیتی با چهارده کوئری، هر نگهدارنده آینده را یک بعد کامل هزینه می‌دهد.
 
 ## 3. تایپوگرافی شناور و چیدمان‌های کشسان در عمل
 
@@ -91,12 +98,19 @@ faq:
 ```css
 :root {
   --text-base: clamp(1rem, 0.95rem + 0.4vw, 1.125rem);
-  --text-h2:   clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  --text-h2: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
   --space-section: clamp(2rem, 1rem + 4vw, 5rem);
 }
 
-body { font-size: var(--text-base); line-height: 1.6; }
-h2   { font-size: var(--text-h2); line-height: 1.2; margin-block-end: 1rem; }
+body {
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+h2 {
+  font-size: var(--text-h2);
+  line-height: 1.2;
+  margin-block-end: 1rem;
+}
 ```
 
 قواعدی که این را نگه‌دارنده نگه می‌دارند:
@@ -125,7 +139,9 @@ h2   { font-size: var(--text-h2); line-height: 1.2; margin-block-end: 1rem; }
   -webkit-tap-highlight-color: transparent;
 }
 
-.tap + .tap { margin-block-start: 8px; } /* never stack targets flush */
+.tap + .tap {
+  margin-block-start: 8px;
+} /* never stack targets flush */
 ```
 
 جزئیات پیاده‌سازی که تعیین می‌کنند کنترل‌ها واقعاً کار کنند:
@@ -144,11 +160,16 @@ h2   { font-size: var(--text-h2); line-height: 1.2; margin-block-end: 1rem; }
 <picture>
   <source type="image/avif" srcset="/img/hero-480.avif 480w, /img/hero-960.avif 960w" />
   <source type="image/webp" srcset="/img/hero-480.webp 480w, /img/hero-960.webp 960w" />
-  <img src="/img/hero-960.webp"
-       srcset="/img/hero-480.webp 480w, /img/hero-960.webp 960w"
-       sizes="(min-width: 1024px) 72rem, 100vw"
-       width="960" height="540" alt="Dashboard showing responsive layout breakpoints"
-       loading="lazy" decoding="async" />
+  <img
+    src="/img/hero-960.webp"
+    srcset="/img/hero-480.webp 480w, /img/hero-960.webp 960w"
+    sizes="(min-width: 1024px) 72rem, 100vw"
+    width="960"
+    height="540"
+    alt="Dashboard showing responsive layout breakpoints"
+    loading="lazy"
+    decoding="async"
+  />
 </picture>
 ```
 

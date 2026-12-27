@@ -11,13 +11,21 @@ export function truncateMetaDescription(desc: string, maxLen = 160): string {
   return (lastSpace > 120 ? cut.slice(0, lastSpace) : cut) + '...';
 }
 
-export function validateMetaDescription(desc: string): { valid: boolean; length: number; warning?: string } {
+export function validateMetaDescription(desc: string): {
+  valid: boolean;
+  length: number;
+  warning?: string;
+} {
   const len = (desc || '').trim().length;
   if (len < 110) {
     return { valid: false, length: len, warning: 'Description too short (ideal: 120-160 chars)' };
   }
   if (len > 165) {
-    return { valid: false, length: len, warning: 'Description exceeds SERP snippet boundary (>160 chars)' };
+    return {
+      valid: false,
+      length: len,
+      warning: 'Description exceeds SERP snippet boundary (>160 chars)',
+    };
   }
   return { valid: true, length: len };
 }

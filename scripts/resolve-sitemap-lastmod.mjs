@@ -79,7 +79,8 @@ langs.forEach((lang) => {
     if (!f.endsWith('.mdx')) continue;
     const slug = f.replace(/\.mdx$/, '');
     const relPath = `src/content/blog/${lang}/${f}`;
-    const date = extractFrontmatterDate(path.join(root, relPath)) || getGitDate(relPath, '2026-08-07');
+    const date =
+      extractFrontmatterDate(path.join(root, relPath)) || getGitDate(relPath, '2026-08-07');
     blogEntries[`${lang}/blog/${slug}/`] = date;
     if (date > maxBlogDateByLang[lang]) {
       maxBlogDateByLang[lang] = date;
@@ -156,7 +157,11 @@ const services = [
 const serviceDate =
   extractExplicitDateModified('src/utils/serviceSchema.ts') ||
   getGitDate(
-    ['src/pages/[lang]/services/[slug].astro', 'src/utils/serviceSchema.ts', 'src/config/services.ts'],
+    [
+      'src/pages/[lang]/services/[slug].astro',
+      'src/utils/serviceSchema.ts',
+      'src/config/services.ts',
+    ],
     '2026-08-18'
   );
 langs.forEach((lang) => {

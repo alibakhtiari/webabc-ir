@@ -23,7 +23,8 @@ const services = [
 ];
 
 services.forEach((s) => {
-  const fileKey = s === 'wordpress-development' ? 'wordpress' : s === 'ecommerce' ? 'web-development' : s;
+  const fileKey =
+    s === 'wordpress-development' ? 'wordpress' : s === 'ecommerce' ? 'web-development' : s;
   if (fs.existsSync(path.join(root, `public/images/og/services/${fileKey}.webp`))) {
     manifest[`services/${s}`] = `/images/og/services/${fileKey}.webp`;
   }
@@ -75,9 +76,9 @@ if (fs.existsSync(blogDir)) {
 // art is all that is needed for the card to appear (ACTION-PLAN §4.5).
 const toolsSrc = path.join(root, 'src/config/tools.ts');
 if (fs.existsSync(toolsSrc)) {
-  const toolSlugs = [...fs.readFileSync(toolsSrc, 'utf-8').matchAll(/^  '([a-z0-9-]+)': \{/gm)].map(
-    (m) => m[1]
-  );
+  const toolSlugs = [
+    ...fs.readFileSync(toolsSrc, 'utf-8').matchAll(/^ {2}'([a-z0-9-]+)': \{/gm),
+  ].map((m) => m[1]);
   for (const t of toolSlugs) {
     if (fs.existsSync(path.join(root, `public/images/og/tools/${t}.webp`))) {
       manifest[`tools/${t}`] = `/images/og/tools/${t}.webp`;

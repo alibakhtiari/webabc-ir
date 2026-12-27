@@ -13,8 +13,9 @@ const SITE = 'https://webabc.ir';
 export const GET: APIRoute = async ({ params }) => {
   const lang = (params.lang as 'en' | 'fa' | 'ar') || 'en';
 
-  const posts = (await getCollection('blog', (post) => post.id.startsWith(`${lang}/`)))
-    .sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf());
+  const posts = (await getCollection('blog', (post) => post.id.startsWith(`${lang}/`))).sort(
+    (a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf()
+  );
 
   return rss({
     title:
@@ -40,6 +41,7 @@ export const GET: APIRoute = async ({ params }) => {
         categories: post.data.tags || [],
       };
     }),
-    customData: '<language>' + (lang === 'en' ? 'en-us' : lang === 'fa' ? 'fa-ir' : 'ar-sa') + '</language>',
+    customData:
+      '<language>' + (lang === 'en' ? 'en-us' : lang === 'fa' ? 'fa-ir' : 'ar-sa') + '</language>',
   });
 };

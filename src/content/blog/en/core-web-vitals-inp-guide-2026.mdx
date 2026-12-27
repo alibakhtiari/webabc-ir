@@ -1,31 +1,31 @@
 ---
-title: "Core Web Vitals Guide 2026: Master INP, LCP & CLS"
-description: "Complete 2026 guide to Google Core Web Vitals. Master Interaction to Next Paint (INP), eliminate LCP delays, prevent CLS layout shifts, and boost SEO rankings."
-date: "2026-10-14"
+title: 'Core Web Vitals Guide 2026: Master INP, LCP & CLS'
+description: 'Complete 2026 guide to Google Core Web Vitals. Master Interaction to Next Paint (INP), eliminate LCP delays, prevent CLS layout shifts, and boost SEO rankings.'
+date: '2026-10-14'
 updatedDate: '2026-12-20'
-category: "Speed Optimization"
-author: "WebABC Team"
-image: "/images/blog/core-web-vitals-inp-guide-2026.webp"
+category: 'Speed Optimization'
+author: 'WebABC Team'
+image: '/images/blog/core-web-vitals-inp-guide-2026.webp'
 readTime: 8
 featured: true
 draft: false
 keyTakeaways:
   - "Interaction to Next Paint (INP) replaced FID as Google's official responsiveness metric, requiring event processing and visual presentation under 200 milliseconds."
-  - "Largest Contentful Paint (LCP) optimization requires tuning TTFB, resource load delay, resource load duration, and element render delay to achieve sub-2.5-second performance."
-  - "Cumulative Layout Shift (CLS) must remain under 0.1 by reserving layout slots for dynamic content, setting explicit aspect ratios, and using font-display optional."
-  - "Real User Monitoring (RUM) field data gathered through the Chrome User Experience Report (CrUX) dictates actual Core Web Vitals rankings rather than synthetic lab scores."
-  - "Fast, stable web pages achieve higher visibility in Google AI Overviews and conversational answer engines by reducing rendering latency and crawl resource limits."
+  - 'Largest Contentful Paint (LCP) optimization requires tuning TTFB, resource load delay, resource load duration, and element render delay to achieve sub-2.5-second performance.'
+  - 'Cumulative Layout Shift (CLS) must remain under 0.1 by reserving layout slots for dynamic content, setting explicit aspect ratios, and using font-display optional.'
+  - 'Real User Monitoring (RUM) field data gathered through the Chrome User Experience Report (CrUX) dictates actual Core Web Vitals rankings rather than synthetic lab scores.'
+  - 'Fast, stable web pages achieve higher visibility in Google AI Overviews and conversational answer engines by reducing rendering latency and crawl resource limits.'
 faq:
   - question: "What are Google's current Core Web Vitals thresholds for 2026?"
-    answer: "Google measures three core metrics at the 75th percentile of user visits: Interaction to Next Paint (INP) must be under 200ms, Largest Contentful Paint (LCP) must load within 2.5 seconds, and Cumulative Layout Shift (CLS) must score 0.1 or lower."
-  - question: "Why did Google replace FID with INP in Core Web Vitals?"
-    answer: "First Input Delay (FID) only captured initial delay before JavaScript began processing the first user interaction, ignoring execution time and visual rendering. INP tracks all user interactions throughout page lifecycle, evaluating the longest delay until visual feedback occurs."
-  - question: "What is the fastest way to diagnose poor INP scores?"
-    answer: "Use Chrome DevTools Performance panel with CPU throttling to record interactions. Inspect long JavaScript tasks exceeding 50ms, break up large synchronous scripts using scheduler.yield(), and eliminate layout thrashing caused by style invalidations."
-  - question: "How does server response time affect Largest Contentful Paint (LCP)?"
-    answer: "Time to First Byte (TTFB) sets the absolute lower bound for LCP. If initial server response takes 1,000ms, your LCP resource only has 1,500ms remaining to resolve DNS, download hero assets, execute rendering CSS, and paint on screen."
-  - question: "Do Core Web Vitals directly impact AI Overviews and answer engine visibility?"
-    answer: "Yes. Autonomous AI crawlers and answer engines operate under strict execution timeouts and render budgets. Pages delivering sub-second TTFB and zero layout shifts allow AI bots to extract clean markdown representations without expensive dynamic DOM execution."
+    answer: 'Google measures three core metrics at the 75th percentile of user visits: Interaction to Next Paint (INP) must be under 200ms, Largest Contentful Paint (LCP) must load within 2.5 seconds, and Cumulative Layout Shift (CLS) must score 0.1 or lower.'
+  - question: 'Why did Google replace FID with INP in Core Web Vitals?'
+    answer: 'First Input Delay (FID) only captured initial delay before JavaScript began processing the first user interaction, ignoring execution time and visual rendering. INP tracks all user interactions throughout page lifecycle, evaluating the longest delay until visual feedback occurs.'
+  - question: 'What is the fastest way to diagnose poor INP scores?'
+    answer: 'Use Chrome DevTools Performance panel with CPU throttling to record interactions. Inspect long JavaScript tasks exceeding 50ms, break up large synchronous scripts using scheduler.yield(), and eliminate layout thrashing caused by style invalidations.'
+  - question: 'How does server response time affect Largest Contentful Paint (LCP)?'
+    answer: 'Time to First Byte (TTFB) sets the absolute lower bound for LCP. If initial server response takes 1,000ms, your LCP resource only has 1,500ms remaining to resolve DNS, download hero assets, execute rendering CSS, and paint on screen.'
+  - question: 'Do Core Web Vitals directly impact AI Overviews and answer engine visibility?'
+    answer: 'Yes. Autonomous AI crawlers and answer engines operate under strict execution timeouts and render budgets. Pages delivering sub-second TTFB and zero layout shifts allow AI bots to extract clean markdown representations without expensive dynamic DOM execution.'
 ---
 
 import OptimizedImage from '../../../components/astro/OptimizedImage.astro';
@@ -106,12 +106,12 @@ Here are the primary causes of CLS failure and their respective code-level cures
 <img src="/images/hero.webp" alt="Service Preview" class="w-full" />
 
 <!-- CORRECT: Explicit aspect ratio and reserved layout dimensions -->
-<img 
-  src="/images/hero.webp" 
-  alt="Service Preview" 
-  width="1200" 
-  height="630" 
-  class="w-full h-auto object-cover aspect-1200/630" 
+<img
+  src="/images/hero.webp"
+  alt="Service Preview"
+  width="1200"
+  height="630"
+  class="w-full h-auto object-cover aspect-1200/630"
   fetchpriority="high"
 />
 ```

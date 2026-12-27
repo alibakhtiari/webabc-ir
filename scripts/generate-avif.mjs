@@ -75,9 +75,7 @@ async function main() {
     }
 
     try {
-      await sharp(file, { failOn: 'none' })
-        .avif({ quality: 70, effort: 5 })
-        .toFile(avifFile);
+      await sharp(file, { failOn: 'none' }).avif({ quality: 70, effort: 5 }).toFile(avifFile);
       converted++;
       const [a, b] = await Promise.all([stat(avifFile), stat(file)]);
       const pct = (a.size / b.size) * 100;

@@ -33,16 +33,16 @@ WordPress is a monolithic CMS that renders each request through PHP, plugins, an
 
 **Rendering explains the speed rows.** A custom stack delivers HTML generated at build time or cached at the edge, so the browser paints without waiting on a query. WordPress assembles a response on every uncached request. **Dependency ownership explains the rest.** WordPress functionality arrives as third-party plugins that you install, update, and occasionally rip out when the author moves on. Custom functionality is code your own team wrote, reviewed, and can refactor without waiting on a stranger's release schedule.
 
-| Comparison Factor | WordPress (Monolithic CMS) | Custom Development (Astro / Next.js / React) | Best for Scaling Brands |
-| :--- | :--- | :--- | :--- |
-| **Speed & Core Web Vitals** | Moderate (Requires caching & minification) | Blazing Fast (100/100 Core Web Vitals) | 🏆 Custom Development |
-| **Security & Vulnerabilities** | Frequent plugin vulnerabilities | Hardened (Static/Decoupled APIs) | 🏆 Custom Development |
-| **Launch Timeline** | Rapid (1–3 Weeks) | Moderate (3–6 Weeks) | 🏆 WordPress |
-| **Editorial Flexibility** | Traditional, ubiquitous dashboard | Tailored, modern Headless CMS | 🏆 Tie |
-| **High-Traffic Scalability** | Requires heavy database caching servers | Globally distributed on Edge CDNs for pennies | 🏆 Custom Development |
-| **Initial Upfront Cost** | Budget-friendly | Higher upfront engineering investment | 🏆 WordPress |
-| **Rendering Path** | Per-request PHP through plugin hooks | Pre-rendered HTML from build or edge | 🏆 Custom Development |
-| **Dependency Model** | Third-party plugins you must vet and patch | Version-controlled first-party code | 🏆 Custom Development |
+| Comparison Factor              | WordPress (Monolithic CMS)                 | Custom Development (Astro / Next.js / React)  | Best for Scaling Brands |
+| :----------------------------- | :----------------------------------------- | :-------------------------------------------- | :---------------------- |
+| **Speed & Core Web Vitals**    | Moderate (Requires caching & minification) | Blazing Fast (100/100 Core Web Vitals)        | 🏆 Custom Development   |
+| **Security & Vulnerabilities** | Frequent plugin vulnerabilities            | Hardened (Static/Decoupled APIs)              | 🏆 Custom Development   |
+| **Launch Timeline**            | Rapid (1–3 Weeks)                          | Moderate (3–6 Weeks)                          | 🏆 WordPress            |
+| **Editorial Flexibility**      | Traditional, ubiquitous dashboard          | Tailored, modern Headless CMS                 | 🏆 Tie                  |
+| **High-Traffic Scalability**   | Requires heavy database caching servers    | Globally distributed on Edge CDNs for pennies | 🏆 Custom Development   |
+| **Initial Upfront Cost**       | Budget-friendly                            | Higher upfront engineering investment         | 🏆 WordPress            |
+| **Rendering Path**             | Per-request PHP through plugin hooks       | Pre-rendered HTML from build or edge          | 🏆 Custom Development   |
+| **Dependency Model**           | Third-party plugins you must vet and patch | Version-controlled first-party code           | 🏆 Custom Development   |
 
 ## 2. Performance: Rendering Path, TTFB, and Core Web Vitals
 

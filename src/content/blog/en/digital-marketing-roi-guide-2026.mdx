@@ -83,13 +83,13 @@ Pick the attribution model that matches how deliberately your customers buy. Sho
 
 The right answer is rarely the most sophisticated model available: it is the one your team will actually maintain once the data gets messy.
 
-| Attribution Model | Credit Rule | Best Funnel Fit | Primary Trade-off |
-| :--- | :--- | :--- | :--- |
-| **Last-click** | 100% credit to final touchpoint | Short, single-session impulse or direct-search buys | Undervalues top-of-funnel discovery content |
-| **First-click** | 100% credit to initial discovery touch | Evaluating awareness and audience-expansion campaigns | Ignores closing channels and remarketing |
-| **Linear** | Equal credit across every recorded step | Neutral baseline when multi-touch consensus is absent | Treats minor touches equal to decisive ones |
-| **Time-decay** | Higher weight on touches closest to sale | Considered B2B or high-ticket purchases over weeks | Downweights early educational research |
-| **Data-driven** | Algorithmic weight from observed paths | High-volume accounts meeting GA4 conversion thresholds | Noisy on small monthly conversion samples |
+| Attribution Model | Credit Rule                              | Best Funnel Fit                                        | Primary Trade-off                           |
+| :---------------- | :--------------------------------------- | :----------------------------------------------------- | :------------------------------------------ |
+| **Last-click**    | 100% credit to final touchpoint          | Short, single-session impulse or direct-search buys    | Undervalues top-of-funnel discovery content |
+| **First-click**   | 100% credit to initial discovery touch   | Evaluating awareness and audience-expansion campaigns  | Ignores closing channels and remarketing    |
+| **Linear**        | Equal credit across every recorded step  | Neutral baseline when multi-touch consensus is absent  | Treats minor touches equal to decisive ones |
+| **Time-decay**    | Higher weight on touches closest to sale | Considered B2B or high-ticket purchases over weeks     | Downweights early educational research      |
+| **Data-driven**   | Algorithmic weight from observed paths   | High-volume accounts meeting GA4 conversion thresholds | Noisy on small monthly conversion samples   |
 
 Whichever model you choose, keep it consistent long enough to compare periods. Switching rules every quarter resets the baseline and makes every channel trend line unreadable. Ground the model in first-party analytics wherever possible, since server-side events and logged-in identifiers survive the cookieless environment that third-party tracking no longer covers.
 

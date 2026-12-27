@@ -5,13 +5,20 @@ date: '2026-09-19'
 updatedDate: '2026-12-16'
 author: 'Ali Bakhtiari'
 category: 'SEO'
-tags: ['Keyword Density', 'Keyword Density Analyzer', 'On-Page SEO', 'SEO Scripts', 'Content Optimization']
+tags:
+  [
+    'Keyword Density',
+    'Keyword Density Analyzer',
+    'On-Page SEO',
+    'SEO Scripts',
+    'Content Optimization',
+  ]
 image: '/images/blog/keyword-density-analyzer-script.webp'
 imageAlt: 'Keyword density formula and analyzer script output showing word count, phrase count and percentage'
 readTime: 11
 keyTakeaways:
   - 'Density is phrase occurrences divided by visible words, times one hundred, and it should be computed per field rather than once per page.'
-  - 'Use density to locate passages worth rereading. A percentage by itself cannot tell you whether a phrase sounds repetitive or whether the page answers the reader''s question.'
+  - "Use density to locate passages worth rereading. A percentage by itself cannot tell you whether a phrase sounds repetitive or whether the page answers the reader's question."
   - 'Normalise before counting: case, punctuation, whitespace, and for Persian and Arabic the letter forms and the zero-width non-joiner, then match on tokens so the word rank does not match inside ranking.'
   - 'Distribution beats average. Four mentions in the first 150 words and none in the pricing block is the real finding, and the page-level percentage hides it completely.'
   - 'Density is a monitoring check, not a writing instruction: it never justifies adding a sentence to move a ratio, and it says nothing about whether the page answers the query.'
@@ -137,11 +144,11 @@ The specific ways I see this break:
 
 Density counts one phrase you already chose; TF-IDF scores how distinctive a term is against a reference collection of documents; topical coverage asks whether the concepts a reader expects appear at all. They answer three different questions, and only the first is computable from a single page with no outside data.
 
-| Method | What it measures | Inputs it needs | Failure it catches | Failure it misses |
-|---|---|---|---|---|
-| Keyword density | Share of one chosen phrase in the page's words | The page text and a phrase you picked | Phrase absent, or repeated until it reads as manipulation | Page answers a different query |
-| TF-IDF | How unusual a term is versus a reference corpus | A corpus beyond the page plus tokenisation rules | Generic vocabulary instead of specifics | A stuffed phrase that is also frequent in the topic |
-| Topical coverage | Whether expected concepts and sub-questions are present | A concept list from the query, the SERP or your outline | Thin pages that skip a required sub-topic | Repetition of the concepts present |
+| Method           | What it measures                                        | Inputs it needs                                         | Failure it catches                                        | Failure it misses                                   |
+| ---------------- | ------------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------- |
+| Keyword density  | Share of one chosen phrase in the page's words          | The page text and a phrase you picked                   | Phrase absent, or repeated until it reads as manipulation | Page answers a different query                      |
+| TF-IDF           | How unusual a term is versus a reference corpus         | A corpus beyond the page plus tokenisation rules        | Generic vocabulary instead of specifics                   | A stuffed phrase that is also frequent in the topic |
+| Topical coverage | Whether expected concepts and sub-questions are present | A concept list from the query, the SERP or your outline | Thin pages that skip a required sub-topic                 | Repetition of the concepts present                  |
 
 Used together they form a cheap sequence. Density runs first because it needs nothing but the text in front of you. Coverage decides rankings, and it needs a concept list someone builds from the query. TF-IDF sits awkwardly between them: it wants a corpus larger than the page, and on short pages the scores are too noisy to edit a draft against.
 

@@ -337,8 +337,8 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
 
   try {
     const resend = new Resend(env.RESEND_API_KEY);
-    const esc = (v: unknown) =>
-      String(v ?? '').replace(
+    const esc = (v: string) =>
+      v.replace(
         /[&<>"']/g,
         (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!
       );
@@ -408,9 +408,7 @@ export default {
     ) {
       const slashedUrl = new URL(url);
       slashedUrl.pathname += '/';
-      const probe = await env.ASSETS.fetch(
-        new Request(slashedUrl.toString(), { method: 'HEAD' })
-      );
+      const probe = await env.ASSETS.fetch(new Request(slashedUrl.toString(), { method: 'HEAD' }));
       if (probe.status === 200) {
         return Response.redirect(slashedUrl.toString(), 301);
       }
@@ -587,9 +585,7 @@ export default {
       // Check whether this path is a 404
       const htmlCheck = await env.ASSETS.fetch(request);
       const is404 =
-        htmlCheck.status === 404 ||
-        url.pathname.endsWith('/404') ||
-        url.pathname.endsWith('/404/');
+        htmlCheck.status === 404 || url.pathname.endsWith('/404') || url.pathname.endsWith('/404/');
 
       if (is404) {
         const headers = new Headers({
@@ -707,7 +703,9 @@ export default {
 
     const isFilterParamPage =
       (url.pathname.includes('/blog/') || url.pathname.includes('/portfolio/')) &&
-      (url.searchParams.has('tag') || url.searchParams.has('category') || url.searchParams.has('q'));
+      (url.searchParams.has('tag') ||
+        url.searchParams.has('category') ||
+        url.searchParams.has('q'));
 
     if (url.hostname !== CANONICAL_HOST) {
       headers.set('X-Robots-Tag', 'noindex, nofollow');
@@ -723,7 +721,9 @@ export default {
       // Machine-readable discovery: advertise the canonical per-locale llms.txt
       // and the structured AI catalog so headless and API clients discover both.
       const locale = url.pathname.split('/')[1];
-      links.push(`</${locale === 'fa' || locale === 'ar' ? locale : 'en'}/llms.txt>; rel="describedby"`);
+      links.push(
+        `</${locale === 'fa' || locale === 'ar' ? locale : 'en'}/llms.txt>; rel="describedby"`
+      );
       links.push('</.well-known/ai-catalog.json>; rel="describedby"; type="application/json"');
       if (links.length) {
         const linkValue = links.join(', ');

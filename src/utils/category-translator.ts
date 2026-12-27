@@ -111,7 +111,6 @@ export function normalizeCategoryKey(category: string): string {
     c.toLowerCase() === 'local seo'
   )
     return 'Local SEO';
-  if (c === 'عملکرد' || c === 'الأداء' || c.toLowerCase() === 'performance')
-    return 'Performance';
+  if (c === 'عملکرد' || c === 'الأداء' || c.toLowerCase() === 'performance') return 'Performance';
   return c;
 }

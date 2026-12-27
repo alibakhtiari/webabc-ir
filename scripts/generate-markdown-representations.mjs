@@ -38,7 +38,10 @@ function parseMdx(fileContent) {
     if (colonIdx > 0) {
       const key = line.slice(0, colonIdx).trim();
       let val = line.slice(colonIdx + 1).trim();
-      if ((val.startsWith("'") && val.endsWith("'")) || (val.startsWith('"') && val.endsWith('"'))) {
+      if (
+        (val.startsWith("'") && val.endsWith("'")) ||
+        (val.startsWith('"') && val.endsWith('"'))
+      ) {
         val = val.slice(1, -1);
       }
       frontmatter[key] = val;
@@ -71,7 +74,7 @@ if (fs.existsSync(blogDir)) {
       const title = frontmatter.title || slug;
       const desc = frontmatter.description ? `\n> ${frontmatter.description}\n` : '';
       const md = `# ${title}\n${desc}\n${body}\n\n---\n*WebABC Agency: https://webabc.ir/${lang}/blog/${slug}/*\n`;
-      
+
       writeMd(`${lang}/blog/${slug}/index.md`, md);
       writeMd(`${lang}/blog/${slug}.md`, md);
       generatedCount += 2;
@@ -201,90 +204,112 @@ const HUBS = [
     titleEn: 'Core Web Design & SEO Services',
     titleFa: 'خدمات تخصصی طراحی سایت و سئو',
     titleAr: 'خدمات تصميم المواقع والسيو',
-    descEn: 'Comprehensive directory of WebABC services: Web Development, SEO, Local SEO, E-commerce, WordPress, UI/UX Audits, and Speed Optimization.',
-    descFa: 'فهرست خدمات وب اِی‌بی‌سی شامل توسعه وب، سئو تکنیکال، سئو محلی، وردپرس، ممیزی تجربه کاربری و بهینه‌سازی سرعت.',
-    descAr: 'دليل خدمات ويب إيه بي سي: تطوير الويب، السيو، السيو المحلي، المتاجر الإلكترونية، وتدقيق تجربة المستخدم.'
+    descEn:
+      'Comprehensive directory of WebABC services: Web Development, SEO, Local SEO, E-commerce, WordPress, UI/UX Audits, and Speed Optimization.',
+    descFa:
+      'فهرست خدمات وب اِی‌بی‌سی شامل توسعه وب، سئو تکنیکال، سئو محلی، وردپرس، ممیزی تجربه کاربری و بهینه‌سازی سرعت.',
+    descAr:
+      'دليل خدمات ويب إيه بي سي: تطوير الويب، السيو، السيو المحلي، المتاجر الإلكترونية، وتدقيق تجربة المستخدم.',
   },
   {
     path: 'tools',
     titleEn: 'Free Online Developer & SEO Tools',
     titleFa: 'ابزارهای آنلاین رایگان سئو و توسعه وب',
     titleAr: 'أدوات مجانية للمطورين والسيو',
-    descEn: '21 zero-install client-side utilities including Headline Analyzer & SERP Preview Simulator, Cost Calculator, Schema Generator, and Readability Checker.',
-    descFa: '۲۱ ابزار آنلاین و رایگان شامل تحلیلگر تیتر سئو و پیش‌نمایش گوگل، ماشین‌حساب هزینه طراحی سایت، سازنده اسکیما و چکر خوانایی.',
-    descAr: '21 أداة تفاعلية مجانية تشمل محلل عناوين السيو، حاسبة تكلفة المواقع، ومولد ترميز السكيما.'
+    descEn:
+      '21 zero-install client-side utilities including Headline Analyzer & SERP Preview Simulator, Cost Calculator, Schema Generator, and Readability Checker.',
+    descFa:
+      '۲۱ ابزار آنلاین و رایگان شامل تحلیلگر تیتر سئو و پیش‌نمایش گوگل، ماشین‌حساب هزینه طراحی سایت، سازنده اسکیما و چکر خوانایی.',
+    descAr:
+      '21 أداة تفاعلية مجانية تشمل محلل عناوين السيو، حاسبة تكلفة المواقع، ومولد ترميز السكيما.',
   },
   {
     path: 'portfolio',
     titleEn: 'Client Portfolio & Case Studies',
     titleFa: 'نمونه کارها و مطالعات موردی',
     titleAr: 'سجل الأعمال ودراسات الحالة',
-    descEn: 'Real results and case studies demonstrating organic ranking gains, conversion boosts, and custom web architectures.',
+    descEn:
+      'Real results and case studies demonstrating organic ranking gains, conversion boosts, and custom web architectures.',
     descFa: 'نمونه کارهای موفق وب اِی‌بی‌سی با رشد ترافیک ارگانیک، رتبه ۱ گوگل و پلتفرم‌های پرسرعت.',
-    descAr: 'دراسات حالة عملية توضح نمو الزيارات العضوية وتصدر نتائج البحث.'
+    descAr: 'دراسات حالة عملية توضح نمو الزيارات العضوية وتصدر نتائج البحث.',
   },
   {
     path: 'about',
     titleEn: 'About WebABC Agency',
     titleFa: 'درباره شرکت وب اِی‌بی‌سی',
     titleAr: 'عن شركة ويب إيه بي سي',
-    descEn: 'Our engineering principles, full-stack tech stack (Astro, TypeScript, Cloudflare), and dedicated team profile.',
+    descEn:
+      'Our engineering principles, full-stack tech stack (Astro, TypeScript, Cloudflare), and dedicated team profile.',
     descFa: 'آشنایی با تیم فنی وب اِی‌بی‌سی، استانداردها و تکنولوژی‌های توسعه وب مدرن.',
-    descAr: 'تعرف على فريق ويب إيه بي سي ومعاييرنا الهندسية في بناء الويب الحديث.'
+    descAr: 'تعرف على فريق ويب إيه بي سي ومعاييرنا الهندسية في بناء الويب الحديث.',
   },
   {
     path: 'contact',
     titleEn: 'Contact WebABC & Free Consultation',
     titleFa: 'تماس با ما و مشاوره رایگان',
     titleAr: 'تواصل معنا واستشارة مجانية',
-    descEn: 'Book a consultation or submit your project details for an itemized timeline and estimate. Direct email: info@webabc.ir',
-    descFa: 'جهت دریافت مشاوره رایگان یا استعلام قیمت پروژه خود با کارشناسان وب اِی‌بی‌سی در ارتباط باشید. ایمیل: info@webabc.ir',
-    descAr: 'تواصل مع فريقنا للحصول على استشارة فنية مجانية وعرض سعر مخصص. البريد: info@webabc.ir'
+    descEn:
+      'Book a consultation or submit your project details for an itemized timeline and estimate. Direct email: info@webabc.ir',
+    descFa:
+      'جهت دریافت مشاوره رایگان یا استعلام قیمت پروژه خود با کارشناسان وب اِی‌بی‌سی در ارتباط باشید. ایمیل: info@webabc.ir',
+    descAr: 'تواصل مع فريقنا للحصول على استشارة فنية مجانية وعرض سعر مخصص. البريد: info@webabc.ir',
   },
   {
     path: 'consultation',
     titleEn: 'Direct Web Engineering & SEO Consultation',
     titleFa: 'مشاوره رایگان و مستقیم با تیم فنی و سئو',
     titleAr: 'استشارة هندسية وتقنية مجانية لتصميم المواقع والسيو',
-    descEn: 'Direct consultation call with senior web engineers and technical SEO leads. Instant callback within 2 hours.',
-    descFa: 'مشاوره تلفنی مستقیم و بدون واسطه با مهندسان سئو و توسعه وب اِی‌بی‌سی؛ پاسخگویی سریع زیر ۲ ساعت.',
-    descAr: 'استشارة فنية وهندسية مباشرة مع كبار مهندسي الويب وتحسين محركات البحث؛ معاودة الاتصال خلال ساعتين.'
+    descEn:
+      'Direct consultation call with senior web engineers and technical SEO leads. Instant callback within 2 hours.',
+    descFa:
+      'مشاوره تلفنی مستقیم و بدون واسطه با مهندسان سئو و توسعه وب اِی‌بی‌سی؛ پاسخگویی سریع زیر ۲ ساعت.',
+    descAr:
+      'استشارة فنية وهندسية مباشرة مع كبار مهندسي الويب وتحسين محركات البحث؛ معاودة الاتصال خلال ساعتين.',
   },
   {
     path: 'industrial-web-design',
     titleEn: 'Industrial Web Design & B2B Manufacturing SEO',
     titleFa: 'طراحی سایت صنعتی و سئوی کارخانجات B2B',
     titleAr: 'تصميم المواقع الصناعية وسيو المصانع B2B',
-    descEn: 'Specialized web design, digital specs catalogs, RFQ quote workflows, and B2B search engine optimization for industrial manufacturers.',
-    descFa: 'طراحی سایت تخصصی، کاتالوگ دیجیتال قطعات، سیستم استعلام قیمت RFQ و سئوی B2B کارخانجات و شرکت‌های صنعتی.',
-    descAr: 'تصميم المواقع الصناعية، الكتالوج الرقمي، نظام طلب عروض الأسعار RFQ والسيو للمصانع والشركات الهندسية.'
+    descEn:
+      'Specialized web design, digital specs catalogs, RFQ quote workflows, and B2B search engine optimization for industrial manufacturers.',
+    descFa:
+      'طراحی سایت تخصصی، کاتالوگ دیجیتال قطعات، سیستم استعلام قیمت RFQ و سئوی B2B کارخانجات و شرکت‌های صنعتی.',
+    descAr:
+      'تصميم المواقع الصناعية، الكتالوج الرقمي، نظام طلب عروض الأسعار RFQ والسيو للمصانع والشركات الهندسية.',
   },
   {
     path: 'export-web-design',
     titleEn: 'Export Web Design & Multilingual International SEO',
     titleFa: 'طراحی سایت صادراتی و سئو بین‌المللی چندزبانه',
     titleAr: 'تصميم مواقع التصدير والسيو الدولي متعدد اللغات',
-    descEn: 'Multilingual web design and international target-market SEO for global exporters across the GCC, Europe, and North America.',
-    descFa: 'طراحی سایت چندزبانه و سئو بین‌المللی شرکت‌های صادراتی در بازارهای خلیج فارس، اوراسیا و غرب.',
-    descAr: 'تصميم المواقع متعددة اللغات والسيو الدولي لشركات التصدير والتجارة العابرة للحدود.'
+    descEn:
+      'Multilingual web design and international target-market SEO for global exporters across the GCC, Europe, and North America.',
+    descFa:
+      'طراحی سایت چندزبانه و سئو بین‌المللی شرکت‌های صادراتی در بازارهای خلیج فارس، اوراسیا و غرب.',
+    descAr: 'تصميم المواقع متعددة اللغات والسيو الدولي لشركات التصدير والتجارة العابرة للحدود.',
   },
   {
     path: 'enterprise-automation',
     titleEn: 'Enterprise Automation & CRM/ERP Integration',
     titleFa: 'اتوماسیون سازمانی و یکپارچه‌سازی ERP و CRM',
     titleAr: 'أتمتة المؤسسات وتكامل أنظمة CRM و ERP',
-    descEn: 'Custom ERP and CRM integration (Sepidar, Rahkaran, Zoho, Salesforce), B2B client portals, automated quote-to-invoice pipelines, and workflow automation.',
-    descFa: 'یکپارچه‌سازی اختصاصی ERP و CRM (سپیدار، راهکاران، Zoho، Salesforce)، پورتال‌های سازمانی B2B، پایپ‌لاین‌های خودکار استعلام تا فاکتور و اتوماسیون گردش کار.',
-    descAr: 'تكامل مخصص لأنظمة سيبيدار، راهكاران، زوهو، وسيلزفورس، بوابات B2B المؤسسية، خطوط الفوترة المؤتمتة وأتمتة مسارات العمل.'
+    descEn:
+      'Custom ERP and CRM integration (Sepidar, Rahkaran, Zoho, Salesforce), B2B client portals, automated quote-to-invoice pipelines, and workflow automation.',
+    descFa:
+      'یکپارچه‌سازی اختصاصی ERP و CRM (سپیدار، راهکاران، Zoho، Salesforce)، پورتال‌های سازمانی B2B، پایپ‌لاین‌های خودکار استعلام تا فاکتور و اتوماسیون گردش کار.',
+    descAr:
+      'تكامل مخصص لأنظمة سيبيدار، راهكاران، زوهو، وسيلزفورس، بوابات B2B المؤسسية، خطوط الفوترة المؤتمتة وأتمتة مسارات العمل.',
   },
   {
     path: 'faq',
     titleEn: 'Frequently Asked Questions (FAQ)',
     titleFa: 'سوالات متداول',
     titleAr: 'الأسئلة الشائعة',
-    descEn: 'Answers regarding our development timelines, pricing formulas, technologies, and post-launch maintenance.',
+    descEn:
+      'Answers regarding our development timelines, pricing formulas, technologies, and post-launch maintenance.',
     descFa: 'پاسخ به سوالات پرتکرار درباره مدت زمان تحویل، قیمت‌گذاری، تکنولوژی‌ها و پشتیبانی فنی.',
-    descAr: 'إجابات حول الجداول الزمنية لتسليم المشاريع، نماذج التسعير، والتقنيات المستخدمة.'
+    descAr: 'إجابات حول الجداول الزمنية لتسليم المشاريع، نماذج التسعير، والتقنيات المستخدمة.',
   },
   {
     path: 'privacy',
@@ -293,17 +318,18 @@ const HUBS = [
     titleAr: 'سياسة الخصوصية',
     descEn: 'GDPR-compliant data protection and privacy policy for WebABC visitors and clients.',
     descFa: 'خط‌مشی رازداری و حفظ حریم خصوصی کاربران و مشتریان وب اِی‌بی‌سی.',
-    descAr: 'سياسة حماية البيانات والخصوصية المتبعة في ويب إيه بي سي.'
+    descAr: 'سياسة حماية البيانات والخصوصية المتبعة في ويب إيه بي سي.',
   },
   {
     path: 'service-areas',
     titleEn: 'Service Areas & Regional Coverage',
     titleFa: 'مناطق تحت پوشش خدمات',
     titleAr: 'المناطق والمدن المشمولة',
-    descEn: 'Regional service coverage and targeted web services across Dubai, Riyadh, Abu Dhabi, Muscat, Tehran, and Qazvin.',
+    descEn:
+      'Regional service coverage and targeted web services across Dubai, Riyadh, Abu Dhabi, Muscat, Tehran, and Qazvin.',
     descFa: 'مناطق و شهرهای تحت پوشش خدمات سئو و طراحی سایت در ایران و کشورهای حوزه خلیج فارس.',
-    descAr: 'التغطية الإقليمية لخدماتنا في دبي، الرياض، مسقط، وأبوظبي.'
-  }
+    descAr: 'التغطية الإقليمية لخدماتنا في دبي، الرياض، مسقط، وأبوظبي.',
+  },
 ];
 
 for (const hub of HUBS) {
@@ -543,8 +569,7 @@ for (const page of markdownPages) {
 
   const mainStart = html.indexOf('<main');
   const mainEnd = html.indexOf('</main>');
-  const seg =
-    mainStart !== -1 && mainEnd > mainStart ? html.slice(mainStart, mainEnd) : html;
+  const seg = mainStart !== -1 && mainEnd > mainStart ? html.slice(mainStart, mainEnd) : html;
 
   const h1 = seg.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
   const title = h1 ? textOf(h1[1]) : page.fallbackTitle;

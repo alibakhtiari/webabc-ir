@@ -145,4 +145,6 @@ await Promise.all([
 const meta = await sharp(outPath).metadata();
 const kbWebp = (await fs.stat(outPath)).size / 1024;
 const kbAvif = (await fs.stat(avifPath)).size / 1024;
-console.log(`${outPath}  ${meta.width}x${meta.height}  ${kbWebp.toFixed(0)} KB (AVIF: ${kbAvif.toFixed(0)} KB)`);
+console.log(
+  `${outPath}  ${meta.width}x${meta.height}  ${kbWebp.toFixed(0)} KB (AVIF: ${kbAvif.toFixed(0)} KB)`
+);

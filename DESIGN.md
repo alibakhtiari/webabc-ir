@@ -7,6 +7,7 @@
 ## 1. Design Philosophy
 
 WebABC is engineered for **sub-second speed, accessible WCAG 2.2 AA craftsmanship, quiet-chrome clarity, and modern Generative Engine Optimization (GEO/AEO)**:
+
 1. **Performance as an Aesthetic**: Zero bloated client frameworks on static content, native HTML platform primitives (`<dialog closedby="any">`, `<details>`/`<summary>`, `@view-transition`), and sub-50ms edge TTFB.
 2. **First-Class RTL & LTR Symmetrical Parity**: Persian and Arabic interfaces use native typography and CSS logical properties (`ps-*`, `pe-*`, `ms-*`, `me-*`, `start-*`, `end-*`, `text-start`, `text-end`) rather than directional hacks.
 3. **Quiet-Chrome Restraint**: No decorative blur orbs (`blur-3xl`), pulsing status dots (`animate-pulse`), colored neon drop shadows, synthetic placeholder KPIs, or macOS traffic-light chrome. Every metric displayed in UI copy is grounded in published case studies under `src/content/portfolio/`.
@@ -24,6 +25,7 @@ WebABC is engineered for **sub-second speed, accessible WCAG 2.2 AA craftsmanshi
 - **Zero Horizontal Overflow**: Wide grids, tables, and code snippets use `overflow-x-auto` or `break-words` tested at `320px`, `390px`, `768px`, `1024px`, and `1440px`.
 
 ### Standardized Section Header Architecture
+
 - **Alignment**: Centered (`mx-auto mb-14 max-w-4xl text-center`).
 - **Eyebrow Badge**: `inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-bold text-primary` with a static solid dot (`h-1.5 w-1.5 rounded-full bg-primary`, no `animate-pulse`).
 - **H2 Title Scale**: `mb-4 text-3xl font-extrabold tracking-tight text-balance text-gray-900 sm:text-4xl lg:text-5xl dark:text-white`, emphasizing the primary phrase with `<span class="text-primary">...</span>`.
@@ -34,11 +36,11 @@ WebABC is engineered for **sub-second speed, accessible WCAG 2.2 AA craftsmanshi
 
 Self-hosted in `public/fonts/` with `@font-face` definitions. `Layout.astro` applies the locale font class on `<body>` so child components inherit the active script without hardcoding `font-persian` on English or Arabic pages:
 
-| Locale | Direction | Font Family | Body Class |
-| :--- | :--- | :--- | :--- |
-| **English (`en`)** | LTR | `Lato`, system-ui, sans-serif | `font-sans` |
-| **Persian (`fa`)** | RTL | `IRANSansX`, sans-serif | `font-persian` |
-| **Arabic (`ar`)** | RTL | `IBM Plex Sans Arabic`, `Cairo`, sans-serif | `font-arabic` |
+| Locale             | Direction | Font Family                                 | Body Class     |
+| :----------------- | :-------- | :------------------------------------------ | :------------- |
+| **English (`en`)** | LTR       | `Lato`, system-ui, sans-serif               | `font-sans`    |
+| **Persian (`fa`)** | RTL       | `IRANSansX`, sans-serif                     | `font-persian` |
+| **Arabic (`ar`)**  | RTL       | `IBM Plex Sans Arabic`, `Cairo`, sans-serif | `font-arabic`  |
 
 **Font Asset Upgrade Note**: `public/fonts/ltr.woff2` and `public/fonts/rtl.woff2` are currently static 400-weight subsets; replacing them with multi-weight or variable WOFF2 builds (400–800) will eliminate browser faux-bold synthesis on headings and buttons.
 
@@ -61,17 +63,21 @@ Configured in `src/styles/globals.css` (`color-scheme: light` on `:root`, `html.
 ## 5. Native Platform Components & Accessibility Guardrails
 
 ### Header, Navigation & Modals (`Navbar.astro`)
+
 - Floating header with desktop mega-menu (`Escape` dismissible, RTL-aware `origin-top-start`) and native `<dialog closedby="any">` for both `#mobile-drawer` and `#consultation-modal` opened via `showModal()` (with progressive backdrop-click fallback and `@starting-style` transitions in `globals.css`).
 - Mobile drawer links and footer/floating icon actions maintain a `44px` (`min-h-11` / `h-11 w-11`) minimum touch target.
 - Form controls (`<input>`, `<textarea>`, `<select>`) use `text-base sm:text-sm` to prevent iOS Safari auto-zoom, and async submissions display an honest pending state (`aria-busy="true"`) before confirming success after `res.ok`.
 
 ### Zero-JS Disclosures (`FAQ.astro`, `TableOfContents.astro`)
+
 - Implemented with native `<details>` and `<summary>` elements (`interpolate-size: allow-keywords` enabled in `globals.css`) while preserving Schema.org `FAQPage` / `WebPage` JSON-LD graphs intact.
 
 ### Interactive Tablists (`ServicesSection.astro`, `AiSmartAutomationSection.astro`)
+
 - Use full WAI-ARIA `role="tablist"`, `role="tab"`, `role="tabpanel"`, `aria-selected`, `aria-controls`, roving `tabindex`, and RTL-aware `ArrowLeft` / `ArrowRight` / `Home` / `End` keyboard navigation.
 
 ### Motion & Security Standards
+
 - Explicit property transitions (`transition-colors` or `transition-[transform,color,background-color,border-color,box-shadow]`) instead of `transition-all`.
 - Cross-document `@view-transition { navigation: auto; }` gated under `@media (prefers-reduced-motion: no-preference)`; smooth scroll helpers respect `prefers-reduced-motion`.
 - Decorative `<svg>` icons carry `aria-hidden="true"`.

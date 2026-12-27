@@ -56,7 +56,11 @@ export const getImageForPage = (pageKey) => {
     return undefined;
   }
   // Industrial, Export, Enterprise Automation landing pages
-  if (pageKey.match(/^(en|fa|ar)\/(industrial-web-design|export-web-design|enterprise-automation)(\/.*)?$/)) {
+  if (
+    pageKey.match(
+      /^(en|fa|ar)\/(industrial-web-design|export-web-design|enterprise-automation)(\/.*)?$/
+    )
+  ) {
     const m = pageKey.match(/^(en|fa|ar)\/([^/]+)\/?$/);
     if (m && fs.existsSync(`public/images/og/services/${m[2]}.webp`)) {
       return `/images/og/services/${m[2]}.webp`;
@@ -159,7 +163,8 @@ function devRedirectsPlugin() {
         const rawUrl = (req.url || '').split('?')[0];
         const target = redirectMap.get(rawUrl);
         if (target) {
-          const search = req.url && req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+          const search =
+            req.url && req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
           res.statusCode = 301;
           res.setHeader('Location', `${target}${search}`);
           res.end();

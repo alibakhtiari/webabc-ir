@@ -77,14 +77,12 @@ for (const lang of LOCALES) {
 
   // Verify 12 services
   if (rawLocaleServices.length !== 12) {
-    throw new Error(
-      `Locale ${lang}: expected 12 services, got ${rawLocaleServices.length}`
-    );
+    throw new Error(`Locale ${lang}: expected 12 services, got ${rawLocaleServices.length}`);
   }
 
   catalogServices[lang] = rawLocaleServices.map((entry) => {
     const parts = entry.u.split('/').filter(Boolean);
-    const slug = parts.length > 2 ? parts[2] : (parts[1] || 'services');
+    const slug = parts.length > 2 ? parts[2] : parts[1] || 'services';
     const isOverview = entry.u.replace(/\/+$/, '') === `/${lang}/services`;
 
     return {

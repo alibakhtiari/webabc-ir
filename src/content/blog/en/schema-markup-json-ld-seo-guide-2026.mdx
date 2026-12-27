@@ -48,11 +48,11 @@ Consider what happens when a digital engineering agency publishes pages in Engli
 
 By anchoring every locale back to a single root `#organization` URI—complete with `alternateName` variants, verified social `sameAs` profiles, `contactPoint` channels, and `areaServed` declarations—every translated route strengthens one canonical corporate identity. You can draft and test this foundational graph inside our free [Schema Markup Generator](/en/tools/schema-generator/) before wiring it into your production layout components.
 
-| Schema Architecture Pattern | Crawler & AI Interpretation | Maintenance Overhead | Entity Authority & GEO Impact |
-| :--- | :--- | :--- | :--- |
-| **No Structured Data** | Relies solely on DOM heuristics and NLP inference | Zero setup, high misinterpretation risk | Weak entity disambiguation in AI Overviews |
-| **Isolated Plugin Widgets** | Emits duplicate, unlinked nodes on every URL | High risk of conflicting phone, logo, or URL values | Fragments Knowledge Graph signals across routes |
-| **Connected JSON-LD `@graph`** | Single canonical `#organization` resolved via `@id` | Centralized TypeScript helpers, deterministic QA | Strongest Knowledge Graph & AI citation clarity |
+| Schema Architecture Pattern    | Crawler & AI Interpretation                         | Maintenance Overhead                                | Entity Authority & GEO Impact                   |
+| :----------------------------- | :-------------------------------------------------- | :-------------------------------------------------- | :---------------------------------------------- |
+| **No Structured Data**         | Relies solely on DOM heuristics and NLP inference   | Zero setup, high misinterpretation risk             | Weak entity disambiguation in AI Overviews      |
+| **Isolated Plugin Widgets**    | Emits duplicate, unlinked nodes on every URL        | High risk of conflicting phone, logo, or URL values | Fragments Knowledge Graph signals across routes |
+| **Connected JSON-LD `@graph`** | Single canonical `#organization` resolved via `@id` | Centralized TypeScript helpers, deterministic QA    | Strongest Knowledge Graph & AI citation clarity |
 
 ## Which Schema.org Types Actually Move the Needle in 2026?
 
@@ -115,13 +115,13 @@ This modular pattern scales cleanly across complex B2B verticals—such as [indu
 
 Across dozens of commercial codebases reviewed during [technical SEO audits](/en/blog/technical-seo-audit-guide-2026/), five recurring structured data mistakes account for the vast majority of Rich Results warnings and ignored entity graphs:
 
-| Structured Data Anti-Pattern | Why Search & AI Parsers Reject It | Permanent Engineering Fix |
-| :--- | :--- | :--- |
-| **Hardcoded `AggregateRating` (`4.9/5`)** | Violates Google self-serving review spam guidelines | Strip rating nodes unless backed by verifiable user-submitted reviews |
-| **Unwired `SearchAction` Sitelinks Target** | Points to a search URL parameter that 404s or renders static content | Remove `potentialAction` on sites without a live search index |
-| **Duplicate `#webpage` Declarations** | Layout and FAQ widget both emit `#webpage` with different properties | Centralize `#webpage` ownership and disable duplicate child emission |
-| **`QAPage` Used on Editorial FAQ Lists** | `QAPage` requires community-submitted alternative answers per question | Replace `QAPage` with `FAQPage` for brand-authored Q&A sections |
-| **Build-Time `dateModified` Stampeding** | Updating `dateModified` on every deploy trains crawlers to distrust timestamps | Bind `dateModified` to real git commit timestamps or explicit editorial updates |
+| Structured Data Anti-Pattern                | Why Search & AI Parsers Reject It                                              | Permanent Engineering Fix                                                       |
+| :------------------------------------------ | :----------------------------------------------------------------------------- | :------------------------------------------------------------------------------ |
+| **Hardcoded `AggregateRating` (`4.9/5`)**   | Violates Google self-serving review spam guidelines                            | Strip rating nodes unless backed by verifiable user-submitted reviews           |
+| **Unwired `SearchAction` Sitelinks Target** | Points to a search URL parameter that 404s or renders static content           | Remove `potentialAction` on sites without a live search index                   |
+| **Duplicate `#webpage` Declarations**       | Layout and FAQ widget both emit `#webpage` with different properties           | Centralize `#webpage` ownership and disable duplicate child emission            |
+| **`QAPage` Used on Editorial FAQ Lists**    | `QAPage` requires community-submitted alternative answers per question         | Replace `QAPage` with `FAQPage` for brand-authored Q&A sections                 |
+| **Build-Time `dateModified` Stampeding**    | Updating `dateModified` on every deploy trains crawlers to distrust timestamps | Bind `dateModified` to real git commit timestamps or explicit editorial updates |
 
 ### Why Honest Metadata Outperforms Aggressive Markup
 
