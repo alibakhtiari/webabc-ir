@@ -213,6 +213,6 @@ parity fails the build.
 
 ### Platform & Deployment Requirements
 
-- Cloudflare Workers: run `cf migrate --dry-run` to adopt `cloudflare.config.ts` and the `cf` CLI, then add `.cloudflare/` to `.gitignore` and set `"type": "module"` in `package.json`.
+- Cloudflare `cf` CLI: keep `.cloudflare/` gitignored, set `"type": "module"` in `package.json`, and use `cf dev` / `cf build` / `cf deploy`.
 
 <!-- bun-fleet:bun-optimization:end -->

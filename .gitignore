@@ -62,3 +62,9 @@ prd.md
 !/docs/editorial/seo-for-interior-designers-muscat/assets/muscat-studio-seo-review.csv
 !/public/downloads/muscat-studio-seo-review.csv
 *.tsbuildinfo
+.env
+
+.dev.vars*
+!.dev.vars.example
+!.env.example
+.cloudflare/
