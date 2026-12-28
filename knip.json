@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": ["scripts/*.mjs"],
+  "ignore": ["docs/editorial/**", "public/**"],
+  "ignoreDependencies": [
+    "@astrojs/ts-content-mapper",
+    "@astrojs/check",
+    "react",
+    "vite"
+  ]
+}
