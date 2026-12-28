@@ -48,25 +48,25 @@ A multilingual digital marketing and web development agency site built with **As
 ```bash
 git clone https://github.com/alibakhtiari/webabc-ir.git
 cd webabc-ir
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 Visit `http://localhost:4321` to view the site locally.
 
 ### Key Commands
 
-- `npm run dev`: Start the local development server.
-- `npm run build`: Run the full pipeline — sitemap `lastmod` + OG manifest, `llms.txt` indexes + `llms-full.txt` corpora, `astro build`, then Markdown representations.
-- `npm run manifests`: Regenerate sitemap `lastmod` and the OG image manifest only.
-- `npm run llms`: Regenerate the per-locale `llms.txt` indexes and all four `llms-full.txt` corpora.
-- `npm run preview`: Preview the production build locally.
+- `bun run dev`: Start the local development server.
+- `bun run build`: Run the full pipeline — sitemap `lastmod` + OG manifest, `llms.txt` indexes + `llms-full.txt` corpora, `astro build`, then Markdown representations.
+- `bun run manifests`: Regenerate sitemap `lastmod` and the OG image manifest only.
+- `bun run llms`: Regenerate the per-locale `llms.txt` indexes and all four `llms-full.txt` corpora.
+- `bun run preview`: Preview the production build locally.
 - `bun run deploy`: Build, then `cf deploy dist` to Cloudflare Workers.
-- `npm run lint`: Lint source with Oxlint and type-check with `astro check`.
-- `npm run check`: Run `astro check` (types + template diagnostics).
-- `npm test`: Run `scripts/verify-agentic.mjs` — asserts content negotiation, 404 handling (including that the browser 404 body is a real document, not empty), Organization schema completeness, and the `llms.txt` language-router layout: per-locale index parity, UTF-8 charset on `.txt`, and `Link: rel="describedby"` discovery.
-- `npm run format`: Format the repo with Oxfmt.
-- `npm run format:check`: Verify formatting without writing with Oxfmt.
+- `bun run lint`: Lint source with Oxlint and type-check with `astro check`.
+- `bun run check`: Run `astro check` (types + template diagnostics).
+- `bun test`: Run `scripts/verify-agentic.mjs` — asserts content negotiation, 404 handling (including that the browser 404 body is a real document, not empty), Organization schema completeness, and the `llms.txt` language-router layout: per-locale index parity, UTF-8 charset on `.txt`, and `Link: rel="describedby"` discovery.
+- `bun run format`: Format the repo with Oxfmt.
+- `bun run format:check`: Verify formatting without writing with Oxfmt.
 
 ## 🔧 Configuration
 

@@ -15,14 +15,14 @@ duplicate it here.
 Hosted on Cloudflare (Worker + static assets), **automatically deployed on git push to `main`**.
 
 ```bash
-npm run dev          # local dev server
-npm run build        # the real pipeline — see below, do not shortcut to `astro build`
-npm run lint         # oxlint + astro check (templates + TypeScript across all files)
-npm test             # verify-agentic.mjs (content negotiation, 404, schema, llms.txt, ai-catalog)
+bun run dev          # local dev server
+bun run build        # the real pipeline — see below, do not shortcut to `astro build`
+bun run lint         # oxlint + astro check (templates + TypeScript across all files)
+bun test             # verify-agentic.mjs (content negotiation, 404, schema, llms.txt, ai-catalog)
 bun run deploy       # manual fallback: build + cf deploy dist
 ```
 
-`npm run build` is an **ordered pipeline**, and the order is load-bearing:
+`bun run build` is an **ordered pipeline**, and the order is load-bearing:
 
 ```
 resolve-sitemap-lastmod.mjs  →  generate-og-manifest.mjs
@@ -41,9 +41,9 @@ Running `astro build` alone skips `lastmod` resolution, both `llms.txt` corpora,
 - Check updates periodically using `ncu`.
 - **Only update backwards-compatible packages (Patch and Minor).** Do not blindly bump breaking Major versions (e.g. `@astrojs/mdx` major, `eslint` major, `typescript` major) without a dedicated migration pass.
 - **Bump minor version** in `package.json` (`1.0.0` → `1.1.0` → `1.2.0`) whenever safe dependency updates, optimization batches, or feature milestones ship.
-- After updating packages or dependencies, always run the full verification battery: `npm run lint && npm test && npm run build`.
+- After updating packages or dependencies, always run the full verification battery: `bun run lint && bun test && bun run build`.
 
-### Blog gates — run manually, they are not in `npm test`
+### Blog gates — run manually, they are not in `bun test`
 
 ```bash
 python3 scripts/verify-blog-spec.py      # word band + frontmatter contract

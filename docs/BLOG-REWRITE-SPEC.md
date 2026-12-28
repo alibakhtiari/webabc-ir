@@ -156,7 +156,7 @@ The `fa` and `ar` files are **translations of the rewritten EN file**, not indep
 
 ## 7. Self-check before you submit a file
 
-Agents working **in parallel must NOT run `npm run build` or `npm test`** — concurrent
+Agents working **in parallel must NOT run `bun run build` or `bun test`** — concurrent
 builds collide on `dist/`. The coordinator runs both once, after every agent has landed.
 
 Run the blog spec against its baseline manifest and inspect the parity output for every changed locale.
@@ -164,8 +164,8 @@ Run the blog spec against its baseline manifest and inspect the parity output fo
 ```bash
 python3 scripts/verify-blog-spec.py
 python3 scripts/verify-blog-parity.py src/content/blog/{en,fa,ar}/seo-best-practices.mdx
-npm run build
-npm test
+bun run build
+bun test
 ```
 
 Check body length, H2 openings, metadata, takeaways, FAQs, reading time, existing links and link parity. Confirm the cover and any downloads resolve in the build. For future drafts, validate the draft dates separately and keep the files outside the live collection. Run both manual checks again at release.
