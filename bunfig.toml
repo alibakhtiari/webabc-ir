@@ -1,24 +1,4 @@
 [install]
-minimumReleaseAgeExcludes = [
-  "@astrojs/markdown-satteri@0.4.6",
-  "@astrojs/mdx@8.1.2",
-  "@astrojs/prism@4.1.2",
-  "@astrojs/telemetry@3.4.2",
-  "astro@7.4.3",
-  "resend@6.37.0",
-  "@astrojs/compiler-binding-android-arm64@0.5.3",
-  "@astrojs/compiler-binding-darwin-arm64@0.5.3",
-  "@astrojs/compiler-binding-darwin-x64@0.5.3",
-  "@astrojs/compiler-binding-linux-arm64-gnu@0.5.3",
-  "@astrojs/compiler-binding-linux-arm64-musl@0.5.3",
-  "@astrojs/compiler-binding-linux-x64-gnu@0.5.3",
-  "@astrojs/compiler-binding-linux-x64-musl@0.5.3",
-  "@astrojs/compiler-binding-wasm32-wasi@0.5.3",
-  "@astrojs/compiler-binding-win32-arm64-msvc@0.5.3",
-  "@astrojs/compiler-binding-win32-x64-msvc@0.5.3",
-  "@astrojs/compiler-binding@0.5.3",
-  "@astrojs/compiler-rs@0.5.3",
-]
 backend = "clonefile"
 
 [lint]
