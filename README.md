@@ -29,7 +29,7 @@ A multilingual digital marketing and web development agency site built with **As
 
 ## 📦 Tech Stack
 
-- **Framework**: Astro 7 (`astro@^7.2.4`, static output / SSG)
+- **Framework**: Astro 7 (`astro@^7.5.3`, static output / SSG)
 - **Integrations**: `@astrojs/mdx`, `@astrojs/rss`, `@astrojs/sitemap`
 - **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`, `@tailwindcss/typography`, `tailwind-merge`, `clsx`)
 - **Runtime & Deployment**: Cloudflare Workers (`cf` CLI), edge worker in `worker.ts`, config in `cloudflare.config.ts`
@@ -40,8 +40,7 @@ A multilingual digital marketing and web development agency site built with **As
 
 ### Prerequisites
 
-- Node.js 18+
-- npm
+- Bun 1.5+
 
 ### Installation
 
@@ -62,11 +61,12 @@ Visit `http://localhost:4321` to view the site locally.
 - `bun run llms`: Regenerate the per-locale `llms.txt` indexes and all four `llms-full.txt` corpora.
 - `bun run preview`: Preview the production build locally.
 - `bun run deploy`: Build, then `cf deploy dist` to Cloudflare Workers.
-- `bun run lint`: Lint source with Oxlint and type-check with `astro check`.
-- `bun run check`: Run `astro check` (types + template diagnostics).
-- `bun test`: Run `scripts/verify-agentic.mjs` — asserts content negotiation, 404 handling (including that the browser 404 body is a real document, not empty), Organization schema completeness, and the `llms.txt` language-router layout: per-locale index parity, UTF-8 charset on `.txt`, and `Link: rel="describedby"` discovery.
-- `bun run format`: Format the repo with Oxfmt.
-- `bun run format:check`: Verify formatting without writing with Oxfmt.
+- `bun run lint`: Lint source with Bun's built-in linter (`bun lint --no-script`).
+- `bun run check`: Run `astro sync` and `bun check` (types + `.astro` template diagnostics).
+- `bun test`: Run tests via `bun test --pass-with-no-tests`.
+- `bun run fmt` / `bun run format`: Format the repo with Bun's built-in formatter (`bun fmt --no-script`).
+- `bun run fmt:check` / `bun run format:check`: Verify formatting without writing (`bun fmt --no-script --check`).
+- `bun run quality`: Run formatting check, lint, type/template check, and tests.
 
 ## 🔧 Configuration
 
