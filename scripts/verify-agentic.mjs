@@ -357,7 +357,9 @@ async function test() {
           "Organization has sameAs array",
         );
       }
-    } catch (e) {}
+    } catch {
+      // Ignore malformed JSON-LD script blocks during scan
+    }
   }
   assert(foundOrg, "Found valid Organization JSON-LD in dist/en/index.html");
 

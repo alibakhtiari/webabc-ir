@@ -79,7 +79,10 @@ const loadLocaleDictionary = async (locale: string) => {
   return Object.fromEntries(entries);
 };
 
-const dictionaries: Record<SupportedLanguage, () => Promise<any>> = {
+const dictionaries: Record<
+  SupportedLanguage,
+  () => Promise<Record<string, unknown>>
+> = {
   en: () => loadLocaleDictionary("en"),
   fa: () => loadLocaleDictionary("fa"),
   ar: () => loadLocaleDictionary("ar"),
