@@ -286,6 +286,8 @@ Primary technical standards referenced: [Google Web Vitals Engineering Guide](ht
 
 A website speed quote depends on what is slow and who will fix it. An audit can identify a slow product page or checkout interaction. An implementation quote should say which fixes are included, how they will be tested and who owns changes outside that scope.
 
+> **Need hands-on Core Web Vitals execution?** Have the WebABC engineering team audit your bottleneck templates and ship verified speed fixes directly via our [Website Speed Optimization Service](/en/services/speed-optimization/).
+
 ## 1. Scope to compare in a speed optimization quote
 
 Start by separating diagnosis from implementation. A WordPress brochure site may need image and cache changes on a few templates. A store may require cart and checkout tests as well. A custom app can involve application code, backend work and a release coordinated with the team that owns the repository.

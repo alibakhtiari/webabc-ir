@@ -260,3 +260,9 @@ Use the [November 29 baseline](GSC-DATA-2026-11-29.json) for the pre-release rea
 4. **Permanent Root 302:** Never change root `/` geo-redirect to 301.
 5. **Exact Slugs & Hreflang Parity:** Slugs must remain byte-identical across `en`, `fa`, and `ar`. `verify-hreflang-parity.mjs` must gate every build.
 6. **No Indexing API Abuse:** Indexing API is strictly reserved for `JobPosting` and livestream video content per Google guidelines.
+
+### v1.23.0 (2026-12-31) — Internal 301-Hop Cleanup, Arabic Commercial CTR Pivot & Speed Pricing Bridges
+
+- Eliminated 12 remaining unfrozen internal `301`-hop links across `local-seo-middle-east`, `web-development-guide-2026`, and `website-speed-optimization-guide-2026` (`en`/`fa`/`ar`) so only the 3 frozen Jan 16 `modern-ui-ux-trends` links remain.
+- Pivoted `/ar/` homepage `<title>` and `<meta description>` in `src/i18n/ar/home.json` from brand-colliding `ويب سي` (385 imp / 0 clicks) toward commercial GCC web engineering & technical SEO intent with transparent starting pricing.
+- Added above-the-fold conversion bridge CTAs to `en` and `ar` `website-speed-optimization-pricing-guide-2026.mdx` matching `fa`, funneling pricing traffic directly into `/[lang]/services/speed-optimization/`.

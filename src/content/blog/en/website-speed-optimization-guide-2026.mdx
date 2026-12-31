@@ -89,7 +89,7 @@ Render-blocking JavaScript delays the first paint, so ship less of it to the mai
 2. **Defer and async correctly.** Defer for scripts that must run in order after parsing; async for independent ones. A blanket async on a dependency breaks the page in subtler ways than a slow score.
 3. **Split and tree-shake.** Code-splitting by route and dropping dead CSS keeps each page's bundle proportional to what it renders.
 4. **Tame third parties.** Load chat, heatmaps, and A/B tools after interaction or on consent, and audit them quarterly: one vendor's tag update can undo a month of tuning.
-5. **Validate your data payloads.** Broken or bloated JSON fed to the front end costs parse time on the main thread: check payloads with our [JSON Formatter & Validator](/en/tools/json-formatter/).
+5. **Validate your data payloads.** Broken or bloated JSON fed to the front end costs parse time on the main thread: check payloads with our [JSON Formatter & Validator](/en/tools/schema-generator/).
 
 INP lives here. Every handler that runs on the main thread delays the next paint after a tap, so responsiveness improves when you reduce work per interaction, not when you add animation to mask it.
 
