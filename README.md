@@ -25,7 +25,7 @@ A multilingual digital marketing and web development agency site built with **As
   - Explicit AI crawler permissions in `public/robots.txt` (`GPTBot`, `ClaudeBot`, `PerplexityBot`, and others).
   - `public/llms.txt` as the language router plus a curated English core, with canonical per-locale indexes at `public/en/llms.txt`, `public/fa/llms.txt`, and `public/ar/llms.txt`. Each locale ships its own single-language long-context corpus (`llms-full.txt`), all regenerated on every build by `scripts/generate-llms-index.mjs` and `scripts/generate-llms-full.mjs`.
 - **Edge Security Headers**: pre-configured in `public/_headers` (HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy).
-- **21 free client-side SEO tools**: Headline Analyzer + SERP Preview, Schema Generator, Cost Calculator, UTM Builder, Readability Checker, QR Generator, and more.
+- **14 free client-side SEO & agency tools**: Headline Analyzer + SERP Preview, Schema Generator, Cost Calculator, UTM Builder, Readability Checker, Meta Generator, FAQ Generator, and more.
 
 ## 📦 Tech Stack
 
@@ -77,7 +77,7 @@ Visit `http://localhost:4321` to view the site locally.
 
 ## 📝 Content Management
 
-- **Blog**: 46 posts per locale (138 total) as MDX in `src/content/blog/{en,fa,ar}/`. Slugs are byte-identical across locales — **never rename one without mirroring all three**, or hreflang and internal links break.
+- **Blog**: 40 posts per locale (120 total) as MDX in `src/content/blog/{en,fa,ar}/`. Slugs are byte-identical across locales — **never rename one without mirroring all three**, or hreflang and internal links break.
 - **Portfolio**: MDX collection in `src/content/portfolio/`.
 - **Schema contract**: the blog frontmatter schema lives in `src/content.config.ts`; required fields are `title`, `description`, `date`, `category`, and `image`.
 - **Rewrite standard**: `docs/BLOG-REWRITE-SPEC.md` is the binding contract for editing blog posts — length targets, title/description limits, answer-first formatting, and hard rules (no fabricated statistics, no invented case studies, never change `date` or the filename).

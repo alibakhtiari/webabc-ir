@@ -263,4 +263,48 @@ describe("worker routing and content negotiation", () => {
     expect(res.headers.get("vary")).toContain("Accept");
     expect(res.headers.get("x-content-type-options")).toBe("nosniff");
   });
+
+  it("returns 410 Gone with noindex and security headers for retired off-topic tools", async () => {
+    const res = await worker.fetch(
+      new Request(`${SITE_ORIGIN}/en/tools/base64-encoder/`),
+      {
+        ASSETS: createMockAssets({}),
+        RESEND_API_KEY: "re_test_key",
+      },
+    );
+
+    expect(res.status).toBe(410);
+    expect(res.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    expect(res.headers.get("x-content-type-options")).toBe("nosniff");
+  });
+
+  it("redirects consolidated blog, tool, and service-area slugs in a single 301 hop", async () => {
+    const cases: Array<[string, string]> = [
+      [
+        "/en/blog/how-much-does-a-website-cost-2026/",
+        `${SITE_ORIGIN}/en/blog/website-development-costs/`,
+      ],
+      [
+        "/fa/blog/mobile-first-design-2025",
+        `${SITE_ORIGIN}/fa/blog/mobile-first-web-design-guide-2026/`,
+      ],
+      [
+        "/ar/service-areas/abu-dhabi/",
+        `${SITE_ORIGIN}/ar/service-areas/dubai/`,
+      ],
+      [
+        "/en/tools/json-formatter/",
+        `${SITE_ORIGIN}/en/tools/schema-generator/`,
+      ],
+    ];
+
+    for (const [path, expected] of cases) {
+      const res = await worker.fetch(new Request(`${SITE_ORIGIN}${path}`), {
+        ASSETS: createMockAssets({}),
+        RESEND_API_KEY: "re_test_key",
+      });
+      expect(res.status).toBe(301);
+      expect(res.headers.get("location")).toBe(expected);
+    }
+  });
 });

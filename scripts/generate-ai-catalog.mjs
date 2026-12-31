@@ -17,9 +17,9 @@ const rawData = JSON.parse(fs.readFileSync(dataPath, "utf8"));
 
 // 1. Validate toolConfigMap
 const expectedTools = Object.keys(toolConfigMap);
-if (expectedTools.length !== 21) {
+if (expectedTools.length !== 14) {
   throw new Error(
-    `Expected 21 tools in toolConfigMap, found ${expectedTools.length}`,
+    `Expected 14 tools in toolConfigMap, found ${expectedTools.length}`,
   );
 }
 
@@ -33,19 +33,19 @@ for (const lang of LOCALES) {
   const rawLocaleServices = rawData.services?.[lang] || [];
   const rawLocaleCompany = rawData.company?.[lang] || [];
 
-  // Filter out the overview page (/${lang}/tools/) to extract the 21 interactive tools
+  // Filter out the overview page (/${lang}/tools/) to extract the 14 interactive tools
   const interactiveTools = rawLocaleTools.filter((t) => {
     const cleanPath = t.u.replace(/\/+$/, "");
     return cleanPath !== `/${lang}/tools`;
   });
 
-  if (interactiveTools.length !== 21) {
+  if (interactiveTools.length !== 14) {
     throw new Error(
-      `Locale ${lang}: expected 21 interactive tools, got ${interactiveTools.length}`,
+      `Locale ${lang}: expected 14 interactive tools, got ${interactiveTools.length}`,
     );
   }
 
-  // Verify all 21 tools from toolConfigMap are present
+  // Verify all 14 tools from toolConfigMap are present
   const extractedSlugs = new Set();
   catalogTools[lang] = interactiveTools.map((entry) => {
     const slug = entry.u.split("/").filter(Boolean).pop();
@@ -150,9 +150,9 @@ const catalog = {
     version: "1.1.0",
     homepage: `${ORIGIN}/`,
     canonical: `${ORIGIN}/.well-known/ai-catalog.json`,
-    updated: "2026-12-20",
+    updated: "2026-12-31",
     locales: LOCALES,
-    toolsCount: 21,
+    toolsCount: 14,
     servicesCount: 12,
     enterpriseCount: 4,
   },
@@ -180,7 +180,7 @@ const ardManifest = {
       type: "application/json",
       url: `${ORIGIN}/.well-known/ai-catalog.json`,
       description:
-        "Structured catalog of WebABC 21 interactive browser SEO/developer tools, 12 core web engineering & technical SEO services, and 4 enterprise B2B verticals across English, Persian, and Arabic.",
+        "Structured catalog of WebABC 14 interactive browser SEO/developer tools, 12 core web engineering & technical SEO services, and 4 enterprise B2B verticals across English, Persian, and Arabic.",
       representativeQueries: [
         "free seo tools and headline analyzer by webabc",
         "webabc custom web development and technical seo services",
@@ -265,7 +265,7 @@ const ardSerialized = JSON.stringify(ardManifest, null, 2) + "\n";
 const ardOutPath = path.join(wellKnownDir, "ard.json");
 fs.writeFileSync(ardOutPath, ardSerialized, "utf8");
 console.log(
-  `Generated ${outPath}, ${wellKnownOutPath}, and ${ardOutPath} (21 tools, 12 services, 4 enterprise routes across en/fa/ar)`,
+  `Generated ${outPath}, ${wellKnownOutPath}, and ${ardOutPath} (14 tools, 12 services, 4 enterprise routes across en/fa/ar)`,
 );
 
 // If dist/ directory already exists, also keep it in sync

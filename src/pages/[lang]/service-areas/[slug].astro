@@ -9,7 +9,7 @@ import { createTranslator } from '@/i18n/translate';
 import { breadcrumbId, canonicalPageUrl, safeJsonLd } from "@/utils/schemaIds";
 
 export async function getStaticPaths() {
-  const locations = ['dubai', 'tehran', 'muscat', 'qazvin', 'abu-dhabi', 'riyadh'];
+  const locations = ['dubai', 'tehran', 'muscat', 'qazvin', 'riyadh'];
   const params = [];
   for (const lang of Object.keys(languages)) {
     for (const slug of locations) {

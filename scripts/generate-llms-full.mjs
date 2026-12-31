@@ -10,7 +10,7 @@ const LOCALES = ["en", "fa", "ar"];
 const KEY_PAGES = {
   en: [
     // Money posts
-    "website-development-cost-calculator-guide-2026",
+    "website-development-costs",
     "website-speed-optimization-pricing-guide-2026",
     "wordpress-website-cost-guide-2026",
     "local-seo-services-guide-2026",
@@ -29,7 +29,7 @@ const KEY_PAGES = {
     "monthly-seo-report-template",
   ],
   fa: [
-    "website-development-cost-calculator-guide-2026",
+    "website-development-costs",
     "website-speed-optimization-pricing-guide-2026",
     "wordpress-website-cost-guide-2026",
     "local-seo-services-guide-2026",
@@ -42,7 +42,7 @@ const KEY_PAGES = {
     "monthly-seo-report-template",
   ],
   ar: [
-    "website-development-cost-calculator-guide-2026",
+    "website-development-costs",
     "website-speed-optimization-pricing-guide-2026",
     "wordpress-website-cost-guide-2026",
     "local-seo-services-guide-2026",

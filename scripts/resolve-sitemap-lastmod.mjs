@@ -184,7 +184,7 @@ langs.forEach((lang) => {
 });
 
 // 5. Service areas (preserve frozen qazvin clock; sync non-frozen cities with explicit dateModified)
-const areas = ["dubai", "riyadh", "abu-dhabi", "muscat", "tehran", "qazvin"];
+const areas = ["dubai", "riyadh", "muscat", "tehran", "qazvin"];
 const nonFrozenAreaDate =
   extractExplicitDateModified("src/pages/[lang]/service-areas/[slug].astro") ||
   getGitDate(["src/pages/[lang]/service-areas/[slug].astro"], "2026-08-18");

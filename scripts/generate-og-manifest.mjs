@@ -41,7 +41,7 @@ if (fs.existsSync(path.join(root, "public/images/og/consultation.webp"))) {
 }
 
 // 2. Service Areas
-const areas = ["dubai", "riyadh", "abu-dhabi", "muscat", "tehran", "qazvin"];
+const areas = ["dubai", "riyadh", "muscat", "tehran", "qazvin"];
 areas.forEach((a) => {
   if (
     fs.existsSync(path.join(root, `public/images/og/service-areas/${a}.webp`))

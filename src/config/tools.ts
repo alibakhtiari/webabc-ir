@@ -11,30 +11,12 @@ export interface ToolConfig {
 }
 
 export const toolConfigMap: Record<string, ToolConfig> = {
-  "base64-encoder": {
-    category: "DeveloperApplication",
-    related: [
-      { key: "tools.jsonFormatter", route: "json-formatter" },
-      { key: "qrGenerator", route: "qr-generator" },
-      { key: "slugGenerator", route: "slug-generator" },
-    ],
-    serviceSlug: "web-development",
-  },
-  "box-shadow-generator": {
-    category: "DesignApplication",
-    related: [
-      { key: "glassGen", route: "glassmorphism-generator" },
-      { key: "gradientGen", route: "css-gradient-generator" },
-      { key: "loremGenerator", route: "lorem-generator" },
-    ],
-    serviceSlug: "web-design",
-  },
   "color-contrast-checker": {
     category: "DesignApplication",
     related: [
-      { key: "glassGen", route: "glassmorphism-generator" },
-      { key: "boxShadow", route: "box-shadow-generator" },
-      { key: "gradientGen", route: "css-gradient-generator" },
+      { key: "readabilityChecker", route: "readability-checker" },
+      { key: "headlineAnalyzer", route: "headline-analyzer" },
+      { key: "socialPreview", route: "social-media-preview" },
     ],
     serviceSlug: "ui-ux-audit",
   },
@@ -47,15 +29,6 @@ export const toolConfigMap: Record<string, ToolConfig> = {
     ],
     serviceSlug: "web-development",
   },
-  "css-gradient-generator": {
-    category: "DesignApplication",
-    related: [
-      { key: "glassGen", route: "glassmorphism-generator" },
-      { key: "boxShadow", route: "box-shadow-generator" },
-      { key: "colorContrast", route: "color-contrast-checker" },
-    ],
-    serviceSlug: "web-design",
-  },
   "faq-generator": {
     category: "DeveloperApplication",
     related: [
@@ -64,15 +37,6 @@ export const toolConfigMap: Record<string, ToolConfig> = {
       { key: "tools.robotsGenerator", route: "robots-generator" },
     ],
     serviceSlug: "content-creation",
-  },
-  "glassmorphism-generator": {
-    category: "BusinessApplication",
-    related: [
-      { key: "gradientGen", route: "css-gradient-generator" },
-      { key: "boxShadow", route: "box-shadow-generator" },
-      { key: "colorContrast", route: "color-contrast-checker" },
-    ],
-    serviceSlug: "web-design",
   },
   // Headline Analyzer & SERP Preview Simulator: Unifies CTR headline scoring with pixel-accurate desktop and mobile Google SERP preview
   "headline-analyzer": {
@@ -86,15 +50,6 @@ export const toolConfigMap: Record<string, ToolConfig> = {
     ],
     serviceSlug: "content-creation",
   },
-  "json-formatter": {
-    category: "BusinessApplication",
-    related: [
-      { key: "base64", route: "base64-encoder" },
-      { key: "schemaGenerator", route: "schema-generator" },
-      { key: "qrGenerator", route: "qr-generator" },
-    ],
-    serviceSlug: "web-development",
-  },
   "keyword-density-analyzer": {
     category: "BusinessApplication",
     related: [
@@ -103,15 +58,6 @@ export const toolConfigMap: Record<string, ToolConfig> = {
       { key: "paaScraper", route: "paa-scraper" },
     ],
     serviceSlug: "content-creation",
-  },
-  "lorem-generator": {
-    category: "DesignApplication",
-    related: [
-      { key: "slugGenerator", route: "slug-generator" },
-      { key: "base64", route: "base64-encoder" },
-      { key: "qrGenerator", route: "qr-generator" },
-    ],
-    serviceSlug: "web-development",
   },
   "meta-generator": {
     category: "DeveloperApplication",
@@ -139,15 +85,6 @@ export const toolConfigMap: Record<string, ToolConfig> = {
       { key: "schemaGenerator", route: "schema-generator" },
     ],
     serviceSlug: "web-development",
-  },
-  "qr-generator": {
-    category: "UtilityApplication",
-    related: [
-      { key: "utmBuilder", route: "utm-builder" },
-      { key: "slugGenerator", route: "slug-generator" },
-      { key: "base64", route: "base64-encoder" },
-    ],
-    serviceSlug: "web-design",
   },
   "readability-checker": {
     category: "BusinessApplication",
@@ -181,7 +118,7 @@ export const toolConfigMap: Record<string, ToolConfig> = {
     related: [
       { key: "utmBuilder", route: "utm-builder" },
       { key: "headlineAnalyzer", route: "headline-analyzer" },
-      { key: "qrGenerator", route: "qr-generator" },
+      { key: "metaGenerator", route: "meta-generator" },
     ],
     serviceSlug: "seo",
   },
@@ -199,7 +136,7 @@ export const toolConfigMap: Record<string, ToolConfig> = {
     related: [
       { key: "socialPreview", route: "social-media-preview" },
       { key: "slugGenerator", route: "slug-generator" },
-      { key: "qrGenerator", route: "qr-generator" },
+      { key: "headlineAnalyzer", route: "headline-analyzer" },
     ],
     serviceSlug: "seo",
   },

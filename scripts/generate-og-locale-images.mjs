@@ -421,7 +421,7 @@ function collectCards(lang) {
     description: home.description,
   });
 
-  // 2. Tools (all 21, same slugs as the EN batch)
+  // 2. Tools (all 14, same slugs as the EN batch)
   const toolConfig = fs.readFileSync(
     path.join(ROOT, "src/config/tools.ts"),
     "utf8",

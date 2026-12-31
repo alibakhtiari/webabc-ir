@@ -122,12 +122,11 @@ const enHomeMd = `# WebABC — Premier Web Design, Custom Development & SEO Agen
 - **Enterprise SEO & AEO**: Technical site audits, Google Core Web Vitals optimization, entity-graph Schema.org structured data, and high-CTR snippet targeting.
 - **Local SEO & Middle East Growth**: Google Maps 3-Pack, local business directory management, and verified localized citations across the GCC and Iran.
 - **E-commerce & Web Applications**: Fast, high-conversion headless stores, custom checkout flows, and payment integrations.
-- **Free Developer & SEO Tools**: 21 zero-install client-side utilities including Headline Analyzer & SERP Preview, Website Cost Calculator, and Schema Generator.
+- **Free Developer & SEO Tools**: 14 zero-install client-side utilities including Headline Analyzer & SERP Preview, Website Cost Calculator, and Schema Generator.
 
 ## Geographic Service Hubs
 - **Dubai, UAE**: https://webabc.ir/en/service-areas/dubai/
 - **Riyadh, Saudi Arabia**: https://webabc.ir/en/service-areas/riyadh/
-- **Abu Dhabi, UAE**: https://webabc.ir/en/service-areas/abu-dhabi/
 - **Muscat, Oman**: https://webabc.ir/en/service-areas/muscat/
 - **Tehran, Iran**: https://webabc.ir/en/service-areas/tehran/
 - **Qazvin, Iran**: https://webabc.ir/en/service-areas/qazvin/
@@ -156,7 +155,7 @@ const faHomeMd = `# وب اِی‌بی‌سی (WebABC) — شرکت طراحی �
 - **سئو تخصصی و رشد ارگانیک**: سئو تکنیکال، لینک‌سازی اصولی، داده‌های ساختاریافته Schema.org و بهبود نرخ کلیک (CTR).
 - **سئو محلی و رتبه ۱ نقشه**: ثبت و رتبه‌گیری در Google Maps، نشان و بلد برای کسب‌وکارهای تهران، قزوین و منطقه خلیج فارس.
 - **طراحی فروشگاه اینترنتی**: پلتفرم‌های فروشگاهی سریع با تجربه کاربری روان و اتصال به درگاه‌های بانکی.
-- **ابزارهای آنلاین رایگان**: ۲۱ ابزار بدون نیاز به نصب شامل تحلیلگر تیتر سئو و پیش‌نمایش گوگل، ماشین‌حساب هزینه طراحی سایت و سازنده اسکیما.
+- **ابزارهای آنلاین رایگان**: ۱۴ ابزار بدون نیاز به نصب شامل تحلیلگر تیتر سئو و پیش‌نمایش گوگل، ماشین‌حساب هزینه طراحی سایت و سازنده اسکیما.
 
 ## دفاتر و مناطق تحت پوشش
 - **قزوین (دفتر مرکزی و شهرک‌های صنعتی کاسپین و لیا)**: https://webabc.ir/fa/service-areas/qazvin/
@@ -179,13 +178,12 @@ const arHomeMd = `# ويب إيه بي سي (WebABC) — تصميم وتطوير
 - **السيو والنمو العضوي**: تحسين البنية التقنية، البيانات المنظمة Schema.org، وتصدر نتائج محركات البحث والذكاء الاصطناعي.
 - **السيو المحلي وخرائط جوجل**: تصدر حزمة النتائج الثلاثية في خرائط Google وإدارة الملفات التجارية في الخليج.
 - **المتاجر الإلكترونية**: متاجر متكاملة وسريعة متوافقة مع بوابات الدفع المحلية.
-- **أدوات السيو والتطوير المجانية**: 21 أداة تفاعلية تشمل محلل عناوين السيو، حاسبة التكلفة، ومولد أكواد السكيما.
+- **أدوات السيو والتطوير المجانية**: 14 أداة تفاعلية تشمل محلل عناوين السيو، حاسبة التكلفة، ومولد أكواد السكيما.
 
 ## الأسواق الإقليمية
 - **دبي، الإمارات**: https://webabc.ir/ar/service-areas/dubai/
 - **الرياض، السعودية**: https://webabc.ir/ar/service-areas/riyadh/
 - **مسقط، عمان**: https://webabc.ir/ar/service-areas/muscat/
-- **أبوظبي، الإمارات**: https://webabc.ir/ar/service-areas/abu-dhabi/
 
 ## التواصل
 - **البريد الإلكتروني**: info@webabc.ir
@@ -225,11 +223,11 @@ const HUBS = [
     titleFa: "ابزارهای آنلاین رایگان سئو و توسعه وب",
     titleAr: "أدوات مجانية للمطورين والسيو",
     descEn:
-      "21 zero-install client-side utilities including Headline Analyzer & SERP Preview Simulator, Cost Calculator, Schema Generator, and Readability Checker.",
+      "14 zero-install client-side utilities including Headline Analyzer & SERP Preview Simulator, Cost Calculator, Schema Generator, and Readability Checker.",
     descFa:
-      "۲۱ ابزار آنلاین و رایگان شامل تحلیلگر تیتر سئو و پیش‌نمایش گوگل، ماشین‌حساب هزینه طراحی سایت، سازنده اسکیما و چکر خوانایی.",
+      "۱۴ ابزار آنلاین و رایگان شامل تحلیلگر تیتر سئو و پیش‌نمایش گوگل، ماشین‌حساب هزینه طراحی سایت، سازنده اسکیما و چکر خوانایی.",
     descAr:
-      "21 أداة تفاعلية مجانية تشمل محلل عناوين السيو، حاسبة تكلفة المواقع، ومولد ترميز السكيما.",
+      "14 أداة تفاعلية مجانية تشمل محلل عناوين السيو، حاسبة تكلفة المواقع، ومولد ترميز السكيما.",
   },
   {
     path: "portfolio",
@@ -364,7 +362,7 @@ for (const hub of HUBS) {
 }
 
 // 6. Regional service area cities
-const CITIES = ["dubai", "riyadh", "abu-dhabi", "muscat", "tehran", "qazvin"];
+const CITIES = ["dubai", "riyadh", "muscat", "tehran", "qazvin"];
 for (const city of CITIES) {
   const name = city.charAt(0).toUpperCase() + city.slice(1);
   const cityEn = `# Web Design & SEO Services in ${name}\n\n> Specialized localized web engineering, Core Web Vitals optimization, and Google Maps 3-Pack SEO in ${name}.\n\nVisit: https://webabc.ir/en/service-areas/${city}/\n`;

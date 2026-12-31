@@ -6,13 +6,13 @@
     "version": "1.1.0",
     "homepage": "https://webabc.ir/",
     "canonical": "https://webabc.ir/.well-known/ai-catalog.json",
-    "updated": "2026-12-20",
+    "updated": "2026-12-31",
     "locales": [
       "en",
       "fa",
       "ar"
     ],
-    "toolsCount": 21,
+    "toolsCount": 14,
     "servicesCount": 12,
     "enterpriseCount": 4
   },
@@ -131,34 +131,6 @@
         "d": "Create professional, GDPR and CCPA compliant privacy policies for your website. Protect your users and comply with legal requirements in just a few clicks."
       },
       {
-        "id": "glassmorphism-generator",
-        "slug": "glassmorphism-generator",
-        "title": "CSS Glassmorphism Generator – Blur & Backdrop UI Tool",
-        "description": "Generate modern CSS glassmorphism effects for your UI designs. Customize blur, opacity, and saturation to create beautiful glass-like components effortlessly.",
-        "category": "BusinessApplication",
-        "serviceSlug": "web-design",
-        "url": "https://webabc.ir/en/tools/glassmorphism-generator/",
-        "canonicalUrl": "https://webabc.ir/en/tools/glassmorphism-generator/",
-        "path": "/en/tools/glassmorphism-generator/",
-        "t": "CSS Glassmorphism Generator – Blur & Backdrop UI Tool",
-        "u": "/en/tools/glassmorphism-generator/",
-        "d": "Generate modern CSS glassmorphism effects for your UI designs. Customize blur, opacity, and saturation to create beautiful glass-like components effortlessly."
-      },
-      {
-        "id": "json-formatter",
-        "slug": "json-formatter",
-        "title": "Client-Side JSON Formatter, Minifier & Validator | WebABC",
-        "description": "Format, indent and minify raw JSON entirely inside your browser, with live validation that reports the exact syntax error. Your data never leaves the device.",
-        "category": "BusinessApplication",
-        "serviceSlug": "web-development",
-        "url": "https://webabc.ir/en/tools/json-formatter/",
-        "canonicalUrl": "https://webabc.ir/en/tools/json-formatter/",
-        "path": "/en/tools/json-formatter/",
-        "t": "Client-Side JSON Formatter, Minifier & Validator | WebABC",
-        "u": "/en/tools/json-formatter/",
-        "d": "Format, indent and minify raw JSON entirely inside your browser, with live validation that reports the exact syntax error. Your data never leaves the device."
-      },
-      {
         "id": "robots-generator",
         "slug": "robots-generator",
         "title": "Robots.txt Generator",
@@ -215,34 +187,6 @@
         "d": "Generate FAQPage JSON-LD and accessible HTML accordions from the same questions and answers. Edit the examples, then copy the code for your site."
       },
       {
-        "id": "base64-encoder",
-        "slug": "base64-encoder",
-        "title": "Base64 Encoder/Decoder",
-        "description": "Client-side string and asset Base64 converter.",
-        "category": "DeveloperApplication",
-        "serviceSlug": "web-development",
-        "url": "https://webabc.ir/en/tools/base64-encoder/",
-        "canonicalUrl": "https://webabc.ir/en/tools/base64-encoder/",
-        "path": "/en/tools/base64-encoder/",
-        "t": "Base64 Encoder/Decoder",
-        "u": "/en/tools/base64-encoder/",
-        "d": "Client-side string and asset Base64 converter."
-      },
-      {
-        "id": "box-shadow-generator",
-        "slug": "box-shadow-generator",
-        "title": "Box Shadow Generator",
-        "description": "Custom CSS shadow code design tool.",
-        "category": "DesignApplication",
-        "serviceSlug": "web-design",
-        "url": "https://webabc.ir/en/tools/box-shadow-generator/",
-        "canonicalUrl": "https://webabc.ir/en/tools/box-shadow-generator/",
-        "path": "/en/tools/box-shadow-generator/",
-        "t": "Box Shadow Generator",
-        "u": "/en/tools/box-shadow-generator/",
-        "d": "Custom CSS shadow code design tool."
-      },
-      {
         "id": "color-contrast-checker",
         "slug": "color-contrast-checker",
         "title": "WCAG 2.1 Color Contrast Checker – AA & AAA | WebABC",
@@ -257,34 +201,6 @@
         "d": "Check contrast against WCAG 2.1: pick text and background colors, swap them, and read the live ratio with AA and AAA pass or fail for normal and large text."
       },
       {
-        "id": "css-gradient-generator",
-        "slug": "css-gradient-generator",
-        "title": "CSS Gradient Generator – Linear & Radial CSS | WebABC",
-        "description": "Create crisp CSS gradients with our easy-to-use visual editor. Generate linear and radial gradients for your web projects and copy the code instantly.",
-        "category": "DesignApplication",
-        "serviceSlug": "web-design",
-        "url": "https://webabc.ir/en/tools/css-gradient-generator/",
-        "canonicalUrl": "https://webabc.ir/en/tools/css-gradient-generator/",
-        "path": "/en/tools/css-gradient-generator/",
-        "t": "CSS Gradient Generator – Linear & Radial CSS | WebABC",
-        "u": "/en/tools/css-gradient-generator/",
-        "d": "Create crisp CSS gradients with our easy-to-use visual editor. Generate linear and radial gradients for your web projects and copy the code instantly."
-      },
-      {
-        "id": "lorem-generator",
-        "slug": "lorem-generator",
-        "title": "Lorem Ipsum Generator – Custom UI Placeholder Text",
-        "description": "Generate customizable placeholder text for your design projects. Choose from classic Lorem Ipsum or fun, modern startup and designer themes for your layouts.",
-        "category": "DesignApplication",
-        "serviceSlug": "web-development",
-        "url": "https://webabc.ir/en/tools/lorem-generator/",
-        "canonicalUrl": "https://webabc.ir/en/tools/lorem-generator/",
-        "path": "/en/tools/lorem-generator/",
-        "t": "Lorem Ipsum Generator – Custom UI Placeholder Text",
-        "u": "/en/tools/lorem-generator/",
-        "d": "Generate customizable placeholder text for your design projects. Choose from classic Lorem Ipsum or fun, modern startup and designer themes for your layouts."
-      },
-      {
         "id": "meta-generator",
         "slug": "meta-generator",
         "title": "Meta Tag Generator",
@@ -297,20 +213,6 @@
         "t": "Meta Tag Generator",
         "u": "/en/tools/meta-generator/",
         "d": "Complete HTML head meta tags builder."
-      },
-      {
-        "id": "qr-generator",
-        "slug": "qr-generator",
-        "title": "Free QR Code Generator – Custom URL & vCard | WebABC",
-        "description": "Create custom QR codes for your URLs, text, or business contact information instantly. Download high-quality QR codes for your marketing materials today.",
-        "category": "UtilityApplication",
-        "serviceSlug": "web-design",
-        "url": "https://webabc.ir/en/tools/qr-generator/",
-        "canonicalUrl": "https://webabc.ir/en/tools/qr-generator/",
-        "path": "/en/tools/qr-generator/",
-        "t": "Free QR Code Generator – Custom URL & vCard | WebABC",
-        "u": "/en/tools/qr-generator/",
-        "d": "Create custom QR codes for your URLs, text, or business contact information instantly. Download high-quality QR codes for your marketing materials today."
       }
     ],
     "fa": [
@@ -441,34 +343,6 @@
         "d": "سازنده آنلاین سیاست حفظ حریم خصوصی (Privacy Policy) برای وب‌سایت. با وارد کردن اطلاعات کسب‌وکار، متن قانونی حقوق کاربر را تولید و برای سایت خود دریافت کنید."
       },
       {
-        "id": "glassmorphism-generator",
-        "slug": "glassmorphism-generator",
-        "title": "سازنده افکت گلس‌مورفیسم شیشه‌ای CSS",
-        "description": "سازنده آنلاین افکت شیشه‌ای (Glassmorphism) با کدهای CSS. با تنظیم تاری، شفافیت و رنگ، استایل‌های مدرن و خیره‌کننده برای رابط کاربری سایت خود طراحی و کپی کنید.",
-        "category": "BusinessApplication",
-        "serviceSlug": "web-design",
-        "url": "https://webabc.ir/fa/tools/glassmorphism-generator/",
-        "canonicalUrl": "https://webabc.ir/fa/tools/glassmorphism-generator/",
-        "path": "/fa/tools/glassmorphism-generator/",
-        "t": "سازنده افکت گلس‌مورفیسم شیشه‌ای CSS",
-        "u": "/fa/tools/glassmorphism-generator/",
-        "d": "سازنده آنلاین افکت شیشه‌ای (Glassmorphism) با کدهای CSS. با تنظیم تاری، شفافیت و رنگ، استایل‌های مدرن و خیره‌کننده برای رابط کاربری سایت خود طراحی و کپی کنید."
-      },
-      {
-        "id": "json-formatter",
-        "slug": "json-formatter",
-        "title": "فرمت‌ساز، زیباساز و اعتبارسنج آنلاین JSON | WebABC",
-        "description": "JSON خام را در مرورگر فرمت، فشرده و مرتب کنید و خطای نحوی را همراه با پیام دقیق آن ببینید؛ همه‌چیز روی دستگاه شما انجام می‌شود و داده‌ای ارسال نمی‌شود.",
-        "category": "BusinessApplication",
-        "serviceSlug": "web-development",
-        "url": "https://webabc.ir/fa/tools/json-formatter/",
-        "canonicalUrl": "https://webabc.ir/fa/tools/json-formatter/",
-        "path": "/fa/tools/json-formatter/",
-        "t": "فرمت‌ساز، زیباساز و اعتبارسنج آنلاین JSON | WebABC",
-        "u": "/fa/tools/json-formatter/",
-        "d": "JSON خام را در مرورگر فرمت، فشرده و مرتب کنید و خطای نحوی را همراه با پیام دقیق آن ببینید؛ همه‌چیز روی دستگاه شما انجام می‌شود و داده‌ای ارسال نمی‌شود."
-      },
-      {
         "id": "robots-generator",
         "slug": "robots-generator",
         "title": "سازنده Robots.txt و نقشه سایت",
@@ -511,34 +385,6 @@
         "d": "با وارد کردن پرسش و پاسخ، کد JSON-LD از نوع FAQPage و آکاردئون HTML بسازید. نمونه‌ها را ویرایش کنید و کد را در صفحه‌ای بگذارید که همان پاسخ‌ها را نشان می‌دهد."
       },
       {
-        "id": "base64-encoder",
-        "slug": "base64-encoder",
-        "title": "تبدیل عکس به Base64 و انکودر متون",
-        "description": "تبدیل آنلاین تصاویر به کدهای Data URL Base64 و رمزنگاری/رمزگشایی رشته‌های متنی.",
-        "category": "DeveloperApplication",
-        "serviceSlug": "web-development",
-        "url": "https://webabc.ir/fa/tools/base64-encoder/",
-        "canonicalUrl": "https://webabc.ir/fa/tools/base64-encoder/",
-        "path": "/fa/tools/base64-encoder/",
-        "t": "تبدیل عکس به Base64 و انکودر متون",
-        "u": "/fa/tools/base64-encoder/",
-        "d": "تبدیل آنلاین تصاویر به کدهای Data URL Base64 و رمزنگاری/رمزگشایی رشته‌های متنی."
-      },
-      {
-        "id": "box-shadow-generator",
-        "slug": "box-shadow-generator",
-        "title": "سازنده سایه باکس CSS و نیومورفیسم",
-        "description": "طراحی بصری و آنلاین انواع سایه‌های مدرن باکس CSS، افکت‌های نیومورفیسم و دریافت کدهای آماده.",
-        "category": "DesignApplication",
-        "serviceSlug": "web-design",
-        "url": "https://webabc.ir/fa/tools/box-shadow-generator/",
-        "canonicalUrl": "https://webabc.ir/fa/tools/box-shadow-generator/",
-        "path": "/fa/tools/box-shadow-generator/",
-        "t": "سازنده سایه باکس CSS و نیومورفیسم",
-        "u": "/fa/tools/box-shadow-generator/",
-        "d": "طراحی بصری و آنلاین انواع سایه‌های مدرن باکس CSS، افکت‌های نیومورفیسم و دریافت کدهای آماده."
-      },
-      {
         "id": "color-contrast-checker",
         "slug": "color-contrast-checker",
         "title": "ابزار سنجش کنتراست رنگ و دسترس‌پذیری وب (WCAG)",
@@ -553,34 +399,6 @@
         "d": "نسبت کنتراست رنگ‌ها را با WCAG 2.1 بسنجید: رنگ متن و پس‌زمینه را انتخاب کنید، جابه‌جا کنید و نسبت زنده را برای متن عادی و بزرگ با نتیجه AA و AAA ببینید."
       },
       {
-        "id": "css-gradient-generator",
-        "slug": "css-gradient-generator",
-        "title": "سازنده آنلاین گرادیانت CSS خطی و شعاعی | وب اِی‌بی‌سی",
-        "description": "ابزار حرفه‌ای برای ایجاد گرادیانت‌های زیبای CSS به صورت بصری و آنلاین. رنگ‌های دلخواه را ترکیب کنید و کدهای بهینه برای استایل‌دهی مدرن به سایت خود دریافت کنید.",
-        "category": "DesignApplication",
-        "serviceSlug": "web-design",
-        "url": "https://webabc.ir/fa/tools/css-gradient-generator/",
-        "canonicalUrl": "https://webabc.ir/fa/tools/css-gradient-generator/",
-        "path": "/fa/tools/css-gradient-generator/",
-        "t": "سازنده آنلاین گرادیانت CSS خطی و شعاعی | وب اِی‌بی‌سی",
-        "u": "/fa/tools/css-gradient-generator/",
-        "d": "ابزار حرفه‌ای برای ایجاد گرادیانت‌های زیبای CSS به صورت بصری و آنلاین. رنگ‌های دلخواه را ترکیب کنید و کدهای بهینه برای استایل‌دهی مدرن به سایت خود دریافت کنید."
-      },
-      {
-        "id": "lorem-generator",
-        "slug": "lorem-generator",
-        "title": "مولد آنلاین متن لورم ایپسوم فارسی و انگلیسی | WebABC",
-        "description": "مولد حرفه‌ای متن لورم ایپسوم با امکان سفارشی‌سازی تعداد پاراگراف‌ها و تم‌های مختلف. ابزاری سریع و کاربردی برای طراحان وب جهت تست چیدمان محتوا در پروژه‌ها.",
-        "category": "DesignApplication",
-        "serviceSlug": "web-development",
-        "url": "https://webabc.ir/fa/tools/lorem-generator/",
-        "canonicalUrl": "https://webabc.ir/fa/tools/lorem-generator/",
-        "path": "/fa/tools/lorem-generator/",
-        "t": "مولد آنلاین متن لورم ایپسوم فارسی و انگلیسی | WebABC",
-        "u": "/fa/tools/lorem-generator/",
-        "d": "مولد حرفه‌ای متن لورم ایپسوم با امکان سفارشی‌سازی تعداد پاراگراف‌ها و تم‌های مختلف. ابزاری سریع و کاربردی برای طراحان وب جهت تست چیدمان محتوا در پروژه‌ها."
-      },
-      {
         "id": "meta-generator",
         "slug": "meta-generator",
         "title": "مولد توضیحات متا و تگ‌های سئو",
@@ -593,20 +411,6 @@
         "t": "مولد توضیحات متا و تگ‌های سئو",
         "u": "/fa/tools/meta-generator/",
         "d": "ابزار آنلاین ساخت توضیحات متای استاندارد و تگ‌های هدر سئو. توضیحات جذاب و بهینه‌شده برای نتایج جستجو و شبکه‌های اجتماعی تولید کنید."
-      },
-      {
-        "id": "qr-generator",
-        "slug": "qr-generator",
-        "title": "سازنده رایگان کد QR آنلاین با دانلود فوری | WebABC",
-        "description": "ابزار رایگان ساخت کدهای QR سفارشی برای لینک، متن و اطلاعات تماس. با قابلیت تغییر رنگ و دانلود فوری، کدهای کیوآر اختصاصی خود را برای استفاده تجاری تولید کنید.",
-        "category": "UtilityApplication",
-        "serviceSlug": "web-design",
-        "url": "https://webabc.ir/fa/tools/qr-generator/",
-        "canonicalUrl": "https://webabc.ir/fa/tools/qr-generator/",
-        "path": "/fa/tools/qr-generator/",
-        "t": "سازنده رایگان کد QR آنلاین با دانلود فوری | WebABC",
-        "u": "/fa/tools/qr-generator/",
-        "d": "ابزار رایگان ساخت کدهای QR سفارشی برای لینک، متن و اطلاعات تماس. با قابلیت تغییر رنگ و دانلود فوری، کدهای کیوآر اختصاصی خود را برای استفاده تجاری تولید کنید."
       }
     ],
     "ar": [
@@ -737,34 +541,6 @@
         "d": "مولد سياسة الخصوصية المجاني من WebABC. أنشئ سياسة خصوصية احترافية ومتوافقة لموقعك الإلكتروني خلال دقائق لحماية بيانات المستخدمين وتعزيز الثقة والمصداقية."
       },
       {
-        "id": "glassmorphism-generator",
-        "slug": "glassmorphism-generator",
-        "title": "مولد تأثير الزجاج (Glassmorphism)",
-        "description": "مولد تأثير الزجاج (Glassmorphism) الاحترافي. أنشئ أكواد CSS حديثة وجذابة لواجهة المستخدم الخاصة بك مع التحكم الكامل في درجة الضبابية، الشفافية، والألوان.",
-        "category": "BusinessApplication",
-        "serviceSlug": "web-design",
-        "url": "https://webabc.ir/ar/tools/glassmorphism-generator/",
-        "canonicalUrl": "https://webabc.ir/ar/tools/glassmorphism-generator/",
-        "path": "/ar/tools/glassmorphism-generator/",
-        "t": "مولد تأثير الزجاج (Glassmorphism)",
-        "u": "/ar/tools/glassmorphism-generator/",
-        "d": "مولد تأثير الزجاج (Glassmorphism) الاحترافي. أنشئ أكواد CSS حديثة وجذابة لواجهة المستخدم الخاصة بك مع التحكم الكامل في درجة الضبابية، الشفافية، والألوان."
-      },
-      {
-        "id": "json-formatter",
-        "slug": "json-formatter",
-        "title": "منسق ومدقق أكواد JSON الفوري في المتصفح | WebABC",
-        "description": "نسّق JSON الخام وضغطه داخل متصفحك مع تحقق فوري يعرض رسالة الخطأ الدقيقة، ثم انسخ النسخة المنسّقة أو المصغّرة؛ كل عملية تتم على جهازك دون إرسال بياناتك.",
-        "category": "BusinessApplication",
-        "serviceSlug": "web-development",
-        "url": "https://webabc.ir/ar/tools/json-formatter/",
-        "canonicalUrl": "https://webabc.ir/ar/tools/json-formatter/",
-        "path": "/ar/tools/json-formatter/",
-        "t": "منسق ومدقق أكواد JSON الفوري في المتصفح | WebABC",
-        "u": "/ar/tools/json-formatter/",
-        "d": "نسّق JSON الخام وضغطه داخل متصفحك مع تحقق فوري يعرض رسالة الخطأ الدقيقة، ثم انسخ النسخة المنسّقة أو المصغّرة؛ كل عملية تتم على جهازك دون إرسال بياناتك."
-      },
-      {
         "id": "robots-generator",
         "slug": "robots-generator",
         "title": "منشئ Robots.txt وخريطة الموقع",
@@ -807,34 +583,6 @@
         "d": "أنشئ ترميز FAQPage بصيغة JSON-LD وأقسام HTML قابلة للطي من الأسئلة والأجوبة نفسها. عدّل الأمثلة وانسخ الكود إلى الصفحة التي تعرض تلك الإجابات."
       },
       {
-        "id": "base64-encoder",
-        "slug": "base64-encoder",
-        "title": "محول الصور والنصوص إلى Base64",
-        "description": "تحويل الصور إلى أكواد Data URL والتشفير وفك التشفير للنصوص عبر الإنترنت.",
-        "category": "DeveloperApplication",
-        "serviceSlug": "web-development",
-        "url": "https://webabc.ir/ar/tools/base64-encoder/",
-        "canonicalUrl": "https://webabc.ir/ar/tools/base64-encoder/",
-        "path": "/ar/tools/base64-encoder/",
-        "t": "محول الصور والنصوص إلى Base64",
-        "u": "/ar/tools/base64-encoder/",
-        "d": "تحويل الصور إلى أكواد Data URL والتشفير وفك التشفير للنصوص عبر الإنترنت."
-      },
-      {
-        "id": "box-shadow-generator",
-        "slug": "box-shadow-generator",
-        "title": "مولد ظلال CSS وتأثيرات Neumorphism",
-        "description": "تصميم ظلال العناصر وتأثيرات التصميم الحديثة بلغة CSS وتوليد الأكواد بشكل فوري.",
-        "category": "DesignApplication",
-        "serviceSlug": "web-design",
-        "url": "https://webabc.ir/ar/tools/box-shadow-generator/",
-        "canonicalUrl": "https://webabc.ir/ar/tools/box-shadow-generator/",
-        "path": "/ar/tools/box-shadow-generator/",
-        "t": "مولد ظلال CSS وتأثيرات Neumorphism",
-        "u": "/ar/tools/box-shadow-generator/",
-        "d": "تصميم ظلال العناصر وتأثيرات التصميم الحديثة بلغة CSS وتوليد الأكواد بشكل فوري."
-      },
-      {
         "id": "color-contrast-checker",
         "slug": "color-contrast-checker",
         "title": "فاحص تباين الألوان وإمكانية الوصول (WCAG)",
@@ -849,34 +597,6 @@
         "d": "اختبر تباين الألوان وفق WCAG 2.1: اختر لون النص والخلفية، بدّل بينهما، وشاهد النسبة المباشرة مع نتيجة النجاح أو الرسوب للنص العادي والكبير في مستويي AA وAAA."
       },
       {
-        "id": "css-gradient-generator",
-        "slug": "css-gradient-generator",
-        "title": "مولد تدرجات الألوان CSS الخطية والدائرية | WebABC",
-        "description": "مولد تدرج CSS المرئي من WebABC. أنشئ تدرجات ألوان (Gradient) مبهرة لموقعك بسهولة مع إمكانية نسخ الكود مباشرة لتعزيز جاذبية التصميم وتجربة المستخدم العصرية.",
-        "category": "DesignApplication",
-        "serviceSlug": "web-design",
-        "url": "https://webabc.ir/ar/tools/css-gradient-generator/",
-        "canonicalUrl": "https://webabc.ir/ar/tools/css-gradient-generator/",
-        "path": "/ar/tools/css-gradient-generator/",
-        "t": "مولد تدرجات الألوان CSS الخطية والدائرية | WebABC",
-        "u": "/ar/tools/css-gradient-generator/",
-        "d": "مولد تدرج CSS المرئي من WebABC. أنشئ تدرجات ألوان (Gradient) مبهرة لموقعك بسهولة مع إمكانية نسخ الكود مباشرة لتعزيز جاذبية التصميم وتجربة المستخدم العصرية."
-      },
-      {
-        "id": "lorem-generator",
-        "slug": "lorem-generator",
-        "title": "مولد نصوص لوريم إيبسوم (Lorem Ipsum) للتصميم | WebABC",
-        "description": "مولد نص لوريم إيبسوم (Lorem Ipsum) القابل للتخصيص. أنشئ نصوصاً بديلة احترافية لتصميماتك مع خيارات متعددة للسمات والفقرات لتسهيل عملية التنسيق الأولي للمواقع.",
-        "category": "DesignApplication",
-        "serviceSlug": "web-development",
-        "url": "https://webabc.ir/ar/tools/lorem-generator/",
-        "canonicalUrl": "https://webabc.ir/ar/tools/lorem-generator/",
-        "path": "/ar/tools/lorem-generator/",
-        "t": "مولد نصوص لوريم إيبسوم (Lorem Ipsum) للتصميم | WebABC",
-        "u": "/ar/tools/lorem-generator/",
-        "d": "مولد نص لوريم إيبسوم (Lorem Ipsum) القابل للتخصيص. أنشئ نصوصاً بديلة احترافية لتصميماتك مع خيارات متعددة للسمات والفقرات لتسهيل عملية التنسيق الأولي للمواقع."
-      },
-      {
         "id": "meta-generator",
         "slug": "meta-generator",
         "title": "مولد وصف الميتا وعلامات السيو",
@@ -889,20 +609,6 @@
         "t": "مولد وصف الميتا وعلامات السيو",
         "u": "/ar/tools/meta-generator/",
         "d": "أداة إنشاء وصف الميتا وعلامات Head للمواقع. قم بتوليد أوصاف ميتا محسّنة ومقتطفات Open Graph احترافية لتحسين جاذبية صفحاتك ومعدل النقر."
-      },
-      {
-        "id": "qr-generator",
-        "slug": "qr-generator",
-        "title": "مولد رموز الاستجابة السريعة (QR Code) مجاناً | WebABC",
-        "description": "منشئ رموز QR المخصصة من WebABC. أنشئ أكواد QR للروابط والنصوص والبيانات التجارية بسهولة مع إمكانية التحميل الفوري بصيغة عالية الجودة وتخصيص الألوان.",
-        "category": "UtilityApplication",
-        "serviceSlug": "web-design",
-        "url": "https://webabc.ir/ar/tools/qr-generator/",
-        "canonicalUrl": "https://webabc.ir/ar/tools/qr-generator/",
-        "path": "/ar/tools/qr-generator/",
-        "t": "مولد رموز الاستجابة السريعة (QR Code) مجاناً | WebABC",
-        "u": "/ar/tools/qr-generator/",
-        "d": "منشئ رموز QR المخصصة من WebABC. أنشئ أكواد QR للروابط والنصوص والبيانات التجارية بسهولة مع إمكانية التحميل الفوري بصيغة عالية الجودة وتخصيص الألوان."
       }
     ]
   },

@@ -115,10 +115,10 @@ check("public/ai-catalog.json exists", fs.existsSync(aiCatalogPath));
 if (fs.existsSync(aiCatalogPath)) {
   const catalog = JSON.parse(fs.readFileSync(aiCatalogPath, "utf8"));
   check(
-    "ai-catalog.json lists 21 tools across en/fa/ar",
-    catalog.tools?.en?.length === 21 &&
-      catalog.tools?.fa?.length === 21 &&
-      catalog.tools?.ar?.length === 21,
+    "ai-catalog.json lists 14 tools across en/fa/ar",
+    catalog.tools?.en?.length === 14 &&
+      catalog.tools?.fa?.length === 14 &&
+      catalog.tools?.ar?.length === 14,
   );
 }
 

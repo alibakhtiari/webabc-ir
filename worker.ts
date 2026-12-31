@@ -115,9 +115,12 @@ export const STATIC_REDIRECTS: Record<string, string> = {
   "/en/blog/best-seo-tools-2025": "/en/blog/best-seo-tools/",
   "/fa/blog/best-seo-tools-2025": "/fa/blog/best-seo-tools/",
   "/ar/blog/best-seo-tools-2025": "/ar/blog/best-seo-tools/",
-  "/en/blog/mobile-first-design-2025": "/en/blog/mobile-first-design/",
-  "/fa/blog/mobile-first-design-2025": "/fa/blog/mobile-first-design/",
-  "/ar/blog/mobile-first-design-2025": "/ar/blog/mobile-first-design/",
+  "/en/blog/mobile-first-design-2025":
+    "/en/blog/mobile-first-web-design-guide-2026/",
+  "/fa/blog/mobile-first-design-2025":
+    "/fa/blog/mobile-first-web-design-guide-2026/",
+  "/ar/blog/mobile-first-design-2025":
+    "/ar/blog/mobile-first-web-design-guide-2026/",
   "/en/blog/web-design-trends-2025": "/en/blog/web-design-trends/",
   "/fa/blog/web-design-trends-2025": "/fa/blog/web-design-trends/",
   "/ar/blog/web-design-trends-2025": "/ar/blog/web-design-trends/",
@@ -136,7 +139,74 @@ export const STATIC_REDIRECTS: Record<string, string> = {
   "/en/blog/seo-title-optimization-guide": "/en/tools/headline-analyzer/",
   "/fa/blog/seo-title-optimization-guide": "/fa/tools/headline-analyzer/",
   "/ar/blog/seo-title-optimization-guide": "/ar/tools/headline-analyzer/",
+
+  // Dec 31 dead-weight consolidation (301 single-hop to canonical winners)
+  "/en/blog/how-much-does-a-website-cost-2026":
+    "/en/blog/website-development-costs/",
+  "/fa/blog/how-much-does-a-website-cost-2026":
+    "/fa/blog/website-development-costs/",
+  "/ar/blog/how-much-does-a-website-cost-2026":
+    "/ar/blog/website-development-costs/",
+  "/en/blog/website-development-cost-guide-2026":
+    "/en/blog/website-development-costs/",
+  "/fa/blog/website-development-cost-guide-2026":
+    "/fa/blog/website-development-costs/",
+  "/ar/blog/website-development-cost-guide-2026":
+    "/ar/blog/website-development-costs/",
+  "/en/blog/website-development-cost-calculator-guide-2026":
+    "/en/tools/cost-calculator/",
+  "/fa/blog/website-development-cost-calculator-guide-2026":
+    "/fa/tools/cost-calculator/",
+  "/ar/blog/website-development-cost-calculator-guide-2026":
+    "/ar/tools/cost-calculator/",
+  "/en/blog/wordpress-vs-custom-development":
+    "/en/blog/wordpress-vs-custom-development-guide-2026/",
+  "/fa/blog/wordpress-vs-custom-development":
+    "/fa/blog/wordpress-vs-custom-development-guide-2026/",
+  "/ar/blog/wordpress-vs-custom-development":
+    "/ar/blog/wordpress-vs-custom-development-guide-2026/",
+  "/en/blog/mobile-first-design":
+    "/en/blog/mobile-first-web-design-guide-2026/",
+  "/fa/blog/mobile-first-design":
+    "/fa/blog/mobile-first-web-design-guide-2026/",
+  "/ar/blog/mobile-first-design":
+    "/ar/blog/mobile-first-web-design-guide-2026/",
+  "/en/blog/digital-marketing-strategies":
+    "/en/blog/digital-marketing-roi-guide-2026/",
+  "/fa/blog/digital-marketing-strategies":
+    "/fa/blog/digital-marketing-roi-guide-2026/",
+  "/ar/blog/digital-marketing-strategies":
+    "/ar/blog/digital-marketing-roi-guide-2026/",
+  "/en/tools/glassmorphism-generator": "/en/tools/",
+  "/fa/tools/glassmorphism-generator": "/fa/tools/",
+  "/ar/tools/glassmorphism-generator": "/ar/tools/",
+  "/en/tools/json-formatter": "/en/tools/schema-generator/",
+  "/fa/tools/json-formatter": "/fa/tools/schema-generator/",
+  "/ar/tools/json-formatter": "/ar/tools/schema-generator/",
+  "/en/service-areas/abu-dhabi": "/en/service-areas/dubai/",
+  "/fa/service-areas/abu-dhabi": "/fa/service-areas/dubai/",
+  "/ar/service-areas/abu-dhabi": "/ar/service-areas/dubai/",
 };
+
+// Retired off-topic utility tools that return 410 Gone so search engines
+// de-index them rapidly without soft-404 redirect signals.
+export const GONE_PATHS = new Set<string>([
+  "/en/tools/base64-encoder",
+  "/fa/tools/base64-encoder",
+  "/ar/tools/base64-encoder",
+  "/en/tools/box-shadow-generator",
+  "/fa/tools/box-shadow-generator",
+  "/ar/tools/box-shadow-generator",
+  "/en/tools/css-gradient-generator",
+  "/fa/tools/css-gradient-generator",
+  "/ar/tools/css-gradient-generator",
+  "/en/tools/lorem-generator",
+  "/fa/tools/lorem-generator",
+  "/ar/tools/lorem-generator",
+  "/en/tools/qr-generator",
+  "/fa/tools/qr-generator",
+  "/ar/tools/qr-generator",
+]);
 
 // ---------------------------------------------------------------------------
 // acceptmarkdown.com RFC 9110 content negotiation helpers
@@ -484,6 +554,19 @@ export default {
       url.pathname.length > 1 && url.pathname.endsWith("/")
         ? url.pathname.slice(0, -1)
         : url.pathname;
+    if (GONE_PATHS.has(barePath)) {
+      const headers = withSecurityHeaders(
+        new Headers({
+          "Content-Type": "text/plain; charset=utf-8",
+          "X-Robots-Tag": "noindex, nofollow",
+          "Cache-Control": "public, max-age=86400",
+        }),
+      );
+      return new Response(
+        "410 Gone\n\nThis retired utility tool has been permanently removed. Explore active WebABC SEO tools at https://webabc.ir/en/tools/\n",
+        { status: 410, statusText: "Gone", headers },
+      );
+    }
     const redirectTarget =
       STATIC_REDIRECTS[barePath] || STATIC_REDIRECTS[url.pathname];
     if (redirectTarget) {

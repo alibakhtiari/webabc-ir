@@ -38,7 +38,7 @@
 - [SEO Headline Analyzer & SERP Preview Simulator](https://webabc.ir/en/tools/headline-analyzer/): Score headlines for emotional impact, power words, character length, Google CTR, and simulate pixel-accurate desktop and mobile SERP previews with rich snippets.
 - [Schema Markup Generator (JSON-LD)](https://webabc.ir/en/tools/schema-generator/): Generate valid JSON-LD structured data for Local Business, Articles, FAQs, Products, and Organizations to boost rich search snippets.
 - [FAQ Schema Generator – Free FAQPage JSON-LD Schema Maker](https://webabc.ir/en/tools/faq-generator/): Generate FAQPage JSON-LD and accessible HTML accordions from the same questions and answers. Edit the examples, then copy the code for your site.
-- [AI Catalog & Service Manifest](https://webabc.ir/ai-catalog.json): Machine-readable JSON catalog of 21 interactive utilities and 12 digital agency services.
+- [AI Catalog & Service Manifest](https://webabc.ir/ai-catalog.json): Machine-readable JSON catalog of 14 interactive utilities and 12 digital agency services.
 - [Portfolio Directory](https://webabc.ir/en/portfolio/): Case studies highlighting client growth, technology stack implementation, and ROI.
 - [Insights & Blog](https://webabc.ir/en/blog/): In-depth articles on SEO, modern Astro web development, and digital marketing strategies.
 - [Schema Markup & JSON-LD Guide 2026: Entity SEO & AEO](https://webabc.ir/en/blog/schema-markup-json-ld-seo-guide-2026/): Implement Schema.org JSON-LD in 2026: build connected @id entity graphs, validate FAQPage and Service markup, and earn Google and AI search citations.
@@ -84,110 +84,129 @@
 # Key page bodies (markdown, frontmatter stripped)
 
 
-## /en/blog/website-development-cost-calculator-guide-2026/
+## /en/blog/website-development-costs/
 
-A cost calculator sits between a vague brief and a formal quote: you enter what you know about the project, and it returns a market-rate band you can hold against agency proposals. This guide covers the mechanics: what the tool actually computes, the formulas behind each term, the inputs you must gather first, and the checks that catch an estimate built on bad assumptions.
+How a website is priced matters as much as what it costs, and the headline number is only part of it: hosting, domain, SSL, updates, and security monitoring sit outside most build quotes. Fixed price, time-and-materials, and retainer contracts distribute risk differently, one pushes overruns onto the vendor, one leaves them with you, one buys continuing capacity, so choose the model before comparing quotes.
 
-For price bands by site type, see the head guide on [website cost in 2026](/en/blog/how-much-does-a-website-cost-2026/). For what each line of a quote buys in engineering effort, see [website cost drivers](/en/blog/website-development-cost-guide-2026/). This page is about calculating the number yourself, before anyone quotes you.
+## What Are the Main Website Pricing Models?
 
-## 1. What Does a Website Cost Calculator Actually Calculate?
+The three main website pricing models are fixed-price, time-and-materials, and retainer. Fixed price sells a defined outcome for an agreed sum, time-and-materials sells capacity billed as work happens, and a retainer sells reserved availability over months. Hybrid variants combine them, but nearly every website contract you are offered resolves to one of these three.
 
-A website cost calculator converts four inputs, platform choice, unique template count, design depth, and feature list, into a price band. It does not guess a number: it estimates the effort those inputs require, prices that effort at market rates for the scope, then adds the recurring costs that start after launch.
+| Model              | How you pay                            | Overrun risk sits with | Fits best when                        | Watch for                        |
+| ------------------ | -------------------------------------- | ---------------------- | ------------------------------------- | -------------------------------- |
+| Fixed price        | One agreed sum, usually by milestone   | Vendor                 | Scope is written and stable           | Change orders, hidden exclusions |
+| Time-and-materials | Actual hours or days at an agreed rate | Client                 | Scope is genuinely uncertain          | Scope drift, no cap              |
+| Retainer           | Recurring fee for a block of capacity  | Shared                 | Work continues after launch           | Unused hours, vague reporting    |
+| Hybrid             | Phases priced under different models   | Split per phase        | Discovery is open, build is definable | Unclear phase boundaries         |
 
-Underneath, a calculator is an opinionated model of how development work accumulates. Each input maps to design, engineering, content entry, and QA effort, and each kind of effort carries a rate appropriate to the type of firm doing it. Change one input and the band moves by a predictable amount, which is why the tool compares scopes well even though it cannot predict your final invoice.
+## Which Pricing Model Fits Your Project?
 
-What it cannot do is price a brief you have not written. "A small business site" returns the widest band the model can produce; "eight templates, WooCommerce, two languages, one CRM integration" narrows it sharply. The calculator measures the quality of your inputs as much as it measures the market.
+Choose fixed price when the scope is written and unlikely to change, time-and-materials when the path is genuinely uncertain, and a retainer when work continues after launch without a defined end. If you cannot state the feature list on a page, fixed price will price your uncertainty as contingency: and you will pay for it through change orders.
 
-## 2. The Formula Behind the Estimate
+| Situation                                               | Model that fits                          | Why                                                 |
+| ------------------------------------------------------- | ---------------------------------------- | --------------------------------------------------- |
+| Known page list, standard features, fixed budget        | Fixed price                              | Certainty is worth more than flexibility here       |
+| Features still being validated, APIs unclear            | Time-and-materials with a cap            | You pay for learning instead of guessed contingency |
+| Complex build with an unclear middle                    | Fixed discovery, then time-and-materials | Scope gets written before it gets priced            |
+| Live site with steady small changes                     | Retainer                                 | Capacity on tap beats repeated one-off quotes       |
+| Build now, improve continuously                         | Fixed build plus care retainer           | Launch and upkeep handled by the same team          |
+| Internal team owns content, needs occasional build help | Time-and-materials                       | You buy exactly the hours you use                   |
 
-The formula behind a credible calculator is additive: base build, plus design depth, plus per-layout work, plus feature add-ons, plus language lines, plus first-year running costs. Every term corresponds to a line on the eventual invoice, which is why a formula you can inspect beats a single number you cannot.
+Ask one question before accepting any of them: who pays if the work takes longer than expected? The answer tells you which party has motivated the assumptions in the quote, which is the practical difference between models.
 
-1. **Base build.** Platform setup: theme installation and configuration for a CMS project, or scaffolding, content model, and deployment for a custom build. This term sets the floor and rarely moves once the platform is chosen.
-2. **Design depth.** Template adaptation adds a small term. Custom UI/UX adds wireframes, a Figma prototype, a design system, and review rounds: the largest single swing in most estimates.
-3. **Per-layout work.** Unique templates multiplied by build and QA effort. Pages that reuse a template add content entry; pages that need a new layout add design and engineering.
-4. **Feature add-ons.** Each integration, payments, booking, membership login, CRM sync, SMS, shipping, priced on its own line, because each carries implementation and testing effort independent of page count.
-5. **Language and region lines.** hreflang, sitemaps per language, RTL and LTR layout QA, translated slugs, and localized schema. Every additional language repeats part of the review pass.
-6. **Performance and SEO.** Core Web Vitals work, image pipeline, caching, structured data, and search architecture. Cheap to include during the build, expensive to retrofit.
-7. **Year-one running costs.** Hosting and CDN, license renewals, maintenance, and content support: the term most calculators omit and most buyers discover second.
+## What Still Drives the Price Inside Any Model
 
-## 3. The Inputs to Gather Before You Calculate
+Platform choice, page count, special features, and design depth set the price inside every model. They determine how much work exists; the model only decides how it is packaged and who absorbs the overrun. A fixed quote and a time-and-materials estimate built on the same four inputs should land near each other: when they do not, the assumptions differ.
 
-Gather seven inputs before you calculate: site type, unique template count, design depth decision, ranked feature list, languages and currencies, content ownership, and launch window. A calculator run on a vague brief returns a vague band, because the accuracy of the number cannot exceed the accuracy of what you typed in.
+### 1. Platform Choice
 
-1. **Site type and platform.** Brochure, corporate, ecommerce, or application: then WordPress, Shopify, or custom. This fixes the base build term.
-2. **Unique template count.** Group pages that share a structure and count the groups. Getting this wrong shifts the estimate more than any other input.
-3. **Design depth.** Decide honestly between template adaptation and custom UI/UX. If you want a design system and prototypes, select custom; do not price custom and then ask for it in round three.
-4. **Ranked feature list.** Must-have against nice-to-have for payments, booking, CRM, ERP, SMS, shipping, and membership. Unranked lists force the calculator to assume everything.
-5. **Languages, currencies, and markets.** Each language and currency combination adds review and localization work, plus hreflang and schema per locale.
-6. **Content ownership.** Who writes the copy, supplies product data, and edits images. Unassigned content is a schedule risk that no band can price for you.
-7. **Launch window.** A fixed external date constrains sequencing. Enter it so the estimate reflects the team shape the schedule needs, not the cheapest one.
+- **WordPress**: economical and quick setup for standard business portfolios, blogs, and stores with typical [e-commerce](/en/services/ecommerce/) needs. Lower upfront cost, but ongoing plugin and theme licensing, plus more frequent maintenance, over the site's lifetime.
+- **Custom Coding (Next.js/Astro)**: a higher upfront investment in exchange for a faster, more secure, and more precisely-built application with no dependency on third-party plugins that can break with an update. This usually pays off for sites with real scale, unique functionality, or performance requirements that a CMS architecture can't meet.
 
-## 4. The 2026 Benchmark Bands
+Neither option is objectively "better": the right one depends on your catalog size, content update frequency, and how custom your functional requirements actually are.
 
-In 2026 a corporate brochure site on optimized WordPress runs $750–$1,800 over two to three weeks, a high-performance custom Astro or Next.js build $1,800–$4,500, a standard WooCommerce store $1,500–$3,500, an enterprise ecommerce build $4,500–$12,000+, and a custom SaaS or web application $3,500–$10,000+.
+### 2. Page Count
 
-| Project Scope                     | Tech Stack                       | Typical Price (USD) | GCC / Regional Range                      | Timeline   |
-| :-------------------------------- | :------------------------------- | :------------------ | :---------------------------------------- | :--------- |
-| **Corporate / Brochure Site**     | Optimized WordPress / Tailwind   | $750 – $1,800       | 300 – 700 OMR / 2,800 – 6,500 AED         | 2–3 Weeks  |
-| **High-Performance Custom Site**  | Astro / Next.js / React          | $1,800 – $4,500     | 700 – 1,750 OMR / 6,500 – 16,500 AED      | 3–5 Weeks  |
-| **Standard E-Commerce Store**     | Custom WooCommerce               | $1,500 – $3,500     | 600 – 1,350 OMR / 5,500 – 12,800 AED      | 3–4 Weeks  |
-| **Enterprise E-Commerce**         | Headless Shopify / Custom Node   | $4,500 – $12,000+   | 1,750 – 4,600+ OMR / 16,500 – 44,000+ AED | 6–10 Weeks |
-| **Custom SaaS / Web Application** | Full-Stack React / Python / Node | $3,500 – $10,000+   | 1,350 – 3,850+ OMR / 12,800 – 36,000+ AED | 5–8 Weeks  |
+Every unique page layout adds design mockup hours and coding hours, on top of content writing if you need that too. A 5-page brochure site and a 40-page site with unique templates for services, locations, and case studies are fundamentally different projects, even on the same platform: and under a fixed-price contract, every unbudgeted layout becomes a change order.
 
-Read each row as scope plus schedule, not as a menu price. The GCC column quotes the same scope in regional currencies, so a row that looks expensive in dirhams or rials is the same work as its USD neighbour. Bands assume professional delivery with responsive QA and basic on-page SEO; third-party SaaS subscriptions, ad spend, and content production sit outside them.
+### 3. Special Features
 
-## 5. Worked Examples: Two Scopes Through the Formula
+Add-ons like multi-language support (with real RTL/LTR layout work, not just translated text), custom database-backed features, secure member portals, booking systems, or payment integrations each scale development time independently of page count. A simple 10-page site with a complex booking system can cost more than a 30-page site with none of that.
 
-A five-page service business with template design and one booking integration lands in the corporate brochure row, near the middle of $750–$1,800. A twenty-template multilingual retailer with carrier shipping APIs and a headless storefront lands in the enterprise ecommerce row, near $4,500–$12,000+. The formula accounts for the gap term by term.
+### 4. Design Depth
 
-**Scenario A: local service company, five pages.** Platform is a configured CMS, so the base build term is small. Design depth is template adaptation, and the five pages share two layouts, so per-layout work stays light. The single booking integration adds one feature line, and there are no languages to add. Nothing else moves the number, which is why this row sits at the bottom of the table.
+A template-based design with light customization costs far less than fully custom UI/UX work, wireframing, and design iteration. The tradeoff is brand differentiation: heavily templated sites tend to look like every other site built on the same theme.
 
-**Scenario B, regional retailer, twenty templates.** The base build switches to a headless storefront with a custom content model. Custom design depth applies, and twenty templates each need build and QA passes. Carrier shipping APIs, payment gateways, and inventory sync add several feature lines; two languages and two currencies add localization and review passes; large catalogs add performance work. Illustrative scenarios, not client results, but every term above is one you can point at in a scope document.
+## Fixed-Price Projects: What You Buy and What You Risk
 
-## 6. Total Cost of Ownership: The Second Formula
+A fixed-price contract sells a defined outcome for an agreed sum: scope, deliverables, and acceptance criteria are written down, and the price does not move unless the scope does. You get budget certainty from the first day, the vendor carries overrun risk, and that trade is exactly why fixed price demands a written scope and a change-order process.
 
-The second formula runs annually after launch: hosting and CDN, license renewals, maintenance and security patches, then content and SEO work. A calculator that stops at the build price gives you the smallest number on the page and the largest surprise in year two, so evaluate every estimate against this line as well.
+Typical mechanics:
 
-1. **Cloud hosting and CDN delivery:** $50 – $300/year for fast, secure edge servers.
-2. **Maintenance and security patches:** proactive core, theme, and plugin updates: explore our [Website Maintenance Services](/en/services/website-maintenance/).
-3. **Copywriting and visual assets:** professional SEO content creation and branding photography, needed again every time the offer changes.
-4. **Ongoing SEO strategy:** building topical authority and earning links, which is how a launched site keeps earning its traffic.
+1. A deposit at contract signing.
+2. Milestone payments tied to deliverables such as design approval or staging launch.
+3. A final payment on acceptance.
 
-Add these four lines to the build band, then compare proposals on two-year totals rather than day-one prices. A cheaper build sitting on expensive hosting and frequent fixes is the classic way a good first number becomes a bad second year.
+What you receive in exchange for certainty is constraint: new ideas during the build become change orders rather than small adjustments, so the contract should define how many revision rounds each phase includes.
 
-## 7. Why a Calculator and an Agency Quote Differ
+Fixed price fits brochure sites, marketing sites with a known page list, and stores with a settled feature set. It fits poorly when requirements are still being discovered, because the vendor will price your uncertainty as contingency, and contingency is not refundable when the surprises do not appear.
 
-A gap between your calculated band and a written quote is normal and usually traces to one of three causes: different assumptions about template count, different inclusions such as copywriting or performance work, or a different rate applied to the same scope. Ask which input the agency assumed: the answer usually explains the gap in one sentence.
+### Fixed-Price Failure Modes
 
-Reconcile the two the way an auditor would. Put your inputs next to the quote's stated assumptions and compare them line by line: templates, revision rounds, integrations, languages, content pages. Where the quote includes something your calculation excluded, photography, schema work, a second language, the higher number is correct and your inputs were incomplete. Where the quote includes nothing extra but still sits well above the band, the difference is rate or contingency, and it is negotiable.
+A vague scope signed at a low number is the common one: the vendor underpriced assumptions nobody wrote down, then recovers margin through change orders or quietly reduced quality. Ask for the scope schedule before the price, and treat any fixed quote without stated template counts, revision rounds, and exclusions as an estimate wearing a contract's clothes.
 
-Quote below the band deserves the same scrutiny. A proposal far under the market rate for a defined scope usually means an unstated exclusion, optimistic hours, or work that will be renegotiated mid-project. Ask what the number assumes rather than celebrating it.
+## Time-and-Materials: Buying Capacity Instead of an Outcome
 
-## 8. How to Sanity-Check the Output
+Time-and-materials bills the work as it happens, hours or days at an agreed rate, so the final cost depends on how long it takes. You get flexibility and can steer as you learn; the vendor carries no overrun risk, which makes a visible backlog, weekly reporting, and a cap the three controls that keep the total honest.
 
-Check any estimate against the benchmark band for its site type, the itemization behind it, and the assumptions stated as counts. A result delivered as one number with no breakdown is a price, not a calculation: and a price without stated assumptions is the one that moves halfway through the project.
+This model fits genuinely uncertain work: portal development, integrations whose APIs are still unclear, and projects where discovery will change the plan. It also fits teams that intend to make decisions during the build rather than in a lengthy approval process beforehand.
 
-Red flags worth stopping for:
+**Controls that belong in the contract.** A not-to-exceed figure or a monthly budget cap; weekly time reports against the backlog; backlog items ordered by priority so cuts land on the least valuable work; and a named decision maker on your side, because idle waiting time is still billed. Without those, flexibility becomes open-ended spending.
 
-- **One figure, no range.** Development has contingency by nature; a single number hides who absorbs it.
-- **No template count.** Without it, nobody can tell whether the quote assumed three layouts or thirteen.
-- **No exclusions.** Photography, copy, stock assets, and third-party subscriptions should be named as out of scope, not left silent.
-- **Running costs missing.** If hosting, licenses, and maintenance are absent, ask for the annual figure before you sign.
-- **No timeline.** A band without a schedule cannot be checked against your launch window or your team's availability.
-- **Regional rates ignored.** Teams in different markets price the same scope differently; an estimate that ignores your delivery market is a template, not a model.
+### Time-and-Materials Failure Modes
 
-## 9. Run Your Own Numbers
+Scope drift is the classic one: small requests accumulate because none of them individually looks expensive. The countermeasure is a written definition of done per item: what must be demonstrable before an item can be closed and the next one started.
 
-Open the free [Website Cost Calculator](/en/tools/cost-calculator/), choose the site architecture, set page and template counts, configure features and languages, and read an itemized band immediately: no discovery call and no wait inside a sales cycle. Take that band and your input list into every agency conversation that follows.
+## Retainers: Reserved Capacity After Launch
 
-Two tools support the drafting stage:
+A retainer buys ongoing capacity, a block of design, development, or maintenance time each month for a recurring fee, rather than a project with an end date. It fits post-launch work: platform updates, small features, content support, monitoring, and the queue of improvements that every live site accumulates.
 
-- Draft headline and meta text with the [SEO Title Checker](/en/tools/headline-analyzer/) and confirm how the result renders in search with the [SERP Preview](/en/tools/headline-analyzer/) view, so content review does not become the bottleneck after the build starts.
-- Scope the performance and SEO line properly with our [web development](/en/services/web-development/) team: it is the term most often omitted and the most expensive to retrofit.
+Common inclusions are core and plugin updates, backups and uptime monitoring, security patching, and a share of development hours for changes. Anything larger than the monthly block is quoted as a project on top, which is the arrangement most agencies default to once a build is delivered.
 
-When your band is set and your inputs are written down, [contact WebABC](/en/contact/) for an itemized proposal that quotes your scope line by line instead of re-estimating it from scratch.
+Retainers suit sites that change often, active catalogs, regular campaigns, ongoing content, and teams without an internal developer. They suit a static brochure site poorly: if the block repeatedly goes unused, you are paying for availability you did not need, and a pay-as-you-go arrangement would cost less.
 
-Primary technical standards referenced: [Google SEO Guide for Web Developers](https://developers.google.com/search/docs/fundamentals/get-started-developers) and [Google Web Vitals Standards](https://web.dev/articles/vitals).
+### How to Judge a Retainer
+
+Ask what happens to unused hours, what the reporting shows each month, and how quickly a retainer request is picked up. Usage is the only honest measure: a cheap retainer that sits idle is waste, and an expensive one your team loads up every month is doing its job.
+
+## Hybrid and Milestone-Based Variants
+
+Most real contracts are hybrids: a fixed-price discovery phase followed by a time-and-materials build, fixed milestones under a not-to-exceed cap, or a fixed build wrapped in a monthly care retainer. Hybrids work when each phase's risk sits with the party that controls it: scope risk during discovery, capacity risk during build.
+
+- **Fixed discovery, open build.** You buy a written scope and prototype first, then price the build against real findings. The most reliable option when the brief is genuinely unfinished.
+- **Milestones with a cap.** Payment is fixed per milestone but total billing stops at an agreed ceiling. Combines budget certainty with a genuine stop point.
+- **Build plus care retainer.** The project ends with a maintenance and improvement block already contracted, so post-launch fixes are not renegotiated under time pressure.
+- **Phased fixed price.** Each phase, design, build, launch, priced separately, so you can stop or re-plan between phases instead of committing to everything at once.
+
+## Costs Quotes Often Leave Out
+
+Every pricing model prices the build, not the running of it: hosting, domain and SSL, software updates, security monitoring and periodic content refreshes land outside the fixed price, outside the time-and-materials scope, and outside the retainer unless the contract says otherwise. Budget them as a separate column from day one.
+
+A site that launches perfectly and is then never updated becomes a security and performance liability within a year, regardless of how well it was built. That is the number a cheap quote hides: compare year-one build prices only when both carry the same running costs attached.
+
+## Why the Cheapest Quote Isn't Always the Cheapest Outcome
+
+A low quote that skips proper technical foundations, security hardening, or scalability planning often costs more in total once you factor in an early rebuild, lost search rankings from technical debt, or a security incident. Pricing models widen this risk: the cheapest fixed price usually hides the smallest scope, while the cheapest hourly rate usually hides the most hours.
+
+Compare quotes on scope and what is included long-term, not on the headline number. Two bids at the same price under different models are different contracts, one transfers overrun risk to the vendor, the other transfers it to you, and that transfer is worth more than the difference between the figures.
+
+## Get Your Own Estimate
+
+Run the free [Website Cost Calculator](/en/tools/cost-calculator/) for an instant band across platform, page count, and features, then ask each agency to quote the same written scope under their own model, fixed or time-and-materials, so the numbers become comparable. Where the model itself is still undecided, [book a free consultation](/en/contact/) and settle it before pricing begins.
+
+Still deciding between platforms as well? Our [WordPress vs. custom development comparison](/en/blog/wordpress-vs-custom-development-guide-2026/) breaks down that tradeoff in more depth, and the same scope document should be priced both ways before you commit.
+
+Primary technical standards referenced: [Google Web Vitals Engineering Guide](https://web.dev/articles/vitals) and [Astro Islands Architecture Guide](https://docs.astro.build/en/concepts/islands/).
 
 
 ## /en/blog/website-speed-optimization-pricing-guide-2026/
@@ -1085,7 +1104,7 @@ Visualize how your title, URL breadcrumb, meta description, and rich metadata re
 
 ### 4. [JSON-LD Schema Generator](/en/tools/schema-generator/) & [FAQ Generator](/en/tools/faq-generator/)
 
-Schema.org markup is the structured foundation of Answer Engine Optimization (AEO) and AI retrieval engines like ChatGPT Search and Perplexity. Create compliant `Article`, `FAQPage`, `LocalBusiness`, and `Product` schemas with the [Schema Generator](/en/tools/schema-generator/), pair it with our [FAQ Generator](/en/tools/faq-generator/) and [People Also Ask Scraper](/en/tools/paa-scraper/) to capture real buyer questions, and check formatting via the [JSON Formatter](/en/tools/json-formatter/). Populate every schema field directly from visible page copy and re-validate whenever template headings or FAQs change.
+Schema.org markup is the structured foundation of Answer Engine Optimization (AEO) and AI retrieval engines like ChatGPT Search and Perplexity. Create compliant `Article`, `FAQPage`, `LocalBusiness`, and `Product` schemas with the [Schema Generator](/en/tools/schema-generator/), pair it with our [FAQ Generator](/en/tools/faq-generator/) and [People Also Ask Scraper](/en/tools/paa-scraper/) to capture real buyer questions, and check formatting via the [JSON Formatter](/en/tools/schema-generator/). Populate every schema field directly from visible page copy and re-validate whenever template headings or FAQs change.
 
 ### 5. [Keyword Density Analyzer](/en/tools/keyword-density-analyzer/)
 
@@ -1116,9 +1135,9 @@ Reading the table as a workflow rather than a menu: the first three rows run on 
 
 Developer utilities cover the page experience that happens in code (CSS, layout effects, crawler directives, and copy clarity) which all feed your Google [Core Web Vitals](/en/services/speed-optimization/) score and [INP responsiveness](/en/blog/core-web-vitals-inp-guide-2026/). Front-end choices at build time, such as an oversized hero or a render-blocking script, create ranking pressure no metadata edit can offset.
 
-- Generate smooth, CSS-only backgrounds with the [CSS Gradient Generator](/en/tools/css-gradient-generator/): pure CSS means zero image requests and no extra render work for decorative surfaces.
-- Create blurred glass panels with zero runtime overhead using the [Glassmorphism Generator](/en/tools/glassmorphism-generator/), and test draft layouts quickly with the [Lorem Ipsum Generator](/en/tools/lorem-generator/).
-- Handle everyday developer formatting and asset encoding locally using the [Base64 Encoder](/en/tools/base64-encoder/), [QR Code Generator](/en/tools/qr-generator/), and [Robots.txt Generator](/en/tools/robots-generator/).
+- Generate smooth, CSS-only backgrounds with the [CSS Gradient Generator](/en/tools/): pure CSS means zero image requests and no extra render work for decorative surfaces.
+- Create blurred glass panels with zero runtime overhead using the [Glassmorphism Generator](/en/tools/), and test draft layouts quickly with the [Lorem Ipsum Generator](/en/tools/).
+- Handle everyday developer formatting and asset encoding locally using the [Base64 Encoder](/en/tools/), [QR Code Generator](/en/tools/), and [Robots.txt Generator](/en/tools/robots-generator/).
 - Test content clarity and sentence complexity using the [Readability Checker](/en/tools/readability-checker/) before publishing long-form guides, since dense sentences lose readers before the argument lands.
 
 ## 5. When Free Tools Stop Being Enough
@@ -1137,7 +1156,7 @@ The practical order is to exhaust the free stack first (it genuinely covers veri
 
 The right lightweight toolset turns technical optimization into a repeatable pre-publish habit: pixel-check the title, score the headline, preview the snippet, validate the schema, and the page ships clean. Do it while the draft is open and each check costs seconds; skip it and the same defect costs a crawl cycle to detect and another to recover from.
 
-Explore our full suite of [21 Free Web & SEO Tools](/en/tools/) and start auditing your content today. If you need end-to-end technical execution, explore our [SEO Services](/en/services/seo/), [Custom Web Development](/en/services/web-development/), or book a [technical consultation](/en/consultation/).
+Explore our full suite of [14 Free Web & SEO Tools](/en/tools/) and start auditing your content today. If you need end-to-end technical execution, explore our [SEO Services](/en/services/seo/), [Custom Web Development](/en/services/web-development/), or book a [technical consultation](/en/consultation/).
 
 
 ## /en/blog/dubai-uae-web-design-seo-guide-2026/
@@ -1272,7 +1291,7 @@ Fix order:
 
 Establishing a commanding presence in Dubai requires an engineering partner that blends deep knowledge of GCC commercial search behavior with disciplined execution. The market rewards precision over volume: bilingual parity aligned with [Google's multi-regional site guidelines](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites), district-level pages, verified freezone identity data, and sub-second delivery on GCC networks.
 
-Explore our [Web Design in Dubai](/en/service-areas/dubai/), [Abu Dhabi Web Services](/en/service-areas/abu-dhabi/), and [export web design](/en/export-web-design/) hubs, review our [multilingual hreflang and RTL SEO guide](/en/blog/multilingual-seo-hreflang-rtl-guide-2026/) and [Oman web design and SEO guide](/en/blog/oman-web-design-seo-guide-2026/), or book a [consultation](/en/consultation/) via [contact](/en/contact/).
+Explore our [Web Design in Dubai](/en/service-areas/dubai/), [Abu Dhabi Web Services](/en/service-areas/dubai/), and [export web design](/en/export-web-design/) hubs, review our [multilingual hreflang and RTL SEO guide](/en/blog/multilingual-seo-hreflang-rtl-guide-2026/) and [Oman web design and SEO guide](/en/blog/oman-web-design-seo-guide-2026/), or book a [consultation](/en/consultation/) via [contact](/en/contact/).
 
 
 ## /en/blog/website-maintenance-security-guide-2026/
@@ -1609,7 +1628,7 @@ Anyone quoting you a single number without asking about integrations is guessing
 
 Ask every vendor the same scoping questions and the quotes become comparable: how many SKUs enter the system and who enters them, which gateways and shipping rules are in scope, what happens to the existing URLs, and who owns the store after handover. A vendor who answers with a page count is quoting a template; a vendor who answers with integration detail is quoting your project.
 
-Don't collect three quotes and pick the cheapest: compare them line by line against these drivers using our free [cost calculator](/en/tools/cost-calculator/) first, and read the full pricing breakdown in our [development cost guide](/en/blog/website-development-cost-guide-2026/). Which platform should that budget buy? Our [WordPress vs custom development comparison](/en/blog/wordpress-vs-custom-development-guide-2026/) settles it by integration complexity, timeline, and 3-year total cost.
+Don't collect three quotes and pick the cheapest: compare them line by line against these drivers using our free [cost calculator](/en/tools/cost-calculator/) first, and read the full pricing breakdown in our [development cost guide](/en/blog/website-development-costs/). Which platform should that budget buy? Our [WordPress vs custom development comparison](/en/blog/wordpress-vs-custom-development-guide-2026/) settles it by integration complexity, timeline, and 3-year total cost.
 
 | Store Tier           | SKU & Traffic Profile                 | Recommended Stack              | Core Integrations Included                          |
 | :------------------- | :------------------------------------ | :----------------------------- | :-------------------------------------------------- |
@@ -2047,7 +2066,7 @@ To keep your `FAQPage` implementation aligned with search spam policies and genu
 - **Strict Visible Text Parity:** Every `Question.name` and `Answer.text` string in JSON-LD must match visible text rendered in the HTML body; collapsed `<details>` or ARIA-controlled accordions are valid as long as users can toggle them freely.
 - **Exactly One `FAQPage` Node Per URL:** Never allow both a page template and an imported child component to emit separate `FAQPage` blocks on the same route; merge page-specific and global questions into one unified array before serializing.
 - **Self-Contained 35–75 Word Answers:** Write direct, factual answers that state deliverables, technical constraints, timelines, or pricing variables clearly instead of generic promotional claims.
-- **Pre-Publish Validation Workflow:** Generate clean question arrays in our [FAQ Schema Generator](/en/tools/faq-generator/) and verify bracket and escaping integrity inside the [JSON Formatter & Validator](/en/tools/json-formatter/).
+- **Pre-Publish Validation Workflow:** Generate clean question arrays in our [FAQ Schema Generator](/en/tools/faq-generator/) and verify bracket and escaping integrity inside the [JSON Formatter & Validator](/en/tools/schema-generator/).
 
 ## How Do You Architect a Connected JSON-LD @graph Step by Step?
 

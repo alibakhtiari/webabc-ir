@@ -54,7 +54,7 @@
       {
         "t": "AI Catalog & Service Manifest",
         "u": "/ai-catalog.json",
-        "d": "Machine-readable JSON catalog of 21 interactive utilities and 12 digital agency services."
+        "d": "Machine-readable JSON catalog of 14 interactive utilities and 12 digital agency services."
       }
     ],
     "fa": [
@@ -111,7 +111,7 @@
       {
         "t": "کاتالوگ هوش مصنوعی و مانیفست خدمات",
         "u": "/ai-catalog.json",
-        "d": "کاتالوگ ماشین‌خوان JSON شامل ۲۱ ابزار تعاملی و ۱۲ خدمت آژانس ویژه عامل‌ها و موتورهای هوش مصنوعی."
+        "d": "کاتالوگ ماشین‌خوان JSON شامل ۱۴ ابزار تعاملی و ۱۲ خدمت آژانس ویژه عامل‌ها و موتورهای هوش مصنوعی."
       }
     ],
     "ar": [
@@ -168,7 +168,7 @@
       {
         "t": "كتالوج الذكاء الاصطناعي ومخطط الخدمات",
         "u": "/ai-catalog.json",
-        "d": "كتالوج JSON منظم وقابل للقراءة آلياً يضم 21 أداة تفاعلية و12 خدمة رقمية للوكلاء الأذكياء."
+        "d": "كتالوج JSON منظم وقابل للقراءة آلياً يضم 14 أداة تفاعلية و12 خدمة رقمية للوكلاء الأذكياء."
       }
     ]
   },
@@ -378,11 +378,6 @@
         "d": "Riyadh web design & Arabic SEO agency: sub-second Astro & WordPress platforms, Mada/Apple Pay checkout, and local Google Maps SEO for Saudi businesses."
       },
       {
-        "t": "Web Design & SEO Services in Abu Dhabi, UAE | WebABC",
-        "u": "/en/service-areas/abu-dhabi/",
-        "d": "Specialized enterprise web design, custom software development, and bilingual Arabic/English SEO services for organizations and holdings in Abu Dhabi."
-      },
-      {
         "t": "Web Design & SEO Services in Muscat, Oman | WebABC",
         "u": "/en/service-areas/muscat/",
         "d": "Web design & SEO company in Muscat, Oman: bilingual Arabic/English sites, Omani payment setup, and local Google Maps SEO. Proven +210% growth on ODYPS."
@@ -415,11 +410,6 @@
         "d": "خدمات تخصصی طراحی سایت در ریاض و سئو عربی در عربستان با بهینه‌سازی سرعت موبایل، گوگل مپ و اتصال به درگاه‌های پرداخت Mada، Tamara و Apple Pay."
       },
       {
-        "t": "طراحی سایت در ابوظبی و امارات | توسعه وب شرکتی و سئو",
-        "u": "/fa/service-areas/abu-dhabi/",
-        "d": "ارائه خدمات تخصصی طراحی سایت در ابوظبی و امارات، سئوی دوزبانه (عربی و انگلیسی) و امنیت سطح سازمانی برای شرکت‌ها و هلدینگ‌های پایتخت امارات."
-      },
-      {
         "t": "طراحی سایت در عمان | طراحی سایت در مسقط و سئو سایت عمان",
         "u": "/fa/service-areas/muscat/",
         "d": "طراحی سایت در عمان و سئو مسقط با نمونه واقعی: فروشگاه چندزبانه ODYPS با +۲۱۰٪ رشد ارگانیک و سرعت ۹۶ از ۱۰۰. مشاوره رایگان بگیرید."
@@ -450,11 +440,6 @@
         "t": "تصميم مواقع وسيو في الرياض والسعودية | ويب إيه بي سي",
         "u": "/ar/service-areas/riyadh/",
         "d": "خدمات تطوير الويب فائقة السرعة، وربط بوابات Mada وTamara وApple Pay، وحزم السيو المحلي العربي للشركات والمتاجر في الرياض والسعودية."
-      },
-      {
-        "t": "تصميم مواقع وسيو في أبوظبي والإمارات | ويب إيه بي سي",
-        "u": "/ar/service-areas/abu-dhabi/",
-        "d": "خدمات متخصصة في تصميم وتطوير المواقع المخصصة، والسيو التقني والمحلي، وبوابات الأعمال ثنائية اللغة للشركات والمؤسسات الحكومية والتجارية في أبوظبي والإمارات."
       },
       {
         "t": "تصميم مواقع وسيو في مسقط وعمان | ويب إيه بي سي",
@@ -521,16 +506,6 @@
         "d": "Create professional, GDPR and CCPA compliant privacy policies for your website. Protect your users and comply with legal requirements in just a few clicks."
       },
       {
-        "t": "CSS Glassmorphism Generator – Blur & Backdrop UI Tool",
-        "u": "/en/tools/glassmorphism-generator/",
-        "d": "Generate modern CSS glassmorphism effects for your UI designs. Customize blur, opacity, and saturation to create beautiful glass-like components effortlessly."
-      },
-      {
-        "t": "Client-Side JSON Formatter, Minifier & Validator | WebABC",
-        "u": "/en/tools/json-formatter/",
-        "d": "Format, indent and minify raw JSON entirely inside your browser, with live validation that reports the exact syntax error. Your data never leaves the device."
-      },
-      {
         "t": "Robots.txt Generator",
         "u": "/en/tools/robots-generator/",
         "d": "Custom crawler directive rules generator."
@@ -551,39 +526,14 @@
         "d": "Generate FAQPage JSON-LD and accessible HTML accordions from the same questions and answers. Edit the examples, then copy the code for your site."
       },
       {
-        "t": "Base64 Encoder/Decoder",
-        "u": "/en/tools/base64-encoder/",
-        "d": "Client-side string and asset Base64 converter."
-      },
-      {
-        "t": "Box Shadow Generator",
-        "u": "/en/tools/box-shadow-generator/",
-        "d": "Custom CSS shadow code design tool."
-      },
-      {
         "t": "WCAG 2.1 Color Contrast Checker – AA & AAA | WebABC",
         "u": "/en/tools/color-contrast-checker/",
         "d": "Check contrast against WCAG 2.1: pick text and background colors, swap them, and read the live ratio with AA and AAA pass or fail for normal and large text."
       },
       {
-        "t": "CSS Gradient Generator – Linear & Radial CSS | WebABC",
-        "u": "/en/tools/css-gradient-generator/",
-        "d": "Create crisp CSS gradients with our easy-to-use visual editor. Generate linear and radial gradients for your web projects and copy the code instantly."
-      },
-      {
-        "t": "Lorem Ipsum Generator – Custom UI Placeholder Text",
-        "u": "/en/tools/lorem-generator/",
-        "d": "Generate customizable placeholder text for your design projects. Choose from classic Lorem Ipsum or fun, modern startup and designer themes for your layouts."
-      },
-      {
         "t": "Meta Tag Generator",
         "u": "/en/tools/meta-generator/",
         "d": "Complete HTML head meta tags builder."
-      },
-      {
-        "t": "Free QR Code Generator – Custom URL & vCard | WebABC",
-        "u": "/en/tools/qr-generator/",
-        "d": "Create custom QR codes for your URLs, text, or business contact information instantly. Download high-quality QR codes for your marketing materials today."
       }
     ],
     "fa": [
@@ -638,16 +588,6 @@
         "d": "سازنده آنلاین سیاست حفظ حریم خصوصی (Privacy Policy) برای وب‌سایت. با وارد کردن اطلاعات کسب‌وکار، متن قانونی حقوق کاربر را تولید و برای سایت خود دریافت کنید."
       },
       {
-        "t": "سازنده افکت گلس‌مورفیسم شیشه‌ای CSS",
-        "u": "/fa/tools/glassmorphism-generator/",
-        "d": "سازنده آنلاین افکت شیشه‌ای (Glassmorphism) با کدهای CSS. با تنظیم تاری، شفافیت و رنگ، استایل‌های مدرن و خیره‌کننده برای رابط کاربری سایت خود طراحی و کپی کنید."
-      },
-      {
-        "t": "فرمت‌ساز، زیباساز و اعتبارسنج آنلاین JSON | WebABC",
-        "u": "/fa/tools/json-formatter/",
-        "d": "JSON خام را در مرورگر فرمت، فشرده و مرتب کنید و خطای نحوی را همراه با پیام دقیق آن ببینید؛ همه‌چیز روی دستگاه شما انجام می‌شود و داده‌ای ارسال نمی‌شود."
-      },
-      {
         "t": "سازنده Robots.txt و نقشه سایت",
         "u": "/fa/tools/robots-generator/",
         "d": "دستورات خزنده بهینه بسازید و پیکربندی نقشه سایت خود را به‌صورت پویا ترسیم کنید."
@@ -663,39 +603,14 @@
         "d": "با وارد کردن پرسش و پاسخ، کد JSON-LD از نوع FAQPage و آکاردئون HTML بسازید. نمونه‌ها را ویرایش کنید و کد را در صفحه‌ای بگذارید که همان پاسخ‌ها را نشان می‌دهد."
       },
       {
-        "t": "تبدیل عکس به Base64 و انکودر متون",
-        "u": "/fa/tools/base64-encoder/",
-        "d": "تبدیل آنلاین تصاویر به کدهای Data URL Base64 و رمزنگاری/رمزگشایی رشته‌های متنی."
-      },
-      {
-        "t": "سازنده سایه باکس CSS و نیومورفیسم",
-        "u": "/fa/tools/box-shadow-generator/",
-        "d": "طراحی بصری و آنلاین انواع سایه‌های مدرن باکس CSS، افکت‌های نیومورفیسم و دریافت کدهای آماده."
-      },
-      {
         "t": "ابزار سنجش کنتراست رنگ و دسترس‌پذیری وب (WCAG)",
         "u": "/fa/tools/color-contrast-checker/",
         "d": "نسبت کنتراست رنگ‌ها را با WCAG 2.1 بسنجید: رنگ متن و پس‌زمینه را انتخاب کنید، جابه‌جا کنید و نسبت زنده را برای متن عادی و بزرگ با نتیجه AA و AAA ببینید."
       },
       {
-        "t": "سازنده آنلاین گرادیانت CSS خطی و شعاعی | وب اِی‌بی‌سی",
-        "u": "/fa/tools/css-gradient-generator/",
-        "d": "ابزار حرفه‌ای برای ایجاد گرادیانت‌های زیبای CSS به صورت بصری و آنلاین. رنگ‌های دلخواه را ترکیب کنید و کدهای بهینه برای استایل‌دهی مدرن به سایت خود دریافت کنید."
-      },
-      {
-        "t": "مولد آنلاین متن لورم ایپسوم فارسی و انگلیسی | WebABC",
-        "u": "/fa/tools/lorem-generator/",
-        "d": "مولد حرفه‌ای متن لورم ایپسوم با امکان سفارشی‌سازی تعداد پاراگراف‌ها و تم‌های مختلف. ابزاری سریع و کاربردی برای طراحان وب جهت تست چیدمان محتوا در پروژه‌ها."
-      },
-      {
         "t": "مولد توضیحات متا و تگ‌های سئو",
         "u": "/fa/tools/meta-generator/",
         "d": "ابزار آنلاین ساخت توضیحات متای استاندارد و تگ‌های هدر سئو. توضیحات جذاب و بهینه‌شده برای نتایج جستجو و شبکه‌های اجتماعی تولید کنید."
-      },
-      {
-        "t": "سازنده رایگان کد QR آنلاین با دانلود فوری | WebABC",
-        "u": "/fa/tools/qr-generator/",
-        "d": "ابزار رایگان ساخت کدهای QR سفارشی برای لینک، متن و اطلاعات تماس. با قابلیت تغییر رنگ و دانلود فوری، کدهای کیوآر اختصاصی خود را برای استفاده تجاری تولید کنید."
       }
     ],
     "ar": [
@@ -750,16 +665,6 @@
         "d": "مولد سياسة الخصوصية المجاني من WebABC. أنشئ سياسة خصوصية احترافية ومتوافقة لموقعك الإلكتروني خلال دقائق لحماية بيانات المستخدمين وتعزيز الثقة والمصداقية."
       },
       {
-        "t": "مولد تأثير الزجاج (Glassmorphism)",
-        "u": "/ar/tools/glassmorphism-generator/",
-        "d": "مولد تأثير الزجاج (Glassmorphism) الاحترافي. أنشئ أكواد CSS حديثة وجذابة لواجهة المستخدم الخاصة بك مع التحكم الكامل في درجة الضبابية، الشفافية، والألوان."
-      },
-      {
-        "t": "منسق ومدقق أكواد JSON الفوري في المتصفح | WebABC",
-        "u": "/ar/tools/json-formatter/",
-        "d": "نسّق JSON الخام وضغطه داخل متصفحك مع تحقق فوري يعرض رسالة الخطأ الدقيقة، ثم انسخ النسخة المنسّقة أو المصغّرة؛ كل عملية تتم على جهازك دون إرسال بياناتك."
-      },
-      {
         "t": "منشئ Robots.txt وخريطة الموقع",
         "u": "/ar/tools/robots-generator/",
         "d": "أنشئ توجيهات زاحف محسّنة وارسم إعدادات خريطة الموقع بسهولة."
@@ -775,39 +680,14 @@
         "d": "أنشئ ترميز FAQPage بصيغة JSON-LD وأقسام HTML قابلة للطي من الأسئلة والأجوبة نفسها. عدّل الأمثلة وانسخ الكود إلى الصفحة التي تعرض تلك الإجابات."
       },
       {
-        "t": "محول الصور والنصوص إلى Base64",
-        "u": "/ar/tools/base64-encoder/",
-        "d": "تحويل الصور إلى أكواد Data URL والتشفير وفك التشفير للنصوص عبر الإنترنت."
-      },
-      {
-        "t": "مولد ظلال CSS وتأثيرات Neumorphism",
-        "u": "/ar/tools/box-shadow-generator/",
-        "d": "تصميم ظلال العناصر وتأثيرات التصميم الحديثة بلغة CSS وتوليد الأكواد بشكل فوري."
-      },
-      {
         "t": "فاحص تباين الألوان وإمكانية الوصول (WCAG)",
         "u": "/ar/tools/color-contrast-checker/",
         "d": "اختبر تباين الألوان وفق WCAG 2.1: اختر لون النص والخلفية، بدّل بينهما، وشاهد النسبة المباشرة مع نتيجة النجاح أو الرسوب للنص العادي والكبير في مستويي AA وAAA."
       },
       {
-        "t": "مولد تدرجات الألوان CSS الخطية والدائرية | WebABC",
-        "u": "/ar/tools/css-gradient-generator/",
-        "d": "مولد تدرج CSS المرئي من WebABC. أنشئ تدرجات ألوان (Gradient) مبهرة لموقعك بسهولة مع إمكانية نسخ الكود مباشرة لتعزيز جاذبية التصميم وتجربة المستخدم العصرية."
-      },
-      {
-        "t": "مولد نصوص لوريم إيبسوم (Lorem Ipsum) للتصميم | WebABC",
-        "u": "/ar/tools/lorem-generator/",
-        "d": "مولد نص لوريم إيبسوم (Lorem Ipsum) القابل للتخصيص. أنشئ نصوصاً بديلة احترافية لتصميماتك مع خيارات متعددة للسمات والفقرات لتسهيل عملية التنسيق الأولي للمواقع."
-      },
-      {
         "t": "مولد وصف الميتا وعلامات السيو",
         "u": "/ar/tools/meta-generator/",
         "d": "أداة إنشاء وصف الميتا وعلامات Head للمواقع. قم بتوليد أوصاف ميتا محسّنة ومقتطفات Open Graph احترافية لتحسين جاذبية صفحاتك ومعدل النقر."
-      },
-      {
-        "t": "مولد رموز الاستجابة السريعة (QR Code) مجاناً | WebABC",
-        "u": "/ar/tools/qr-generator/",
-        "d": "منشئ رموز QR المخصصة من WebABC. أنشئ أكواد QR للروابط والنصوص والبيانات التجارية بسهولة مع إمكانية التحميل الفوري بصيغة عالية الجودة وتخصيص الألوان."
       }
     ]
   },
@@ -907,11 +787,6 @@
         "d": "Guide to web design and local SEO in Oman: bilingual Arabic and English layouts, regional payment gateways, Muscat district pages, and Gulf search tactics."
       },
       {
-        "t": "Website Cost Calculator Guide 2026: Pricing & Formulas",
-        "u": "/en/blog/website-development-cost-calculator-guide-2026/",
-        "d": "Learn how a website cost calculator works: the formulas behind each estimate, the inputs to gather, worked examples, and how to sanity-check the output."
-      },
-      {
         "t": "WordPress vs Custom Development 2026: Architecture Guide",
         "u": "/en/blog/wordpress-vs-custom-development-guide-2026/",
         "d": "Architectural comparison of WordPress vs custom development: how the two stacks differ on performance, security, maintainability, and scaling in 2026."
@@ -997,29 +872,14 @@
         "d": "Master digital marketing strategies in 2026. Learn omni-channel acquisition funnels, campaign ROI attribution, UTM tracking, and revenue growth tactics."
       },
       {
-        "t": "Effective Digital Marketing Strategies for Small Businesses",
-        "u": "/en/blog/digital-marketing-strategies/",
-        "d": "Proven digital marketing strategies for small businesses in 2026: SEO, content, social media, email, local search, and paid ads — prioritized by real ROI."
-      },
-      {
         "t": "E-Commerce Web Design Guide 2026: Architecture & Conversions",
         "u": "/en/blog/ecommerce-web-design-guide-2026/",
         "d": "Master e-commerce web design in 2026. Learn mobile-first navigation, checkout optimization, payment gateways, product schema, and conversion tactics that sell."
       },
       {
-        "t": "How Much Does a Website Cost in 2026?",
-        "u": "/en/blog/how-much-does-a-website-cost-2026/",
-        "d": "How much does a website cost in 2026? Compare development cost bands by site type, WordPress vs custom builds, ecommerce scope, and the factors behind quotes."
-      },
-      {
         "t": "Link Building Strategies Guide 2026: Authority & Backlinks",
         "u": "/en/blog/link-building-strategies-guide-2026/",
         "d": "Discover modern link building strategies in 2026. Learn how to acquire high DA editorial backlinks, audit anchor text diversity, and boost domain authority."
-      },
-      {
-        "t": "Mobile-First Design in 2026 - Essential Strategies",
-        "u": "/en/blog/mobile-first-design/",
-        "d": "Master mobile-first design in 2026. Learn why prioritizing mobile experience is crucial for SEO and UX, and how to implement touch-friendly web projects."
       },
       {
         "t": "Mobile-First Web Design Guide 2026: Usability & Performance",
@@ -1052,11 +912,6 @@
         "d": "Practical web design trends for 2026: modular Bento grids, fluid typography, WCAG 2.2 accessibility, and token-driven layouts that improve conversion."
       },
       {
-        "t": "Website Cost Drivers 2026: What You Are Paying For",
-        "u": "/en/blog/website-development-cost-guide-2026/",
-        "d": "What are you actually paying for when a website quote lands? This guide breaks the quote into design, engineering, integration, content, and QA effort."
-      },
-      {
         "t": "Website Pricing Models: Fixed vs T&M vs Retainer",
         "u": "/en/blog/website-development-costs/",
         "d": "Fixed, time-and-materials, or retainer: how agencies price website work, what each model includes, when it fits, and the contract terms that change the number."
@@ -1070,11 +925,6 @@
         "t": "WordPress SEO Optimization Guide 2026: Rank Higher on Google",
         "u": "/en/blog/wordpress-seo-optimization-guide-2026/",
         "d": "Master WordPress SEO in 2026: technical setup, Rank Math vs Yoast, Core Web Vitals speed, schema markup, internal linking and hreflang for higher rankings."
-      },
-      {
-        "t": "WordPress vs Custom Development: Business Decision Guide",
-        "u": "/en/blog/wordpress-vs-custom-development/",
-        "d": "WordPress or custom development? Compare cost, timeline, team fit, and maintenance load side by side, then pick the right platform for your business in 2026."
       },
       {
         "t": "UTM Builder & Campaign URL Tracking Guide 2026",
@@ -1139,16 +989,6 @@
         "d": "سئوی وردپرس در ۲۰۲۶ را مسلط شوید: راه‌اندازی فنی، Rank Math در برابر Yoast، سرعت Core Web Vitals، اسکیما، لینک‌سازی داخلی و hreflang برای رتبه‌های بالاتر."
       },
       {
-        "t": "هزینه طراحی سایت در سال ۲۰۲۶ چقدر است؟ راهنمای قیمت",
-        "u": "/fa/blog/how-much-does-a-website-cost-2026/",
-        "d": "هزینه طراحی سایت در سال ۲۰۲۶ چقدر است؟ مقایسه بازه‌های قیمت هر نوع سایت، وردپرس در برابر توسعه اختصاصی، دامنه فروشگاه اینترنتی و عوامل پشت پیش‌فاکتورها."
-      },
-      {
-        "t": "محاسبه هزینه طراحی سایت ۱۴۰۵/۲۰۲۶: فرمول و تعرفه",
-        "u": "/fa/blog/website-development-cost-calculator-guide-2026/",
-        "d": "ببینید محاسبه‌گر هزینه وب‌سایت چگونه کار می‌کند: فرمول‌های پشت هر برآورد، داده‌هایی که باید جمع‌آوری کنید، مثال‌های کاربردی و راهی برای سنجش صحت خروجی."
-      },
-      {
         "t": "هزینه بهینه‌سازی سرعت سایت و مقایسه پیشنهادها",
         "u": "/fa/blog/website-speed-optimization-pricing-guide-2026/",
         "d": "هزینه بهینه‌سازی سرعت سایت را برای وردپرس، فروشگاه و وب‌اپ مقایسه کنید. عوامل قیمت، مواردی که باید در پیشنهاد بخواهید و روش سنجش نتیجه را گام‌به‌گام بخوانید."
@@ -1204,11 +1044,6 @@
         "d": "بازگشت سرمایه دیجیتال مارکتینگ را در ۲۰۲۶ حرفه‌ای محاسبه کنید؛ قیف جذب چندکاناله، انتساب کمپین‌ها، ردیابی UTM، نسبت CAC به LTV و تخصیص بودجه بازاریابی."
       },
       {
-        "t": "استراتژی‌های موثر دیجیتال مارکتینگ برای کسب‌وکارهای کوچک",
-        "u": "/fa/blog/digital-marketing-strategies/",
-        "d": "استراتژی‌های دیجیتال مارکتینگ برای کسب‌وکارهای کوچک در ۲۰۲۶: سئو، محتوا، شبکه اجتماعی، ایمیل، جستجوی محلی و تبلیغات پولی، اولویت‌بندی‌شده بر اساس بازده."
-      },
-      {
         "t": "راهنمای طراحی سایت و سئو در دبی و امارات ۲۰۲۶",
         "u": "/fa/blog/dubai-uae-web-design-seo-guide-2026/",
         "d": "راهنمای طراحی سایت و سئو در دوبی و امارات: تجربه کاربری دوزبانه انگلیسی و عربی، استانداردهای بصری لوکس، اجرای سئوی محلی و درگاه‌های پرداخت خلیج فارس در ۲۰۲۶."
@@ -1232,11 +1067,6 @@
         "t": "استراتژی سئو محلی در خاورمیانه: دوبی، ریاض، تهران و مسقط",
         "u": "/fa/blog/local-seo-middle-east/",
         "d": "راهنمای سئو محلی خاورمیانه؛ رفتار جستجوی کاربران در دوبی، ریاض، تهران و مسقط، بهینه‌سازی پروفایل گوگل، اسکیمای چندزبانه و نقشه‌های محلی برای جذب مشتری نزدیک."
-      },
-      {
-        "t": "طراحی موبایل-اول در ۲۰۲۶؛ استراتژی‌های ضروری",
-        "u": "/fa/blog/mobile-first-design/",
-        "d": "اصول طراحی موبایل-اول در سال ۲۰۲۶. بیاموزید چرا اولویت‌بندی تجربه کاربری موبایل برای سئو و فروش حیاتی است و چگونه رابط‌های کاربری لمس-پسند و پرسرعت بسازید."
       },
       {
         "t": "راهنمای جامع طراحی سایت موبایل‌فرست (Mobile-First) ۲۰۲۶",
@@ -1284,11 +1114,6 @@
         "d": "بررسی ترندهای بصری طراحی سایت در سال ۲۰۲۶؛ از چیدمان‌های مدولار و بنتوگرید و تایپوگرافی سیال تا پالت رنگی آرام، المان‌های سه‌بعدی و دسترسی‌پذیری WCAG 2.2."
       },
       {
-        "t": "عوامل تعیین‌کننده قیمت سایت ۲۰۲۶: چه چیزی می‌خرید",
-        "u": "/fa/blog/website-development-cost-guide-2026/",
-        "d": "وقتی پیش‌فاکتور سایت می‌رسد، بابت چه چیزی هزینه می‌کنید؟ این راهنما برآورد را به طراحی، مهندسی و یکپارچه‌سازی تقسیم می‌کند و هزینه‌های پنهان را آشکار می‌سازد."
-      },
-      {
         "t": "مدل‌های قیمت‌گذاری وب‌سایت: ثابت، زمان و مواد، قرارداد",
         "u": "/fa/blog/website-development-costs/",
         "d": "ثابت، زمان و مواد یا قرارداد ماهانه: آژانس‌ها چگونه کار وب‌سایت را قیمت می‌گیرند، هر مدل چه چیزی دارد، کی مناسب است و کدام بند قرارداد عدد را عوض می‌کند."
@@ -1302,11 +1127,6 @@
         "t": "راهنمای افزایش سرعت سایت ۲۰۲۶: گام‌به‌گام عملی",
         "u": "/fa/blog/website-speed-optimization-guide-2026/",
         "d": "راهنمای عملی بهینه‌سازی سرعت سایت در ۲۰۲۶: معیار پایه را بسنجید، LCP و INP و CLS را گام‌به‌گام رفع کنید و کار را با چک‌لیست کامل در یک جلسه جمع‌بندی کنید."
-      },
-      {
-        "t": "وردپرس یا توسعه اختصاصی: راهنمای تصمیم کسب‌وکار",
-        "u": "/fa/blog/wordpress-vs-custom-development/",
-        "d": "وردپرس یا توسعه اختصاصی؟ هزینه، زمان‌بندی، تناسب تیم و بار نگهداری را کنار هم بسنجید و پلتفرم درست کسب‌وکارتان را برای موفقیت در سال ۲۰۲۶ انتخاب کنید."
       },
       {
         "t": "وردپرس در برابر توسعه اختصاصی ۲۰۲۶: راهنمای معماری",
@@ -1376,16 +1196,6 @@
         "d": "أتقن سيو ووردبريس في 2026: الإعداد التقني، Rank Math مقابل Yoast، سرعة Core Web Vitals، السكيما، والروابط الداخلية وhreflang للصعود إلى ترتيب أعلى في جوجل."
       },
       {
-        "t": "كم تكلفة الموقع الإلكتروني في 2026؟ دليل الأسعار",
-        "u": "/ar/blog/how-much-does-a-website-cost-2026/",
-        "d": "كم تكلفة موقع إلكتروني في 2026؟ قارن نطاقات تكلفة التطوير حسب نوع الموقع، ووردبريس مقابل البرمجة المخصصة، ونطاقات المتاجر والعوامل التي تصنع عروض الأسعار."
-      },
-      {
-        "t": "دليل حاسبة تكلفة تصميم وتطوير المواقع لعام 2026: تفصيل شفاف",
-        "u": "/ar/blog/website-development-cost-calculator-guide-2026/",
-        "d": "اعرف كيف تعمل حاسبة تكلفة الموقع: القواعد خلف كل تقدير، والمدخلات التي تجمعها قبل الحساب، وأمثلة تطبيقية، والطريقة التي تفحص بها صحة الخروج قبل أي عرض سعر."
-      },
-      {
         "t": "تكلفة تحسين سرعة الموقع وكيف تقارن العروض",
         "u": "/ar/blog/website-speed-optimization-pricing-guide-2026/",
         "d": "قارن عروض تحسين سرعة مواقع ووردبريس والمتاجر وتطبيقات الويب. تعرّف إلى عوامل التكلفة وما تطلبه في عرض السعر وكيف تتحقق من النتائج بعد تنفيذ العمل على موقعك."
@@ -1441,11 +1251,6 @@
         "d": "احسب عائد الاستثمار في التسويق الرقمي لعام 2026 بدقة: قنوات الاستحواذ متعددة المسارات، وإسناد الحملات، وتتبع روابط UTM، ونسبة CAC إلى LTV، وتوزيع الميزانية."
       },
       {
-        "t": "استراتيجيات التسويق الرقمي الفعالة للشركات الصغيرة",
-        "u": "/ar/blog/digital-marketing-strategies/",
-        "d": "استراتيجيات تسويق رقمي مجربة للشركات الصغيرة في 2026: السيو، والمحتوى، والتواصل الاجتماعي، والبريد، والبحث المحلي، والإعلانات المدفوعة وفق العائد الفعلي."
-      },
-      {
         "t": "دليل تصميم المواقع والسيو في دبي والإمارات 2026",
         "u": "/ar/blog/dubai-uae-web-design-seo-guide-2026/",
         "d": "دليل تصميم المواقع والسيو في دولة الإمارات ودبي لعام 2026: واجهات ثنائية اللغة، معايير الرفاهية البصرية، تنفيذ السيو المحلي وبوابات دفع الخليج ومظهر فاخر."
@@ -1469,11 +1274,6 @@
         "t": "استراتيجيات السيو المحلي في الشرق الأوسط لعام 2026",
         "u": "/ar/blog/local-seo-middle-east/",
         "d": "دليل سلوك البحث المحلي في دبي والرياض وطهران ومسقط، مع تحسين ملف جوجل التجاري، والبيانات المهيكلة متعددة اللغات، وتغطية خرائط المنطقة لجذب العملاء القريبين."
-      },
-      {
-        "t": "التصميم للموبايل أولاً في 2026: استراتيجيات أساسية",
-        "u": "/ar/blog/mobile-first-design/",
-        "d": "أتقن التصميم للموبايل أولاً في 2026. تعرّع لماذا تحسين تجربة الهاتف حاسم لمحركات البحث والسيو، وكيف تبني واجهات سريعة وصديقة للاستخدام واللمس تحقق نتائج أفضل."
       },
       {
         "t": "دليل تصميم المواقع الموجهة للهواتف 2026: Mobile-First",
@@ -1521,11 +1321,6 @@
         "d": "أحدث اتجاهات التصميم البصري للمواقع في 2026: التخطيطات المعيارية وبنتوغريد، الطباعة السائلة والخطوط المتغيرة، الألوان والملمس، ثلاثية الأبعاد وWCAG 2.2."
       },
       {
-        "t": "عوامل تكلفة الموقع 2026: ما الذي تدفع مقابله",
-        "u": "/ar/blog/website-development-cost-guide-2026/",
-        "d": "حين يصل عرض سعر موقع إلى يدك، ما الذي تدفع مقابله بالضبط؟ هذا الدليل يفكك العرض إلى جهد التصميم والهندسة والتكامل والمحتوى والتكاليف التشغيلية السنوية."
-      },
-      {
         "t": "نماذج تسعير المواقع: ثابت أم وقت ومواد أم اشتراك",
         "u": "/ar/blog/website-development-costs/",
         "d": "ثابت أم وقت ومواد أم اشتراك: كيف تسعّر الوكالات عمل المواقع، وما الذي يشمله كل نموذج ومتى يناسب، وبنود العقد التي تغيّر الرقم النهائي قبل أن توقّع عرضاً."
@@ -1539,11 +1334,6 @@
         "t": "دليل تسريع الموقع 2026: خطوات عملية",
         "u": "/ar/blog/website-speed-optimization-guide-2026/",
         "d": "دليل عملي لتحسين سرعة الموقع في 2026: قِس خط الأساس، وأصلح LCP و INP و CLS خطوة بخطوة، ثم اختتم بقائمة مراجعة الأداء التي تنفّذها بعد كل عملية نشر جديدة."
-      },
-      {
-        "t": "ووردبريس أم التطوير المخصص: دليل قرار العمل",
-        "u": "/ar/blog/wordpress-vs-custom-development/",
-        "d": "ووردبريس أم التطوير المخصص؟ قارن التكلفة والمدة الزمنية وملاءمة فريق عبء الصيانة وحدود التخصيص، ثم اختر منصة عملك الأنسب لمشروعك في عام 2026 قبل الإطلاق."
       },
       {
         "t": "ووردبريس أم تطوير المواقع المخصصة: مقارنة 2026",

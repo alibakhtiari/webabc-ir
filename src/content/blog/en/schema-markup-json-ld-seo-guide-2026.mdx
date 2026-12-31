@@ -82,7 +82,7 @@ To keep your `FAQPage` implementation aligned with search spam policies and genu
 - **Strict Visible Text Parity:** Every `Question.name` and `Answer.text` string in JSON-LD must match visible text rendered in the HTML body; collapsed `<details>` or ARIA-controlled accordions are valid as long as users can toggle them freely.
 - **Exactly One `FAQPage` Node Per URL:** Never allow both a page template and an imported child component to emit separate `FAQPage` blocks on the same route; merge page-specific and global questions into one unified array before serializing.
 - **Self-Contained 35–75 Word Answers:** Write direct, factual answers that state deliverables, technical constraints, timelines, or pricing variables clearly instead of generic promotional claims.
-- **Pre-Publish Validation Workflow:** Generate clean question arrays in our [FAQ Schema Generator](/en/tools/faq-generator/) and verify bracket and escaping integrity inside the [JSON Formatter & Validator](/en/tools/json-formatter/).
+- **Pre-Publish Validation Workflow:** Generate clean question arrays in our [FAQ Schema Generator](/en/tools/faq-generator/) and verify bracket and escaping integrity inside the [JSON Formatter & Validator](/en/tools/schema-generator/).
 
 ## How Do You Architect a Connected JSON-LD @graph Step by Step?
 
