@@ -8,7 +8,7 @@ import { bindings, defineConfig } from "cf/config";
 export default defineConfig({
   worker: {
     name: "webabc-ir",
-    compatibilityDate: "2026-07-20",
+    compatibilityDate: "2026-12-22",
     entrypoint: "worker.ts",
     assets: {
       notFoundHandling: "404-page",
