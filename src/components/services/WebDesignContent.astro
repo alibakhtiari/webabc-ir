@@ -24,10 +24,10 @@ const faqList = [1, 2, 3, 4]
 
 const quickAnswer =
   lang === 'fa'
-    ? 'طراحی وب و رابط کاربری (UI/UX) در وب اِی‌بی‌سی فرآیند مهندسی دیزاین سیستم‌های اختصاصی در فیگما، معماری اطلاعات نتیجه‌محور، دسترس‌پذیری استاندارد WCAG 2.2 و چیدمان دوجهته بومی (فارسی، عربی و انگلیسی) است که پیش از نگارش کد، مسیر تبدیل بازدیدکننده به مشتری را با سرعت بارگذاری زیر یک ثانیه هم‌راستا می‌کند.'
+    ? 'طراحی سایت و رابط کاربری (UI/UX) در وب اِی‌بی‌سی با دیزاین سیستم اختصاصی فیگما، استاندارد دسترس‌پذیری WCAG 2.2 و چیدمان دوجهته بومی (فارسی، عربی و انگلیسی) برای سرعت زیر یک ثانیه مهندسی می‌شود. بازه شروع قیمت طراحی سایت اختصاصی در ۲۰۲۶ بین ۱,۵۰۰ تا ۶,۵۰۰ دلار (تحویل ۳ تا ۶ هفته با پیش‌فاکتور شفاف و بدون قفل قراردادی) است.'
     : lang === 'ar'
-      ? 'يركز تصميم المواقع وواجهات المستخدم (UI/UX) في ويب إيه بي سي على بناء أنظمة تصميم مخصصة في Figma، وهندسة معلومات ترفع معدل التحويل، والتوافق مع معايير الوصول WCAG 2.2 ودعم الاتجاهين RTL وLTR، لضمان تجربة رقمية سريعة تحوّل الزوار إلى عملاء فعليين.'
-      : 'WebABC web design and UI/UX prototyping builds token-based Figma design systems, conversion-oriented information architecture, WCAG 2.2 AA accessible contrast, and native RTL/LTR layouts engineered from day one for sub-second Core Web Vitals and measurable lead generation.';
+      ? 'يركز تصميم المواقع وواجهات المستخدم (UI/UX) في ويب سي (WebABC) على بناء أنظمة تصميم مخصصة في Figma، ومعايير الوصول WCAG 2.2، ودعم RTL/LTR الأصلي لسرعة تحميل دون ثانية. تتراوح أسعار تصميم المواقع المخصصة لعام 2026 بين 1,500 و6,500 دولار مع تسليم خلال 3 إلى 6 أسابيع بعرض سعر ثابت ومفصل.'
+      : 'WebABC custom web design and UI/UX prototyping delivers token-based Figma design systems, WCAG 2.2 AA accessibility, and native RTL/LTR layouts engineered for sub-second Core Web Vitals. Transparent 2026 custom web builds range from $1,500–$6,500 (3–6 week delivery, fixed itemized quote, zero lock-in).';
 ---
 
 <div class={`space-y-16 py-8 ${fontClass}`}>
@@ -208,9 +208,9 @@ const quickAnswer =
           </div>
         </a>
 
-        <!-- Color Contrast Tool Card -->
+        <!-- UI/UX Audit Service Card -->
         <a
-          href={`/${lang}/tools/color-contrast-checker/`}
+          href={`/${lang}/services/ui-ux-audit/`}
           class="group flex flex-col justify-between rounded-2xl border border-gray-100 bg-white p-6 shadow-xs transition-shadow duration-300 hover:shadow-md focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-slate-800 dark:bg-slate-900"
         >
           <div class="space-y-4">
@@ -222,7 +222,7 @@ const quickAnswer =
                 </svg>
               </div>
               <h3 class="text-lg font-bold text-gray-900 dark:text-white">
-                {lang === 'fa' ? 'ابزار سنجش کنتراست WCAG' : lang === 'ar' ? 'فاحص تباين الألوان WCAG' : 'WCAG Contrast Checker'}
+                {lang === 'fa' ? 'ممیزی UI/UX و دسترس‌پذیری WCAG' : lang === 'ar' ? 'تدقيق UI/UX وإمكانية الوصول WCAG' : 'UI/UX & WCAG Accessibility Audit'}
               </h3>
             </div>
             <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-300">

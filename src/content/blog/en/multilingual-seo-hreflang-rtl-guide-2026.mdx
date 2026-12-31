@@ -48,7 +48,7 @@ Before committing your engineering team to a routing model, compare the three st
 
 ### Why Slug Parity Across Locales Prevents Indexation Drift
 
-On a subdirectory architecture, enforcing strict slug parity—where `/en/export-web-design/`, `/fa/export-web-design/`, and `/ar/export-web-design/` share the exact same ASCII route identifier—simplifies routing, sitemap generation, and language switching. Users toggling between Arabic and English mid-session land on the exact equivalent document rather than getting dumped back onto a generic homepage, and build scripts can verify 1:1 route completeness deterministically. Clean, ASCII-safe slugs can be standardized with our [URL Slug Generator](/en/tools/slug-generator/).
+On a subdirectory architecture, enforcing strict slug parity—where `/en/export-web-design/`, `/fa/export-web-design/`, and `/ar/export-web-design/` share the exact same ASCII route identifier—simplifies routing, sitemap generation, and language switching. Users toggling between Arabic and English mid-session land on the exact equivalent document rather than getting dumped back onto a generic homepage, and build scripts can verify 1:1 route completeness deterministically. Clean, ASCII-safe slugs can be standardized with our [URL Slug Generator](/en/tools/).
 
 Keeping route slugs uniform across languages also simplifies analytics cohort comparison in Google Analytics 4 and Search Console. By stripping the leading two-letter locale segment in a single regex expression, product and SEO teams can compare conversion rates, scroll depth, and query impressions for the exact same service or guide across English, Persian, and Arabic audiences.
 

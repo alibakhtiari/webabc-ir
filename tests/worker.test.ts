@@ -296,6 +296,26 @@ describe("worker routing and content negotiation", () => {
         "/en/tools/json-formatter/",
         `${SITE_ORIGIN}/en/tools/schema-generator/`,
       ],
+      [
+        "/en/blog/seo-services-pricing-guide-2026/",
+        `${SITE_ORIGIN}/en/services/seo/`,
+      ],
+      [
+        "/fa/blog/website-maintenance-security-guide-2026/",
+        `${SITE_ORIGIN}/fa/services/website-maintenance/`,
+      ],
+      [
+        "/ar/blog/local-seo-services-guide-2026/",
+        `${SITE_ORIGIN}/ar/services/local-seo/`,
+      ],
+      [
+        "/en/tools/robots-generator/",
+        `${SITE_ORIGIN}/en/tools/schema-generator/`,
+      ],
+      [
+        "/fa/tools/color-contrast-checker/",
+        `${SITE_ORIGIN}/fa/services/ui-ux-audit/`,
+      ],
     ];
 
     for (const [path, expected] of cases) {

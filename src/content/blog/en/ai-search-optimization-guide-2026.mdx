@@ -249,7 +249,7 @@ Generative engines use dedicated crawler user-agents to refresh the index, so cr
 
 ### 1. Configure Robots.txt for AI Search Agents
 
-Per [OpenAI's official crawler documentation](https://platform.openai.com/docs/bots) and the [`llms.txt` specification](https://llmstxt.org/), configure `robots.txt` using our [Robots.txt Generator](/en/tools/robots-generator/) so discovery crawlers remain accessible:
+Per [OpenAI's official crawler documentation](https://platform.openai.com/docs/bots) and the [`llms.txt` specification](https://llmstxt.org/), configure `robots.txt` using our [Robots.txt Generator](/en/tools/schema-generator/) so discovery crawlers remain accessible:
 
 ```text
 # Allow AI Search Retrieval Engines
@@ -295,7 +295,7 @@ Run these ten checks across every strategic landing page and high-value article 
 | 3   | **Data & Comparison Table:** Include at least one structured Markdown table.                  | Visual inspection                                   | High     |
 | 4   | **JSON-LD Schema Markup:** Implement valid `Article` and `FAQPage` schemas.                   | [Schema Generator](/en/tools/schema-generator/)     | Critical |
 | 5   | **Entity Disambiguation:** Link key concepts to Wikipedia / Wikidata / authoritative sources. | External link audit                                 | Medium   |
-| 6   | **Crawler Access:** Verify `GPTBot`, `OAI-SearchBot`, and `PerplexityBot` are allowed.        | [Robots.txt Generator](/en/tools/robots-generator/) | Critical |
+| 6   | **Crawler Access:** Verify `GPTBot`, `OAI-SearchBot`, and `PerplexityBot` are allowed.        | [Robots.txt Generator](/en/tools/schema-generator/) | Critical |
 | 7   | **Original Data / Statistics:** Include at least 2 proprietary benchmarks or figures.         | Editorial review                                    | High     |
 | 8   | **Headline & Snippet Testing:** Verify title pixel width and CTR triggers.                    | [SEO Title Checker](/en/tools/headline-analyzer/)   | High     |
 | 9   | **Performance Pass:** Ensure LCP under 2.5s and INP under 200ms on mobile.                    | PageSpeed Insights                                  | High     |

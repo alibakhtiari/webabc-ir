@@ -186,6 +186,25 @@ export const STATIC_REDIRECTS: Record<string, string> = {
   "/en/service-areas/abu-dhabi": "/en/service-areas/dubai/",
   "/fa/service-areas/abu-dhabi": "/fa/service-areas/dubai/",
   "/ar/service-areas/abu-dhabi": "/ar/service-areas/dubai/",
+  // Dec 31 Wave 2 consolidation (301 single-hop to canonical services & tools)
+  "/en/blog/seo-services-pricing-guide-2026": "/en/services/seo/",
+  "/fa/blog/seo-services-pricing-guide-2026": "/fa/services/seo/",
+  "/ar/blog/seo-services-pricing-guide-2026": "/ar/services/seo/",
+  "/en/blog/website-maintenance-security-guide-2026":
+    "/en/services/website-maintenance/",
+  "/fa/blog/website-maintenance-security-guide-2026":
+    "/fa/services/website-maintenance/",
+  "/ar/blog/website-maintenance-security-guide-2026":
+    "/ar/services/website-maintenance/",
+  "/en/blog/local-seo-services-guide-2026": "/en/services/local-seo/",
+  "/fa/blog/local-seo-services-guide-2026": "/fa/services/local-seo/",
+  "/ar/blog/local-seo-services-guide-2026": "/ar/services/local-seo/",
+  "/en/tools/robots-generator": "/en/tools/schema-generator/",
+  "/fa/tools/robots-generator": "/fa/tools/schema-generator/",
+  "/ar/tools/robots-generator": "/ar/tools/schema-generator/",
+  "/en/tools/color-contrast-checker": "/en/services/ui-ux-audit/",
+  "/fa/tools/color-contrast-checker": "/fa/services/ui-ux-audit/",
+  "/ar/tools/color-contrast-checker": "/ar/services/ui-ux-audit/",
 };
 
 // Retired off-topic utility tools that return 410 Gone so search engines
@@ -206,6 +225,9 @@ export const GONE_PATHS = new Set<string>([
   "/en/tools/qr-generator",
   "/fa/tools/qr-generator",
   "/ar/tools/qr-generator",
+  "/en/tools/slug-generator",
+  "/fa/tools/slug-generator",
+  "/ar/tools/slug-generator",
 ]);
 
 // ---------------------------------------------------------------------------

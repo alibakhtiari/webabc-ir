@@ -11,15 +11,6 @@ export interface ToolConfig {
 }
 
 export const toolConfigMap: Record<string, ToolConfig> = {
-  "color-contrast-checker": {
-    category: "DesignApplication",
-    related: [
-      { key: "readabilityChecker", route: "readability-checker" },
-      { key: "headlineAnalyzer", route: "headline-analyzer" },
-      { key: "socialPreview", route: "social-media-preview" },
-    ],
-    serviceSlug: "ui-ux-audit",
-  },
   "cost-calculator": {
     category: "BusinessApplication",
     related: [
@@ -34,7 +25,7 @@ export const toolConfigMap: Record<string, ToolConfig> = {
     related: [
       { key: "schemaGenerator", route: "schema-generator" },
       { key: "metaGenerator", route: "meta-generator" },
-      { key: "tools.robotsGenerator", route: "robots-generator" },
+      { key: "headlineAnalyzer", route: "headline-analyzer" },
     ],
     serviceSlug: "content-creation",
   },
@@ -64,7 +55,7 @@ export const toolConfigMap: Record<string, ToolConfig> = {
     related: [
       { key: "headlineAnalyzer", route: "headline-analyzer" },
       { key: "socialPreview", route: "social-media-preview" },
-      { key: "tools.robotsGenerator", route: "robots-generator" },
+      { key: "schemaGenerator", route: "schema-generator" },
     ],
     serviceSlug: "seo",
   },
@@ -80,7 +71,7 @@ export const toolConfigMap: Record<string, ToolConfig> = {
   "privacy-policy-generator": {
     category: "BusinessApplication",
     related: [
-      { key: "tools.robotsGenerator", route: "robots-generator" },
+      { key: "costCalculator", route: "cost-calculator" },
       { key: "metaGenerator", route: "meta-generator" },
       { key: "schemaGenerator", route: "schema-generator" },
     ],
@@ -95,30 +86,12 @@ export const toolConfigMap: Record<string, ToolConfig> = {
     ],
     serviceSlug: "content-creation",
   },
-  "robots-generator": {
-    category: "BusinessApplication",
-    related: [
-      { key: "metaGenerator", route: "meta-generator" },
-      { key: "schemaGenerator", route: "schema-generator" },
-      { key: "privacyGenerator", route: "privacy-policy-generator" },
-    ],
-    serviceSlug: "seo",
-  },
   "schema-generator": {
     category: "DeveloperApplication",
     related: [
       { key: "metaGenerator", route: "meta-generator" },
-      { key: "tools.robotsGenerator", route: "robots-generator" },
-      { key: "faqGenerator", route: "faq-generator" },
-    ],
-    serviceSlug: "seo",
-  },
-  "slug-generator": {
-    category: "BusinessApplication",
-    related: [
-      { key: "utmBuilder", route: "utm-builder" },
       { key: "headlineAnalyzer", route: "headline-analyzer" },
-      { key: "metaGenerator", route: "meta-generator" },
+      { key: "faqGenerator", route: "faq-generator" },
     ],
     serviceSlug: "seo",
   },
@@ -135,7 +108,7 @@ export const toolConfigMap: Record<string, ToolConfig> = {
     category: "BusinessApplication",
     related: [
       { key: "socialPreview", route: "social-media-preview" },
-      { key: "slugGenerator", route: "slug-generator" },
+      { key: "metaGenerator", route: "meta-generator" },
       { key: "headlineAnalyzer", route: "headline-analyzer" },
     ],
     serviceSlug: "seo",

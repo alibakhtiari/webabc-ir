@@ -17,9 +17,9 @@ const rawData = JSON.parse(fs.readFileSync(dataPath, "utf8"));
 
 // 1. Validate toolConfigMap
 const expectedTools = Object.keys(toolConfigMap);
-if (expectedTools.length !== 14) {
+if (expectedTools.length !== 11) {
   throw new Error(
-    `Expected 14 tools in toolConfigMap, found ${expectedTools.length}`,
+    `Expected 11 tools in toolConfigMap, found ${expectedTools.length}`,
   );
 }
 
@@ -33,19 +33,19 @@ for (const lang of LOCALES) {
   const rawLocaleServices = rawData.services?.[lang] || [];
   const rawLocaleCompany = rawData.company?.[lang] || [];
 
-  // Filter out the overview page (/${lang}/tools/) to extract the 14 interactive tools
+  // Filter out the overview page (/${lang}/tools/) to extract the 11 interactive tools
   const interactiveTools = rawLocaleTools.filter((t) => {
     const cleanPath = t.u.replace(/\/+$/, "");
     return cleanPath !== `/${lang}/tools`;
   });
 
-  if (interactiveTools.length !== 14) {
+  if (interactiveTools.length !== 11) {
     throw new Error(
-      `Locale ${lang}: expected 14 interactive tools, got ${interactiveTools.length}`,
+      `Locale ${lang}: expected 11 interactive tools, got ${interactiveTools.length}`,
     );
   }
 
-  // Verify all 14 tools from toolConfigMap are present
+  // Verify all 11 tools from toolConfigMap are present
   const extractedSlugs = new Set();
   catalogTools[lang] = interactiveTools.map((entry) => {
     const slug = entry.u.split("/").filter(Boolean).pop();
@@ -265,7 +265,7 @@ const ardSerialized = JSON.stringify(ardManifest, null, 2) + "\n";
 const ardOutPath = path.join(wellKnownDir, "ard.json");
 fs.writeFileSync(ardOutPath, ardSerialized, "utf8");
 console.log(
-  `Generated ${outPath}, ${wellKnownOutPath}, and ${ardOutPath} (14 tools, 12 services, 4 enterprise routes across en/fa/ar)`,
+  `Generated ${outPath}, ${wellKnownOutPath}, and ${ardOutPath} (11 tools, 12 services, 4 enterprise routes across en/fa/ar)`,
 );
 
 // If dist/ directory already exists, also keep it in sync

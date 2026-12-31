@@ -110,7 +110,6 @@ const ROOT_CORE = [
   "/en/service-areas/qazvin/",
   "/en/tools/",
   "/en/tools/cost-calculator/",
-  "/en/tools/robots-generator/",
   "/en/tools/headline-analyzer/",
   "/en/tools/schema-generator/",
   "/en/tools/faq-generator/",

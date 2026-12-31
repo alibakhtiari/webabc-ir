@@ -250,7 +250,7 @@ faq:
 
 ### 1. اضبط robots.txt لوكلاء البحث الذكي
 
-وفق [وثائق زواحف OpenAI الرسمية](https://platform.openai.com/docs/bots) ومواصفات [`llms.txt`](https://llmstxt.org/)، اضبط ملف `robots.txt` عبر [مولد robots.txt](/ar/tools/robots-generator/) لإتاحة زواحف الاكتشاف:
+وفق [وثائق زواحف OpenAI الرسمية](https://platform.openai.com/docs/bots) ومواصفات [`llms.txt`](https://llmstxt.org/)، اضبط ملف `robots.txt` عبر [مولد robots.txt](/ar/tools/schema-generator/) لإتاحة زواحف الاكتشاف:
 
 ```text
 # اسمح بمحركات استرداد البحث الذكاء الاصطناعي
@@ -296,7 +296,7 @@ Disallow: /api/private/
 | 3   | **جدول البيانات والمقارنة:** أدرج جدول مارك داون منظمًا واحدًا على الأقل.        | معاينة بصرية                                     | عالية    |
 | 4   | **ترميز JSON-LD:** طبّق سكيما `Article` و`FAQPage` صحيحة.                        | [مولّد السكيما](/ar/tools/schema-generator/)     | حاسمة    |
 | 5   | **تمييز الكيان:** اربط المفاهيم الأساسية بويكيبيديا وWikidata والمصادر الموثوقة. | تدقيق الروابط الخارجية                           | متوسطة   |
-| 6   | **وصول الزحف:** تأكد من السماح لـ `GPTBot` و`OAI-SearchBot` و`PerplexityBot`.    | [مولد robots.txt](/ar/tools/robots-generator/)   | حاسمة    |
+| 6   | **وصول الزحف:** تأكد من السماح لـ `GPTBot` و`OAI-SearchBot` و`PerplexityBot`.    | [مولد robots.txt](/ar/tools/schema-generator/)   | حاسمة    |
 | 7   | **بيانات أو إحصاءات أصلية:** أدرج معيارين أو رقمين خاصين على الأقل.              | مراجعة تحريرية                                   | عالية    |
 | 8   | **اختبار العنوان والمقتطف:** تحقق من عرض العنوان بالبكسل ومحفزات CTR.            | [مدقق عنوان السيو](/ar/tools/headline-analyzer/) | عالية    |
 | 9   | **اجتياز الأداء:** ضمن LCP دون 2.5 ثانية وINP دون 200 مللي ثانية على الجوال.     | PageSpeed Insights                               | عالية    |
