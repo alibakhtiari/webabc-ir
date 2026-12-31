@@ -1,6 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { resolveInLanguage } from '@/utils/schemaIds';
+import { resolveInLanguage, safeJsonLd } from "@/utils/schemaIds";
 import Breadcrumbs from '@/components/astro/Breadcrumbs.astro';
 import CTA from '@/components/astro/CTA.astro';
 import OptimizedImage from '@/components/astro/OptimizedImage.astro';
@@ -426,7 +426,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
   lang={supportedLang}
   slug={`portfolio/${slug}`}
 >
-  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(fullSchema)} />
+  <script is:inline type="application/ld+json" slot="head" set:html={safeJsonLd(fullSchema)} />
 
   <article class={`container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-32 pb-16 ${fontClass}`}>
     <div class="mx-auto max-w-7xl space-y-8">
@@ -647,7 +647,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
             </p>
           </div>
           <span
-            class="inline-flex items-center gap-1.5 self-start rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-bold text-primary md:self-auto"
+            class="inline-flex items-center gap-1.5 self-start rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-bold text-primary md:self-auto"
           >
             <svg
               aria-hidden="true"
@@ -671,7 +671,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
           <!-- Client -->
           <div>
             <div
-              class="text-[11px] font-bold tracking-wider text-gray-500 uppercase dark:text-gray-400"
+              class="text-xs font-bold tracking-wider text-gray-500 uppercase dark:text-gray-400"
             >
               {t('portfolio.client', { fallback: 'Client' })}
             </div>
@@ -683,7 +683,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
           <!-- Category Pillar -->
           <div>
             <div
-              class="text-[11px] font-bold tracking-wider text-gray-500 uppercase dark:text-gray-400"
+              class="text-xs font-bold tracking-wider text-gray-500 uppercase dark:text-gray-400"
             >
               {t('portfolio.category', { fallback: 'Category' })}
             </div>
@@ -695,7 +695,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
           <!-- Market / Country -->
           <div>
             <div
-              class="text-[11px] font-bold tracking-wider text-gray-500 uppercase dark:text-gray-400"
+              class="text-xs font-bold tracking-wider text-gray-500 uppercase dark:text-gray-400"
             >
               {t('portfolio.detail.market', { fallback: 'Market / Country' })}
             </div>
@@ -707,7 +707,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
           <!-- Timeline -->
           <div>
             <div
-              class="text-[11px] font-bold tracking-wider text-gray-500 uppercase dark:text-gray-400"
+              class="text-xs font-bold tracking-wider text-gray-500 uppercase dark:text-gray-400"
             >
               {t('portfolio.detail.timeline', { fallback: 'Timeline' })}
             </div>
@@ -719,7 +719,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
           <!-- Core Tech -->
           <div>
             <div
-              class="text-[11px] font-bold tracking-wider text-gray-500 uppercase dark:text-gray-400"
+              class="text-xs font-bold tracking-wider text-gray-500 uppercase dark:text-gray-400"
             >
               {t('portfolio.detail.coreTech', { fallback: 'Core Tech Stack' })}
             </div>
@@ -734,7 +734,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
           <!-- Live Website Link -->
           <div>
             <div
-              class="text-[11px] font-bold tracking-wider text-gray-500 uppercase dark:text-gray-400"
+              class="text-xs font-bold tracking-wider text-gray-500 uppercase dark:text-gray-400"
             >
               {t('portfolio.detail.liveProject', { fallback: 'Live Website' })}
             </div>
@@ -916,7 +916,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
                 href={project.data.projectUrl}
                 target="_blank"
                 rel="noopener noreferrer nofollow external"
-                class="flex max-w-[240px] items-center gap-1.5 truncate rounded-lg border border-gray-200/80 bg-white px-3 py-1 font-mono text-[11px] text-gray-600 transition-colors hover:border-primary hover:text-primary sm:max-w-xs md:max-w-md dark:border-slate-700 dark:bg-slate-900 dark:text-gray-300"
+                class="flex max-w-[240px] items-center gap-1.5 truncate rounded-lg border border-gray-200/80 bg-white px-3 py-1 font-mono text-xs text-gray-600 transition-colors hover:border-primary hover:text-primary sm:max-w-xs md:max-w-md dark:border-slate-700 dark:bg-slate-900 dark:text-gray-300"
               >
                 <svg
                   aria-hidden="true"
@@ -947,7 +947,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
               </a>
 
               <!-- Action Indicator -->
-              <div class="text-[11px] font-bold text-gray-600">
+              <div class="text-xs font-bold text-gray-600">
                 {pillarLabel}
               </div>
             </div>
@@ -1061,7 +1061,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
                 <!-- Client -->
                 <div>
                   <div
-                    class="text-[11px] font-bold tracking-wider text-gray-500 uppercase dark:text-gray-400"
+                    class="text-xs font-bold tracking-wider text-gray-500 uppercase dark:text-gray-400"
                   >
                     {t('portfolio.client', { fallback: 'Client' })}
                   </div>
@@ -1073,7 +1073,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
                 <!-- Category -->
                 <div>
                   <div
-                    class="text-[11px] font-bold tracking-wider text-gray-500 uppercase dark:text-gray-400"
+                    class="text-xs font-bold tracking-wider text-gray-500 uppercase dark:text-gray-400"
                   >
                     {t('portfolio.category', { fallback: 'Category' })}
                   </div>
@@ -1085,7 +1085,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
                 <!-- Market -->
                 <div>
                   <div
-                    class="text-[11px] font-bold tracking-wider text-gray-500 uppercase dark:text-gray-400"
+                    class="text-xs font-bold tracking-wider text-gray-500 uppercase dark:text-gray-400"
                   >
                     {t('portfolio.detail.market', { fallback: 'Market / Country' })}
                   </div>
@@ -1109,7 +1109,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
                 <!-- Timeline -->
                 <div>
                   <div
-                    class="text-[11px] font-bold tracking-wider text-gray-500 uppercase dark:text-gray-400"
+                    class="text-xs font-bold tracking-wider text-gray-500 uppercase dark:text-gray-400"
                   >
                     {t('portfolio.detail.timeline', { fallback: 'Timeline' })}
                   </div>
@@ -1121,7 +1121,7 @@ const pillarResource = PILLAR_RESOURCES[projectPillar][supportedLang];
                 <!-- Tech Stack with interactive search filters -->
                 <div>
                   <div
-                    class="text-[11px] font-bold tracking-wider text-gray-500 uppercase dark:text-gray-400"
+                    class="text-xs font-bold tracking-wider text-gray-500 uppercase dark:text-gray-400"
                   >
                     {t('portfolio.technologies', { fallback: 'Technologies' })}
                   </div>

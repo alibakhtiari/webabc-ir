@@ -1,6 +1,6 @@
 ---
 import { languages, type SupportedLanguage } from '@/types/language';
-import { resolveInLanguage, resolveOgLocale } from '@/utils/schemaIds';
+import { resolveInLanguage, resolveOgLocale, safeJsonLd } from "@/utils/schemaIds";
 import { getDictionary } from '@/i18n/get-dictionary';
 import Navbar from '@/components/astro/Navbar.astro';
 import Footer from '@/components/astro/Footer.astro';
@@ -389,8 +389,8 @@ const websiteSchema = createWebsiteSchema(siteUrl, supportedLang);
     </script>
 
     <!-- Inline Schema -->
-    <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
-    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(organizationSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(websiteSchema)} />
   </head>
   <body
     class={`bg-background text-foreground min-h-screen min-h-dvh flex flex-col font-${lang === 'en' ? 'sans' : lang === 'ar' ? 'arabic' : 'persian'}`}

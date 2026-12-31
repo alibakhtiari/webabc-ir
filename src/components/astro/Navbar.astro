@@ -80,6 +80,36 @@ const formFeedback = {
       : lang === 'ar'
         ? 'خطأ في الشبكة. يرجى المحاولة مجدداً أو مراسلتنا عبر واتساب.'
         : 'Network error. Please try again or reach us via WhatsApp.',
+  errName:
+    lang === 'fa'
+      ? 'لطفاً نام خود را وارد کنید (حداقل ۲ کاراکتر).'
+      : lang === 'ar'
+        ? 'يرجى إدخال اسمك الكامل (حرفين على الأقل).'
+        : 'Please enter your full name (at least 2 characters).',
+  errPhone:
+    lang === 'fa'
+      ? 'لطفاً یک شماره تماس معتبر وارد کنید.'
+      : lang === 'ar'
+        ? 'يرجى إدخال رقم هاتف صالح.'
+        : 'Please enter a valid phone number.',
+  errEmail:
+    lang === 'fa'
+      ? 'لطفاً یک ایمیل معتبر وارد کنید.'
+      : lang === 'ar'
+        ? 'يرجى إدخال بريد إلكتروني صالح.'
+        : 'Please enter a valid email address.',
+  errMessage:
+    lang === 'fa'
+      ? 'لطفاً حداقل ۱۰ کاراکتر درباره پروژه بنویسید.'
+      : lang === 'ar'
+        ? 'يرجى كتابة 10 أحرف على الأقل.'
+        : 'Please write at least 10 characters.',
+  errCaptcha:
+    lang === 'fa'
+      ? 'لطفاً تأیید امنیتی را تکمیل کنید.'
+      : lang === 'ar'
+        ? 'يرجى إكمال التحقق الأمني.'
+        : 'Please complete the security verification.',
 };
 ---
 
@@ -409,7 +439,7 @@ const formFeedback = {
                               ? 'بکاپ، آپتایم و به‌روزرسانی'
                               : lang === 'ar'
                                 ? 'نسخ احتياطي وحماية مستمرة'
-                                : 'Backups, WAF & 24/7 uptime'
+                                : 'Backups, WAF & uptime monitoring'
                           }</span
                         >
                       </a>
@@ -494,7 +524,7 @@ const formFeedback = {
           <button
             type="button"
             id="desktop-lang-btn"
-            aria-label={`${lang} — ${navA11y.selectLanguage}`}
+            aria-label={`${lang}: ${navA11y.selectLanguage}`}
             aria-expanded="false"
             aria-haspopup="true"
             aria-controls="desktop-lang-panel"
@@ -585,7 +615,7 @@ const formFeedback = {
           <button
             type="button"
             id="mobile-lang-btn"
-            aria-label={`${languages[lang]?.nativeName} — ${navA11y.selectLanguage}`}
+            aria-label={`${languages[lang]?.nativeName}: ${navA11y.selectLanguage}`}
             aria-expanded="false"
             aria-controls="mobile-lang-dropdown"
             class="flex min-h-11 items-center gap-1.5 rounded-full border border-gray-200 bg-white/90 px-3 py-1.5 text-sm font-semibold text-gray-700 shadow-xs transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-800/80 dark:text-gray-200 dark:hover:bg-slate-700"
@@ -941,6 +971,7 @@ const formFeedback = {
     </div>
     <form
       id="consultation-form"
+      novalidate
       toolname="request_quick_consultation"
       tooldescription="Request a free web engineering or SEO consultation callback from WebABC"
       toolautosubmit="false"
@@ -948,6 +979,11 @@ const formFeedback = {
       data-msg-success={formFeedback.success}
       data-msg-error={formFeedback.error}
       data-msg-network={formFeedback.network}
+      data-err-name={formFeedback.errName}
+      data-err-phone={formFeedback.errPhone}
+      data-err-email={formFeedback.errEmail}
+      data-err-message={formFeedback.errMessage}
+      data-err-captcha={formFeedback.errCaptcha}
       class="space-y-4"
     >
       <div>
@@ -963,8 +999,10 @@ const formFeedback = {
           name="name"
           required
           autocomplete="name"
-          class="h-11 w-full rounded-xl border border-gray-200 bg-white px-4 text-base text-gray-900 focus:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+          aria-describedby="consultation-name-error"
+          class="h-11 w-full rounded-xl border border-gray-200 bg-white px-4 text-base text-gray-900 focus:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary aria-[invalid=true]:border-rose-500 sm:text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
         />
+        <p id="consultation-name-error" class="mt-1 hidden text-start text-xs text-rose-600 dark:text-rose-400"></p>
       </div>
       <div>
         <label
@@ -979,9 +1017,11 @@ const formFeedback = {
           name="phone"
           required
           autocomplete="tel"
-          class="h-11 w-full rounded-xl border border-gray-200 bg-white px-4 text-base text-gray-900 focus:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+          aria-describedby="consultation-phone-error"
+          class="h-11 w-full rounded-xl border border-gray-200 bg-white px-4 text-base text-gray-900 focus:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary aria-[invalid=true]:border-rose-500 sm:text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
           dir="ltr"
         />
+        <p id="consultation-phone-error" class="mt-1 hidden text-start text-xs text-rose-600 dark:text-rose-400"></p>
       </div>
       <div>
         <label
@@ -995,9 +1035,11 @@ const formFeedback = {
           type="email"
           name="email"
           autocomplete="email"
-          class="h-11 w-full rounded-xl border border-gray-200 bg-white px-4 text-base text-gray-900 focus:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+          aria-describedby="consultation-email-error"
+          class="h-11 w-full rounded-xl border border-gray-200 bg-white px-4 text-base text-gray-900 focus:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary aria-[invalid=true]:border-rose-500 sm:text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
           dir="ltr"
         />
+        <p id="consultation-email-error" class="mt-1 hidden text-start text-xs text-rose-600 dark:text-rose-400"></p>
       </div>
       <div>
         <label
@@ -1011,8 +1053,10 @@ const formFeedback = {
           name="message"
           rows="3"
           required
-          class="w-full resize-none rounded-xl border border-gray-200 bg-white p-3 text-base text-gray-900 focus:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+          aria-describedby="consultation-message-error"
+          class="w-full resize-none rounded-xl border border-gray-200 bg-white p-3 text-base text-gray-900 focus:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary aria-[invalid=true]:border-rose-500 sm:text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"
         ></textarea>
+        <p id="consultation-message-error" class="mt-1 hidden text-start text-xs text-rose-600 dark:text-rose-400"></p>
       </div>
 
       <!-- Honeypot -->
@@ -1024,6 +1068,9 @@ const formFeedback = {
         class="hidden"
         aria-hidden="true"
       />
+
+      <!-- Lazy-loaded Turnstile Container (loaded only when modal opens) -->
+      <div id="navbar-turnstile-wrap" class="flex min-h-0 justify-center"></div>
 
       <button
         type="submit"
@@ -1090,8 +1137,19 @@ const formFeedback = {
       const drawer = document.getElementById('mobile-drawer');
       const drawerCloseBtn = document.getElementById('mobile-drawer-close');
 
+      let lastDrawerTrigger = null;
+      let lastModalTrigger = null;
+      let skipDrawerRestore = false;
+
+      function restoreFocus(el) {
+        if (el && typeof el.focus === 'function' && document.contains(el)) {
+          el.focus();
+        }
+      }
+
       function openDrawer() {
         if (!drawer || drawer.open) return;
+        lastDrawerTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : mobileBtn;
         drawer.showModal();
         if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'true');
       }
@@ -1111,6 +1169,8 @@ const formFeedback = {
           drawer.dataset.closeSyncBound = 'true';
           drawer.addEventListener('close', () => {
             if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+            if (!skipDrawerRestore) restoreFocus(lastDrawerTrigger || mobileBtn);
+            skipDrawerRestore = false;
           });
         }
       }
@@ -1196,35 +1256,134 @@ const formFeedback = {
       const consultForm = document.getElementById('consultation-form');
       const consultSubmitBtn = document.getElementById('consultation-submit-btn');
       const consultResponseMsg = document.getElementById('consultation-response-msg');
+      const navTurnstileWrap = document.getElementById('navbar-turnstile-wrap');
+      let navTurnstileToken = null;
+      let navTurnstileWidgetId = null;
+      let navTurnstileLoading = false;
+
+      function ensureNavTurnstile() {
+        if (!navTurnstileWrap || navTurnstileWidgetId !== null) return;
+        const mount = () => {
+          if (!window.turnstile || navTurnstileWidgetId !== null) return;
+          navTurnstileWrap.classList.add('min-h-18');
+          navTurnstileWidgetId = window.turnstile.render(navTurnstileWrap, {
+            sitekey: '0x4AAAAAAD7BmzK13TeKwviJ',
+            theme: 'auto',
+            callback: (token) => { navTurnstileToken = token; },
+            'expired-callback': () => { navTurnstileToken = null; },
+            'error-callback': () => { navTurnstileToken = null; },
+          });
+        };
+        if (window.turnstile) {
+          mount();
+          return;
+        }
+        if (navTurnstileLoading) return;
+        navTurnstileLoading = true;
+        let script = document.querySelector('script[data-webabc-turnstile]');
+        if (!script) {
+          script = document.createElement('script');
+          script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+          script.async = true;
+          script.defer = true;
+          script.dataset.webabcTurnstile = 'true';
+          document.head.appendChild(script);
+        }
+        script.addEventListener('load', mount, { once: true });
+      }
 
       if (openBtn && dialog) {
         openBtn.onclick = () => {
+          lastModalTrigger = openBtn;
           if (window.__webabcTrack) {
             window.__webabcTrack('consultation_modal_open', { placement: 'navbar' });
           }
           dialog.showModal();
+          ensureNavTurnstile();
         };
       }
       if (openMobileBtn && dialog) {
         openMobileBtn.onclick = () => {
+          lastModalTrigger = mobileBtn;
+          skipDrawerRestore = true;
           closeDrawer();
           if (window.__webabcTrack) {
             window.__webabcTrack('consultation_modal_open', { placement: 'navbar_mobile' });
           }
           dialog.showModal();
+          ensureNavTurnstile();
         };
       }
       if (closeBtn && dialog) closeBtn.onclick = () => dialog.close();
-      if (dialog) addLightDismissFallback(dialog);
+      if (dialog) {
+        addLightDismissFallback(dialog);
+        if (dialog.dataset.focusRestoreBound !== 'true') {
+          dialog.dataset.focusRestoreBound = 'true';
+          dialog.addEventListener('close', () => {
+            restoreFocus(lastModalTrigger || openBtn);
+          });
+        }
+      }
 
       if (consultForm && consultSubmitBtn && consultResponseMsg) {
+        const fields = {
+          name: {
+            input: document.getElementById('consultation-name'),
+            error: document.getElementById('consultation-name-error'),
+          },
+          phone: {
+            input: document.getElementById('consultation-phone'),
+            error: document.getElementById('consultation-phone-error'),
+          },
+          email: {
+            input: document.getElementById('consultation-email'),
+            error: document.getElementById('consultation-email-error'),
+          },
+          message: {
+            input: document.getElementById('consultation-message'),
+            error: document.getElementById('consultation-message-error'),
+          },
+        };
+
+        const setFieldError = (field, message) => {
+          if (!field || !field.input || !field.error) return;
+          if (message) {
+            field.error.textContent = message;
+            field.error.classList.remove('hidden');
+            field.input.setAttribute('aria-invalid', 'true');
+          } else {
+            field.error.textContent = '';
+            field.error.classList.add('hidden');
+            field.input.removeAttribute('aria-invalid');
+          }
+        };
+
+        const focusInvalid = (el) => {
+          if (!el) return;
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+          el.focus({ preventScroll: true });
+        };
+
+        Object.values(fields).forEach((f) => {
+          if (f.input && f.input.dataset.clearErrBound !== 'true') {
+            f.input.dataset.clearErrBound = 'true';
+            f.input.addEventListener('input', () => setFieldError(f, ''));
+          }
+        });
+
         consultForm.onsubmit = async (e) => {
           e.preventDefault();
+          Object.values(fields).forEach((f) => setFieldError(f, ''));
+          consultResponseMsg.classList.add('hidden');
+
+          const ds = consultForm.dataset;
           const origText = consultSubmitBtn.textContent;
-          const msgSending = consultForm.dataset.msgSending || 'Sending...';
-          const msgSuccess = consultForm.dataset.msgSuccess || 'Request submitted!';
-          const msgError = consultForm.dataset.msgError || 'Could not send request.';
-          const msgNetwork = consultForm.dataset.msgNetwork || 'Network error. Please try again.';
+          const msgSending = ds.msgSending || 'Sending...';
+          const msgSuccess = ds.msgSuccess || 'Request submitted!';
+          const msgError = ds.msgError || 'Could not send request.';
+          const msgNetwork = ds.msgNetwork || 'Network error. Please try again.';
+          const errCaptcha = ds.errCaptcha || 'Please complete the security verification.';
 
           const fd = new FormData(consultForm);
           const payload = {
@@ -1233,7 +1392,38 @@ const formFeedback = {
             email: String(fd.get('email') || '').trim(),
             message: String(fd.get('message') || '').trim(),
             company: String(fd.get('company') || ''),
+            token: navTurnstileToken,
           };
+
+          let firstInvalid = null;
+          if (payload.name.length < 2) {
+            setFieldError(fields.name, ds.errName || 'Please enter your full name.');
+            firstInvalid = firstInvalid || fields.name.input;
+          }
+          if (!/^[+\d][\d\s().-]{4,29}$/.test(payload.phone)) {
+            setFieldError(fields.phone, ds.errPhone || 'Please enter a valid phone number.');
+            firstInvalid = firstInvalid || fields.phone.input;
+          }
+          if (payload.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+            setFieldError(fields.email, ds.errEmail || 'Please enter a valid email address.');
+            firstInvalid = firstInvalid || fields.email.input;
+          }
+          if (payload.message.length < 10) {
+            setFieldError(fields.message, ds.errMessage || 'Please write at least 10 characters.');
+            firstInvalid = firstInvalid || fields.message.input;
+          }
+          if (firstInvalid) {
+            focusInvalid(firstInvalid);
+            return;
+          }
+
+          if (!navTurnstileToken) {
+            ensureNavTurnstile();
+            consultResponseMsg.textContent = errCaptcha;
+            consultResponseMsg.className =
+              'rounded-xl bg-rose-50 px-4 py-2.5 text-center text-sm font-medium text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 block';
+            return;
+          }
 
           consultSubmitBtn.disabled = true;
           consultSubmitBtn.setAttribute('aria-busy', 'true');
@@ -1270,7 +1460,7 @@ const formFeedback = {
                 consultSubmitBtn.textContent = origText;
               }, 1600);
             } else {
-              consultResponseMsg.textContent = msgError;
+              consultResponseMsg.textContent = data?.code === 'invalid_captcha' ? errCaptcha : msgError;
               consultResponseMsg.className =
                 'rounded-xl bg-rose-50 px-4 py-2.5 text-center text-sm font-medium text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 block';
               consultSubmitBtn.disabled = false;
@@ -1286,6 +1476,10 @@ const formFeedback = {
             consultSubmitBtn.textContent = origText;
           } finally {
             clearTimeout(timeout);
+            navTurnstileToken = null;
+            if (window.turnstile && navTurnstileWidgetId !== null) {
+              window.turnstile.reset(navTurnstileWidgetId);
+            }
           }
         };
       }

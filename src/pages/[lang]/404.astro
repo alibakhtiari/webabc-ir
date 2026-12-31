@@ -1,6 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { resolveInLanguage } from '@/utils/schemaIds';
+import { resolveInLanguage, safeJsonLd } from "@/utils/schemaIds";
 import Hero from '@/components/astro/Hero.astro';
 import ServicesSection from '@/components/astro/ServicesSection.astro';
 import CTA from '@/components/astro/CTA.astro';
@@ -49,7 +49,7 @@ const quickLinks = [
 ---
 
 <Layout title={title} description={description} lang={supportedLang} slug="404" noindex={true}>
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(pageNotFoundSchema)} />
+  <script type="application/ld+json" slot="head" set:html={safeJsonLd(pageNotFoundSchema)} />
 
   <Hero
     title={t('common.notFound.title', { fallback: 'Page Not Found' })}
@@ -159,7 +159,7 @@ const quickLinks = [
                   : 'Agent & Crawler Recovery Links'
             }
           </p>
-          <div class="mt-2.5 flex flex-wrap justify-center gap-3 font-mono text-[11px]">
+          <div class="mt-2.5 flex flex-wrap justify-center gap-3 font-mono text-xs">
             <a href={`/${supportedLang}/llms.txt`} class="text-gray-600 underline hover:text-primary dark:text-gray-400">/{supportedLang}/llms.txt</a>
             <span class="text-gray-300 dark:text-gray-700">•</span>
             <a href={`/${supportedLang}/llms-full.txt`} class="text-gray-600 underline hover:text-primary dark:text-gray-400">/{supportedLang}/llms-full.txt</a>

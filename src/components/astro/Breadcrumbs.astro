@@ -1,5 +1,5 @@
 ---
-import { breadcrumbId, canonicalPageUrl } from '@/utils/schemaIds';
+import { breadcrumbId, canonicalPageUrl, safeJsonLd } from "@/utils/schemaIds";
 
 interface Props {
   items: { label: string; url?: string }[];
@@ -31,7 +31,7 @@ const breadcrumbSchema = {
 };
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+<script type="application/ld+json" set:html={safeJsonLd(breadcrumbSchema)} />
 
 <nav
   class={`text-sm text-gray-500 dark:text-gray-400 mb-6 ${fontClass} flex items-center gap-1.5 flex-wrap ${centered ? 'justify-center' : ''}`}

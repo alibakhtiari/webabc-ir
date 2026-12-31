@@ -1,4 +1,5 @@
 ---
+import { safeJsonLd } from "@/utils/schemaIds";
 import ToolLayout from '@/layouts/ToolLayout.astro';
 import { getLanguageStaticPaths, type SupportedLanguage } from '@/types/language';
 import { getDictionary } from '@/i18n/get-dictionary';
@@ -380,7 +381,7 @@ const fillFieldsText = t('utmBuilder.fillFields', {
   </section>
 </ToolLayout>
 
-<script type="application/json" id="utm-fill-text" set:html={JSON.stringify(fillFieldsText)} />
+<script type="application/json" id="utm-fill-text" set:html={safeJsonLd(fillFieldsText)} />
 
 <script is:inline data-astro-rerun>
   (() => {

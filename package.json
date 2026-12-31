@@ -1,7 +1,7 @@
 {
   "name": "webabc-ir",
   "private": true,
-  "version": "1.20.0",
+  "version": "1.21.0",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
@@ -11,7 +11,7 @@
     "avif:check": "bun scripts/generate-avif.mjs --check",
     "build": "bun run manifests && bun run llms && bun scripts/generate-ai-catalog.mjs && astro build && bun scripts/generate-markdown-representations.mjs && bun scripts/verify-hreflang-parity.mjs",
     "preview": "astro preview",
-    "deploy": "bun run build && cf deploy dist",
+    "deploy": "bun run build && cf deploy",
     "indexnow": "bun scripts/submit-indexnow.mjs",
     "indexnow:all": "bun scripts/submit-indexnow.mjs --all",
     "lint": "bun lint --no-script",
@@ -30,9 +30,9 @@
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/typography": "^0.5.20",
-    "astro": "^7.5.3",
+    "astro": "^7.5.5",
     "qrcode": "^1.5.4",
-    "resend": "^6.51.2"
+    "resend": "^6.51.3"
   },
   "devDependencies": {
     "@astrojs/ts-content-mapper": "^0.2.1",

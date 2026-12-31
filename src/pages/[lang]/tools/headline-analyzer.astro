@@ -1,4 +1,5 @@
 ---
+import { safeJsonLd } from "@/utils/schemaIds";
 import ToolLayout from '@/layouts/ToolLayout.astro';
 import { getLanguageStaticPaths, type SupportedLanguage } from '@/types/language';
 import { getDictionary } from '@/i18n/get-dictionary';
@@ -973,7 +974,7 @@ const quickAnswerText =
   </section>
 
   <!-- Client-side i18n strings (mirrors the meta-tips-i18n JSON-blob pattern) -->
-  <script type="application/json" id="headline-client-i18n" set:html={JSON.stringify({
+  <script type="application/json" id="headline-client-i18n" set:html={safeJsonLd({
     charCountFormat: t('headlineAnalyzer.counter.char', { fallback: '{cur} / 60 characters' }),
     titleCounterFormat: t('headlineAnalyzer.counter.title', { fallback: '{cur} / 60 chars ({px}px)' }),
     descCounterFormat: t('headlineAnalyzer.counter.desc', { fallback: '{cur} / 160 chars ({px}px)' }),
@@ -1215,7 +1216,7 @@ const quickAnswerText =
   <script
     type="application/json"
     id="meta-tips-i18n"
-    set:html={JSON.stringify({
+    set:html={safeJsonLd({
       titlePerfect: t('headlineAnalyzer.metaTips.titlePerfect', { fallback: 'Title length is perfect.' }),
       titleTooLong: t('headlineAnalyzer.metaTips.titleTooLong', { fallback: 'Title is too long (over 60 chars or 580px). It will get truncated.' }),
       titleTooShort: t('headlineAnalyzer.metaTips.titleTooShort', { fallback: 'Title is too short (under 40 chars). Add more descriptive keywords.' }),

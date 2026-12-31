@@ -1,6 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { resolveInLanguage } from '@/utils/schemaIds';
+import { resolveInLanguage, safeJsonLd } from "@/utils/schemaIds";
 import Breadcrumbs from '@/components/astro/Breadcrumbs.astro';
 import { getLanguageStaticPaths, type SupportedLanguage } from '@/types/language';
 import { getDictionary } from '@/i18n/get-dictionary';
@@ -128,7 +128,7 @@ const consultationSchema = {
 ---
 
 <Layout title={pageTitle} description={pageDescription} lang={supportedLang} slug="consultation">
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(consultationSchema)} />
+  <script type="application/ld+json" slot="head" set:html={safeJsonLd(consultationSchema)} />
 
   <!-- Hero Header -->
   <section class="relative overflow-hidden bg-linear-to-b from-primary/10 via-background to-background pt-32 pb-12 font-sans md:pt-36 md:pb-16">
@@ -267,6 +267,9 @@ const consultationSchema = {
                 ? 'يرجى إدخال رقم هاتف صالح.'
                 : 'Please enter a valid phone number.'
           }
+          data-err-captcha={t('contact.captchaRequired', {
+            fallback: 'Please complete the verification captcha.',
+          })}
           data-msg-submitting={t('consultation.submitting', { fallback: 'Submitting Request...' })}
           data-msg-success={`${t('consultation.formSubmitted')} ${t('consultation.formSubmittedDesc')}`}
           data-msg-error={
@@ -325,10 +328,11 @@ const consultationSchema = {
               minlength="2"
               maxlength="100"
               autocomplete="name"
+              aria-describedby="consult-name-err"
               placeholder={t('consultation.fullNamePlaceholder')}
-              class="h-11 w-full rounded-lg border border-gray-200 bg-white px-3.5 text-base sm:text-sm text-gray-900 transition-colors focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              class="h-11 w-full rounded-lg border border-gray-200 bg-white px-3.5 text-base sm:text-sm text-gray-900 transition-colors focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary aria-[invalid=true]:border-rose-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             />
-            <p id="consult-name-err" class="mt-1 hidden text-start text-xs text-rose-500"></p>
+            <p id="consult-name-err" class="mt-1 hidden text-start text-xs text-rose-600 dark:text-rose-400"></p>
           </div>
 
           <!-- Phone Number & Website in 2 Columns on sm+ -->
@@ -347,10 +351,11 @@ const consultationSchema = {
                 inputmode="tel"
                 required
                 dir="ltr"
+                aria-describedby="consult-phone-err"
                 placeholder={t('consultation.phonePlaceholder')}
-                class="ltr-isolate h-11 w-full rounded-lg border border-gray-200 bg-white px-3.5 text-base sm:text-sm text-gray-900 transition-colors focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                class="ltr-isolate h-11 w-full rounded-lg border border-gray-200 bg-white px-3.5 text-base sm:text-sm text-gray-900 transition-colors focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary aria-[invalid=true]:border-rose-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
-              <p id="consult-phone-err" class="mt-1 hidden text-start text-xs text-rose-500"></p>
+              <p id="consult-phone-err" class="mt-1 hidden text-start text-xs text-rose-600 dark:text-rose-400"></p>
             </div>
 
             <div>
@@ -388,6 +393,9 @@ const consultationSchema = {
               class="w-full resize-none rounded-lg border border-gray-200 bg-white p-3.5 text-base sm:text-sm text-gray-900 transition-colors focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             ></textarea>
           </div>
+
+          <!-- Lazy-loaded Turnstile Container -->
+          <div id="consult-turnstile-wrap" class="flex min-h-0 justify-center"></div>
 
           <!-- Submit Button -->
           <button
@@ -711,6 +719,7 @@ const consultationSchema = {
       const ds = form.dataset;
       const errNameMsg = ds.errName || 'Please enter your full name (at least 2 characters).';
       const errPhoneMsg = ds.errPhone || 'Please enter a valid phone number.';
+      const errCaptchaMsg = ds.errCaptcha || 'Please complete the verification captcha.';
       const msgSubmitting = ds.msgSubmitting || 'Submitting Request...';
       const msgSuccess = ds.msgSuccess || 'Consultation request received successfully!';
       const msgError = ds.msgError || 'Could not submit your request. Please try again.';
@@ -722,6 +731,45 @@ const consultationSchema = {
       const labelNotes = ds.labelNotes || 'Notes';
       const defaultNote = ds.defaultNote || 'Requesting technical review and callback';
 
+      const turnstileWrap = document.getElementById('consult-turnstile-wrap');
+      let turnstileToken = null;
+      let turnstileWidgetId = null;
+      let turnstileLoading = false;
+
+      const ensureTurnstile = () => {
+        if (!turnstileWrap || turnstileWidgetId !== null) return;
+        const mount = () => {
+          if (!window.turnstile || turnstileWidgetId !== null) return;
+          turnstileWrap.classList.add('min-h-18');
+          turnstileWidgetId = window.turnstile.render(turnstileWrap, {
+            sitekey: '0x4AAAAAAD7BmzK13TeKwviJ',
+            theme: 'auto',
+            callback: (token) => { turnstileToken = token; },
+            'expired-callback': () => { turnstileToken = null; },
+            'error-callback': () => { turnstileToken = null; },
+          });
+        };
+        if (window.turnstile) {
+          mount();
+          return;
+        }
+        if (turnstileLoading) return;
+        turnstileLoading = true;
+        let script = document.querySelector('script[data-webabc-turnstile]');
+        if (!script) {
+          script = document.createElement('script');
+          script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+          script.async = true;
+          script.defer = true;
+          script.dataset.webabcTurnstile = 'true';
+          document.head.appendChild(script);
+        }
+        script.addEventListener('load', mount, { once: true });
+      };
+
+      form.addEventListener('focusin', ensureTurnstile, { once: true });
+      form.addEventListener('pointerdown', ensureTurnstile, { once: true });
+
       const showStatus = (text, isOk) => {
         if (!statusMsg) return;
         statusMsg.textContent = text;
@@ -731,18 +779,39 @@ const consultationSchema = {
           : 'rounded-lg border border-rose-500/30 bg-rose-50 px-4 py-3 text-center text-xs font-semibold text-rose-800 dark:bg-rose-950/30 dark:text-rose-400 block';
       };
 
+      const focusInvalid = (el) => {
+        if (!el) return;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+        el.focus({ preventScroll: true });
+      };
+
+      const clearFieldError = (input, errEl) => {
+        if (errEl) errEl.classList.add('hidden');
+        if (input) input.removeAttribute('aria-invalid');
+      };
+
+      const setFieldError = (input, errEl, message) => {
+        if (errEl) {
+          errEl.textContent = message;
+          errEl.classList.remove('hidden');
+        }
+        if (input) input.setAttribute('aria-invalid', 'true');
+      };
+
       const clearErrors = () => {
-        if (nameErr) nameErr.classList.add('hidden');
-        if (phoneErr) phoneErr.classList.add('hidden');
+        clearFieldError(nameInput, nameErr);
+        clearFieldError(phoneInput, phoneErr);
         if (statusMsg) statusMsg.classList.add('hidden');
       };
 
-      if (nameInput) nameInput.addEventListener('input', () => nameErr && nameErr.classList.add('hidden'));
-      if (phoneInput) phoneInput.addEventListener('input', () => phoneErr && phoneErr.classList.add('hidden'));
+      if (nameInput) nameInput.addEventListener('input', () => clearFieldError(nameInput, nameErr));
+      if (phoneInput) phoneInput.addEventListener('input', () => clearFieldError(phoneInput, phoneErr));
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         clearErrors();
+        ensureTurnstile();
 
         const nameVal = (nameInput ? nameInput.value : '').trim();
         const phoneVal = (phoneInput ? phoneInput.value : '').trim();
@@ -751,27 +820,27 @@ const consultationSchema = {
         const topicVal = (topicInput ? topicInput.value : '').trim();
         const companyVal = (form.querySelector('input[name="company"]')?.value || '').trim();
 
-        let hasError = false;
+        let firstInvalid = null;
         if (nameVal.length < 2) {
-          if (nameErr) {
-            nameErr.textContent = errNameMsg;
-            nameErr.classList.remove('hidden');
-          }
-          if (!hasError && nameInput) nameInput.focus();
-          hasError = true;
+          setFieldError(nameInput, nameErr, errNameMsg);
+          firstInvalid = firstInvalid || nameInput;
         }
 
-        const phoneRe = /^[\d+\-\s()]{7,25}$/;
+        const phoneRe = /^[+\d][\d\s().-]{4,29}$/;
         if (!phoneRe.test(phoneVal)) {
-          if (phoneErr) {
-            phoneErr.textContent = errPhoneMsg;
-            phoneErr.classList.remove('hidden');
-          }
-          if (!hasError && phoneInput) phoneInput.focus();
-          hasError = true;
+          setFieldError(phoneInput, phoneErr, errPhoneMsg);
+          firstInvalid = firstInvalid || phoneInput;
         }
 
-        if (hasError) return;
+        if (firstInvalid) {
+          focusInvalid(firstInvalid);
+          return;
+        }
+
+        if (!turnstileToken) {
+          showStatus(errCaptchaMsg, false);
+          return;
+        }
 
         const constructedMessage = `[${msgPrefix}] ${labelTopic}: ${topicVal}${websiteVal ? ` | ${labelWebsite}: ${websiteVal}` : ''} | ${labelNotes}: ${rawMsgVal || defaultNote}`;
 
@@ -780,17 +849,25 @@ const consultationSchema = {
           phone: phoneVal,
           message: constructedMessage,
           company: companyVal,
+          token: turnstileToken,
         };
 
-        if (submitBtn) submitBtn.disabled = true;
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.setAttribute('aria-busy', 'true');
+        }
         if (submitSpinner) submitSpinner.classList.remove('hidden');
         if (submitLabel) submitLabel.textContent = msgSubmitting;
+
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 15000);
 
         try {
           const res = await fetch('/api/contact', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify(payload),
+            signal: controller.signal,
           });
 
           const data = await res.json().catch(() => ({}));
@@ -800,13 +877,23 @@ const consultationSchema = {
             if (!payload.company.trim() && window.__webabcTrack) {
               window.__webabcTrack('generate_lead', { form_type: 'consultation_page', topic: topicVal });
             }
+          } else if (data?.code === 'invalid_captcha') {
+            showStatus(errCaptchaMsg, false);
           } else {
             showStatus(msgError, false);
           }
         } catch (err) {
           showStatus(msgNetwork, false);
         } finally {
-          if (submitBtn) submitBtn.disabled = false;
+          clearTimeout(timeout);
+          turnstileToken = null;
+          if (window.turnstile && turnstileWidgetId !== null) {
+            window.turnstile.reset(turnstileWidgetId);
+          }
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.removeAttribute('aria-busy');
+          }
           if (submitSpinner) submitSpinner.classList.add('hidden');
           if (submitLabel) submitLabel.textContent = origSubmitLabel;
         }

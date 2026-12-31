@@ -1,6 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { resolveInLanguage } from '@/utils/schemaIds';
+import { resolveInLanguage, safeJsonLd } from "@/utils/schemaIds";
 import Hero from '@/components/astro/Hero.astro';
 import { getLanguageStaticPaths, type SupportedLanguage } from '@/types/language';
 import { getDictionary } from '@/i18n/get-dictionary';
@@ -64,7 +64,7 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
 ---
 
 <Layout title={titleText} description={descriptionText} lang={supportedLang} slug="faq">
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" slot="head" set:html={safeJsonLd(faqSchema)} />
 
   <Hero
     title={titleText}

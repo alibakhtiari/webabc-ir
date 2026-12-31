@@ -29,11 +29,11 @@ A multilingual digital marketing and web development agency site built with **As
 
 ## 📦 Tech Stack
 
-- **Framework**: Astro 7 (`astro@^7.5.3`, static output / SSG)
+- **Framework**: Astro 7 (`astro@^7.5.5`, static output / SSG)
 - **Integrations**: `@astrojs/mdx`, `@astrojs/rss`, `@astrojs/sitemap`
-- **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`, `@tailwindcss/typography`, `tailwind-merge`, `clsx`)
+- **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`, `@tailwindcss/typography`)
 - **Runtime & Deployment**: Cloudflare Workers (`cf` CLI), edge worker in `worker.ts`, config in `cloudflare.config.ts`
-- **Language**: TypeScript (`^5.9.3`)
+- **Language & Tooling**: TypeScript + Bun 1.5+ built-in linter, formatter, typechecker, and test runner (`tests/worker.test.ts`)
 - **Utilities**: `qrcode`, `resend` (contact form delivery), `sharp` (image pipeline, dev)
 
 ## 🛠 Development & Commands
@@ -60,7 +60,7 @@ Visit `http://localhost:4321` to view the site locally.
 - `bun run manifests`: Regenerate sitemap `lastmod` and the OG image manifest only.
 - `bun run llms`: Regenerate the per-locale `llms.txt` indexes and all four `llms-full.txt` corpora.
 - `bun run preview`: Preview the production build locally.
-- `bun run deploy`: Build, then `cf deploy dist` to Cloudflare Workers.
+- `bun run deploy`: Build, then `cf deploy` to Cloudflare Workers (auto-deploys on push to `main`).
 - `bun run lint`: Lint source with Bun's built-in linter (`bun lint --no-script`).
 - `bun run check`: Run `astro sync` and `bun check` (types + `.astro` template diagnostics).
 - `bun test`: Run tests via `bun test --pass-with-no-tests`.
@@ -77,7 +77,7 @@ Visit `http://localhost:4321` to view the site locally.
 
 ## 📝 Content Management
 
-- **Blog**: 36 posts per locale (108 total) as MDX in `src/content/blog/{en,fa,ar}/`. Slugs are byte-identical across locales — **never rename one without mirroring all three**, or hreflang and internal links break.
+- **Blog**: 46 posts per locale (138 total) as MDX in `src/content/blog/{en,fa,ar}/`. Slugs are byte-identical across locales — **never rename one without mirroring all three**, or hreflang and internal links break.
 - **Portfolio**: MDX collection in `src/content/portfolio/`.
 - **Schema contract**: the blog frontmatter schema lives in `src/content.config.ts`; required fields are `title`, `description`, `date`, `category`, and `image`.
 - **Rewrite standard**: `docs/BLOG-REWRITE-SPEC.md` is the binding contract for editing blog posts — length targets, title/description limits, answer-first formatting, and hard rules (no fabricated statistics, no invented case studies, never change `date` or the filename).

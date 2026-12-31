@@ -1,4 +1,5 @@
 ---
+import { safeJsonLd } from "@/utils/schemaIds";
 import Layout from '@/layouts/Layout.astro';
 import Hero from '@/components/astro/Hero.astro';
 import FAQ from '@/components/astro/FAQ.astro';
@@ -162,7 +163,7 @@ const servicesList = [
     color: 'bg-cyan-50 text-cyan-600 border-cyan-100 dark:bg-cyan-950/50 dark:text-cyan-400 dark:border-cyan-900',
     icon: 'maintenance',
     features: [
-      t('maintenance.features.0', { fallback: '24/7 Security & Uptime' }),
+      t('maintenance.features.0', { fallback: 'Continuous Security & Uptime' }),
       t('maintenance.features.1', { fallback: 'Staged Weekly Updates' }),
       t('maintenance.features.2', { fallback: 'Daily Off-Site Backups' }),
       t('maintenance.features.3', { fallback: 'Monthly Health Reports' }),
@@ -282,7 +283,7 @@ const faqList = [
 ---
 
 <Layout title={titleText} description={descriptionText} lang={supportedLang} slug="services">
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(servicesSchema)} />
+  <script type="application/ld+json" slot="head" set:html={safeJsonLd(servicesSchema)} />
 
   <Hero
     title={titleText}

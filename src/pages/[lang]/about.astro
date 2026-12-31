@@ -1,6 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { resolveInLanguage } from '@/utils/schemaIds';
+import { resolveInLanguage, safeJsonLd } from "@/utils/schemaIds";
 import Breadcrumbs from '@/components/astro/Breadcrumbs.astro';
 import OptimizedImage from '@/components/astro/OptimizedImage.astro';
 import FAQ from '@/components/astro/FAQ.astro';
@@ -181,7 +181,7 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
 ---
 
 <Layout title={titleText} description={descriptionText} lang={supportedLang} slug="about">
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(aboutPageSchema)} />
+  <script type="application/ld+json" slot="head" set:html={safeJsonLd(aboutPageSchema)} />
 
   <div class={`mx-auto w-full max-w-7xl px-4 pt-32 pb-16 sm:px-6 lg:px-8 ${fontClass}`}>
     <div class="space-y-14">

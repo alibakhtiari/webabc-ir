@@ -1,6 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { resolveInLanguage } from '@/utils/schemaIds';
+import { resolveInLanguage, safeJsonLd } from "@/utils/schemaIds";
 import Breadcrumbs from '@/components/astro/Breadcrumbs.astro';
 import { getLanguageStaticPaths, type SupportedLanguage, languages } from '@/types/language';
 import { getDictionary } from '@/i18n/get-dictionary';
@@ -98,7 +98,7 @@ const toolsHubSchema = {
 ---
 
 <Layout title={titleText} description={descriptionText} lang={supportedLang} slug="tools">
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(toolsHubSchema)} />
+  <script type="application/ld+json" slot="head" set:html={safeJsonLd(toolsHubSchema)} />
   <!-- Hero Section -->
   <section
     class="bg-linear-to-b from-primary/10 via-background to-background pt-28 pb-12 md:pt-40 md:pb-24"

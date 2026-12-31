@@ -232,16 +232,21 @@ const examples = [0, 1].map((index) => ({
       const div = document.createElement('div');
       div.className =
         'faq-item p-4 bg-gray-50 dark:bg-slate-800/80 border border-gray-100 dark:border-slate-700 rounded-xl space-y-2';
-      div.innerHTML = `
-      <input type="text" class="faq-q w-full border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-900 dark:text-white rounded-lg px-3 py-2 text-base sm:text-sm focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" />
-      <textarea class="faq-a w-full border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-900 dark:text-white rounded-lg px-3 py-2 text-base sm:text-sm focus:border-primary focus:outline-none resize-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" rows="2"></textarea>
-    `;
-      const question = div.querySelector('.faq-q');
-      const answer = div.querySelector('.faq-a');
-      question.placeholder = faqList.dataset.questionLabel;
+      const question = document.createElement('input');
+      question.type = 'text';
+      question.className =
+        'faq-q w-full border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-900 dark:text-white rounded-lg px-3 py-2 text-base sm:text-sm focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+      question.placeholder = faqList.dataset.questionLabel || '';
       question.setAttribute('aria-label', question.placeholder);
-      answer.placeholder = faqList.dataset.answerLabel;
+
+      const answer = document.createElement('textarea');
+      answer.className =
+        'faq-a w-full border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-900 dark:text-white rounded-lg px-3 py-2 text-base sm:text-sm focus:border-primary focus:outline-none resize-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2';
+      answer.rows = 2;
+      answer.placeholder = faqList.dataset.answerLabel || '';
       answer.setAttribute('aria-label', answer.placeholder);
+
+      div.append(question, answer);
       faqList.appendChild(div);
       updateOutputs();
     });

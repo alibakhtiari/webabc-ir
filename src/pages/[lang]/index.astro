@@ -1,4 +1,5 @@
 ---
+import { safeJsonLd } from "@/utils/schemaIds";
 import Layout from '@/layouts/Layout.astro';
 import HeroSection from '@/components/astro/HeroSection.astro';
 import ServicesSection from '@/components/astro/ServicesSection.astro';
@@ -216,9 +217,32 @@ const regionalHubs =
   slug=""
   mainClass="relative overflow-x-clip pt-0"
 >
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(founderPersonSchema)} />
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(offerCatalogSchema)} />
+  <script type="application/ld+json" slot="head" set:html={safeJsonLd(founderPersonSchema)} />
+  <script type="application/ld+json" slot="head" set:html={safeJsonLd(offerCatalogSchema)} />
   <HeroSection lang={supportedLang} />
+
+  <!-- Front-Loaded Direct Answer & Plain-HTML Pricing Lead (GEO Citability & AI Paste Test) -->
+  <section class="border-y border-gray-100 bg-white/90 py-6 dark:border-slate-800 dark:bg-slate-950/90">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="aeo-quick-answer rounded-2xl border border-primary/20 bg-primary/5 px-6 py-5 dark:border-primary/30 dark:bg-slate-900/80">
+        <div class="mb-1.5 text-xs font-bold uppercase tracking-wider text-primary">
+          {supportedLang === 'fa'
+            ? 'خلاصه مستقیم خدمات و تعرفه وب اِی‌بی‌سی (۲۰۲۶)'
+            : supportedLang === 'ar'
+              ? 'ملخص مباشر لخدمات وأسعار ويب سي WebABC (2026)'
+              : 'Direct Summary: WebABC Engineering, SEO & 2026 Starting Prices'}
+        </div>
+        <p class="text-sm leading-relaxed font-medium text-gray-800 dark:text-gray-100">
+          {supportedLang === 'fa'
+            ? 'وب اِی‌بی‌سی (WebABC) از سال ۲۰۱۶ سایت‌های سریع Astro، Next.js و وردپرس را همراه با سئو تکنیکال، AEO و بهینه‌سازی هوش مصنوعی (GEO) می‌سازد. تعرفه ممیزی سئو از ۴۵۰ تا ۱,۲۰۰ دلار، طراحی سایت اختصاصی از ۱,۵۰۰ تا ۶,۵۰۰ دلار و ریتینر ماهانه سئو از ۶۵۰ تا ۲,۲۰۰ دلار است. با ۱۷ مطالعه موردی مستند و ۲۱ ابزار رایگان سئو، تیم ما در قزوین خدمات دوزبانه به تهران، دبی، مسقط و ریاض ارائه می‌دهد.'
+            : supportedLang === 'ar'
+              ? 'تطوّر ويب سي (WebABC) منذ 2016 مواقع فائقة السرعة بـ Astro وNext.js وووردبريس مع السيو التقني وAEO وتهيئة محركات الذكاء الاصطناعي (GEO). تبدأ أسعار التدقيق التقني من 450 إلى 1,200 دولار، وتصميم المواقع المخصصة من 1,500 إلى 6,500 دولار، وباقات السيو الشهرية من 650 إلى 2,200 دولار، بخدمة ثنائية اللغة في دبي والرياض ومسقط وطهران و17 دراسة حالة و21 أداة سيو مجانية.'
+              : 'Founded in 2016, WebABC engineers high-speed Astro, Next.js, and WordPress websites paired with technical SEO, AEO, and Generative Engine Optimization (GEO). Transparent 2026 starting ranges are $450–$1,200 for technical SEO audits, $1,500–$6,500 for custom web builds, and $650–$2,200/month for SEO retainers. Backed by 17 documented case studies and 21 free tools, our team delivers multilingual LTR/RTL sites across Dubai, Riyadh, Muscat, and Tehran.'}
+        </p>
+      </div>
+    </div>
+  </section>
+
   <ServicesSection lang={supportedLang} />
   <AiSmartAutomationSection lang={supportedLang} />
 
@@ -248,13 +272,13 @@ const regionalHubs =
         </div>
         <div class="flex flex-wrap items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
           <span>
-            <time datetime="2026-12-16">
+            <time datetime="2026-12-31">
               {
                 supportedLang === 'fa'
-                  ? 'به‌روزرسانی: ۱۶ دسامبر ۲۰۲۶'
+                  ? 'به‌روزرسانی: ۳۱ دسامبر ۲۰۲۶'
                   : supportedLang === 'ar'
-                    ? 'آخر تحديث: 16 ديسمبر 2026'
-                    : 'Updated December 16, 2026'
+                    ? 'آخر تحديث: 31 ديسمبر 2026'
+                    : 'Updated December 31, 2026'
               }
             </time>
           </span>
@@ -305,26 +329,9 @@ const regionalHubs =
         }
       </div>
 
-      <!-- Direct Answer & Architecture Comparison (AEO/GEO Citability & AI Mode Trade-Offs) -->
-      <div class="mt-10 grid gap-6 lg:grid-cols-12">
-        <div class="aeo-quick-answer rounded-2xl border border-primary/20 bg-primary/5 p-6 lg:col-span-5 dark:border-primary/30 dark:bg-slate-900/80">
-          <div class="mb-2 text-xs font-bold uppercase tracking-wider text-primary">
-            {supportedLang === 'fa'
-              ? 'پاسخ مستقیم: چرا وب اِی‌بی‌سی؟'
-              : supportedLang === 'ar'
-                ? 'إجابة مباشرة: ما الذي يميز WebABC؟'
-                : 'Direct Answer: What WebABC Builds'}
-          </div>
-          <p class="text-sm leading-relaxed font-medium text-gray-800 dark:text-gray-100">
-            {supportedLang === 'fa'
-              ? 'وب اِی‌بی‌سی (WebABC) از سال ۲۰۱۶ پلتفرم‌های وب سریع با هسته Astro، Next.js و وردپرس را به‌همراه سئو تکنیکال، AEO و بهینه‌سازی برای موتورهای هوش مصنوعی (GEO) می‌سازد. با ۱۷ مطالعه موردی مستند و ۲۱ ابزار رایگان، تیم مستقر در قزوین خدمات دوزبانه به تهران، دبی، مسقط و ریاض ارائه می‌دهد.'
-              : supportedLang === 'ar'
-                ? 'تبني ويب سي (WebABC) منذ عام 2016 منصات ويب فائقة السرعة باستخدام Astro وNext.js وووردبريس، مدعومة بالسيو التقني وAEO وتهيئة الظهور في الذكاء الاصطناعي (GEO). مع 17 دراسة حالة موثقة و21 أداة مجانية، نخدم أسواق دبي والرياض ومسقط وطهران بمعمارية عربية/إنجليزية متكاملة.'
-                : 'Founded in 2016, WebABC engineers high-speed websites and web apps on Astro, Next.js, and WordPress paired with technical SEO, AEO, and Generative Engine Optimization (GEO). Backed by 17 documented case studies and 21 free tools, our engineering team delivers multilingual LTR/RTL architectures across Dubai, Riyadh, Muscat, and Tehran.'}
-          </p>
-        </div>
-
-        <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
+      <!-- Architecture Comparison Matrix (AI Mode Trade-Offs) -->
+      <div class="mt-10">
+        <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-slate-800 dark:bg-slate-900">
           <div class="border-b border-gray-100 bg-gray-50/70 px-5 py-3 dark:border-slate-800 dark:bg-slate-800/60">
             <h3 class="text-sm font-bold text-gray-900 dark:text-white">
               {supportedLang === 'fa'
@@ -448,7 +455,7 @@ const regionalHubs =
           <FAQ
             faqList={homeFaqList}
             lang={supportedLang}
-            dateModified="2026-12-16"
+            dateModified="2026-12-31"
             speakableSelectors={['h1', '.aeo-quick-answer']}
           />
         </div>

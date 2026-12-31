@@ -1,6 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { resolveInLanguage } from '@/utils/schemaIds';
+import { resolveInLanguage, safeJsonLd } from "@/utils/schemaIds";
 import ToolsCTA from '@/components/astro/ToolsCTA.astro';
 import ToolFAQ from '@/components/astro/ToolFAQ.astro';
 import Breadcrumbs from '@/components/astro/Breadcrumbs.astro';
@@ -160,7 +160,7 @@ const defaultBreadcrumbs = breadcrumbs || [
     is:inline
     type="application/ld+json"
     slot="head"
-    set:html={JSON.stringify(webAppSchema)}
+    set:html={safeJsonLd(webAppSchema)}
   />
   <!-- FAQPage is emitted once by <ToolFAQ /> below (only when FAQ items render).
        Do NOT re-add a faqSchema head script here, as it would duplicate FAQPage. -->

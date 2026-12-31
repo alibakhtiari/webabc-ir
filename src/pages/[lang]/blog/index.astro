@@ -1,6 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { resolveInLanguage } from '@/utils/schemaIds';
+import { resolveInLanguage, safeJsonLd } from "@/utils/schemaIds";
 import Breadcrumbs from '@/components/astro/Breadcrumbs.astro';
 import OptimizedImage from '@/components/astro/OptimizedImage.astro';
 import { getLanguageStaticPaths, type SupportedLanguage } from '@/types/language';
@@ -115,7 +115,7 @@ const breadcrumbs = [
 ---
 
 <Layout title={titleText} description={descriptionText} lang={supportedLang} slug="blog">
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(blogSchema)} />
+  <script type="application/ld+json" slot="head" set:html={safeJsonLd(blogSchema)} />
 
   <!-- Hero Section -->
   <section

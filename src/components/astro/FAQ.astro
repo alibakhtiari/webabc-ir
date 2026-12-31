@@ -1,7 +1,7 @@
 ---
 import { getDictionary } from '@/i18n/get-dictionary';
 import { type SupportedLanguage } from '@/types/language';
-import { canonicalPageUrl, resolveInLanguage, webpageId, websiteId } from '@/utils/schemaIds';
+import { canonicalPageUrl, resolveInLanguage, webpageId, websiteId, safeJsonLd } from "@/utils/schemaIds";
 
 interface Props {
   faqList: { question: string; answer: string }[];
@@ -81,8 +81,8 @@ const webpageSchema = {
 };
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-{emitWebPage && <script type="application/ld+json" set:html={JSON.stringify(webpageSchema)} />}
+<script type="application/ld+json" set:html={safeJsonLd(faqSchema)} />
+{emitWebPage && <script type="application/ld+json" set:html={safeJsonLd(webpageSchema)} />}
 
 <div
   class={`mb-8 rounded-2xl border border-gray-100 bg-white p-6 ${fontClass} shadow-xs dark:border-slate-800 dark:bg-slate-900`}

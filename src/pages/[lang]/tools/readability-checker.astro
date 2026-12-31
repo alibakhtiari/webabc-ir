@@ -114,25 +114,25 @@ const faqSchema = {
           <div class="grid grid-cols-2 gap-4 text-center">
             <div class="space-y-0.5">
               <div class="text-xl font-bold text-primary" id="word-count">0</div>
-              <div class="text-[11px] text-gray-500 dark:text-gray-400">
+              <div class="text-xs text-gray-500 dark:text-gray-400">
                 {t('readabilityChecker.totalWords', { fallback: 'Total words' })}
               </div>
             </div>
             <div class="space-y-0.5">
               <div class="text-xl font-bold text-primary" id="sentence-count">0</div>
-              <div class="text-[11px] text-gray-500 dark:text-gray-400">
+              <div class="text-xs text-gray-500 dark:text-gray-400">
                 {t('readabilityChecker.totalSentences', { fallback: 'Total sentences' })}
               </div>
             </div>
             <div class="space-y-0.5">
               <div class="text-xl font-bold text-primary" id="avg-words">0</div>
-              <div class="text-[11px] text-gray-500 dark:text-gray-400">
+              <div class="text-xs text-gray-500 dark:text-gray-400">
                 {t('readabilityChecker.avgWords', { fallback: 'Avg Words/Sentence' })}
               </div>
             </div>
             <div class="space-y-0.5">
               <div class="text-xl font-bold text-primary" id="grade-level">-</div>
-              <div class="text-[11px] text-gray-500 dark:text-gray-400">
+              <div class="text-xs text-gray-500 dark:text-gray-400">
                 {t('readabilityChecker.usGrade', { fallback: 'U.S. Grade Level' })}
               </div>
             </div>
@@ -145,7 +145,7 @@ const faqSchema = {
           <h3 class="mb-2 text-xs font-bold text-gray-800 dark:text-gray-100">
             {t('readabilityChecker.scoreGuide', { fallback: 'Score Guide' })}
           </h3>
-          <ul class="space-y-1 text-[11px] text-gray-500 dark:text-gray-400">
+          <ul class="space-y-1 text-xs text-gray-500 dark:text-gray-400">
             <li>{t('readabilityChecker.guide90', { fallback: '90-100: Very easy to read' })}</li>
             <li>{t('readabilityChecker.guide80', { fallback: '80-90: Easy to read' })}</li>
             <li>{t('readabilityChecker.guide70', { fallback: '70-80: Fairly easy to read' })}</li>

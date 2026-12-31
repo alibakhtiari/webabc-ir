@@ -84,3 +84,12 @@ export function breadcrumbId(pageUrl: string): string {
 export function websiteId(lang: string): string {
   return `${SITE_ORIGIN}/${lang}/#website`;
 }
+
+/**
+ * Serialize JSON-LD or inline JSON safely for `<script set:html={...}>`.
+ * Escapes `<` as `\u003c` so strings can never prematurely close a `</script>`
+ * tag while keeping normal JSON output byte-identical.
+ */
+export function safeJsonLd(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, "\\u003c");
+}

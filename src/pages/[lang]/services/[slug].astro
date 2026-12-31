@@ -1,4 +1,5 @@
 ---
+import { safeJsonLd } from "@/utils/schemaIds";
 import Layout from '@/layouts/Layout.astro';
 import ServiceHero from '@/components/astro/ServiceHero.astro';
 import CTA from '@/components/astro/CTA.astro';
@@ -70,7 +71,7 @@ const pageSchema = createServiceSchema(
 
 <Layout title={pageTitle} description={pageDesc} lang={supportedLang} slug={`services/${slug}`}>
   <!-- Inject Schema into Layout Head -->
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(pageSchema)} />
+  <script type="application/ld+json" slot="head" set:html={safeJsonLd(pageSchema)} />
 
   <!-- Side-Image Hero Section -->
   <ServiceHero

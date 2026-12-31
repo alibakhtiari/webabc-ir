@@ -10,7 +10,7 @@ import { type SupportedLanguage, languages } from '@/types/language';
 import { getDictionary } from '@/i18n/get-dictionary';
 import { createTranslator } from '@/i18n/translate';
 import { getCategoryLabel } from '@/utils/category-translator';
-import { breadcrumbId, canonicalPageUrl, resolveInLanguage, webpageId } from '@/utils/schemaIds';
+import { breadcrumbId, canonicalPageUrl, resolveInLanguage, webpageId, safeJsonLd } from "@/utils/schemaIds";
 import ogImageManifest from '@/generated/og-images.json';
 
 export async function getStaticPaths() {
@@ -292,7 +292,7 @@ const serviceToolDict: Record<string, Record<SupportedLanguage, ServiceToolMeta>
     en: {
       serviceUrl: '/en/services/local-seo/',
       serviceTitle: 'Local SEO & Google Maps Optimization',
-      serviceDesc: 'Rank #1 in Google Maps 3-Pack and capture high-intent local customer calls.',
+      serviceDesc: 'Grow your visibility in Google Maps 3-Pack and capture high-intent local customer calls.',
       toolUrl: '/en/tools/schema-generator/',
       toolTitle: 'LocalBusiness Schema Generator',
     },
@@ -551,7 +551,7 @@ const activeServiceTool =
   }
   ogType="article"
 >
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(articleSchema)} />
+  <script type="application/ld+json" slot="head" set:html={safeJsonLd(articleSchema)} />
   <link
     slot="head"
     rel="image_src"
@@ -1072,7 +1072,7 @@ const activeServiceTool =
                     <h3 class="line-clamp-2 text-sm font-bold text-gray-900 group-hover:text-primary transition-colors dark:text-white">
                       {rel.title}
                     </h3>
-                    <div class="flex items-center justify-between text-[11px] text-gray-500 dark:text-gray-400">
+                    <div class="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
                       <span>{formatDate(rel.date)}</span>
                       <span>
                         {rel.readTime}{' '}

@@ -6,7 +6,7 @@ import FAQ from '@/components/astro/FAQ.astro';
 import { getLanguageStaticPaths, type SupportedLanguage, languages } from '@/types/language';
 import { getDictionary } from '@/i18n/get-dictionary';
 import { createTranslator } from '@/i18n/translate';
-import { breadcrumbId, canonicalPageUrl, resolveInLanguage, webpageId, websiteId } from '@/utils/schemaIds';
+import { breadcrumbId, canonicalPageUrl, resolveInLanguage, webpageId, websiteId, safeJsonLd } from "@/utils/schemaIds";
 import exportHeroImg from '@/assets/images/services/export-web-design.webp';
 
 export const getStaticPaths = getLanguageStaticPaths;
@@ -133,7 +133,7 @@ const exportSchema = {
 ---
 
 <Layout title={pageTitle} description={pageDescription} lang={supportedLang} slug="export-web-design">
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(exportSchema)} />
+  <script type="application/ld+json" slot="head" set:html={safeJsonLd(exportSchema)} />
 
   <!-- Hero Section -->
   <section class="relative overflow-hidden bg-linear-to-b from-primary/10 via-background to-background pt-32 pb-16 font-sans md:pt-36 md:pb-24">

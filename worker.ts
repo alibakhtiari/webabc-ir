@@ -5,13 +5,10 @@ interface Env {
   RESEND_API_KEY: string;
   TURNSTILE_SECRET_KEY?: string;
   CONTACT_EMAIL_TO?: string;
+  CONTACT_EMAIL_FROM?: string;
 }
 
-// This is the actual entrypoint Cloudflare Workers runs for `wrangler deploy`.
-// `functions/_middleware.ts` and `functions/api/contact.ts` are Cloudflare Pages
-// Functions conventions — they are never invoked by a plain Workers deployment,
-// which is what this project's `npm run deploy` (`wrangler deploy`) does. This
-// file replaces both, ported 1:1, so the logic they implemented actually runs.
+// Entrypoint Cloudflare Workers runs via `cloudflare.config.ts` (`bun run deploy` / `cf deploy`).
 
 const PERSIAN_COUNTRIES = ["IR", "AF", "TJ"];
 const ARABIC_COUNTRIES = [
@@ -270,15 +267,50 @@ Available representations:
 - Request \`Accept: text/html\` to receive full interactive web pages.
 `;
 
+const PHONE_PATTERN = /^[+\d][\d\s().-]{4,29}$/;
+
+function withSecurityHeaders(headers: Headers): Headers {
+  if (!headers.has("X-Content-Type-Options")) {
+    headers.set("X-Content-Type-Options", "nosniff");
+  }
+  if (!headers.has("X-Frame-Options")) {
+    headers.set("X-Frame-Options", "DENY");
+  }
+  if (!headers.has("Referrer-Policy")) {
+    headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  }
+  return headers;
+}
+
+function isAllowedOrigin(request: Request, requestOrigin: string): boolean {
+  const origin = request.headers.get("origin");
+  if (!origin) return true;
+  if (origin === requestOrigin || origin === `https://${CANONICAL_HOST}`) {
+    return true;
+  }
+  try {
+    const parsed = new URL(origin);
+    return parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1";
+  } catch {
+    return false;
+  }
+}
+
 async function handleContact(request: Request, env: Env): Promise<Response> {
-  const json = (body: unknown, status = 200) =>
-    new Response(JSON.stringify(body), {
-      status,
-      headers: {
-        "Content-Type": "application/json",
+  const json = (body: unknown, status = 200) => {
+    const headers = withSecurityHeaders(
+      new Headers({
+        "Content-Type": "application/json; charset=utf-8",
         "Cache-Control": "no-store",
-      },
-    });
+      }),
+    );
+    return new Response(JSON.stringify(body), { status, headers });
+  };
+
+  const requestOrigin = new URL(request.url).origin;
+  if (!isAllowedOrigin(request, requestOrigin)) {
+    return json({ error: "Forbidden origin", code: "forbidden_origin" }, 403);
+  }
 
   let payload: {
     name?: unknown;
@@ -304,7 +336,7 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
   const phone = typeof payload.phone === "string" ? payload.phone.trim() : "";
   const message =
     typeof payload.message === "string" ? payload.message.trim() : "";
-  const token = typeof payload.token === "string" ? payload.token : "";
+  const token = typeof payload.token === "string" ? payload.token.trim() : "";
 
   if (name.length < 2 || name.length > 100) {
     return json({ error: "Invalid name", code: "invalid_name" }, 400);
@@ -322,7 +354,7 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
   ) {
     return json({ error: "Invalid email", code: "invalid_email" }, 400);
   }
-  if (phone && (phone.length < 5 || phone.length > 30)) {
+  if (phone && !PHONE_PATTERN.test(phone)) {
     return json({ error: "Invalid phone", code: "invalid_phone" }, 400);
   }
   if (message.length < 10 || message.length > 5000) {
@@ -336,14 +368,12 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
     );
   }
 
-  // Verify captcha when a secret is configured (production). Without a secret
-  // (local dev) verification is skipped so the form stays testable.
-  // Navbar consultation modal does not load Turnstile to preserve performance;
-  // it relies on honeypot + phone number requirement.
-  if (env.TURNSTILE_SECRET_KEY && !token && !phone) {
-    return json({ error: "Invalid Captcha", code: "invalid_captcha" }, 403);
-  }
-  if (env.TURNSTILE_SECRET_KEY && token) {
+  // Verify Turnstile whenever a secret is configured (production). Without a
+  // secret (local dev / unit tests), verification is skipped.
+  if (env.TURNSTILE_SECRET_KEY) {
+    if (!token) {
+      return json({ error: "Invalid Captcha", code: "invalid_captcha" }, 403);
+    }
     try {
       const turnstileResult = await fetch(
         "https://challenges.cloudflare.com/turnstile/v0/siteverify",
@@ -354,13 +384,29 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
             secret: env.TURNSTILE_SECRET_KEY,
             response: token,
           }),
+          signal: AbortSignal.timeout(5000),
         },
       );
+      if (!turnstileResult.ok) {
+        console.error(
+          JSON.stringify({
+            event: "contact_turnstile_http_error",
+            status: turnstileResult.status,
+          }),
+        );
+        return json({ error: "Invalid Captcha", code: "invalid_captcha" }, 403);
+      }
       const outcome = (await turnstileResult.json()) as { success?: boolean };
       if (!outcome.success) {
         return json({ error: "Invalid Captcha", code: "invalid_captcha" }, 403);
       }
-    } catch {
+    } catch (err) {
+      console.error(
+        JSON.stringify({
+          event: "contact_turnstile_exception",
+          name: err instanceof Error ? err.name : "UnknownError",
+        }),
+      );
       return json({ error: "Invalid Captcha", code: "invalid_captcha" }, 403);
     }
   }
@@ -379,24 +425,39 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
             "'": "&#39;",
           })[c]!,
       );
+    const cleanHeader = (v: string) => v.replace(/[\r\n]+/g, " ").trim();
+    const subjectName = cleanHeader(name) || "Website Visitor";
+    const subjectPhone = cleanHeader(phone);
     const safeName = esc(name) || "Website Visitor";
     const safePhone = esc(phone);
     const safeEmail = esc(email);
     const safeMessage = esc(message);
     const { data, error } = await resend.emails.send({
-      from: "onboarding@resend.dev", // Update this if you have a verified domain
+      from: env.CONTACT_EMAIL_FROM || "WebABC <noreply@webabc.ir>",
       to: env.CONTACT_EMAIL_TO || "alibakhtiari.dev@gmail.com",
       replyTo: email || undefined,
-      subject: `New Inquiry from ${safeName}${safePhone ? ` (${safePhone})` : ""}`,
+      subject: `New Inquiry from ${subjectName}${subjectPhone ? ` (${subjectPhone})` : ""}`,
       html: `<p><strong>Name:</strong> ${safeName}</p>${safePhone ? `<p><strong>Phone:</strong> <a href="tel:${safePhone}">${safePhone}</a></p>` : ""}<p><strong>Email:</strong> ${safeEmail ? `<a href="mailto:${safeEmail}">${safeEmail}</a>` : "Not provided"}</p><p><strong>Message:</strong><br/>${safeMessage || "N/A"}</p>`,
     });
 
     // Resend can resolve the request with an error instead of throwing.
     if (error || !data?.id) {
+      console.error(
+        JSON.stringify({
+          event: "contact_resend_error",
+          code: error?.name || "missing_id",
+        }),
+      );
       return json({ error: "Failed to send email", code: "send_failed" }, 502);
     }
     return json({ success: true });
-  } catch {
+  } catch (err) {
+    console.error(
+      JSON.stringify({
+        event: "contact_resend_exception",
+        name: err instanceof Error ? err.name : "UnknownError",
+      }),
+    );
     return json({ error: "Failed to send email", code: "send_failed" }, 502);
   }
 }
@@ -511,7 +572,7 @@ export default {
       }
       const assetRes = await env.ASSETS.fetch(request);
       if (assetRes.status === 404 && url.pathname.endsWith(".md")) {
-        const headers = new Headers();
+        const headers = withSecurityHeaders(new Headers());
         headers.set("Content-Type", "text/markdown; charset=utf-8");
         headers.set(
           "X-Robots-Tag",
@@ -603,10 +664,12 @@ export default {
 
     // Client explicitly rejected all available representations (e.g. q=0 on both html and markdown)
     if (chosen === null && acceptHeader) {
-      const headers = new Headers({
-        "Content-Type": "text/plain; charset=utf-8",
-        "X-Robots-Tag": "noindex, nofollow",
-      });
+      const headers = withSecurityHeaders(
+        new Headers({
+          "Content-Type": "text/plain; charset=utf-8",
+          "X-Robots-Tag": "noindex, nofollow",
+        }),
+      );
       appendVaryAccept(headers);
       return new Response(
         "Not Acceptable\n\nAvailable: text/html, text/markdown\n",
@@ -667,10 +730,12 @@ export default {
         url.pathname.endsWith("/404/");
 
       if (is404) {
-        const headers = new Headers({
-          "Content-Type": "text/markdown; charset=utf-8",
-          "X-Robots-Tag": "noindex, follow",
-        });
+        const headers = withSecurityHeaders(
+          new Headers({
+            "Content-Type": "text/markdown; charset=utf-8",
+            "X-Robots-Tag": "noindex, follow",
+          }),
+        );
         appendVaryAccept(headers);
         return new Response(MARKDOWN_404_BODY, {
           status: 404,
@@ -682,9 +747,11 @@ export default {
       // Page exists in HTML, but no markdown sibling found.
       // If client explicitly rejects HTML, return 406 Not Acceptable.
       if (!preferredType(acceptHeader, ["text/html"])) {
-        const headers = new Headers({
-          "Content-Type": "text/plain; charset=utf-8",
-        });
+        const headers = withSecurityHeaders(
+          new Headers({
+            "Content-Type": "text/plain; charset=utf-8",
+          }),
+        );
         appendVaryAccept(headers);
         return new Response(
           "Not Acceptable\n\nMarkdown sibling missing and HTML is not acceptable.\n",
@@ -736,10 +803,12 @@ export default {
         userAgent.includes("ora");
 
       if (isAgentOrCli) {
-        const headers = new Headers({
-          "Content-Type": "text/markdown; charset=utf-8",
-          "X-Robots-Tag": "noindex, follow",
-        });
+        const headers = withSecurityHeaders(
+          new Headers({
+            "Content-Type": "text/markdown; charset=utf-8",
+            "X-Robots-Tag": "noindex, follow",
+          }),
+        );
         appendVaryAccept(headers);
         return new Response(MARKDOWN_404_BODY, {
           status: 404,
@@ -748,7 +817,7 @@ export default {
         });
       }
 
-      // Browser branch. `not_found_handling = "404.html"` in wrangler.toml
+      // Browser branch. `notFoundHandling: "404-page"` in cloudflare.config.ts
       // guarantees a body for unmatched paths; without it the assets layer
       // returns 404 with content-length: 0 and real users got a blank page.
       // For locale-prefixed paths, swap in that locale's own document so /fa/

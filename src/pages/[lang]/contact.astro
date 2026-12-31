@@ -1,6 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { resolveInLanguage } from '@/utils/schemaIds';
+import { resolveInLanguage, safeJsonLd } from "@/utils/schemaIds";
 import Breadcrumbs from '@/components/astro/Breadcrumbs.astro';
 import { getLanguageStaticPaths, type SupportedLanguage, languages } from '@/types/language';
 import { getDictionary } from '@/i18n/get-dictionary';
@@ -60,7 +60,7 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
 
 <Layout title={titleText} description={descriptionText} lang={supportedLang} slug="contact">
   <link rel="dns-prefetch" href="https://challenges.cloudflare.com" slot="head" />
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(contactPageSchema)} />
+  <script type="application/ld+json" slot="head" set:html={safeJsonLd(contactPageSchema)} />
 
   <div class={`mx-auto w-full max-w-7xl px-4 pt-32 pb-16 sm:px-6 lg:px-8 ${fontClass}`}>
     <div class="mx-auto max-w-2xl text-center">
@@ -597,6 +597,13 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
         submitBtnLabel.textContent = loading ? msg('sending', 'Sending...') : msg('submitLabel', 'Send Message');
       };
 
+      const focusInvalid = (el) => {
+        if (!el) return;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+        el.focus({ preventScroll: true });
+      };
+
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         clearAllErrors();
@@ -627,7 +634,7 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
           firstInvalid = firstInvalid || fields.message.input;
         }
         if (firstInvalid) {
-          firstInvalid.focus();
+          focusInvalid(firstInvalid);
           return;
         }
 
@@ -671,13 +678,13 @@ const breadcrumbs = [{ label: t('common.home'), url: `/${supportedLang}/` }, { l
             const code = result?.code;
             if (code === 'invalid_name') {
               setFieldError(fields.name, msg('errName', result.error || 'Invalid name'));
-              fields.name.input.focus();
+              focusInvalid(fields.name.input);
             } else if (code === 'invalid_email') {
               setFieldError(fields.email, msg('errEmail', result.error || 'Invalid email'));
-              fields.email.input.focus();
+              focusInvalid(fields.email.input);
             } else if (code === 'invalid_message') {
               setFieldError(fields.message, msg('errMessage', result.error || 'Invalid message'));
-              fields.message.input.focus();
+              focusInvalid(fields.message.input);
             }
             showStatus(
               code === 'invalid_captcha'

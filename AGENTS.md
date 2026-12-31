@@ -21,7 +21,7 @@ bun run lint         # Bun built-in linter (bun lint --no-script)
 bun run check        # astro sync + bun check (templates + TypeScript across all files)
 bun run quality      # fmt:check + lint + check + test
 bun test             # bun test --pass-with-no-tests
-bun run deploy       # manual fallback: build + cf deploy dist
+bun run deploy       # manual fallback: build + cf deploy
 ```
 
 `bun run build` is an **ordered pipeline**, and the order is load-bearing:

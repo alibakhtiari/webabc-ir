@@ -6,7 +6,7 @@ import FAQ from '@/components/astro/FAQ.astro';
 import { type SupportedLanguage, languages } from '@/types/language';
 import { getDictionary } from '@/i18n/get-dictionary';
 import { createTranslator } from '@/i18n/translate';
-import { breadcrumbId, canonicalPageUrl } from '@/utils/schemaIds';
+import { breadcrumbId, canonicalPageUrl, safeJsonLd } from "@/utils/schemaIds";
 
 export async function getStaticPaths() {
   const locations = ['dubai', 'tehran', 'muscat', 'qazvin', 'abu-dhabi', 'riyadh'];
@@ -380,7 +380,7 @@ const siblingAreas = locationsList.filter((loc: any) => loc?.slug && loc.slug !=
   lang={supportedLang}
   slug={`service-areas/${slug}`}
 >
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(locationSchema)} />
+  <script type="application/ld+json" slot="head" set:html={safeJsonLd(locationSchema)} />
   <Hero
     title={titleText}
     description={descriptionText}
