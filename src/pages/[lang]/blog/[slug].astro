@@ -58,6 +58,23 @@ const { Content, headings } = await render(post);
 
 const origin = 'https://webabc.ir';
 
+const FROZEN_BLOG_SLUGS = new Set([
+  'best-seo-tools',
+  'seo-checklist-2026',
+  'wordpress-website-quote-brief',
+  'seo-best-practices',
+  'website-speed-optimization-pricing-guide-2026',
+  'modern-ui-ux-trends',
+  'web-design-trends',
+  'free-seo-developer-tools-guide-2026',
+  'best-title-tag-checker-tools-2026',
+  'wordpress-website-cost-guide-2026',
+  'qazvin-web-design-seo-guide-2026',
+  'why-google-rewrites-title-tags',
+  'seo-for-interior-designers-muscat',
+]);
+const isFrozenBlog = FROZEN_BLOG_SLUGS.has(slug ?? '');
+
 // Author identity is language-agnostic: the same person appears as
 // "Ali Bakhtiari" (en), "علی بختیاری" (fa) and "علي بختياري" (ar) in frontmatter.
 const ALI_BAKHTIARI_ALIASES = ['Ali Bakhtiari', 'علی بختیاری', 'علي بختياري'];
@@ -122,6 +139,17 @@ const articleSchema = {
               : 'Senior WordPress Developer & SEO Specialist',
         url: `${origin}/${supportedLang}/about/ali-bakhtiari/`,
         image: `${origin}/ali-bakhtiari.webp`,
+        ...(isFrozenBlog
+          ? {}
+          : {
+              knowsAbout: [
+                'Technical SEO',
+                'Answer Engine Optimization (AEO)',
+                'Generative Engine Optimization (GEO)',
+                'Astro & Next.js Web Engineering',
+                'Core Web Vitals Optimization',
+              ],
+            }),
         sameAs: [
           'https://www.linkedin.com/in/alibakhtiarii/',
           'https://github.com/alibakhtiari',
@@ -667,7 +695,13 @@ const activeServiceTool =
                 d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
               ></path></svg
             >
-            {formatDate(post.data.date)}
+            {isFrozenBlog ? (
+              formatDate(post.data.date)
+            ) : (
+              <time datetime={new Date(post.data.date).toISOString().slice(0, 10)}>
+                {formatDate(post.data.date)}
+              </time>
+            )}
           </span>
           {
             post.data.updatedDate && (
@@ -686,7 +720,14 @@ const activeServiceTool =
                     d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
                   />
                 </svg>
-                {t('blog.updated', { fallback: 'Updated' })}: {formatDate(post.data.updatedDate)}
+                {t('blog.updated', { fallback: 'Updated' })}:{' '}
+                {isFrozenBlog ? (
+                  formatDate(post.data.updatedDate)
+                ) : (
+                  <time datetime={new Date(post.data.updatedDate).toISOString().slice(0, 10)}>
+                    {formatDate(post.data.updatedDate)}
+                  </time>
+                )}
               </span>
             )
           }
