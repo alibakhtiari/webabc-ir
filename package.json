@@ -19,6 +19,8 @@
     "lint:fix": "bun lint --no-script --fix",
     "check": "astro sync && bun check --no-script --runExternalCode -p tsconfig.check.json",
     "test": "bun test --pass-with-no-tests",
+    "verify:build": "bun scripts/verify-build.mjs",
+    "verify": "bun run lint && bun run check && bun run build && bun run verify:build && bun run test",
     "format": "bun fmt --no-script",
     "format:check": "bun fmt --no-script --check",
     "fmt": "bun fmt --no-script",

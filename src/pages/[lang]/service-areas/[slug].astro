@@ -171,7 +171,7 @@ const getServiceLink = (srvName: string) => {
 
 interface RegionalResource {
   caseStudies: Array<{ title: string; slug: string; metric: string }>;
-  guides: Array<{ title: string; slug: string; desc: string }>;
+  guides: Array<{ title: string; slug?: string; path?: string; desc: string }>;
 }
 
 const REGIONAL_RESOURCES: Record<string, Record<SupportedLanguage, RegionalResource>> = {
@@ -183,8 +183,8 @@ const REGIONAL_RESOURCES: Record<string, Record<SupportedLanguage, RegionalResou
       ],
       guides: [
         { title: 'راهنمای طراحی سایت در قزوین و سئو محلی ۲۰۲۶', slug: 'qazvin-web-design-seo-guide-2026', desc: 'مهندسی دیجیتال شهرک‌های صنعتی کاسپین و لیا و سئو نقشه' },
-        { title: 'راهنمای خدمات سئو محلی ۲۰۲۶', slug: 'local-seo-services-guide-2026', desc: 'استراتژی رتبه ۱ نقشه گوگل، نشان و بلد' },
-        { title: 'تعرفه سئو و قیمت خدمات سئو در ۲۰۲۶', slug: 'seo-services-pricing-guide-2026', desc: 'جدول شفاف پکیج‌های سئو و بازگشت سرمایه' },
+        { title: 'خدمات سئو محلی و نقشه گوگل', path: 'services/local-seo', desc: 'استراتژی رتبه ۱ نقشه گوگل، نشان و بلد' },
+        { title: 'خدمات سئو و تعرفه بهینه‌سازی سایت', path: 'services/seo', desc: 'جدول شفاف پکیج‌های سئو و بازگشت سرمایه' },
       ],
     },
     en: {
@@ -194,8 +194,8 @@ const REGIONAL_RESOURCES: Record<string, Record<SupportedLanguage, RegionalResou
       ],
       guides: [
         { title: 'Qazvin Web Design & Local SEO Guide 2026', slug: 'qazvin-web-design-seo-guide-2026', desc: 'Digital Engineering for Caspian & Liya Industrial Parks' },
-        { title: 'Local SEO Services Guide 2026', slug: 'local-seo-services-guide-2026', desc: 'Ranking in Google Maps & Local 3-Pack' },
-        { title: 'SEO Services Pricing Guide 2026', slug: 'seo-services-pricing-guide-2026', desc: 'Cost Breakdown & Organic Search ROI Packages' },
+        { title: 'Local SEO & Google Maps Services', path: 'services/local-seo', desc: 'Ranking in Google Maps & Local 3-Pack' },
+        { title: 'SEO Services & Organic Growth Packages', path: 'services/seo', desc: 'Cost Breakdown & Organic Search ROI Packages' },
       ],
     },
     ar: {
@@ -205,8 +205,8 @@ const REGIONAL_RESOURCES: Record<string, Record<SupportedLanguage, RegionalResou
       ],
       guides: [
         { title: 'دليل تصميم المواقع والسيو المحلي في قزوين 2026', slug: 'qazvin-web-design-seo-guide-2026', desc: 'تطوير منصات مصانع كاسبيان وليا الصناعية' },
-        { title: 'دليل خدمات السيو المحلي 2026', slug: 'local-seo-services-guide-2026', desc: 'تصدر خرائط جوجل والنتائج المحلية' },
-        { title: 'دليل أسعار باقات السيو لعام 2026', slug: 'seo-services-pricing-guide-2026', desc: 'التكلفة وعائد الاستثمار لباقات السيو' },
+        { title: 'خدمات السيو المحلي وخرائط جوجل', path: 'services/local-seo', desc: 'تصدر خرائط جوجل والنتائج المحلية' },
+        { title: 'خدمات تحسين محركات البحث وباقات السيو', path: 'services/seo', desc: 'التكلفة وعائد الاستثمار لباقات السيو' },
       ],
     },
   },
@@ -218,7 +218,7 @@ const REGIONAL_RESOURCES: Record<string, Record<SupportedLanguage, RegionalResou
       ],
       guides: [
         { title: 'راهنمای طراحی فروشگاه اینترنتی در تهران ۲۰۲۶', slug: 'tehran-ecommerce-web-design-guide-2026', desc: 'هزینه‌ها، تجربه تسویه‌حساب موبایل و سئوی فروشگاهی' },
-        { title: 'راهنمای خدمات سئو محلی ۲۰۲۶', slug: 'local-seo-services-guide-2026', desc: 'بهینه‌سازی نقشه گوگل، نشان و بلد در مناطق تهران' },
+        { title: 'خدمات سئو محلی و نقشه گوگل', path: 'services/local-seo', desc: 'بهینه‌سازی نقشه گوگل، نشان و بلد در مناطق تهران' },
         { title: 'بهینه‌سازی موتورهای مولد (GEO و AEO)', slug: 'ai-search-optimization-guide-2026', desc: 'استناد مستقیم در Google AI Overviews و ChatGPT' },
       ],
     },
@@ -229,7 +229,7 @@ const REGIONAL_RESOURCES: Record<string, Record<SupportedLanguage, RegionalResou
       ],
       guides: [
         { title: 'Tehran E-Commerce Web Design Guide 2026', slug: 'tehran-ecommerce-web-design-guide-2026', desc: 'Store Costs, Checkout UX & Technical SEO' },
-        { title: 'Local SEO Services Guide 2026', slug: 'local-seo-services-guide-2026', desc: 'Google Maps & Local Search Execution' },
+        { title: 'Local SEO & Google Maps Services', path: 'services/local-seo', desc: 'Google Maps & Local Search Execution' },
         { title: 'Generative Engine Optimization (GEO) 2026', slug: 'ai-search-optimization-guide-2026', desc: 'Earning Citations in AI Search Engines' },
       ],
     },
@@ -240,7 +240,7 @@ const REGIONAL_RESOURCES: Record<string, Record<SupportedLanguage, RegionalResou
       ],
       guides: [
         { title: 'دليل المتاجر الإلكترونية في طهران 2026', slug: 'tehran-ecommerce-web-design-guide-2026', desc: 'التكاليف وتجربة الدفع والسيو للمتاجر' },
-        { title: 'دليل خدمات السيو المحلي 2026', slug: 'local-seo-services-guide-2026', desc: 'تصدر نتائج خرائط جوجل والبحث المحلي' },
+        { title: 'خدمات السيو المحلي وخرائط جوجل', path: 'services/local-seo', desc: 'تصدر نتائج خرائط جوجل والبحث المحلي' },
         { title: 'دليل سيو الذكاء الاصطناعي (GEO)', slug: 'ai-search-optimization-guide-2026', desc: 'استراتيجيات الظهور في إجابات الذكاء الاصطناعي' },
       ],
     },
@@ -284,7 +284,7 @@ const REGIONAL_RESOURCES: Record<string, Record<SupportedLanguage, RegionalResou
       ],
       guides: [
         { title: 'راهنمای طراحی سایت و سئو در عمان و مسقط ۲۰۲۶', slug: 'oman-web-design-seo-guide-2026', desc: 'معماری دوزبانه عربی/انگلیسی و درگاه‌های عمانی' },
-        { title: 'راهنمای خدمات سئو محلی ۲۰۲۶', slug: 'local-seo-services-guide-2026', desc: 'سئو نقشه گوگل در مسقط و منطقه خلیج فارس' },
+        { title: 'خدمات سئو محلی و نقشه گوگل', path: 'services/local-seo', desc: 'سئو نقشه گوگل در مسقط و منطقه خلیج فارس' },
       ],
     },
     en: {
@@ -293,7 +293,7 @@ const REGIONAL_RESOURCES: Record<string, Record<SupportedLanguage, RegionalResou
       ],
       guides: [
         { title: 'Oman & Muscat Web Design & SEO Guide 2026', slug: 'oman-web-design-seo-guide-2026', desc: 'Bilingual layouts, Omani payment gateways & Muscat SEO' },
-        { title: 'Local SEO Services Guide 2026', slug: 'local-seo-services-guide-2026', desc: 'Local search execution across Oman & GCC' },
+        { title: 'Local SEO & Google Maps Services', path: 'services/local-seo', desc: 'Local search execution across Oman & GCC' },
       ],
     },
     ar: {
@@ -302,7 +302,7 @@ const REGIONAL_RESOURCES: Record<string, Record<SupportedLanguage, RegionalResou
       ],
       guides: [
         { title: 'دليل تصميم المواقع والسيو في عمان ومسقط 2026', slug: 'oman-web-design-seo-guide-2026', desc: 'بوابات الدفع العمانية وصفحات مسقط المحلية' },
-        { title: 'دليل خدمات السيو المحلي 2026', slug: 'local-seo-services-guide-2026', desc: 'تصدر خرائط جوجل للأنشطة التجارية في مسقط' },
+        { title: 'خدمات السيو المحلي وخرائط جوجل', path: 'services/local-seo', desc: 'تصدر خرائط جوجل للأنشطة التجارية في مسقط' },
       ],
     },
   },
@@ -313,7 +313,7 @@ const REGIONAL_RESOURCES: Record<string, Record<SupportedLanguage, RegionalResou
       ],
       guides: [
         { title: 'استراتژی سئو محلی در خاورمیانه: ریاض، دبی و مسقط', slug: 'local-seo-middle-east', desc: 'سئوی دوزبانه عربی/انگلیسی همگام با بازار عربستان' },
-        { title: 'تعرفه خدمات سئو در سال ۲۰۲۶', slug: 'seo-services-pricing-guide-2026', desc: 'مقایسه بسته‌های سئو محلی و سازمانی' },
+        { title: 'خدمات سئو و تعرفه بهینه‌سازی سایت', path: 'services/seo', desc: 'مقایسه بسته‌های سئو محلی و سازمانی' },
       ],
     },
     en: {
@@ -322,7 +322,7 @@ const REGIONAL_RESOURCES: Record<string, Record<SupportedLanguage, RegionalResou
       ],
       guides: [
         { title: 'Local SEO Strategies for Riyadh & the Middle East', slug: 'local-seo-middle-east', desc: 'Bilingual Arabic/English schemas and Google Maps in KSA' },
-        { title: 'SEO Services Pricing Guide 2026', slug: 'seo-services-pricing-guide-2026', desc: 'Transparent local map and enterprise SEO retainers' },
+        { title: 'SEO Services & Organic Growth Packages', path: 'services/seo', desc: 'Transparent local map and enterprise SEO retainers' },
       ],
     },
     ar: {
@@ -331,7 +331,7 @@ const REGIONAL_RESOURCES: Record<string, Record<SupportedLanguage, RegionalResou
       ],
       guides: [
         { title: 'استراتيجيات السيو المحلي في الرياض والشرق الأوسط', slug: 'local-seo-middle-east', desc: 'حزم السيو المحلي وبوابات Mada وApple Pay للسوق السعودي' },
-        { title: 'دليل أسعار باقات السيو لعام 2026', slug: 'seo-services-pricing-guide-2026', desc: 'مقارنة شاملة لباقات السيو المحلي والمؤسسي في الرياض' },
+        { title: 'خدمات تحسين محركات البحث وباقات السيو', path: 'services/seo', desc: 'مقارنة شاملة لباقات السيو المحلي والمؤسسي في الرياض' },
       ],
     },
   },
@@ -698,7 +698,7 @@ const siblingAreas = locationsList.filter((loc: any) => loc?.slug && loc.slug !=
                 <div class="space-y-3">
                   {regionalData.guides.map((g) => (
                     <a
-                      href={`/${supportedLang}/blog/${g.slug}/`}
+                      href={g.path ? `/${supportedLang}/${g.path.replace(/^\/+|\/+$/g, '')}/` : `/${supportedLang}/blog/${g.slug}/`}
                       class="group flex items-center justify-between rounded-2xl border border-gray-200/80 bg-white p-4 shadow-xs transition-colors hover:border-primary/40 hover:shadow-md dark:border-slate-700 dark:bg-slate-800"
                     >
                       <div>

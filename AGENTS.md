@@ -17,11 +17,13 @@ Hosted on Cloudflare (Worker + static assets), **automatically deployed on git p
 ```bash
 bun run dev          # local dev server
 bun run build        # the real pipeline — see below, do not shortcut to `astro build`
+bun run verify:build # post-build gate (HTML completeness, meta, H1, imgs, JSON-LD, sitemap)
 bun run lint         # Bun built-in linter (bun lint --no-script)
 bun run check        # astro sync + bun check (templates + TypeScript across all files)
 bun run quality      # fmt:check + lint + check + test
-bun test             # bun test --pass-with-no-tests
-bun run deploy       # manual fallback: build + cf deploy
+bun run verify       # lint + build + verify:build + test
+bun test             # bun test --pass-with-no-tests (worker, static Lighthouse, internal links)
+bun run deploy       # manual fallback: build + cf deploy --prebuilt
 ```
 
 `bun run build` is an **ordered pipeline**, and the order is load-bearing:

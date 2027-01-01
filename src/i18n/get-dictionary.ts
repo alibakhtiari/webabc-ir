@@ -82,16 +82,18 @@ const loadLocaleDictionary = async (locale: string) => {
   return Object.fromEntries(entries);
 };
 
-const dictionaries: Record<
-  SupportedLanguage,
-  () => Promise<Record<string, unknown>>
-> = {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type Dictionary = Record<string, any>;
+
+const dictionaries: Record<SupportedLanguage, () => Promise<Dictionary>> = {
   en: () => loadLocaleDictionary("en"),
   fa: () => loadLocaleDictionary("fa"),
   ar: () => loadLocaleDictionary("ar"),
 };
 
-export const getDictionary = async (locale: SupportedLanguage) => {
+export const getDictionary = async (
+  locale: SupportedLanguage,
+): Promise<Dictionary> => {
   const dictionaryLoader = dictionaries[locale] || dictionaries.en;
   return dictionaryLoader();
 };
