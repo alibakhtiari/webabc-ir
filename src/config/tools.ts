@@ -130,15 +130,6 @@ export const toolConfigMap: Record<string, ToolConfig> = {
     ],
     serviceSlug: "seo",
   },
-  "social-media-preview": {
-    category: "BusinessApplication",
-    related: [
-      { key: "headlineAnalyzer", route: "headline-analyzer" },
-      { key: "metaGenerator", route: "meta-generator" },
-      { key: "utmBuilder", route: "utm-builder" },
-    ],
-    serviceSlug: "content-creation",
-  },
   "speed-roi-calculator": {
     category: "BusinessApplication",
     description:
@@ -153,7 +144,7 @@ export const toolConfigMap: Record<string, ToolConfig> = {
   "utm-builder": {
     category: "BusinessApplication",
     related: [
-      { key: "socialPreview", route: "social-media-preview" },
+      { key: "aiBotRobotsTester", route: "ai-bot-robots-tester" },
       { key: "metaGenerator", route: "meta-generator" },
       { key: "headlineAnalyzer", route: "headline-analyzer" },
     ],

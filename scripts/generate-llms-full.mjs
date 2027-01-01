@@ -12,13 +12,10 @@ const KEY_PAGES = {
     // Money posts
     "website-development-costs",
     "website-speed-optimization-pricing-guide-2026",
-    "wordpress-website-cost-guide-2026",
     // Short cornerstone list (English bodies)
     "seo-checklist-2026",
-    "free-seo-developer-tools-guide-2026",
     "dubai-uae-web-design-seo-guide-2026",
     // GSC-driven & GEO technical posts
-    "best-title-tag-checker-tools-2026",
     "tehran-ecommerce-web-design-guide-2026",
     "qazvin-web-design-seo-guide-2026",
     "schema-markup-json-ld-seo-guide-2026",
@@ -28,8 +25,6 @@ const KEY_PAGES = {
   fa: [
     "website-development-costs",
     "website-speed-optimization-pricing-guide-2026",
-    "wordpress-website-cost-guide-2026",
-    "best-title-tag-checker-tools-2026",
     "tehran-ecommerce-web-design-guide-2026",
     "qazvin-web-design-seo-guide-2026",
     "schema-markup-json-ld-seo-guide-2026",
@@ -39,8 +34,6 @@ const KEY_PAGES = {
   ar: [
     "website-development-costs",
     "website-speed-optimization-pricing-guide-2026",
-    "wordpress-website-cost-guide-2026",
-    "best-title-tag-checker-tools-2026",
     "tehran-ecommerce-web-design-guide-2026",
     "qazvin-web-design-seo-guide-2026",
     "schema-markup-json-ld-seo-guide-2026",

@@ -121,9 +121,9 @@ export const STATIC_REDIRECTS: Record<string, string> = {
     "/fa/blog/mobile-first-web-design-guide-2026/",
   "/ar/blog/mobile-first-design-2025":
     "/ar/blog/mobile-first-web-design-guide-2026/",
-  "/en/blog/web-design-trends-2025": "/en/blog/web-design-trends/",
-  "/fa/blog/web-design-trends-2025": "/fa/blog/web-design-trends/",
-  "/ar/blog/web-design-trends-2025": "/ar/blog/web-design-trends/",
+  "/en/blog/web-design-trends-2025": "/en/blog/modern-ui-ux-trends/",
+  "/fa/blog/web-design-trends-2025": "/fa/blog/modern-ui-ux-trends/",
+  "/ar/blog/web-design-trends-2025": "/ar/blog/modern-ui-ux-trends/",
 
   // how-to-write-clickable-headlines merged into seo-title-optimization-guide-2026
   // (same "how to write titles" intent, 12 imp vs 24) to stop the two posts
@@ -205,10 +205,25 @@ export const STATIC_REDIRECTS: Record<string, string> = {
   "/en/tools/color-contrast-checker": "/en/services/ui-ux-audit/",
   "/fa/tools/color-contrast-checker": "/fa/services/ui-ux-audit/",
   "/ar/tools/color-contrast-checker": "/ar/services/ui-ux-audit/",
-  // Jan 1 2027 Wave 2.5 consolidation (301 single-hop)
+  // Jan 1 2027 consolidation (301 single-hop)
   "/en/tools/paa-scraper": "/en/tools/faq-generator/",
   "/fa/tools/paa-scraper": "/fa/tools/faq-generator/",
   "/ar/tools/paa-scraper": "/ar/tools/faq-generator/",
+  "/en/blog/web-design-trends": "/en/blog/modern-ui-ux-trends/",
+  "/fa/blog/web-design-trends": "/fa/blog/modern-ui-ux-trends/",
+  "/ar/blog/web-design-trends": "/ar/blog/modern-ui-ux-trends/",
+  "/en/blog/free-seo-developer-tools-guide-2026": "/en/blog/best-seo-tools/",
+  "/fa/blog/free-seo-developer-tools-guide-2026": "/fa/blog/best-seo-tools/",
+  "/ar/blog/free-seo-developer-tools-guide-2026": "/ar/blog/best-seo-tools/",
+  "/en/blog/best-title-tag-checker-tools-2026": "/en/tools/headline-analyzer/",
+  "/fa/blog/best-title-tag-checker-tools-2026": "/fa/tools/headline-analyzer/",
+  "/ar/blog/best-title-tag-checker-tools-2026": "/ar/tools/headline-analyzer/",
+  "/en/blog/wordpress-website-cost-guide-2026": "/en/blog/website-development-costs/",
+  "/fa/blog/wordpress-website-cost-guide-2026": "/fa/blog/website-development-costs/",
+  "/ar/blog/wordpress-website-cost-guide-2026": "/ar/blog/website-development-costs/",
+  "/en/tools/social-media-preview": "/en/tools/headline-analyzer/",
+  "/fa/tools/social-media-preview": "/fa/tools/headline-analyzer/",
+  "/ar/tools/social-media-preview": "/ar/tools/headline-analyzer/",
 };
 
 // Retired off-topic utility tools that return 410 Gone so search engines
