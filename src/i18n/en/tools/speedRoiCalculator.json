@@ -1,0 +1,37 @@
+{
+  "title": "Core Web Vitals & Page Speed Revenue Loss Calculator | WebABC",
+  "description": "Free Core Web Vitals speed ROI calculator: estimate monthly and annual revenue lost to slow mobile LCP and calculate website speed optimization payback.",
+  "heading": "Page Speed & Core Web Vitals ROI Calculator",
+  "sessionsLabel": "Monthly Mobile Sessions",
+  "convRateLabel": "Current Conversion Rate (%)",
+  "aovLabel": "Average Order / Lead Value ($)",
+  "currentLcpLabel": "Current Mobile LCP (seconds)",
+  "targetLcpLabel": "Target Mobile LCP (seconds)",
+  "monthlyLossLabel": "Estimated Recoverable Monthly Revenue",
+  "annualLossLabel": "Estimated Recoverable Annual Revenue",
+  "extraConversionsLabel": "Projected Extra Monthly Conversions",
+  "paybackLabel": "Estimated Optimization Payback",
+  "assumptionNote": "Modeled using a conservative 4.5% relative conversion lift per 1.0s mobile LCP reduction (capped at 25% total lift). Actual results depend on funnel friction, device mix, and checkout UX.",
+  "ctaBtn": "Book Speed Optimization Audit",
+  "faq": {
+    "question": "How much does improving mobile LCP actually affect conversions and SEO?",
+    "answer": "Google's Core Web Vitals threshold marks LCP ≤ 2.5s as Good, 2.5s–4.0s as Needs Improvement, and > 4.0s as Poor. Reducing slow mobile LCP toward 1.5s typically improves both user completion rates on mobile checkouts/forms and page experience signals, with payback often achieved in weeks on commercial sites."
+  },
+  "guide": {
+    "how": {
+      "title": "How to Model Website Speed Optimization ROI",
+      "paragraphs": [
+        "Enter your monthly mobile sessions, current conversion rate, average order or qualified lead value, and your current mobile Largest Contentful Paint (LCP) from PageSpeed Insights or Search Console. Adjust the target LCP slider to model bringing your site into Google's Good Core Web Vitals band (≤ 2.5s or sub-1.5s).",
+        "The calculator applies a conservative, capped conversion elasticity model so you can compare projected recoverable revenue against WebABC's fixed-scope speed optimization packages before committing budget."
+      ]
+    },
+    "useCases": {
+      "title": "When to Use This Calculator",
+      "items": [
+        "Building an internal business case to justify Core Web Vitals engineering or WordPress-to-Astro migration.",
+        "Estimating revenue leakage on slow mobile WooCommerce, Shopify, or custom B2B quote funnels.",
+        "Comparing speed optimization payback against paid-ad spend increases."
+      ]
+    }
+  }
+}

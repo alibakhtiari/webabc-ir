@@ -1,0 +1,343 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import { getLanguageStaticPaths, type SupportedLanguage } from '@/types/language';
+import { getDictionary } from '@/i18n/get-dictionary';
+import { createTranslator } from '@/i18n/translate';
+
+export const getStaticPaths = getLanguageStaticPaths;
+
+const { lang } = Astro.params;
+const supportedLang = lang as SupportedLanguage;
+const dictionary = await getDictionary(supportedLang);
+const t = createTranslator(dictionary);
+
+const titleText = t('llmsTxtGenerator.title', { fallback: 'llms.txt & AI Crawler robots.txt Generator | WebABC' });
+const descriptionText = t('llmsTxtGenerator.description', {
+  fallback: 'Generate spec-compliant llms.txt files and AI-crawler robots.txt directives for ChatGPT, Perplexity, Claude, and Google AI Search.',
+});
+
+const guideDict = (dictionary.llmsTxtGenerator as any)?.guide;
+const guide = guideDict
+  ? {
+      how: {
+        title: t('llmsTxtGenerator.guide.how.title', { fallback: 'How It Works' }),
+        paragraphs: Array.isArray(guideDict.how?.paragraphs) ? guideDict.how.paragraphs : [],
+      },
+      useCases: {
+        title: t('llmsTxtGenerator.guide.useCases.title', { fallback: 'When to Use This Tool' }),
+        items: Array.isArray(guideDict.useCases?.items) ? guideDict.useCases.items : [],
+      },
+    }
+  : undefined;
+
+const faqSchema = {
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: t('llmsTxtGenerator.faq.question'),
+      acceptedAnswer: { '@type': 'Answer', text: t('llmsTxtGenerator.faq.answer') },
+    },
+  ],
+};
+
+const defaultCrawlers = [
+  { id: 'Googlebot', role: 'Google Search & AI Overviews', allow: true },
+  { id: 'OAI-SearchBot', role: 'ChatGPT Search Citation Index', allow: true },
+  { id: 'ChatGPT-User', role: 'Live ChatGPT User Fetch', allow: true },
+  { id: 'PerplexityBot', role: 'Perplexity AI Search', allow: true },
+  { id: 'Claude-SearchBot', role: 'Anthropic Claude Search', allow: true },
+  { id: 'GPTBot', role: 'OpenAI Model Training', allow: true },
+];
+---
+
+<ToolLayout
+  title={titleText}
+  description={descriptionText}
+  lang={supportedLang}
+  slug="llms-txt-generator"
+  dictionary={dictionary}
+  faqSchema={faqSchema}
+  guide={guide}
+>
+  <section class="container mx-auto mt-12 mb-20 px-4">
+    <div class="mx-auto max-w-7xl space-y-8">
+      <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
+        <!-- Builder Controls -->
+        <div class="space-y-6 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex items-center justify-between border-b border-gray-100 pb-3 dark:border-slate-800">
+            <h2 class="text-base font-bold text-gray-900 dark:text-white">
+              {t('llmsTxtGenerator.heading', { fallback: 'llms.txt & AI Crawler Directive Builder' })}
+            </h2>
+            <span id="geo-score-badge" class="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+              100/100
+            </span>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label for="site-name" class="mb-1 block text-xs font-bold text-gray-700 dark:text-gray-300">
+                {t('llmsTxtGenerator.siteNameLabel', { fallback: 'Brand / Site Name' })}
+              </label>
+              <input
+                id="site-name"
+                type="text"
+                value="WebABC Digital Agency"
+                class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              />
+            </div>
+
+            <div>
+              <label for="site-origin" class="mb-1 block text-xs font-bold text-gray-700 dark:text-gray-300">
+                {t('llmsTxtGenerator.baseUrlLabel', { fallback: 'Canonical Site Origin' })}
+              </label>
+              <input
+                id="site-origin"
+                type="url"
+                dir="ltr"
+                value="https://example.com"
+                class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              />
+            </div>
+
+            <div>
+              <label for="site-summary" class="mb-1 block text-xs font-bold text-gray-700 dark:text-gray-300">
+                {t('llmsTxtGenerator.siteSummaryLabel', { fallback: 'One-Sentence Site Summary' })}
+              </label>
+              <textarea
+                id="site-summary"
+                rows="3"
+                class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              >Custom web engineering, technical SEO, and multilingual digital platforms delivering sub-second Core Web Vitals and transparent fixed-scope pricing.</textarea>
+            </div>
+
+            <div>
+              <label for="sitemap-url" class="mb-1 block text-xs font-bold text-gray-700 dark:text-gray-300">
+                {t('llmsTxtGenerator.sitemapLabel', { fallback: 'XML Sitemap URL' })}
+              </label>
+              <input
+                id="sitemap-url"
+                type="url"
+                dir="ltr"
+                value="https://example.com/sitemap-index.xml"
+                class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              />
+            </div>
+          </div>
+
+          <!-- Curated Pages -->
+          <div class="space-y-3 border-t border-gray-100 pt-4 dark:border-slate-800">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-gray-900 dark:text-white">
+                {t('llmsTxtGenerator.linksHeading', { fallback: 'Curated Pages for llms.txt' })}
+              </h3>
+              <button
+                type="button"
+                id="add-page-btn"
+                class="rounded-lg bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary transition-colors hover:bg-primary/20"
+              >
+                + {t('llmsTxtGenerator.addLinkBtn', { fallback: 'Add Page' })}
+              </button>
+            </div>
+
+            <div id="llms-pages-list" class="space-y-3">
+              <div class="llms-page-row grid grid-cols-1 gap-2 rounded-xl border border-gray-100 bg-gray-50 p-3 sm:grid-cols-3 dark:border-slate-700 dark:bg-slate-800/70">
+                <input type="text" class="llms-p-title rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-900 dark:text-white" value="Services & Pricing" aria-label="Page title" />
+                <input type="text" dir="ltr" class="llms-p-url rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-900 dark:text-white" value="/services/" aria-label="Page path" />
+                <input type="text" class="llms-p-desc rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-900 dark:text-white" value="Core offerings, deliverables, and transparent starting price bands" aria-label="Page description" />
+              </div>
+              <div class="llms-page-row grid grid-cols-1 gap-2 rounded-xl border border-gray-100 bg-gray-50 p-3 sm:grid-cols-3 dark:border-slate-700 dark:bg-slate-800/70">
+                <input type="text" class="llms-p-title rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-900 dark:text-white" value="Case Studies" aria-label="Page title" />
+                <input type="text" dir="ltr" class="llms-p-url rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-900 dark:text-white" value="/portfolio/" aria-label="Page path" />
+                <input type="text" class="llms-p-desc rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-900 dark:text-white" value="Documented client benchmarks, Core Web Vitals, and ROI results" aria-label="Page description" />
+              </div>
+              <div class="llms-page-row grid grid-cols-1 gap-2 rounded-xl border border-gray-100 bg-gray-50 p-3 sm:grid-cols-3 dark:border-slate-700 dark:bg-slate-800/70">
+                <input type="text" class="llms-p-title rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-900 dark:text-white" value="Contact & Consultation" aria-label="Page title" />
+                <input type="text" dir="ltr" class="llms-p-url rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-900 dark:text-white" value="/contact/" aria-label="Page path" />
+                <input type="text" class="llms-p-desc rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-900 dark:text-white" value="Direct engineering consultation and quote request form" aria-label="Page description" />
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Crawlers Policy -->
+          <div class="space-y-3 border-t border-gray-100 pt-4 dark:border-slate-800">
+            <h3 class="text-sm font-bold text-gray-900 dark:text-white">
+              {t('llmsTxtGenerator.crawlersHeading', { fallback: 'AI Search & Training Crawler Policies' })}
+            </h3>
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {defaultCrawlers.map((bot) => (
+                <label class="flex items-center justify-between gap-2 rounded-xl border border-gray-100 bg-gray-50 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-800/70">
+                  <span>
+                    <strong class="block font-mono text-gray-900 dark:text-white">{bot.id}</strong>
+                    <span class="text-gray-500 dark:text-gray-400">{bot.role}</span>
+                  </span>
+                  <input
+                    type="checkbox"
+                    class="crawler-toggle h-4 w-4 accent-primary"
+                    data-bot={bot.id}
+                    checked={bot.allow}
+                  />
+                </label>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Output Panels -->
+        <div class="space-y-6">
+          <div class="space-y-3 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-2 dark:border-slate-800">
+              <h2 class="text-sm font-bold text-gray-900 dark:text-white">
+                {t('llmsTxtGenerator.llmsOutputLabel', { fallback: 'Generated llms.txt' })}
+              </h2>
+              <div class="flex items-center gap-3">
+                <button type="button" id="copy-llms-btn" class="text-xs font-semibold text-primary hover:underline">
+                  {t('llmsTxtGenerator.copyLlms', { fallback: 'Copy llms.txt' })}
+                </button>
+                <button type="button" id="download-llms-btn" class="rounded-lg bg-primary px-2.5 py-1 text-xs font-semibold text-primary-foreground">
+                  {t('llmsTxtGenerator.downloadLlms', { fallback: 'Download llms.txt' })}
+                </button>
+              </div>
+            </div>
+            <pre id="llms-output" dir="ltr" class="min-h-56 overflow-x-auto rounded-xl bg-gray-900 p-4 font-mono text-xs text-emerald-300"></pre>
+          </div>
+
+          <div class="space-y-3 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-2 dark:border-slate-800">
+              <h2 class="text-sm font-bold text-gray-900 dark:text-white">
+                {t('llmsTxtGenerator.robotsOutputLabel', { fallback: 'Generated AI robots.txt Block' })}
+              </h2>
+              <button type="button" id="copy-robots-btn" class="text-xs font-semibold text-primary hover:underline">
+                {t('llmsTxtGenerator.copyRobots', { fallback: 'Copy robots.txt' })}
+              </button>
+            </div>
+            <pre id="robots-output" dir="ltr" class="min-h-48 overflow-x-auto rounded-xl bg-gray-900 p-4 font-mono text-xs text-sky-300"></pre>
+          </div>
+
+          <p role="status" aria-live="polite" id="llms-copy-status" class="text-center text-xs font-semibold text-emerald-600 opacity-0 transition-opacity">
+            {t('llmsTxtGenerator.copied', { fallback: 'Copied to clipboard!' })}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</ToolLayout>
+
+<script is:inline data-astro-rerun>
+  (() => {
+    const siteNameEl = document.getElementById('site-name');
+    const siteOriginEl = document.getElementById('site-origin');
+    const siteSummaryEl = document.getElementById('site-summary');
+    const sitemapUrlEl = document.getElementById('sitemap-url');
+    const pagesListEl = document.getElementById('llms-pages-list');
+    const addPageBtn = document.getElementById('add-page-btn');
+    const llmsOutputEl = document.getElementById('llms-output');
+    const robotsOutputEl = document.getElementById('robots-output');
+    const scoreBadgeEl = document.getElementById('geo-score-badge');
+    const copyStatusEl = document.getElementById('llms-copy-status');
+
+    function normalizeOrigin(raw) {
+      const cleaned = (raw || '').trim().replace(/\/+$/, '');
+      return cleaned || 'https://example.com';
+    }
+
+    function render() {
+      const name = siteNameEl.value.trim() || 'My Website';
+      const origin = normalizeOrigin(siteOriginEl.value);
+      const summary = siteSummaryEl.value.trim();
+      const sitemap = sitemapUrlEl.value.trim();
+
+      const rows = Array.from(pagesListEl.querySelectorAll('.llms-page-row'));
+      const links = rows
+        .map((row) => {
+          const title = row.querySelector('.llms-p-title').value.trim();
+          const rawUrl = row.querySelector('.llms-p-url').value.trim();
+          const desc = row.querySelector('.llms-p-desc').value.trim();
+          if (!title || !rawUrl) return null;
+          const fullUrl = /^https?:\/\//i.test(rawUrl)
+            ? rawUrl
+            : `${origin}${rawUrl.startsWith('/') ? rawUrl : '/' + rawUrl}`;
+          return { title, fullUrl, desc };
+        })
+        .filter(Boolean);
+
+      const llmsLines = [`# ${name}`, ''];
+      if (summary) llmsLines.push(`> ${summary}`, '');
+      llmsLines.push('## Core Pages', '');
+      links.forEach((item) => {
+        llmsLines.push(`- [${item.title}](${item.fullUrl})${item.desc ? `: ${item.desc}` : ''}`);
+      });
+      if (sitemap) {
+        llmsLines.push('', '## Discovery', '', `- [XML Sitemap](${sitemap})`);
+      }
+      llmsOutputEl.textContent = llmsLines.join('\n');
+
+      const toggles = Array.from(document.querySelectorAll('.crawler-toggle'));
+      const robotsLines = ['# AI Search & Crawler Directives (Generated by WebABC)', ''];
+      let searchBotsAllowed = 0;
+      toggles.forEach((el) => {
+        const bot = el.dataset.bot;
+        const allowed = el.checked;
+        if (allowed && bot !== 'GPTBot') searchBotsAllowed += 1;
+        robotsLines.push(`User-agent: ${bot}`);
+        robotsLines.push(allowed ? 'Allow: /' : 'Disallow: /');
+        robotsLines.push('');
+      });
+      if (sitemap) robotsLines.push(`Sitemap: ${sitemap}`);
+      robotsOutputEl.textContent = robotsLines.join('\n');
+
+      let score = 0;
+      if (name.length >= 2) score += 15;
+      if (summary.length >= 40) score += 20;
+      if (/^https:\/\//i.test(origin)) score += 15;
+      if (links.length >= 3) score += 20;
+      if (sitemap && /^https:\/\//i.test(sitemap)) score += 10;
+      score += Math.min(20, searchBotsAllowed * 4);
+      scoreBadgeEl.textContent = `${score}/100`;
+    }
+
+    addPageBtn.addEventListener('click', () => {
+      const row = document.createElement('div');
+      row.className = 'llms-page-row grid grid-cols-1 gap-2 rounded-xl border border-gray-100 bg-gray-50 p-3 sm:grid-cols-3 dark:border-slate-700 dark:bg-slate-800/70';
+      const titleInput = document.createElement('input');
+      titleInput.type = 'text';
+      titleInput.placeholder = 'Page title';
+      titleInput.className = 'llms-p-title rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-900 dark:text-white';
+      const urlInput = document.createElement('input');
+      urlInput.type = 'text';
+      urlInput.dir = 'ltr';
+      urlInput.placeholder = '/guide/';
+      urlInput.className = 'llms-p-url rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-900 dark:text-white';
+      const descInput = document.createElement('input');
+      descInput.type = 'text';
+      descInput.placeholder = 'Short factual description';
+      descInput.className = 'llms-p-desc rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-900 dark:text-white';
+      row.append(titleInput, urlInput, descInput);
+      pagesListEl.appendChild(row);
+      render();
+    });
+
+    function flashCopied() {
+      copyStatusEl.classList.remove('opacity-0');
+      setTimeout(() => copyStatusEl.classList.add('opacity-0'), 2000);
+    }
+
+    document.getElementById('copy-llms-btn').addEventListener('click', () => {
+      navigator.clipboard.writeText(llmsOutputEl.textContent).then(flashCopied);
+    });
+    document.getElementById('copy-robots-btn').addEventListener('click', () => {
+      navigator.clipboard.writeText(robotsOutputEl.textContent).then(flashCopied);
+    });
+    document.getElementById('download-llms-btn').addEventListener('click', () => {
+      const blob = new Blob([llmsOutputEl.textContent], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'llms.txt';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    document.addEventListener('input', render);
+    document.addEventListener('change', render);
+    render();
+  })();
+</script>

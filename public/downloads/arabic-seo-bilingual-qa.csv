@@ -1,0 +1,8 @@
+Check ID,Category,Target Asset,Requirement,Verification Method,Pass Criteria
+AR-01,URL & Hreflang,All /ar/ and /en/ pages,Reciprocal hreflang cluster across active locales,Inspect <link rel="alternate"> tags + verify-hreflang-parity,Zero missing alternates or non-200 hreflang targets
+AR-02,URL & Hreflang,Root / & regional hubs,Choose generic ar vs country-specific ar-AE/ar-SA/ar-OM only on distinct content,Audit currency/legal differentiation across markets,No thin country clones splitting crawl equity
+AR-03,Orthography & Copy,Arabic H1/H2/Meta/FAQ,Match natural Arabic query variants without keyword stuffing,Review keyword map with native Arabic speaker,Zero literal machine-translated dictionary nouns
+AR-04,RTL Layout & CSS,Global stylesheets & components,Use CSS logical properties (inline-start/inline-end) instead of physical left/right,Inspect rendered Arabic viewports at 375px and 1280px,Zero horizontal overflow and clean directional mirroring
+AR-05,Typography & Fonts,public/fonts/ar/,Self-host WOFF2 Arabic fonts with font-display: swap,Verify Network panel shows zero requests to fonts.googleapis.com,Sub-second render and CLS < 0.1 in Lighthouse lab check
+AR-06,Structured Data,JSON-LD Script blocks,Match WebPage inLanguage (ar-SA) & Arabic FAQPage copy to visible DOM,Validate rendered HTML in Rich Results / Schema validator,Zero mismatched language schema or unverified PostalAddress nodes
+AR-07,Telemetry & CRO,Phone / WhatsApp CTAs,Wrap +971/+966/+98 numbers and URLs in dir="ltr" + __webabcTrack telemetry,Inspect click events & mobile viewport above-the-fold CTA,Tap-to-call visible on first screen without digit reversal

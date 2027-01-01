@@ -6,9 +6,13 @@
     "version": "1.1.0",
     "homepage": "https://webabc.ir/",
     "canonical": "https://webabc.ir/.well-known/ai-catalog.json",
-    "updated": "2026-12-31",
-    "locales": ["en", "fa", "ar"],
-    "toolsCount": 14,
+    "updated": "2027-01-01",
+    "locales": [
+      "en",
+      "fa",
+      "ar"
+    ],
+    "toolsCount": 13,
     "servicesCount": 12,
     "enterpriseCount": 4
   },
@@ -113,20 +117,6 @@
         "d": "Create professional, GDPR and CCPA compliant privacy policies for your website. Protect your users and comply with legal requirements in just a few clicks."
       },
       {
-        "id": "paa-scraper",
-        "slug": "paa-scraper",
-        "title": "People Also Ask (PAA) Question Explorer Tool | WebABC",
-        "description": "Scrape Google's 'People Also Ask' questions for any keyword. Find common user queries and generate content ideas that drive organic traffic to your blog.",
-        "category": "BusinessApplication",
-        "serviceSlug": "content-creation",
-        "url": "https://webabc.ir/en/tools/paa-scraper/",
-        "canonicalUrl": "https://webabc.ir/en/tools/paa-scraper/",
-        "path": "/en/tools/paa-scraper/",
-        "t": "People Also Ask (PAA) Question Explorer Tool | WebABC",
-        "u": "/en/tools/paa-scraper/",
-        "d": "Scrape Google's 'People Also Ask' questions for any keyword. Find common user queries and generate content ideas that drive organic traffic to your blog."
-      },
-      {
         "id": "schema-generator",
         "slug": "schema-generator",
         "title": "Schema Markup Generator (JSON-LD)",
@@ -167,6 +157,48 @@
         "t": "Meta Tag Generator",
         "u": "/en/tools/meta-generator/",
         "d": "Complete HTML head meta tags builder."
+      },
+      {
+        "id": "llms-txt-generator",
+        "slug": "llms-txt-generator",
+        "title": "llms.txt & AI Crawler robots.txt Generator",
+        "description": "Generate spec-compliant llms.txt indexes and AI crawler robots.txt policies for ChatGPT, Perplexity, Claude, and Google AI Search.",
+        "category": "DeveloperApplication",
+        "serviceSlug": "seo",
+        "url": "https://webabc.ir/en/tools/llms-txt-generator/",
+        "canonicalUrl": "https://webabc.ir/en/tools/llms-txt-generator/",
+        "path": "/en/tools/llms-txt-generator/",
+        "t": "llms.txt & AI Crawler robots.txt Generator",
+        "u": "/en/tools/llms-txt-generator/",
+        "d": "Generate spec-compliant llms.txt indexes and AI crawler robots.txt policies for ChatGPT, Perplexity, Claude, and Google AI Search."
+      },
+      {
+        "id": "hreflang-generator",
+        "slug": "hreflang-generator",
+        "title": "Hreflang & RTL Multilingual Tag Generator",
+        "description": "Build and validate reciprocal HTML and XML sitemap hreflang tags for English, Arabic, Persian, and GCC websites.",
+        "category": "DeveloperApplication",
+        "serviceSlug": "seo",
+        "url": "https://webabc.ir/en/tools/hreflang-generator/",
+        "canonicalUrl": "https://webabc.ir/en/tools/hreflang-generator/",
+        "path": "/en/tools/hreflang-generator/",
+        "t": "Hreflang & RTL Multilingual Tag Generator",
+        "u": "/en/tools/hreflang-generator/",
+        "d": "Build and validate reciprocal HTML and XML sitemap hreflang tags for English, Arabic, Persian, and GCC websites."
+      },
+      {
+        "id": "speed-roi-calculator",
+        "slug": "speed-roi-calculator",
+        "title": "Web Speed & Core Web Vitals ROI Calculator",
+        "description": "Estimate monthly revenue lost to slow mobile LCP and calculate Core Web Vitals optimization payback.",
+        "category": "BusinessApplication",
+        "serviceSlug": "speed-optimization",
+        "url": "https://webabc.ir/en/tools/speed-roi-calculator/",
+        "canonicalUrl": "https://webabc.ir/en/tools/speed-roi-calculator/",
+        "path": "/en/tools/speed-roi-calculator/",
+        "t": "Web Speed & Core Web Vitals ROI Calculator",
+        "u": "/en/tools/speed-roi-calculator/",
+        "d": "Estimate monthly revenue lost to slow mobile LCP and calculate Core Web Vitals optimization payback."
       }
     ],
     "fa": [
@@ -283,20 +315,6 @@
         "d": "سازنده آنلاین سیاست حفظ حریم خصوصی (Privacy Policy) برای وب‌سایت. با وارد کردن اطلاعات کسب‌وکار، متن قانونی حقوق کاربر را تولید و برای سایت خود دریافت کنید."
       },
       {
-        "id": "paa-scraper",
-        "slug": "paa-scraper",
-        "title": "استخراج‌کننده \"افراد همچنین پرسیده‌اند\"",
-        "description": "استخراج‌کننده سوالات متداول گوگل (People Also Ask) برای پیدا کردن دغدغه‌های واقعی کاربران. منبعی عالی برای تحقیق کلمات کلیدی و یافتن ایده‌های جدید تولید محتوا.",
-        "category": "BusinessApplication",
-        "serviceSlug": "content-creation",
-        "url": "https://webabc.ir/fa/tools/paa-scraper/",
-        "canonicalUrl": "https://webabc.ir/fa/tools/paa-scraper/",
-        "path": "/fa/tools/paa-scraper/",
-        "t": "استخراج‌کننده \"افراد همچنین پرسیده‌اند\"",
-        "u": "/fa/tools/paa-scraper/",
-        "d": "استخراج‌کننده سوالات متداول گوگل (People Also Ask) برای پیدا کردن دغدغه‌های واقعی کاربران. منبعی عالی برای تحقیق کلمات کلیدی و یافتن ایده‌های جدید تولید محتوا."
-      },
-      {
         "id": "faq-generator",
         "slug": "faq-generator",
         "title": "سازنده اسکیمای سوالات متداول – JSON-LD رایگان",
@@ -323,6 +341,48 @@
         "t": "مولد توضیحات متا و تگ‌های سئو",
         "u": "/fa/tools/meta-generator/",
         "d": "ابزار آنلاین ساخت توضیحات متای استاندارد و تگ‌های هدر سئو. توضیحات جذاب و بهینه‌شده برای نتایج جستجو و شبکه‌های اجتماعی تولید کنید."
+      },
+      {
+        "id": "llms-txt-generator",
+        "slug": "llms-txt-generator",
+        "title": "تولیدکننده فایل llms.txt و robots.txt هوش مصنوعی",
+        "description": "ساخت فایل استاندارد llms.txt و قوانین ربات‌های هوش مصنوعی برای ChatGPT، Perplexity، Claude و Google AI.",
+        "category": "DeveloperApplication",
+        "serviceSlug": "seo",
+        "url": "https://webabc.ir/fa/tools/llms-txt-generator/",
+        "canonicalUrl": "https://webabc.ir/fa/tools/llms-txt-generator/",
+        "path": "/fa/tools/llms-txt-generator/",
+        "t": "تولیدکننده فایل llms.txt و robots.txt هوش مصنوعی",
+        "u": "/fa/tools/llms-txt-generator/",
+        "d": "ساخت فایل استاندارد llms.txt و قوانین ربات‌های هوش مصنوعی برای ChatGPT، Perplexity، Claude و Google AI."
+      },
+      {
+        "id": "hreflang-generator",
+        "slug": "hreflang-generator",
+        "title": "تولیدکننده و اعتبارسنج تگ Hreflang چندزبانه",
+        "description": "ساخت و بررسی دوطرفه تگ‌های hreflang در HTML و XML Sitemap برای سایت‌های فارسی، عربی و انگلیسی.",
+        "category": "DeveloperApplication",
+        "serviceSlug": "seo",
+        "url": "https://webabc.ir/fa/tools/hreflang-generator/",
+        "canonicalUrl": "https://webabc.ir/fa/tools/hreflang-generator/",
+        "path": "/fa/tools/hreflang-generator/",
+        "t": "تولیدکننده و اعتبارسنج تگ Hreflang چندزبانه",
+        "u": "/fa/tools/hreflang-generator/",
+        "d": "ساخت و بررسی دوطرفه تگ‌های hreflang در HTML و XML Sitemap برای سایت‌های فارسی، عربی و انگلیسی."
+      },
+      {
+        "id": "speed-roi-calculator",
+        "slug": "speed-roi-calculator",
+        "title": "ماشین‌حساب بازگشت سرمایه سرعت سایت (LCP)",
+        "description": "محاسبه درآمد ازدست‌رفته به دلیل کندی موبایل و زمان بازگشت سرمایه بهینه‌سازی Core Web Vitals.",
+        "category": "BusinessApplication",
+        "serviceSlug": "speed-optimization",
+        "url": "https://webabc.ir/fa/tools/speed-roi-calculator/",
+        "canonicalUrl": "https://webabc.ir/fa/tools/speed-roi-calculator/",
+        "path": "/fa/tools/speed-roi-calculator/",
+        "t": "ماشین‌حساب بازگشت سرمایه سرعت سایت (LCP)",
+        "u": "/fa/tools/speed-roi-calculator/",
+        "d": "محاسبه درآمد ازدست‌رفته به دلیل کندی موبایل و زمان بازگشت سرمایه بهینه‌سازی Core Web Vitals."
       }
     ],
     "ar": [
@@ -439,20 +499,6 @@
         "d": "مولد سياسة الخصوصية المجاني من WebABC. أنشئ سياسة خصوصية احترافية ومتوافقة لموقعك الإلكتروني خلال دقائق لحماية بيانات المستخدمين وتعزيز الثقة والمصداقية."
       },
       {
-        "id": "paa-scraper",
-        "slug": "paa-scraper",
-        "title": "مستخرج أسئلة \"الناس يسألون أيضاً\" (PAA) للسيو | WebABC",
-        "description": "أداة استخراج 'الناس أيضاً يسألون' (PAA) من WebABC. اكتشف الأسئلة الشائعة التي يطرحها المستخدمون حول أي موضوع لإنشاء محتوى غني يتصدر نتائج بحث جوجل.",
-        "category": "BusinessApplication",
-        "serviceSlug": "content-creation",
-        "url": "https://webabc.ir/ar/tools/paa-scraper/",
-        "canonicalUrl": "https://webabc.ir/ar/tools/paa-scraper/",
-        "path": "/ar/tools/paa-scraper/",
-        "t": "مستخرج أسئلة \"الناس يسألون أيضاً\" (PAA) للسيو | WebABC",
-        "u": "/ar/tools/paa-scraper/",
-        "d": "أداة استخراج 'الناس أيضاً يسألون' (PAA) من WebABC. اكتشف الأسئلة الشائعة التي يطرحها المستخدمون حول أي موضوع لإنشاء محتوى غني يتصدر نتائج بحث جوجل."
-      },
-      {
         "id": "faq-generator",
         "slug": "faq-generator",
         "title": "منشئ مخطط الأسئلة الشائعة – مولد FAQPage JSON-LD مجاني",
@@ -479,6 +525,48 @@
         "t": "مولد وصف الميتا وعلامات السيو",
         "u": "/ar/tools/meta-generator/",
         "d": "أداة إنشاء وصف الميتا وعلامات Head للمواقع. قم بتوليد أوصاف ميتا محسّنة ومقتطفات Open Graph احترافية لتحسين جاذبية صفحاتك ومعدل النقر."
+      },
+      {
+        "id": "llms-txt-generator",
+        "slug": "llms-txt-generator",
+        "title": "مولّد ملف llms.txt و robots.txt للذكاء الاصطناعي",
+        "description": "إنشاء ملف llms.txt قياسي وسياسات زواحف الذكاء الاصطناعي لـ ChatGPT وPerplexity وClaude وGoogle AI.",
+        "category": "DeveloperApplication",
+        "serviceSlug": "seo",
+        "url": "https://webabc.ir/ar/tools/llms-txt-generator/",
+        "canonicalUrl": "https://webabc.ir/ar/tools/llms-txt-generator/",
+        "path": "/ar/tools/llms-txt-generator/",
+        "t": "مولّد ملف llms.txt و robots.txt للذكاء الاصطناعي",
+        "u": "/ar/tools/llms-txt-generator/",
+        "d": "إنشاء ملف llms.txt قياسي وسياسات زواحف الذكاء الاصطناعي لـ ChatGPT وPerplexity وClaude وGoogle AI."
+      },
+      {
+        "id": "hreflang-generator",
+        "slug": "hreflang-generator",
+        "title": "مولّد ومدقق وسوم Hreflang متعددة اللغات",
+        "description": "توليد والتحقق من وسوم hreflang المتبادلة في HTML وخريطة XML للمواقع العربية والإنجليزية والخليجية.",
+        "category": "DeveloperApplication",
+        "serviceSlug": "seo",
+        "url": "https://webabc.ir/ar/tools/hreflang-generator/",
+        "canonicalUrl": "https://webabc.ir/ar/tools/hreflang-generator/",
+        "path": "/ar/tools/hreflang-generator/",
+        "t": "مولّد ومدقق وسوم Hreflang متعددة اللغات",
+        "u": "/ar/tools/hreflang-generator/",
+        "d": "توليد والتحقق من وسوم hreflang المتبادلة في HTML وخريطة XML للمواقع العربية والإنجليزية والخليجية."
+      },
+      {
+        "id": "speed-roi-calculator",
+        "slug": "speed-roi-calculator",
+        "title": "حاسبة عائد الاستثمار لسرعة الموقع (LCP)",
+        "description": "حساب الإيرادات المفقودة بسبب بطء الجوال وفترة استرداد تكلفة تحسين Core Web Vitals.",
+        "category": "BusinessApplication",
+        "serviceSlug": "speed-optimization",
+        "url": "https://webabc.ir/ar/tools/speed-roi-calculator/",
+        "canonicalUrl": "https://webabc.ir/ar/tools/speed-roi-calculator/",
+        "path": "/ar/tools/speed-roi-calculator/",
+        "t": "حاسبة عائد الاستثمار لسرعة الموقع (LCP)",
+        "u": "/ar/tools/speed-roi-calculator/",
+        "d": "حساب الإيرادات المفقودة بسبب بطء الجوال وفترة استرداد تكلفة تحسين Core Web Vitals."
       }
     ]
   },

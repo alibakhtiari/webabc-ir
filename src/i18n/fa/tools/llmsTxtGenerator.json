@@ -1,0 +1,40 @@
+{
+  "title": "ساخت فایل llms.txt و robots.txt هوش مصنوعی | وب اِی‌بی‌سی",
+  "description": "ابزار رایگان ساخت فایل استاندارد llms.txt و قوانین robots.txt برای خزنده‌های ChatGPT، Perplexity، Claude و جستجوی هوش مصنوعی گوگل با امتیاز آمادگی GEO.",
+  "heading": "سازنده استاندارد llms.txt و قوانین خزنده‌های هوش مصنوعی",
+  "siteNameLabel": "نام برند یا وب‌سایت",
+  "siteSummaryLabel": "خلاصه اجرایی سایت (۴۰ تا ۶۰ کلمه)",
+  "baseUrlLabel": "دامنه اصلی (Canonical Origin)",
+  "sitemapLabel": "آدرس نقشه سایت (XML Sitemap)",
+  "linksHeading": "صفحات کلیدی برای فایل llms.txt",
+  "addLinkBtn": "افزودن صفحه",
+  "crawlersHeading": "سیاست دسترسی خزنده‌های هوش مصنوعی",
+  "readinessLabel": "امتیاز آمادگی کشف هوش مصنوعی (GEO)",
+  "llmsOutputLabel": "خروجی فایل llms.txt",
+  "robotsOutputLabel": "خروجی بلوک robots.txt هوش مصنوعی",
+  "copyLlms": "کپی llms.txt",
+  "copyRobots": "کپی robots.txt",
+  "downloadLlms": "دانلود llms.txt",
+  "copied": "در کلیپ‌بورد کپی شد!",
+  "faq": {
+    "question": "آیا فایل llms.txt جایگزین robots.txt یا نقشه سایت XML می‌شود؟",
+    "answer": "خیر. فایل robots.txt مجوز دسترسی خزنده‌ها (مانند OAI-SearchBot، PerplexityBot و Claude-SearchBot) را کنترل می‌کند، نقشه سایت XML فهرست کامل آدرس‌ها را اعلام می‌کند و llms.txt یک فهرست مارک‌داون گزیده از مهم‌ترین صفحات خدمات، تعرفه و مستندات برای استناد سریع مدل‌های هوش مصنوعی ارائه می‌دهد."
+  },
+  "guide": {
+    "how": {
+      "title": "نحوه تنظیم llms.txt و خزنده‌های هوش مصنوعی برای GEO",
+      "paragraphs": [
+        "نام برند، خلاصه اجرایی و لینک صفحات کلیدی (خدمات، قیمت‌ها، نمونه‌کارها و راهنماها) را وارد کنید تا فایل استاندارد llms.txt به فرمت مارک‌داون تولید شود. هم‌زمان می‌توانید دسترسی خزنده‌های جستجوی هوش مصنوعی را از خزنده‌های آموزش مدل در robots.txt تفکیک کنید.",
+        "فایل دانلودشده را در مسیر ریشه /llms.txt با کدگذاری UTF-8 قرار دهید. تمام پردازش‌ها به‌صورت کامل داخل مرورگر شما انجام می‌شود."
+      ]
+    },
+    "useCases": {
+      "title": "کاربردهای این ابزار",
+      "items": [
+        "آماده‌سازی سایت برای استناد در ChatGPT Search، Perplexity و Google AI Mode.",
+        "تفکیک خزنده‌های جستجوی زنده (OAI-SearchBot و PerplexityBot) از خزنده‌های آموزش مدل (GPTBot).",
+        "تولید سریع فهرست تمیز مارک‌داون برای سایت‌های فارسی، عربی و انگلیسی."
+      ]
+    }
+  }
+}

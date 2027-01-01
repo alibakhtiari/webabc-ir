@@ -22,20 +22,22 @@ const descriptionText = t('tools.description', {
     'A comprehensive suite of free local tools to analyze SEO ranking tags and format developer configs.',
 });
 
-// Match slugs exactly to old sitemap parameters
+// Match slugs exactly to canonical sitemap parameters (13 active tools)
 const seoTools = [
   { key: 'headlineAnalyzer', route: 'headline-analyzer' },
+  { key: 'llmsTxtGenerator', route: 'llms-txt-generator' },
+  { key: 'hreflangGenerator', route: 'hreflang-generator' },
   { key: 'metaGenerator', route: 'meta-generator' },
   { key: 'schemaGenerator', route: 'schema-generator' },
   { key: 'faqGenerator', route: 'faq-generator' },
-  { key: 'paaScraper', route: 'paa-scraper' },
   { key: 'utmBuilder', route: 'utm-builder' },
   { key: 'socialPreview', route: 'social-media-preview' },
 ];
 
 const contentTools = [
-  { key: 'readabilityChecker', route: 'readability-checker' },
+  { key: 'speedRoiCalculator', route: 'speed-roi-calculator' },
   { key: 'costCalculator', route: 'cost-calculator' },
+  { key: 'readabilityChecker', route: 'readability-checker' },
   { key: 'privacyGenerator', route: 'privacy-policy-generator' },
 ];
 
@@ -62,7 +64,7 @@ const toolsHubSchema = {
       name: titleText,
       description: descriptionText,
       inLanguage: resolveInLanguage(supportedLang, 'tools'),
-      dateModified: '2026-12-20',
+      dateModified: '2027-01-01',
       isPartOf: { '@id': `${origin}/${supportedLang}/#website` },
       breadcrumb: { '@id': `${toolsHubUrl}#breadcrumb` },
       mainEntity: { '@id': `${toolsHubUrl}#itemlist` },

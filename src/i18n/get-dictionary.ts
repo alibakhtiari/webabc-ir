@@ -57,6 +57,9 @@ const namespaces = {
   colorContrast: "tools/colorContrast",
   boxShadow: "tools/boxShadow",
   base64: "tools/base64",
+  llmsTxtGenerator: "tools/llmsTxtGenerator",
+  hreflangGenerator: "tools/hreflangGenerator",
+  speedRoiCalculator: "tools/speedRoiCalculator",
 
   cookieNotice: "cookie",
   privacyPolicy: "privacy",

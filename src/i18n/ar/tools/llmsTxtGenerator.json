@@ -1,0 +1,40 @@
+{
+  "title": "مولد ملف llms.txt وقواعد robots.txt للذكاء الاصطناعي | ويب سي",
+  "description": "أداة مجانية لتوليد ملف llms.txt وقواعد robots.txt لروبوتات ChatGPT وPerplexity وClaude وبحث الذكاء الاصطناعي مع تقييم فوري لجاهزية GEO.",
+  "heading": "مولد ملف llms.txt وتوجيهات روبوتات الذكاء الاصطناعي",
+  "siteNameLabel": "اسم العلامة التجارية أو الموقع",
+  "siteSummaryLabel": "ملخص تنفيذي للموقع (40 إلى 60 كلمة)",
+  "baseUrlLabel": "النطاق الأساسي (Canonical Origin)",
+  "sitemapLabel": "رابط خريطة الموقع XML",
+  "linksHeading": "الصفحات الرئيسية لملف llms.txt",
+  "addLinkBtn": "إضافة صفحة",
+  "crawlersHeading": "سياسات زحف محركات الذكاء الاصطناعي",
+  "readinessLabel": "درجة جاهزية الاكتشاف بالذكاء الاصطناعي (GEO)",
+  "llmsOutputLabel": "ملف llms.txt الناتج",
+  "robotsOutputLabel": "قواعد robots.txt للذكاء الاصطناعي",
+  "copyLlms": "نسخ llms.txt",
+  "copyRobots": "نسخ robots.txt",
+  "downloadLlms": "تنزيل llms.txt",
+  "copied": "تم النسخ إلى الحافظة!",
+  "faq": {
+    "question": "هل يغني ملف llms.txt عن robots.txt أو خريطة الموقع XML؟",
+    "answer": "لا. يتحكم ملف robots.txt في أذونات الزحف (مثل السماح لـ OAI-SearchBot وPerplexityBot وClaude-SearchBot)، وتنظم خريطة XML اكتشاف الروابط، بينما يقدم llms.txt فهرس Markdown موجزاً لأهم صفحات الخدمات والأسعار والوثائق لتسريع استشهاد نماذج الذكاء الاصطناعي بموقعك."
+  },
+  "guide": {
+    "how": {
+      "title": "كيفية إعداد llms.txt وتوجيهات الذكاء الاصطناعي لـ GEO",
+      "paragraphs": [
+        "أدخل اسم علامتك التجارية وملخصاً دقيقاً وأهم الروابط (الخدمات، الأسعار، دراسات الحالة) لتوليد ملف llms.txt قياسي بصيغة Markdown، مع ضبط أذونات روبوتات البحث والتدريب داخل robots.txt.",
+        "ارفع الملف على المسار الجذري /llms.txt بترميز UTF-8. تعمل الأداة بالكامل داخل متصفحك دون إرسال أي بيانات."
+      ]
+    },
+    "useCases": {
+      "title": "متى تستخدم هذه الأداة",
+      "items": [
+        "تهيئة موقعك للاستشهاد المباشر في ChatGPT Search وPerplexity وGoogle AI Mode.",
+        "فصل روبوتات البحث الفوري (OAI-SearchBot وPerplexityBot) عن روبوتات التدريب (GPTBot).",
+        "إنشاء فهرس Markdown نظيف للمواقع العربية والإنجليزية والفارسية خلال ثوانٍ."
+      ]
+    }
+  }
+}

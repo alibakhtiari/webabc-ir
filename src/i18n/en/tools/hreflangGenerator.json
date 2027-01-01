@@ -1,0 +1,37 @@
+{
+  "title": "Hreflang & RTL Multilingual Tag Generator + Validator | WebABC",
+  "description": "Free hreflang tag generator and reciprocal validator for English, Arabic, Persian, and GCC multilingual websites. Export HTML link tags and XML sitemap blocks.",
+  "heading": "Hreflang & RTL Multilingual Tag Builder",
+  "presetLabel": "Quick Preset",
+  "presetTrilingual": "EN / FA / AR (MENA)",
+  "presetGcc": "GCC Regional (EN / ar-AE / ar-SA / ar-OM)",
+  "addLocaleBtn": "Add Locale Row",
+  "xDefaultLabel": "x-default Fallback URL",
+  "validationHeading": "Reciprocal & Hygiene Checks",
+  "htmlOutputLabel": "HTML <head> Link Tags",
+  "xmlOutputLabel": "XML Sitemap xhtml:link Block",
+  "copyHtml": "Copy HTML Tags",
+  "copyXml": "Copy XML Block",
+  "copied": "Copied to clipboard!",
+  "faq": {
+    "question": "When should I use hreflang=\"ar\" vs regional codes like ar-AE, ar-SA, and ar-OM?",
+    "answer": "Use generic ar when one unified Arabic page serves all Gulf markets with identical pricing and delivery terms. Use country-specific codes (ar-AE, ar-SA, ar-OM) only when pages display distinct local currencies (AED, SAR, OMR), legal disclosures, or regional addresses—and always include x-default plus reciprocal self-referencing tags."
+  },
+  "guide": {
+    "how": {
+      "title": "How to Build Error-Free Multilingual Hreflang Clusters",
+      "paragraphs": [
+        "Add each localized canonical URL alongside its BCP-47 language or region code (such as en, fa-IR, ar, ar-AE, ar-SA, or ar-OM) and select your x-default fallback URL. The validator checks HTTPS canonical format, duplicate language codes, trailing-slash consistency, and x-default coverage in real time.",
+        "Copy either the HTML <head> link tags or the XML sitemap <xhtml:link> block and embed identical reciprocal sets on every language variant so Google and Bing never ignore your cluster."
+      ]
+    },
+    "useCases": {
+      "title": "When to Use This Tool",
+      "items": [
+        "Launching bilingual or trilingual EN/FA/AR export sites targeting Dubai, Riyadh, Muscat, and Tehran.",
+        "Fixing Google Search Console 'Alternate page with proper canonical tag' or missing return-tag warnings.",
+        "Generating synchronized XML sitemap hreflang blocks for static Astro, Next.js, or WordPress sites."
+      ]
+    }
+  }
+}

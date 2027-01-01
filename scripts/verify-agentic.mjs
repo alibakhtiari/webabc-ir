@@ -808,15 +808,15 @@ async function test() {
   if (catalog) {
     const expectedToolSlugs = new Set(Object.keys(toolConfigMap));
     assert(
-      expectedToolSlugs.size === 11,
-      `toolConfigMap defines 11 tools (got ${expectedToolSlugs.size})`,
+      expectedToolSlugs.size === 13,
+      `toolConfigMap defines 13 tools (got ${expectedToolSlugs.size})`,
     );
 
     for (const lang of ["en", "fa", "ar"]) {
       const localeTools = catalog.tools?.[lang];
       assert(
-        Array.isArray(localeTools) && localeTools.length === 11,
-        `tools.${lang} has 11 interactive tools (got ${localeTools?.length})`,
+        Array.isArray(localeTools) && localeTools.length === 13,
+        `tools.${lang} has 13 interactive tools (got ${localeTools?.length})`,
       );
 
       const foundSlugs = new Set(

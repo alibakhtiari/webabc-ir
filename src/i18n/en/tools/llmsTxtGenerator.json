@@ -1,0 +1,40 @@
+{
+  "title": "llms.txt & AI Crawler robots.txt Generator | WebABC",
+  "description": "Free client-side llms.txt and AI-crawler robots.txt generator for ChatGPT, Perplexity, Claude, and Google AI Search with instant GEO readiness scoring.",
+  "heading": "llms.txt & AI Crawler Directive Builder",
+  "siteNameLabel": "Brand / Site Name",
+  "siteSummaryLabel": "One-Sentence Site Summary (40–60 words)",
+  "baseUrlLabel": "Canonical Site Origin",
+  "sitemapLabel": "XML Sitemap URL",
+  "linksHeading": "Curated Pages for llms.txt",
+  "addLinkBtn": "Add Page",
+  "crawlersHeading": "AI Search & Training Crawler Policies",
+  "readinessLabel": "AI Discovery Readiness Score",
+  "llmsOutputLabel": "Generated llms.txt",
+  "robotsOutputLabel": "Generated AI robots.txt Block",
+  "copyLlms": "Copy llms.txt",
+  "copyRobots": "Copy robots.txt",
+  "downloadLlms": "Download llms.txt",
+  "copied": "Copied to clipboard!",
+  "faq": {
+    "question": "Does llms.txt replace robots.txt or XML sitemaps for AI search?",
+    "answer": "No. robots.txt controls crawler permissions (such as allowing OAI-SearchBot, PerplexityBot, and Claude-SearchBot while optionally restricting training bots), XML sitemaps govern URL discovery, and llms.txt provides a curated Markdown index of your highest-authority documentation, services, and pricing for LLM retrieval."
+  },
+  "guide": {
+    "how": {
+      "title": "How to Configure llms.txt and AI Crawlers for GEO",
+      "paragraphs": [
+        "Enter your canonical brand name, concise executive summary, and priority URLs (services, pricing, documentation, case studies) to generate a spec-compliant llms.txt file in Markdown format. Simultaneously toggle allow or disallow rules for major search and AI bots including Googlebot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, and GPTBot.",
+        "Host the downloaded file at /llms.txt with UTF-8 encoding and link to it from your HTTP Link header or footer. Everything executes 100% locally in your browser with zero server retention."
+      ]
+    },
+    "useCases": {
+      "title": "When to Use This Generator",
+      "items": [
+        "Launching Generative Engine Optimization (GEO) so ChatGPT Search, Perplexity, and Claude index your canonical service and pricing pages.",
+        "Separating live AI search citation bots (OAI-SearchBot, PerplexityBot) from model training crawlers (GPTBot) inside robots.txt.",
+        "Auditing whether your root site exposes a clean, structured Markdown directory under 50 KB."
+      ]
+    }
+  }
+}

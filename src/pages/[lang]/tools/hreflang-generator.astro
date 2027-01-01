@@ -1,0 +1,332 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import { getLanguageStaticPaths, type SupportedLanguage } from '@/types/language';
+import { getDictionary } from '@/i18n/get-dictionary';
+import { createTranslator } from '@/i18n/translate';
+
+export const getStaticPaths = getLanguageStaticPaths;
+
+const { lang } = Astro.params;
+const supportedLang = lang as SupportedLanguage;
+const dictionary = await getDictionary(supportedLang);
+const t = createTranslator(dictionary);
+
+const titleText = t('hreflangGenerator.title', { fallback: 'Hreflang & RTL Multilingual Tag Generator + Validator | WebABC' });
+const descriptionText = t('hreflangGenerator.description', {
+  fallback: 'Free hreflang tag generator and reciprocal validator for English, Arabic, Persian, and GCC multilingual websites. Export HTML link tags and XML sitemap blocks.',
+});
+
+const guideDict = (dictionary.hreflangGenerator as any)?.guide;
+const guide = guideDict
+  ? {
+      how: {
+        title: t('hreflangGenerator.guide.how.title', { fallback: 'How It Works' }),
+        paragraphs: Array.isArray(guideDict.how?.paragraphs) ? guideDict.how.paragraphs : [],
+      },
+      useCases: {
+        title: t('hreflangGenerator.guide.useCases.title', { fallback: 'When to Use This Tool' }),
+        items: Array.isArray(guideDict.useCases?.items) ? guideDict.useCases.items : [],
+      },
+    }
+  : undefined;
+
+const faqSchema = {
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: t('hreflangGenerator.faq.question'),
+      acceptedAnswer: { '@type': 'Answer', text: t('hreflangGenerator.faq.answer') },
+    },
+  ],
+};
+
+const sampleOrigin = (Astro.site?.toString() || '').replace(/\/$/, '');
+---
+
+<ToolLayout
+  title={titleText}
+  description={descriptionText}
+  lang={supportedLang}
+  slug="hreflang-generator"
+  dictionary={dictionary}
+  faqSchema={faqSchema}
+  guide={guide}
+>
+  <section class="container mx-auto mt-12 mb-20 px-4">
+    <div class="mx-auto max-w-7xl space-y-8" data-sample-origin={sampleOrigin} id="hreflang-tool-root">
+      <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
+        <!-- Builder Controls -->
+        <div class="space-y-6 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3 dark:border-slate-800">
+            <h2 class="text-base font-bold text-gray-900 dark:text-white">
+              {t('hreflangGenerator.heading', { fallback: 'Hreflang & RTL Multilingual Tag Builder' })}
+            </h2>
+            <span id="hreflang-status-badge" class="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+              PASS
+            </span>
+          </div>
+
+          <!-- Presets -->
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-gray-700 dark:text-gray-300">
+              {t('hreflangGenerator.presetLabel', { fallback: 'Quick Preset' })}
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                id="preset-trilingual-btn"
+                class="rounded-lg border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary transition-colors hover:bg-primary/20"
+              >
+                {t('hreflangGenerator.presetTrilingual', { fallback: 'EN / FA / AR (MENA)' })}
+              </button>
+              <button
+                type="button"
+                id="preset-gcc-btn"
+                class="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-bold text-gray-700 transition-colors hover:border-primary/40 hover:text-primary dark:border-slate-700 dark:bg-slate-800 dark:text-gray-200"
+              >
+                {t('hreflangGenerator.presetGcc', { fallback: 'GCC Regional (EN / ar-AE / ar-SA / ar-OM)' })}
+              </button>
+            </div>
+          </div>
+
+          <!-- Locale Rows -->
+          <div class="space-y-3 border-t border-gray-100 pt-4 dark:border-slate-800">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-gray-700 dark:text-gray-300">BCP-47 Locales &amp; Canonical URLs</span>
+              <button
+                type="button"
+                id="add-locale-btn"
+                class="rounded-lg bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary transition-colors hover:bg-primary/20"
+              >
+                + {t('hreflangGenerator.addLocaleBtn', { fallback: 'Add Locale Row' })}
+              </button>
+            </div>
+            <div id="hreflang-rows" class="space-y-2.5"></div>
+          </div>
+
+          <!-- x-default Fallback -->
+          <div class="border-t border-gray-100 pt-4 dark:border-slate-800">
+            <label for="x-default-url" class="mb-1 block text-xs font-bold text-gray-700 dark:text-gray-300">
+              {t('hreflangGenerator.xDefaultLabel', { fallback: 'x-default Fallback URL' })}
+            </label>
+            <input
+              id="x-default-url"
+              type="url"
+              dir="ltr"
+              class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 font-mono text-xs text-gray-900 focus:border-primary focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+            />
+          </div>
+
+          <!-- Validation Checks -->
+          <div class="space-y-2 border-t border-gray-100 pt-4 dark:border-slate-800">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400">
+              {t('hreflangGenerator.validationHeading', { fallback: 'Reciprocal & Hygiene Checks' })}
+            </h3>
+            <ul id="hreflang-checks" class="space-y-1.5 text-xs"></ul>
+          </div>
+        </div>
+
+        <!-- Output Panels -->
+        <div class="space-y-6">
+          <div class="space-y-3 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-2 dark:border-slate-800">
+              <h2 class="text-sm font-bold text-gray-900 dark:text-white">
+                {t('hreflangGenerator.htmlOutputLabel', { fallback: 'HTML <head> Link Tags' })}
+              </h2>
+              <button type="button" id="copy-html-btn" class="text-xs font-semibold text-primary hover:underline">
+                {t('hreflangGenerator.copyHtml', { fallback: 'Copy HTML Tags' })}
+              </button>
+            </div>
+            <pre id="hreflang-html-output" dir="ltr" class="min-h-44 overflow-x-auto rounded-xl bg-gray-900 p-4 font-mono text-xs text-emerald-300"></pre>
+          </div>
+
+          <div class="space-y-3 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-2 dark:border-slate-800">
+              <h2 class="text-sm font-bold text-gray-900 dark:text-white">
+                {t('hreflangGenerator.xmlOutputLabel', { fallback: 'XML Sitemap xhtml:link Block' })}
+              </h2>
+              <button type="button" id="copy-xml-btn" class="text-xs font-semibold text-primary hover:underline">
+                {t('hreflangGenerator.copyXml', { fallback: 'Copy XML Block' })}
+              </button>
+            </div>
+            <pre id="hreflang-xml-output" dir="ltr" class="min-h-56 overflow-x-auto rounded-xl bg-gray-900 p-4 font-mono text-xs text-sky-300"></pre>
+          </div>
+
+          <p role="status" aria-live="polite" id="hreflang-copy-status" class="text-center text-xs font-semibold text-emerald-600 opacity-0 transition-opacity">
+            {t('hreflangGenerator.copied', { fallback: 'Copied to clipboard!' })}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</ToolLayout>
+
+<script is:inline data-astro-rerun>
+  (() => {
+    const rootEl = document.getElementById('hreflang-tool-root');
+    const rowsEl = document.getElementById('hreflang-rows');
+    const xDefaultEl = document.getElementById('x-default-url');
+    const checksEl = document.getElementById('hreflang-checks');
+    const statusBadgeEl = document.getElementById('hreflang-status-badge');
+    const htmlOutputEl = document.getElementById('hreflang-html-output');
+    const xmlOutputEl = document.getElementById('hreflang-xml-output');
+    const copyStatusEl = document.getElementById('hreflang-copy-status');
+
+    const defaultOrigin =
+      (rootEl && rootEl.dataset.sampleOrigin) ||
+      (window.location && window.location.origin) ||
+      '';
+
+    function escapeXml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function addRow(code, url) {
+      const row = document.createElement('div');
+      row.className = 'hreflang-row grid grid-cols-12 gap-2 rounded-xl border border-gray-100 bg-gray-50 p-2.5 dark:border-slate-700 dark:bg-slate-800/70';
+
+      const codeInput = document.createElement('input');
+      codeInput.type = 'text';
+      codeInput.dir = 'ltr';
+      codeInput.value = code || '';
+      codeInput.placeholder = 'en / fa / ar-AE';
+      codeInput.ariaLabel = 'BCP-47 language code';
+      codeInput.className = 'hl-code col-span-4 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 font-mono text-xs dark:border-slate-700 dark:bg-slate-900 dark:text-white';
+
+      const urlInput = document.createElement('input');
+      urlInput.type = 'url';
+      urlInput.dir = 'ltr';
+      urlInput.value = url || '';
+      urlInput.placeholder = `${defaultOrigin}/en/`;
+      urlInput.ariaLabel = 'Canonical URL';
+      urlInput.className = 'hl-url col-span-7 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 font-mono text-xs dark:border-slate-700 dark:bg-slate-900 dark:text-white';
+
+      const rmBtn = document.createElement('button');
+      rmBtn.type = 'button';
+      rmBtn.textContent = '×';
+      rmBtn.ariaLabel = 'Remove row';
+      rmBtn.className = 'col-span-1 rounded-lg border border-gray-200 bg-white text-sm font-bold text-gray-500 hover:border-rose-300 hover:text-rose-600 dark:border-slate-700 dark:bg-slate-900';
+      rmBtn.addEventListener('click', () => {
+        row.remove();
+        render();
+      });
+
+      row.append(codeInput, urlInput, rmBtn);
+      rowsEl.appendChild(row);
+    }
+
+    function loadPreset(type) {
+      rowsEl.innerHTML = '';
+      if (type === 'gcc') {
+        addRow('en', `${defaultOrigin}/en/services/web-design/`);
+        addRow('ar-AE', `${defaultOrigin}/ar/service-areas/dubai/`);
+        addRow('ar-SA', `${defaultOrigin}/ar/service-areas/riyadh/`);
+        addRow('ar-OM', `${defaultOrigin}/ar/service-areas/muscat/`);
+        xDefaultEl.value = `${defaultOrigin}/en/services/web-design/`;
+      } else {
+        addRow('en', `${defaultOrigin}/en/`);
+        addRow('fa', `${defaultOrigin}/fa/`);
+        addRow('ar', `${defaultOrigin}/ar/`);
+        xDefaultEl.value = `${defaultOrigin}/en/`;
+      }
+      render();
+    }
+
+    function render() {
+      const entries = Array.from(rowsEl.querySelectorAll('.hreflang-row'))
+        .map((row) => ({
+          code: row.querySelector('.hl-code').value.trim(),
+          url: row.querySelector('.hl-url').value.trim(),
+        }))
+        .filter((e) => e.code || e.url);
+
+      const xDefault = xDefaultEl.value.trim();
+      const bcp47Re = /^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|\d{3}))?$/;
+
+      const codes = entries.map((e) => e.code.toLowerCase()).filter(Boolean);
+      const hasDupCodes = new Set(codes).size !== codes.length;
+      const allValidCodes = entries.length > 0 && entries.every((e) => bcp47Re.test(e.code));
+      const allHttps = entries.length > 0 && entries.every((e) => /^https:\/\//i.test(e.url));
+      const slashStates = new Set(entries.map((e) => e.url.endsWith('/')));
+      const consistentSlashes = entries.length > 0 && slashStates.size === 1;
+      const hasXDefault = /^https:\/\//i.test(xDefault);
+
+      const checks = [
+        { ok: allValidCodes, label: 'Valid BCP-47 language / region codes (e.g. en, fa, ar-AE)' },
+        { ok: !hasDupCodes, label: 'No duplicate hreflang codes in cluster' },
+        { ok: allHttps, label: 'All canonical URLs use absolute HTTPS scheme' },
+        { ok: consistentSlashes, label: 'Consistent trailing-slash canonical format' },
+        { ok: hasXDefault, label: 'x-default fallback URL configured' },
+      ];
+
+      checksEl.innerHTML = '';
+      let passCount = 0;
+      checks.forEach((c) => {
+        if (c.ok) passCount += 1;
+        const li = document.createElement('li');
+        li.className = c.ok
+          ? 'flex items-center gap-2 text-emerald-700 dark:text-emerald-400'
+          : 'flex items-center gap-2 text-amber-700 dark:text-amber-400';
+        li.textContent = `${c.ok ? '✓' : '!'} ${c.label}`;
+        checksEl.appendChild(li);
+      });
+
+      const allPass = passCount === checks.length;
+      statusBadgeEl.textContent = allPass ? `PASS (${passCount}/${checks.length})` : `CHECK (${passCount}/${checks.length})`;
+      statusBadgeEl.className = allPass
+        ? 'rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-400'
+        : 'rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-700 dark:text-amber-400';
+
+      const allLinks = [...entries];
+      if (xDefault) allLinks.push({ code: 'x-default', url: xDefault });
+
+      const lt = "<";
+      const htmlLines = allLinks
+        .filter((e) => e.code && e.url)
+        .map((e) => `${lt}link rel="alternate" hreflang="${escapeXml(e.code)}" href="${escapeXml(e.url)}" />`);
+      htmlOutputEl.textContent = htmlLines.join('\n');
+
+      const xmlLines = [];
+      entries
+        .filter((e) => e.code && e.url)
+        .forEach((entry) => {
+          xmlLines.push('<url>');
+          xmlLines.push(`  <loc>${escapeXml(entry.url)}</loc>`);
+          allLinks
+            .filter((x) => x.code && x.url)
+            .forEach((alt) => {
+              xmlLines.push(
+                `  <xhtml:link rel="alternate" hreflang="${escapeXml(alt.code)}" href="${escapeXml(alt.url)}" />`
+              );
+            });
+          xmlLines.push('</url>');
+        });
+      xmlOutputEl.textContent = xmlLines.join('\n');
+    }
+
+    function flashCopied() {
+      copyStatusEl.classList.remove('opacity-0');
+      setTimeout(() => copyStatusEl.classList.add('opacity-0'), 2000);
+    }
+
+    document.getElementById('preset-trilingual-btn').addEventListener('click', () => loadPreset('trilingual'));
+    document.getElementById('preset-gcc-btn').addEventListener('click', () => loadPreset('gcc'));
+    document.getElementById('add-locale-btn').addEventListener('click', () => {
+      addRow('ar-AE', `${defaultOrigin}/ar/`);
+      render();
+    });
+    document.getElementById('copy-html-btn').addEventListener('click', () => {
+      navigator.clipboard.writeText(htmlOutputEl.textContent).then(flashCopied);
+    });
+    document.getElementById('copy-xml-btn').addEventListener('click', () => {
+      navigator.clipboard.writeText(xmlOutputEl.textContent).then(flashCopied);
+    });
+
+    rootEl.addEventListener('input', render);
+    loadPreset('trilingual');
+  })();
+</script>

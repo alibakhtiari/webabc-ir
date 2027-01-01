@@ -501,11 +501,6 @@
         "d": "Create professional, GDPR and CCPA compliant privacy policies for your website. Protect your users and comply with legal requirements in just a few clicks."
       },
       {
-        "t": "People Also Ask (PAA) Question Explorer Tool | WebABC",
-        "u": "/en/tools/paa-scraper/",
-        "d": "Scrape Google's 'People Also Ask' questions for any keyword. Find common user queries and generate content ideas that drive organic traffic to your blog."
-      },
-      {
         "t": "Schema Markup Generator (JSON-LD)",
         "u": "/en/tools/schema-generator/",
         "d": "Generate valid JSON-LD structured data for Local Business, Articles, FAQs, Products, and Organizations to boost rich search snippets."
@@ -519,6 +514,21 @@
         "t": "Meta Tag Generator",
         "u": "/en/tools/meta-generator/",
         "d": "Complete HTML head meta tags builder."
+      },
+      {
+        "t": "llms.txt & AI Crawler robots.txt Generator",
+        "u": "/en/tools/llms-txt-generator/",
+        "d": "Generate spec-compliant llms.txt indexes and AI crawler robots.txt policies for ChatGPT, Perplexity, Claude, and Google AI Search."
+      },
+      {
+        "t": "Hreflang & RTL Multilingual Tag Generator",
+        "u": "/en/tools/hreflang-generator/",
+        "d": "Build and validate reciprocal HTML and XML sitemap hreflang tags for English, Arabic, Persian, and GCC websites."
+      },
+      {
+        "t": "Web Speed & Core Web Vitals ROI Calculator",
+        "u": "/en/tools/speed-roi-calculator/",
+        "d": "Estimate monthly revenue lost to slow mobile LCP and calculate Core Web Vitals optimization payback."
       }
     ],
     "fa": [
@@ -568,11 +578,6 @@
         "d": "سازنده آنلاین سیاست حفظ حریم خصوصی (Privacy Policy) برای وب‌سایت. با وارد کردن اطلاعات کسب‌وکار، متن قانونی حقوق کاربر را تولید و برای سایت خود دریافت کنید."
       },
       {
-        "t": "استخراج‌کننده \"افراد همچنین پرسیده‌اند\"",
-        "u": "/fa/tools/paa-scraper/",
-        "d": "استخراج‌کننده سوالات متداول گوگل (People Also Ask) برای پیدا کردن دغدغه‌های واقعی کاربران. منبعی عالی برای تحقیق کلمات کلیدی و یافتن ایده‌های جدید تولید محتوا."
-      },
-      {
         "t": "سازنده اسکیمای سوالات متداول – JSON-LD رایگان",
         "u": "/fa/tools/faq-generator/",
         "d": "با وارد کردن پرسش و پاسخ، کد JSON-LD از نوع FAQPage و آکاردئون HTML بسازید. نمونه‌ها را ویرایش کنید و کد را در صفحه‌ای بگذارید که همان پاسخ‌ها را نشان می‌دهد."
@@ -581,6 +586,21 @@
         "t": "مولد توضیحات متا و تگ‌های سئو",
         "u": "/fa/tools/meta-generator/",
         "d": "ابزار آنلاین ساخت توضیحات متای استاندارد و تگ‌های هدر سئو. توضیحات جذاب و بهینه‌شده برای نتایج جستجو و شبکه‌های اجتماعی تولید کنید."
+      },
+      {
+        "t": "تولیدکننده فایل llms.txt و robots.txt هوش مصنوعی",
+        "u": "/fa/tools/llms-txt-generator/",
+        "d": "ساخت فایل استاندارد llms.txt و قوانین ربات‌های هوش مصنوعی برای ChatGPT، Perplexity، Claude و Google AI."
+      },
+      {
+        "t": "تولیدکننده و اعتبارسنج تگ Hreflang چندزبانه",
+        "u": "/fa/tools/hreflang-generator/",
+        "d": "ساخت و بررسی دوطرفه تگ‌های hreflang در HTML و XML Sitemap برای سایت‌های فارسی، عربی و انگلیسی."
+      },
+      {
+        "t": "ماشین‌حساب بازگشت سرمایه سرعت سایت (LCP)",
+        "u": "/fa/tools/speed-roi-calculator/",
+        "d": "محاسبه درآمد ازدست‌رفته به دلیل کندی موبایل و زمان بازگشت سرمایه بهینه‌سازی Core Web Vitals."
       }
     ],
     "ar": [
@@ -630,11 +650,6 @@
         "d": "مولد سياسة الخصوصية المجاني من WebABC. أنشئ سياسة خصوصية احترافية ومتوافقة لموقعك الإلكتروني خلال دقائق لحماية بيانات المستخدمين وتعزيز الثقة والمصداقية."
       },
       {
-        "t": "مستخرج أسئلة \"الناس يسألون أيضاً\" (PAA) للسيو | WebABC",
-        "u": "/ar/tools/paa-scraper/",
-        "d": "أداة استخراج 'الناس أيضاً يسألون' (PAA) من WebABC. اكتشف الأسئلة الشائعة التي يطرحها المستخدمون حول أي موضوع لإنشاء محتوى غني يتصدر نتائج بحث جوجل."
-      },
-      {
         "t": "منشئ مخطط الأسئلة الشائعة – مولد FAQPage JSON-LD مجاني",
         "u": "/ar/tools/faq-generator/",
         "d": "أنشئ ترميز FAQPage بصيغة JSON-LD وأقسام HTML قابلة للطي من الأسئلة والأجوبة نفسها. عدّل الأمثلة وانسخ الكود إلى الصفحة التي تعرض تلك الإجابات."
@@ -643,6 +658,21 @@
         "t": "مولد وصف الميتا وعلامات السيو",
         "u": "/ar/tools/meta-generator/",
         "d": "أداة إنشاء وصف الميتا وعلامات Head للمواقع. قم بتوليد أوصاف ميتا محسّنة ومقتطفات Open Graph احترافية لتحسين جاذبية صفحاتك ومعدل النقر."
+      },
+      {
+        "t": "مولّد ملف llms.txt و robots.txt للذكاء الاصطناعي",
+        "u": "/ar/tools/llms-txt-generator/",
+        "d": "إنشاء ملف llms.txt قياسي وسياسات زواحف الذكاء الاصطناعي لـ ChatGPT وPerplexity وClaude وGoogle AI."
+      },
+      {
+        "t": "مولّد ومدقق وسوم Hreflang متعددة اللغات",
+        "u": "/ar/tools/hreflang-generator/",
+        "d": "توليد والتحقق من وسوم hreflang المتبادلة في HTML وخريطة XML للمواقع العربية والإنجليزية والخليجية."
+      },
+      {
+        "t": "حاسبة عائد الاستثمار لسرعة الموقع (LCP)",
+        "u": "/ar/tools/speed-roi-calculator/",
+        "d": "حساب الإيرادات المفقودة بسبب بطء الجوال وفترة استرداد تكلفة تحسين Core Web Vitals."
       }
     ]
   },
@@ -716,6 +746,16 @@
   },
   "blog": {
     "en": [
+      {
+        "t": "Astro vs Next.js vs WordPress in 2027: Core Web Vitals & Total Cost Benchmark",
+        "u": "/en/blog/astro-vs-nextjs-wordpress-performance-2027/",
+        "d": "Side-by-side 2027 engineering benchmark comparing Astro, Next.js, and WordPress across LCP, INP, hosting cost, and technical SEO."
+      },
+      {
+        "t": "Arabic SEO & Bilingual GCC Web Architecture Guide (2027)",
+        "u": "/en/blog/arabic-seo-gcc-bilingual-guide-2027/",
+        "d": "Practical engineering guide to Arabic SEO, RTL typography, hreflang clusters, and bilingual export web architecture for Dubai, Riyadh, and Muscat."
+      },
       {
         "t": "Insights & Blog",
         "u": "/en/blog/",
@@ -909,6 +949,16 @@
     ],
     "fa": [
       {
+        "t": "مقایسه Astro، Next.js و وردپرس در ۲۰۲۷: سرعت Core Web Vitals و هزینه کل",
+        "u": "/fa/blog/astro-vs-nextjs-wordpress-performance-2027/",
+        "d": "مقایسه مهندسی Astro، Next.js و وردپرس از نظر سرعت LCP، پاسخ‌دهی INP، هزینه نگهداری و سئو تکنیکال."
+      },
+      {
+        "t": "راهنمای جامع سئو سایت عربی و معماری دوزبانه بازارهای خلیج فارس (۲۰۲۷)",
+        "u": "/fa/blog/arabic-seo-gcc-bilingual-guide-2027/",
+        "d": "راهنمای عملی سئو عربی، تایپوگرافی RTL، خوشه‌بندی hreflang و طراحی سایت صادراتی برای دبی، ریاض و مسقط."
+      },
+      {
         "t": "مقالات و راهنماها",
         "u": "/fa/blog/",
         "d": "مقالات تخصصی درباره سئو، توسعه وب مدرن با Astro و استراتژی‌های بازاریابی دیجیتال."
@@ -1100,6 +1150,16 @@
       }
     ],
     "ar": [
+      {
+        "t": "مقارنة Astro وNext.js وووردبريس في 2027: الأداء والتكلفة الإجمالية",
+        "u": "/ar/blog/astro-vs-nextjs-wordpress-performance-2027/",
+        "d": "مقارنة هندسية شاملة بين Astro وNext.js وووردبريس في مؤشرات Core Web Vitals وتكلفة الاستضافة والسيو التقني."
+      },
+      {
+        "t": "دليل السيو العربي وتصميم المواقع ثنائية اللغة لأسواق الخليج (2027)",
+        "u": "/ar/blog/arabic-seo-gcc-bilingual-guide-2027/",
+        "d": "دليل عملي للسيو العربي وتنسيق RTL ووسوم hreflang للمواقع الثنائية اللغة المستهدفة لدبي والرياض ومسقط."
+      },
       {
         "t": "المقالات والأدلة",
         "u": "/ar/blog/",

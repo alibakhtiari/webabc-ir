@@ -14,8 +14,8 @@ export const toolConfigMap: Record<string, ToolConfig> = {
   "cost-calculator": {
     category: "BusinessApplication",
     related: [
+      { key: "speedRoiCalculator", route: "speed-roi-calculator" },
       { key: "headlineAnalyzer", route: "headline-analyzer" },
-      { key: "tools.keywordDensity", route: "keyword-density-analyzer" },
       { key: "readabilityChecker", route: "readability-checker" },
     ],
     serviceSlug: "web-development",
@@ -24,7 +24,7 @@ export const toolConfigMap: Record<string, ToolConfig> = {
     category: "DeveloperApplication",
     related: [
       { key: "schemaGenerator", route: "schema-generator" },
-      { key: "metaGenerator", route: "meta-generator" },
+      { key: "llmsTxtGenerator", route: "llms-txt-generator" },
       { key: "headlineAnalyzer", route: "headline-analyzer" },
     ],
     serviceSlug: "content-creation",
@@ -41,32 +41,45 @@ export const toolConfigMap: Record<string, ToolConfig> = {
     ],
     serviceSlug: "content-creation",
   },
+  "hreflang-generator": {
+    category: "DeveloperApplication",
+    description:
+      "Generate and validate reciprocal HTML and XML sitemap hreflang tags for multilingual LTR/RTL websites with x-default checks.",
+    related: [
+      { key: "llmsTxtGenerator", route: "llms-txt-generator" },
+      { key: "schemaGenerator", route: "schema-generator" },
+      { key: "metaGenerator", route: "meta-generator" },
+    ],
+    serviceSlug: "seo",
+  },
   "keyword-density-analyzer": {
     category: "BusinessApplication",
     related: [
       { key: "headlineAnalyzer", route: "headline-analyzer" },
       { key: "readabilityChecker", route: "readability-checker" },
-      { key: "paaScraper", route: "paa-scraper" },
+      { key: "faqGenerator", route: "faq-generator" },
     ],
     serviceSlug: "content-creation",
+  },
+  "llms-txt-generator": {
+    category: "DeveloperApplication",
+    description:
+      "Build spec-compliant llms.txt files and AI-crawler robots.txt directives for ChatGPT, Perplexity, Claude, and Google AI Search.",
+    related: [
+      { key: "schemaGenerator", route: "schema-generator" },
+      { key: "hreflangGenerator", route: "hreflang-generator" },
+      { key: "faqGenerator", route: "faq-generator" },
+    ],
+    serviceSlug: "seo",
   },
   "meta-generator": {
     category: "DeveloperApplication",
     related: [
       { key: "headlineAnalyzer", route: "headline-analyzer" },
-      { key: "socialPreview", route: "social-media-preview" },
+      { key: "hreflangGenerator", route: "hreflang-generator" },
       { key: "schemaGenerator", route: "schema-generator" },
     ],
     serviceSlug: "seo",
-  },
-  "paa-scraper": {
-    category: "BusinessApplication",
-    related: [
-      { key: "tools.keywordDensity", route: "keyword-density-analyzer" },
-      { key: "headlineAnalyzer", route: "headline-analyzer" },
-      { key: "faqGenerator", route: "faq-generator" },
-    ],
-    serviceSlug: "content-creation",
   },
   "privacy-policy-generator": {
     category: "BusinessApplication",
@@ -82,15 +95,15 @@ export const toolConfigMap: Record<string, ToolConfig> = {
     related: [
       { key: "headlineAnalyzer", route: "headline-analyzer" },
       { key: "tools.keywordDensity", route: "keyword-density-analyzer" },
-      { key: "paaScraper", route: "paa-scraper" },
+      { key: "faqGenerator", route: "faq-generator" },
     ],
     serviceSlug: "content-creation",
   },
   "schema-generator": {
     category: "DeveloperApplication",
     related: [
+      { key: "llmsTxtGenerator", route: "llms-txt-generator" },
       { key: "metaGenerator", route: "meta-generator" },
-      { key: "headlineAnalyzer", route: "headline-analyzer" },
       { key: "faqGenerator", route: "faq-generator" },
     ],
     serviceSlug: "seo",
@@ -103,6 +116,17 @@ export const toolConfigMap: Record<string, ToolConfig> = {
       { key: "utmBuilder", route: "utm-builder" },
     ],
     serviceSlug: "content-creation",
+  },
+  "speed-roi-calculator": {
+    category: "BusinessApplication",
+    description:
+      "Estimate monthly and annual revenue lost to slow mobile LCP and calculate Core Web Vitals optimization payback.",
+    related: [
+      { key: "costCalculator", route: "cost-calculator" },
+      { key: "llmsTxtGenerator", route: "llms-txt-generator" },
+      { key: "headlineAnalyzer", route: "headline-analyzer" },
+    ],
+    serviceSlug: "speed-optimization",
   },
   "utm-builder": {
     category: "BusinessApplication",

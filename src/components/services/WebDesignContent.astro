@@ -208,25 +208,24 @@ const quickAnswer =
           </div>
         </a>
 
-        <!-- UI/UX Audit Service Card -->
+        <!-- Speed ROI Calculator Card -->
         <a
-          href={`/${lang}/services/ui-ux-audit/`}
+          href={`/${lang}/tools/speed-roi-calculator/`}
           class="group flex flex-col justify-between rounded-2xl border border-gray-100 bg-white p-6 shadow-xs transition-shadow duration-300 hover:shadow-md focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-slate-800 dark:bg-slate-900"
         >
           <div class="space-y-4">
             <div class="flex items-center gap-3">
               <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-slate-800">
                 <svg aria-hidden="true" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="9" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
               </div>
               <h3 class="text-lg font-bold text-gray-900 dark:text-white">
-                {lang === 'fa' ? 'ممیزی UI/UX و دسترس‌پذیری WCAG' : lang === 'ar' ? 'تدقيق UI/UX وإمكانية الوصول WCAG' : 'UI/UX & WCAG Accessibility Audit'}
+                {lang === 'fa' ? 'ماشین‌حساب بازگشت سرمایه سرعت (LCP)' : lang === 'ar' ? 'حاسبة عائد سرعة الموقع (LCP)' : 'Web Speed & LCP Revenue Calculator'}
               </h3>
             </div>
             <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-300">
-              {lang === 'fa' ? 'تست رایگان نسبت کنتراست پالت رنگی برند شما طبق استاندارد AA و AAA.' : lang === 'ar' ? 'اختبر تباين ألوان علامتك التجارية مجاناً وفق معايير الوصول.' : 'Test your brand palette against WCAG AA and AAA contrast ratios instantly.'}
+              {lang === 'fa' ? 'تخمین رایگان درآمد ازدست‌رفته به دلیل کندی موبایل و زمان بازگشت هزینه بهینه‌سازی Core Web Vitals.' : lang === 'ar' ? 'احسب الإيرادات المفقودة بسبب بطء الجوال وفترة استرداد تكلفة تحسين Core Web Vitals مجاناً.' : 'Model monthly revenue lost to slow mobile LCP and calculate Core Web Vitals optimization payback.'}
             </p>
           </div>
           <div class="mt-6 flex items-center gap-1 text-sm font-bold text-emerald-700">
@@ -241,13 +240,22 @@ const quickAnswer =
   <!-- UI/UX Architecture Trade-Off Table -->
   <section class="mx-auto max-w-5xl px-4">
     <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900">
-      <h2 class="text-xl font-bold text-gray-900 sm:text-2xl dark:text-white">
-        {lang === 'fa'
-          ? 'مقایسه مدل‌های اجرای طراحی UI/UX و تحویل کد'
-          : lang === 'ar'
-            ? 'مقارنة مسارات تنفيذ تصميم UI/UX وتسليم الكود'
-            : 'UI/UX Engineering & Frontend Handoff Options'}
-      </h2>
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <h2 class="text-xl font-bold text-gray-900 sm:text-2xl dark:text-white">
+          {lang === 'fa'
+            ? 'مقایسه مدل‌های اجرای طراحی UI/UX و تحویل کد'
+            : lang === 'ar'
+              ? 'مقارنة مسارات تنفيذ تصميم UI/UX وتسليم الكود'
+              : 'UI/UX Engineering & Frontend Handoff Options'}
+        </h2>
+        <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+          <time datetime="2027-01-01">{lang === 'fa' ? 'به‌روزرسانی: ۱ ژانویه ۲۰۲۷' : lang === 'ar' ? 'تحديث: 1 يناير 2027' : 'Updated Jan 1, 2027'}</time>
+          <span aria-hidden="true">·</span>
+          <a href={`/${lang}/about/ali-bakhtiari/`} class="font-semibold text-primary hover:underline">
+            {lang === 'fa' ? 'مهندسی‌شده توسط علی بختیاری' : lang === 'ar' ? 'بإشراف علي بختياري' : 'Reviewed by Ali Bakhtiari'}
+          </a>
+        </div>
+      </div>
       <div class="mt-4 overflow-x-auto rounded-xl border border-gray-200 dark:border-slate-800">
         <table class="w-full border-collapse text-start text-sm">
           <thead class="bg-gray-50 dark:bg-slate-800">
@@ -294,6 +302,13 @@ const quickAnswer =
           </tbody>
         </table>
       </div>
+      <p class="mt-4 text-xs leading-relaxed text-gray-600 dark:text-gray-300">
+        {lang === 'fa'
+          ? 'شاهد عملی در پروژه‌های وب اِی‌بی‌سی: بازطراحی معماری و UI/UX در پروژه London Rug Cleaning منجر به ثبت LCP آزمایشگاهی ۰.۴ ثانیه و امتیاز عملکرد ۹۹/۱۰۰ شد و در پروژه‌های Tehran Enamel و Mapfan به ترتیب رشد ۱۷۵٪ و ۱۶۰٪ ترافیک ارگانیک را به ثبت رساند.'
+          : lang === 'ar'
+            ? 'دليل عملي من أعمال ويب سي: حقق نظام التصميم وإعادة الهندسة في مشروع London Rug Cleaning زمناً مخبرياً لـ LCP قدره 0.4 ثانية ودرجة أداء 99/100، مع نمو عضوي +175% في Tehran Enamel و+160% في Mapfan.'
+            : 'Verified production proof: WebABC token-based UI/UX systems delivered 0.4s lab LCP and 99/100 Lighthouse Performance on London Rug Cleaning, alongside +175% organic growth on Tehran Enamel and +160% on Mapfan.'}
+      </p>
     </div>
   </section>
 

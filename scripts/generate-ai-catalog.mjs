@@ -17,10 +17,9 @@ const rawData = JSON.parse(fs.readFileSync(dataPath, "utf8"));
 
 // 1. Validate toolConfigMap
 const expectedTools = Object.keys(toolConfigMap);
-if (expectedTools.length !== 11) {
-  throw new Error(
-    `Expected 11 tools in toolConfigMap, found ${expectedTools.length}`,
-  );
+const toolCount = expectedTools.length;
+if (toolCount < 1) {
+  throw new Error(`Expected at least 1 tool in toolConfigMap, found ${toolCount}`);
 }
 
 // 2. Extract tools, core services, and enterprise B2B routes across locales
@@ -39,9 +38,9 @@ for (const lang of LOCALES) {
     return cleanPath !== `/${lang}/tools`;
   });
 
-  if (interactiveTools.length !== 11) {
+  if (interactiveTools.length !== toolCount) {
     throw new Error(
-      `Locale ${lang}: expected 11 interactive tools, got ${interactiveTools.length}`,
+      `Locale ${lang}: expected ${toolCount} interactive tools, got ${interactiveTools.length}`,
     );
   }
 
@@ -150,9 +149,9 @@ const catalog = {
     version: "1.1.0",
     homepage: `${ORIGIN}/`,
     canonical: `${ORIGIN}/.well-known/ai-catalog.json`,
-    updated: "2026-12-31",
+    updated: "2027-01-01",
     locales: LOCALES,
-    toolsCount: 14,
+    toolsCount: toolCount,
     servicesCount: 12,
     enterpriseCount: 4,
   },
@@ -180,7 +179,7 @@ const ardManifest = {
       type: "application/json",
       url: `${ORIGIN}/.well-known/ai-catalog.json`,
       description:
-        "Structured catalog of WebABC 14 interactive browser SEO/developer tools, 12 core web engineering & technical SEO services, and 4 enterprise B2B verticals across English, Persian, and Arabic.",
+        `Structured catalog of WebABC ${toolCount} interactive browser SEO/developer tools, 12 core web engineering & technical SEO services, and 4 enterprise B2B verticals across English, Persian, and Arabic.`,
       representativeQueries: [
         "free seo tools and headline analyzer by webabc",
         "webabc custom web development and technical seo services",
@@ -265,7 +264,7 @@ const ardSerialized = JSON.stringify(ardManifest, null, 2) + "\n";
 const ardOutPath = path.join(wellKnownDir, "ard.json");
 fs.writeFileSync(ardOutPath, ardSerialized, "utf8");
 console.log(
-  `Generated ${outPath}, ${wellKnownOutPath}, and ${ardOutPath} (11 tools, 12 services, 4 enterprise routes across en/fa/ar)`,
+  `Generated ${outPath}, ${wellKnownOutPath}, and ${ardOutPath} (${toolCount} tools, 12 services, 4 enterprise routes across en/fa/ar)`,
 );
 
 // If dist/ directory already exists, also keep it in sync

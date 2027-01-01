@@ -205,6 +205,10 @@ export const STATIC_REDIRECTS: Record<string, string> = {
   "/en/tools/color-contrast-checker": "/en/services/ui-ux-audit/",
   "/fa/tools/color-contrast-checker": "/fa/services/ui-ux-audit/",
   "/ar/tools/color-contrast-checker": "/ar/services/ui-ux-audit/",
+  // Jan 1 2027 Wave 2.5 consolidation (301 single-hop)
+  "/en/tools/paa-scraper": "/en/tools/faq-generator/",
+  "/fa/tools/paa-scraper": "/fa/tools/faq-generator/",
+  "/ar/tools/paa-scraper": "/ar/tools/faq-generator/",
 };
 
 // Retired off-topic utility tools that return 410 Gone so search engines

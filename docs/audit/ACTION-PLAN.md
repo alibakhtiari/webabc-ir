@@ -271,3 +271,11 @@ Use the [November 29 baseline](GSC-DATA-2026-11-29.json) for the pre-release rea
 - Eliminated 12 remaining unfrozen internal `301`-hop links across `local-seo-middle-east`, `web-development-guide-2026`, and `website-speed-optimization-guide-2026` (`en`/`fa`/`ar`) so only the 3 frozen Jan 16 `modern-ui-ux-trends` links remain.
 - Pivoted `/ar/` homepage `<title>` and `<meta description>` in `src/i18n/ar/home.json` from brand-colliding `ويب سي` (385 imp / 0 clicks) toward commercial GCC web engineering & technical SEO intent with transparent starting pricing.
 - Added above-the-fold conversion bridge CTAs to `en` and `ar` `website-speed-optimization-pricing-guide-2026.mdx` matching `fa`, funneling pricing traffic directly into `/[lang]/services/speed-optimization/`.
+
+## v1.25.0 (2027-01-01) — Unfrozen Consolidation, 3 New Tools & 2 Trilingual Guides
+
+- **Consolidation (301 single-hop):** Consolidated `/{en,fa,ar}/tools/paa-scraper/` → `/{en,fa,ar}/tools/faq-generator/` in `worker.ts` and `public/_redirects`; removed `paa-scraper.astro` and stale OG cards; zero unfrozen internal 301 hops.
+- **3 New Client-Side Tools (11 → 13 active tools):** Added trilingual `llms-txt-generator`, `hreflang-generator`, and `speed-roi-calculator` with full `en/fa/ar` dictionaries, interactive UIs, FAQPage schema, 9 WebP OG cards, and dynamic `ai-catalog.json` / `ard.json` / `llms.txt` sync.
+- **2 New Trilingual Blog Posts (37 → 39 slugs):** Published `astro-vs-nextjs-wordpress-performance-2027` and `arabic-seo-gcc-bilingual-guide-2027` (plus `/downloads/arabic-seo-bilingual-qa.csv`) across `en/fa/ar` with all internal links verified.
+- **Money-Page & GEO Polish:** Replaced duplicate `/services/ui-ux-audit/` card in `WebDesignContent.astro` with `/tools/speed-roi-calculator/` and added verifiable E-E-A-T engineering proof + Jan 1, 2027 freshness; enriched `en/fa/ar` homepage `.aeo-quick-answer` capsules.
+- **Verification:** `305` pages built, `300` canonical URLs (`100%` hreflang parity), `524` markdown alternates, `0` broken links, `0` missing OG images, `0` unfrozen 301 hops, `12/12` `bun test`, `100%` `verify-agentic.mjs`. Zero frozen pages touched.
