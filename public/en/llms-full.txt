@@ -51,7 +51,7 @@
 - [FAQ](https://webabc.ir/en/faq/): Answer Engine Optimized (AEO) FAQs regarding project timelines, pricing, and tech stacks.
 - [Privacy Policy](https://webabc.ir/en/privacy/): GDPR-compliant privacy and data handling practices.
 - [Security Policy](https://webabc.ir/.well-known/security.txt): Vulnerability reporting policy and security contacts.
-- [AI Catalog & Service Manifest](https://webabc.ir/ai-catalog.json): Machine-readable JSON catalog of 14 interactive utilities and 12 digital agency services.
+- [AI Catalog & Service Manifest](https://webabc.ir/ai-catalog.json): Machine-readable JSON catalog of 15 interactive utilities and 12 digital agency services.
 
 ## Core Services
 
@@ -93,6 +93,8 @@
 - [llms.txt & AI Crawler robots.txt Generator](https://webabc.ir/en/tools/llms-txt-generator/): Generate spec-compliant llms.txt indexes and AI crawler robots.txt policies for ChatGPT, Perplexity, Claude, and Google AI Search.
 - [Hreflang & RTL Multilingual Tag Generator](https://webabc.ir/en/tools/hreflang-generator/): Build and validate reciprocal HTML and XML sitemap hreflang tags for English, Arabic, Persian, and GCC websites.
 - [Web Speed & Core Web Vitals ROI Calculator](https://webabc.ir/en/tools/speed-roi-calculator/): Estimate monthly revenue lost to slow mobile LCP and calculate Core Web Vitals optimization payback.
+- [AI Bot & robots.txt Policy Tester (2027)](https://webabc.ir/en/tools/ai-bot-robots-tester/): Simulate RFC 9309 robots.txt allow and disallow rules across Googlebot, OAI-SearchBot, GPTBot, PerplexityBot, and Claude-SearchBot.
+- [Arabic & Persian SEO Text & Slug Normalizer](https://webabc.ir/en/tools/arabic-persian-seo-normalizer/): Normalize Arabic and Persian SEO orthography (ي/ی, ك/ک, ZWNJ, diacritics, digits) and generate clean native RTL or ASCII URL slugs.
 
 ## Case Studies & Portfolio
 
@@ -103,6 +105,8 @@
 
 ## Research, Guides & Insights (Blog)
 
+- [llms.txt v2 & Markdown Content Negotiation Guide](https://webabc.ir/en/blog/llms-txt-v2-markdown-negotiation-guide/): Implement llms.txt v2, clean .md mirrors, HTTP Link headers, and X-Robots-Tag noindex rules so AI crawlers cite your site safely.
+- [Google Nov & Dec 2026 Core Update Recovery Playbook](https://webabc.ir/en/blog/google-december-2026-core-update-recovery/): Diagnose traffic drops from Google November 2026 Core, December 2026 Spam, and December 2026 Core updates with a clean recovery framework.
 - [Astro vs Next.js vs WordPress in 2027: Core Web Vitals & Total Cost Benchmark](https://webabc.ir/en/blog/astro-vs-nextjs-wordpress-performance-2027/): Side-by-side 2027 engineering benchmark comparing Astro, Next.js, and WordPress across LCP, INP, hosting cost, and technical SEO.
 - [Arabic SEO & Bilingual GCC Web Architecture Guide (2027)](https://webabc.ir/en/blog/arabic-seo-gcc-bilingual-guide-2027/): Practical engineering guide to Arabic SEO, RTL typography, hreflang clusters, and bilingual export web architecture for Dubai, Riyadh, and Muscat.
 - [Insights & Blog](https://webabc.ir/en/blog/): In-depth articles on SEO, modern Astro web development, and digital marketing strategies.

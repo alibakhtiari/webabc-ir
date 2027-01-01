@@ -1,0 +1,328 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import { getLanguageStaticPaths, type SupportedLanguage } from '@/types/language';
+import { getDictionary } from '@/i18n/get-dictionary';
+import { createTranslator } from '@/i18n/translate';
+
+export const getStaticPaths = getLanguageStaticPaths;
+
+const { lang } = Astro.params;
+const supportedLang = lang as SupportedLanguage;
+const dictionary = await getDictionary(supportedLang);
+const t = createTranslator(dictionary);
+
+const titleText = t('arabicPersianSeoNormalizer.title', {
+  fallback: 'Arabic & Persian SEO Text & Slug Normalizer | WebABC',
+});
+const descriptionText = t('arabicPersianSeoNormalizer.description', {
+  fallback: 'Free Arabic and Persian SEO orthography normalizer: unify ي/ی and ك/ک, strip diacritics, fix ZWNJ spacing, convert digits, and generate clean RTL or Latin URL slugs.',
+});
+
+const guideDict = (dictionary.arabicPersianSeoNormalizer as any)?.guide;
+const guide = guideDict
+  ? {
+      how: {
+        title: t('arabicPersianSeoNormalizer.guide.how.title', { fallback: 'How It Works' }),
+        paragraphs: Array.isArray(guideDict.how?.paragraphs) ? guideDict.how.paragraphs : [],
+      },
+      useCases: {
+        title: t('arabicPersianSeoNormalizer.guide.useCases.title', { fallback: 'When to Use This Tool' }),
+        items: Array.isArray(guideDict.useCases?.items) ? guideDict.useCases.items : [],
+      },
+    }
+  : undefined;
+
+const faqSchema = {
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: t('arabicPersianSeoNormalizer.faq.question'),
+      acceptedAnswer: { '@type': 'Answer', text: t('arabicPersianSeoNormalizer.faq.answer') },
+    },
+  ],
+};
+---
+
+<ToolLayout
+  title={titleText}
+  description={descriptionText}
+  lang={supportedLang}
+  slug="arabic-persian-seo-normalizer"
+  dictionary={dictionary}
+  faqSchema={faqSchema}
+  guide={guide}
+>
+  <section class="container mx-auto mt-12 mb-20 px-4">
+    <div class="mx-auto max-w-7xl space-y-8" id="normalizer-tool-root" data-default-mode={supportedLang === 'ar' ? 'ar' : 'fa'}>
+      <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
+        <!-- Input Controls -->
+        <div class="space-y-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3 dark:border-slate-800">
+            <h2 class="text-base font-bold text-gray-900 dark:text-white">
+              {t('arabicPersianSeoNormalizer.heading', { fallback: 'Arabic & Persian SEO Orthography & Slug Normalizer' })}
+            </h2>
+            <span id="norm-fix-badge" class="rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
+              0 fixes
+            </span>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-gray-700 dark:text-gray-300">
+              {t('arabicPersianSeoNormalizer.modeLabel', { fallback: 'Target Locale Standard' })}
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="mode-fa-btn" class="rounded-lg border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary transition-colors hover:bg-primary/20">
+                {t('arabicPersianSeoNormalizer.modePersian', { fallback: 'Persian Standard (ی / ک + ZWNJ)' })}
+              </button>
+              <button type="button" id="mode-ar-btn" class="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-bold text-gray-700 transition-colors hover:border-primary/40 hover:text-primary dark:border-slate-700 dark:bg-slate-800 dark:text-gray-200">
+                {t('arabicPersianSeoNormalizer.modeArabic', { fallback: 'Arabic Standard (ي / ك + Clean Hamza)' })}
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-4 text-xs text-gray-700 dark:text-gray-300">
+            <label class="inline-flex cursor-pointer items-center gap-2">
+              <input id="opt-strip-diacritics" type="checkbox" checked class="rounded border-gray-300 text-primary" />
+              <span>Strip Tashkeel / Diacritics</span>
+            </label>
+            <label class="inline-flex cursor-pointer items-center gap-2">
+              <input id="opt-latin-digits" type="checkbox" checked class="rounded border-gray-300 text-primary" />
+              <span>Unify Digits (0-9)</span>
+            </label>
+            <label class="inline-flex cursor-pointer items-center gap-2">
+              <input id="opt-normalize-alef" type="checkbox" class="rounded border-gray-300 text-primary" />
+              <span>Normalize Alef (أ/إ/آ → ا)</span>
+            </label>
+          </div>
+
+          <div>
+            <label for="norm-input" class="mb-1 block text-xs font-bold text-gray-700 dark:text-gray-300">
+              {t('arabicPersianSeoNormalizer.inputLabel', { fallback: 'Input Arabic / Persian Text or Heading' })}
+            </label>
+            <textarea
+              id="norm-input"
+              rows="6"
+              dir="rtl"
+              class="w-full rounded-xl border border-gray-200 bg-white p-4 text-sm text-gray-900 focus:border-primary focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Output Panels -->
+        <div class="space-y-6">
+          <div class="space-y-3 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-2 dark:border-slate-800">
+              <h2 class="text-sm font-bold text-gray-900 dark:text-white">
+                {t('arabicPersianSeoNormalizer.outputTextLabel', { fallback: 'Normalized SEO Copy' })}
+              </h2>
+              <button type="button" id="copy-norm-text" class="text-xs font-semibold text-primary hover:underline">
+                {t('arabicPersianSeoNormalizer.copyTextBtn', { fallback: 'Copy Normalized Text' })}
+              </button>
+            </div>
+            <div id="norm-output-text" dir="rtl" class="min-h-28 rounded-xl border border-gray-100 bg-gray-50 p-4 text-sm leading-relaxed text-gray-900 dark:border-slate-800 dark:bg-slate-950 dark:text-gray-100"></div>
+          </div>
+
+          <div class="space-y-3 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-2 dark:border-slate-800">
+              <h2 class="text-sm font-bold text-gray-900 dark:text-white">
+                {t('arabicPersianSeoNormalizer.outputSlugLabel', { fallback: 'Clean URL Slug (Native RTL & ASCII)' })}
+              </h2>
+              <button type="button" id="copy-norm-slug" class="text-xs font-semibold text-primary hover:underline">
+                {t('arabicPersianSeoNormalizer.copySlugBtn', { fallback: 'Copy Slug' })}
+              </button>
+            </div>
+            <div class="space-y-2">
+              <div class="rounded-xl bg-gray-900 p-3 font-mono text-xs text-emerald-300" dir="ltr" id="norm-output-slug"></div>
+              <div class="rounded-xl bg-gray-900 p-3 font-mono text-xs text-sky-300" dir="ltr" id="norm-output-latin-slug"></div>
+            </div>
+            <ul id="norm-diff-stats" class="flex flex-wrap gap-2 pt-2 text-xs"></ul>
+          </div>
+
+          <p role="status" aria-live="polite" id="norm-copy-status" class="text-center text-xs font-semibold text-emerald-600 opacity-0 transition-opacity">
+            {t('arabicPersianSeoNormalizer.copied', { fallback: 'Copied to clipboard!' })}
+          </p>
+        </div>
+      </div>
+
+      <!-- Compact Orthography Matrix (GEO Citability) -->
+      <div class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div class="border-b border-gray-100 bg-gray-50/70 px-6 py-3.5 dark:border-slate-800 dark:bg-slate-800/60">
+          <h2 class="text-sm font-bold text-gray-900 dark:text-white">
+            {supportedLang === 'fa'
+              ? 'جدول کدپوینت‌های یونیکد فارسی و عربی در سئو'
+              : supportedLang === 'ar'
+                ? 'جدول رموز يونيكود القياسية للسيو العربي والفارسي'
+                : 'Unicode Codepoint Matrix: Persian vs. Arabic SEO Orthography'}
+          </h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-start text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-gray-200 text-gray-600 dark:border-slate-700 dark:text-gray-300">
+                <th class="px-5 py-2.5 font-bold">Character</th>
+                <th class="px-5 py-2.5 font-bold">Persian (fa)</th>
+                <th class="px-5 py-2.5 font-bold">Arabic (ar)</th>
+                <th class="px-5 py-2.5 font-bold">SEO Impact</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 text-gray-700 dark:divide-slate-800 dark:text-gray-300">
+              <tr>
+                <td class="px-5 py-2.5 font-semibold">Yeh</td>
+                <td class="px-5 py-2.5 font-mono">ی (U+06CC)</td>
+                <td class="px-5 py-2.5 font-mono">ي (U+064A)</td>
+                <td class="px-5 py-2.5">Prevents split internal search &amp; tag URLs</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-2.5 font-semibold">Kaf</td>
+                <td class="px-5 py-2.5 font-mono">ک (U+06A9)</td>
+                <td class="px-5 py-2.5 font-mono">ك (U+0643)</td>
+                <td class="px-5 py-2.5">Unifies exact-match headings &amp; faceted filters</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-2.5 font-semibold">ZWNJ Half-Space</td>
+                <td class="px-5 py-2.5 font-mono">U+200C (می‌شود)</td>
+                <td class="px-5 py-2.5 font-mono">Removed in AR</td>
+                <td class="px-5 py-2.5">Eliminates broken Persian word wraps in SERP titles</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</ToolLayout>
+
+<script is:inline data-astro-rerun>
+  (() => {
+    const rootEl = document.getElementById('normalizer-tool-root');
+    const inputEl = document.getElementById('norm-input');
+    const outTextEl = document.getElementById('norm-output-text');
+    const outSlugEl = document.getElementById('norm-output-slug');
+    const outLatinSlugEl = document.getElementById('norm-output-latin-slug');
+    const diffStatsEl = document.getElementById('norm-diff-stats');
+    const fixBadgeEl = document.getElementById('norm-fix-badge');
+    const copyStatusEl = document.getElementById('norm-copy-status');
+    const optDiacritics = document.getElementById('opt-strip-diacritics');
+    const optDigits = document.getElementById('opt-latin-digits');
+    const optAlef = document.getElementById('opt-normalize-alef');
+
+    let mode = (rootEl && rootEl.dataset.defaultMode) === 'ar' ? 'ar' : 'fa';
+
+    const SAMPLES = {
+      fa: 'طراحي سايت و سئو حرفه‌اي در تهران و دبي — قيمت ٢٠٢٧ (پكيج كامل)',
+      ar: 'تصميم مواقع و سيو احترافى في دبي والرياض — أسعار ٢٠٢٧ (الباقة الكاملة)',
+    };
+
+    const TRANSLIT = {
+      ا: 'a', أ: 'a', إ: 'i', آ: 'a', ب: 'b', پ: 'p', ت: 't', ث: 's', ج: 'j', چ: 'ch',
+      ح: 'h', خ: 'kh', د: 'd', ذ: 'z', ر: 'r', ز: 'z', ژ: 'zh', س: 's', ش: 'sh', ص: 's',
+      ض: 'z', ط: 't', ظ: 'z', ع: 'a', غ: 'gh', ف: 'f', ق: 'q', ک: 'k', ك: 'k', گ: 'g',
+      ل: 'l', م: 'm', ن: 'n', و: 'v', ه: 'h', ة: 'h', ی: 'y', ي: 'y', ى: 'a',
+    };
+
+    function toAsciiDigits(str) {
+      return str
+        .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+        .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+    }
+
+    function run() {
+      const raw = inputEl.value;
+      let text = raw;
+      let yehKafFixes = 0;
+      let diacriticFixes = 0;
+      let digitFixes = 0;
+
+      if (mode === 'fa') {
+        const yMatches = text.match(/[ي]/g);
+        const kMatches = text.match(/[ك]/g);
+        yehKafFixes = (yMatches ? yMatches.length : 0) + (kMatches ? kMatches.length : 0);
+        text = text.replace(/ي/g, 'ی').replace(/ك/g, 'ک');
+        text = text.replace(/\b(می|نمی)\s+/g, '$1\u200c');
+      } else {
+        const yMatches = text.match(/[یى]/g);
+        const kMatches = text.match(/[ک]/g);
+        yehKafFixes = (yMatches ? yMatches.length : 0) + (kMatches ? kMatches.length : 0);
+        text = text.replace(/ی/g, 'ي').replace(/ک/g, 'ك').replace(/\u200c/g, '');
+      }
+
+      if (optDiacritics.checked) {
+        const dMatches = text.match(/[\u064B-\u065F\u0670\u0640]/g);
+        diacriticFixes = dMatches ? dMatches.length : 0;
+        text = text.replace(/[\u064B-\u065F\u0670\u0640]/g, '');
+      }
+
+      if (optAlef.checked) {
+        text = text.replace(/[أإآ]/g, 'ا');
+      }
+
+      if (optDigits.checked) {
+        const nMatches = text.match(/[۰-۹٠-٩]/g);
+        digitFixes = nMatches ? nMatches.length : 0;
+        text = toAsciiDigits(text);
+      }
+
+      text = text.replace(/[—–]/g, '-').replace(/\s{2,}/g, ' ').trim();
+      outTextEl.textContent = text;
+
+      const nativeSlug = text
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}\s-]/gu, '')
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '');
+
+      const latinSlug = Array.from(toAsciiDigits(text).toLowerCase())
+        .map((ch) => (TRANSLIT[ch] !== undefined ? TRANSLIT[ch] : ch))
+        .join('')
+        .replace(/[^a-z0-9\s-]/g, '')
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '');
+
+      outSlugEl.textContent = `Native: /${nativeSlug || 'clean-slug'}/`;
+      outLatinSlugEl.textContent = `ASCII:  /${latinSlug || 'clean-slug'}/`;
+
+      const totalFixes = yehKafFixes + diacriticFixes + digitFixes;
+      fixBadgeEl.textContent = `${totalFixes} fixes`;
+
+      diffStatsEl.innerHTML = '';
+      [
+        `ي/ی & ك/ک: ${yehKafFixes}`,
+        `Diacritics: ${diacriticFixes}`,
+        `Digits: ${digitFixes}`,
+      ].forEach((label) => {
+        const li = document.createElement('li');
+        li.className = 'rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1 font-mono text-gray-700 dark:border-slate-700 dark:bg-slate-800 dark:text-gray-300';
+        li.textContent = label;
+        diffStatsEl.appendChild(li);
+      });
+    }
+
+    function flash() {
+      copyStatusEl.classList.remove('opacity-0');
+      setTimeout(() => copyStatusEl.classList.add('opacity-0'), 2000);
+    }
+
+    document.getElementById('mode-fa-btn').addEventListener('click', () => {
+      mode = 'fa';
+      if (!inputEl.value.trim() || inputEl.value === SAMPLES.ar) inputEl.value = SAMPLES.fa;
+      run();
+    });
+    document.getElementById('mode-ar-btn').addEventListener('click', () => {
+      mode = 'ar';
+      if (!inputEl.value.trim() || inputEl.value === SAMPLES.fa) inputEl.value = SAMPLES.ar;
+      run();
+    });
+    document.getElementById('copy-norm-text').addEventListener('click', () => {
+      navigator.clipboard.writeText(outTextEl.textContent).then(flash);
+    });
+    document.getElementById('copy-norm-slug').addEventListener('click', () => {
+      navigator.clipboard.writeText(outLatinSlugEl.textContent.replace(/^ASCII:\s*/, '')).then(flash);
+    });
+
+    [inputEl, optDiacritics, optDigits, optAlef].forEach((el) => el.addEventListener('input', run));
+    inputEl.value = SAMPLES[mode];
+    run();
+  })();
+</script>

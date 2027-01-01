@@ -1,0 +1,35 @@
+{
+  "title": "ابزار تست ربات‌های هوش مصنوعی و robots.txt | وب اِی‌بی‌سی",
+  "description": "ابزار رایگان بررسی قوانین robots.txt برای ربات‌های GPTBot، OAI-SearchBot، PerplexityBot، Claude-SearchBot و Googlebot با شبیه‌سازی زنده دسترسی خزش.",
+  "heading": "شبیه‌ساز دسترسی ربات‌های هوش مصنوعی در robots.txt",
+  "presetLabel": "قالب آماده",
+  "presetAiReady": "آماده استناد هوش مصنوعی (پیشنهادی)",
+  "presetSearchOnly": "آزاد برای جستجو، مسدود برای آموزش مدل",
+  "presetStrict": "مسدودسازی همه ربات‌های AI",
+  "testPathLabel": "مسیر هدف برای آزمایش",
+  "robotsInputLabel": "متن فایل robots.txt شما",
+  "resultsHeading": "ماتریس زنده وضعیت دسترسی ربات‌ها",
+  "copyBtn": "کپی robots.txt",
+  "copied": "فایل robots.txt کپی شد!",
+  "faq": {
+    "question": "آیا می‌توان اجازه استناد به ChatGPT Search و Perplexity را داد اما خزش آموزشی را بست؟",
+    "answer": "بله؛ کافی است برای ربات‌های جستجو و استناد (OAI-SearchBot، ChatGPT-User، PerplexityBot، Claude-SearchBot و Googlebot) قانون Allow: / و برای ربات‌های آموزش مدل (GPTBot، Google-Extended و CCBot) قانون Disallow: / تعریف کنید."
+  },
+  "guide": {
+    "how": {
+      "title": "نحوه تست دسترسی ربات‌های AI در فایل robots.txt",
+      "paragraphs": [
+        "موتورهای پاسخ هوش مصنوعی بین ربات‌های جستجوی زنده (مانند OAI-SearchBot، PerplexityBot و Claude-SearchBot) و ربات‌های آموزش مدل (مانند GPTBot و Google-Extended) تفاوت قائل می‌شوند. یک قانون اشتباه در User-agent: * می‌تواند سایت شما را بدون هشدار از نتایج AI Overviews و ChatGPT حذف کند.",
+        "متن robots.txt سایت خود را وارد کرده یا یکی از قالب‌های آماده ۲۰۲۷ را بارگذاری کنید و هر مسیر URL را به‌صورت آنی و مطابق استاندارد RFC 9309 روی ۹ ربات کلیدی جستجو و هوش مصنوعی آزمایش نمایید."
+      ]
+    },
+    "useCases": {
+      "title": "کاربردهای این ابزار",
+      "items": [
+        "اطمینان از دسترسی بدون خطای OAI-SearchBot، PerplexityBot و Claude-SearchBot به صفحات خدمات و llms.txt.",
+        "بررسی مسدود بودن مسیرهای /api/ و پارامترهای فیلتر (?tag= و ?q=) بدون مسدود کردن فایل‌های اصلی سایت.",
+        "تفکیک دسترسی استناد در جستجوی هوش مصنوعی از خزش آموزش مدل روی سرورهای کلادفلر و وردپرس."
+      ]
+    }
+  }
+}

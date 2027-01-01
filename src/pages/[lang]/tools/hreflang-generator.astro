@@ -11,7 +11,7 @@ const supportedLang = lang as SupportedLanguage;
 const dictionary = await getDictionary(supportedLang);
 const t = createTranslator(dictionary);
 
-const titleText = t('hreflangGenerator.title', { fallback: 'Hreflang & RTL Multilingual Tag Generator + Validator | WebABC' });
+const titleText = t('hreflangGenerator.title', { fallback: 'Free Hreflang & RTL Tag Generator + Validator | WebABC' });
 const descriptionText = t('hreflangGenerator.description', {
   fallback: 'Free hreflang tag generator and reciprocal validator for English, Arabic, Persian, and GCC multilingual websites. Export HTML link tags and XML sitemap blocks.',
 });
@@ -155,6 +155,52 @@ const sampleOrigin = (Astro.site?.toString() || '').replace(/\/$/, '');
           <p role="status" aria-live="polite" id="hreflang-copy-status" class="text-center text-xs font-semibold text-emerald-600 opacity-0 transition-opacity">
             {t('hreflangGenerator.copied', { fallback: 'Copied to clipboard!' })}
           </p>
+        </div>
+      </div>
+
+      <!-- Compact BCP-47 Reference Table (GEO Citability) -->
+      <div class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div class="border-b border-gray-100 bg-gray-50/70 px-6 py-3.5 dark:border-slate-800 dark:bg-slate-800/60">
+          <h2 class="text-sm font-bold text-gray-900 dark:text-white">
+            {supportedLang === 'fa'
+              ? 'مرجع سریع کدهای استاندارد BCP-47 برای سایت‌های ایران و خلیج فارس'
+              : supportedLang === 'ar'
+                ? 'مرجع سريع لرموز BCP-47 القياسية لمواقع الخليج والشرق الأوسط'
+                : 'Quick Reference: BCP-47 Hreflang Codes for MENA & GCC'}
+          </h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-start text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-gray-200 text-gray-600 dark:border-slate-700 dark:text-gray-300">
+                <th class="px-5 py-2.5 font-bold">Code</th>
+                <th class="px-5 py-2.5 font-bold">{supportedLang === 'fa' ? 'کاربرد و بازار هدف' : supportedLang === 'ar' ? 'السوق المستهدف' : 'Target Audience'}</th>
+                <th class="px-5 py-2.5 font-bold">{supportedLang === 'fa' ? 'شرط استفاده' : supportedLang === 'ar' ? 'متى يُستخدم' : 'When to Use'}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 text-gray-700 dark:divide-slate-800 dark:text-gray-300">
+              <tr>
+                <td class="px-5 py-2.5 font-mono font-bold text-primary">x-default</td>
+                <td class="px-5 py-2.5">{supportedLang === 'fa' ? 'کاربران سایر زبان‌ها' : supportedLang === 'ar' ? 'الزوار غير المطابقين' : 'Fallback / unmatched locales'}</td>
+                <td class="px-5 py-2.5">{supportedLang === 'fa' ? 'الزامی در تمام خوشه‌های بین‌المللی' : supportedLang === 'ar' ? 'إلزامي في كل عنقود دولي' : 'Required in every international cluster'}</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-2.5 font-mono font-bold text-primary">ar</td>
+                <td class="px-5 py-2.5">{supportedLang === 'fa' ? 'کل مخاطبان عرب‌زبان' : supportedLang === 'ar' ? 'جميع الأسواق العربية' : 'Pan-Arab unified Arabic hub'}</td>
+                <td class="px-5 py-2.5">{supportedLang === 'fa' ? 'یک نسخه عربی واحد برای کل خلیج فارس' : supportedLang === 'ar' ? 'صفحة عربية موحدة للخليج' : 'Single Arabic site without country-specific pricing'}</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-2.5 font-mono font-bold text-primary">ar-AE / ar-SA / ar-OM</td>
+                <td class="px-5 py-2.5">{supportedLang === 'fa' ? 'امارات، عربستان، عمان' : supportedLang === 'ar' ? 'الإمارات، السعودية، عُمان' : 'UAE, Saudi Arabia, Oman'}</td>
+                <td class="px-5 py-2.5">{supportedLang === 'fa' ? 'فقط در صورت تفاوت قیمت (AED/SAR/OMR) یا آدرس' : supportedLang === 'ar' ? 'عند اختلاف العملة أو العنوان المحلي' : 'Only when currency (AED/SAR/OMR) or local offers differ'}</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-2.5 font-mono font-bold text-primary">fa / en</td>
+                <td class="px-5 py-2.5">{supportedLang === 'fa' ? 'فارسی و انگلیسی بین‌المللی' : supportedLang === 'ar' ? 'الفارسية والإنجليزية الدولية' : 'Persian & International English'}</td>
+                <td class="px-5 py-2.5">{supportedLang === 'fa' ? 'با تگ متقابل و کانونیکال با اسلش پایانی' : supportedLang === 'ar' ? 'مع تبادل كامل ورابط أساسي موحد' : 'Must match 200 OK canonical URLs reciprocally'}</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>

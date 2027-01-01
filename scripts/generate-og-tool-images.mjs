@@ -182,7 +182,7 @@ function readNamespaces() {
     "utf8",
   );
   const map = new Map();
-  for (const m of src.matchAll(/^\s{2}'?([\w-]+)'?:\s*'([^']+)'/gm)) {
+  for (const m of src.matchAll(/^\s{2}['\"]?([\w-]+)['\"]?:\s*['\"]([^'\"]+)['\"]/gm)) {
     map.set(m[1], m[2]);
   }
   return map;
@@ -201,7 +201,7 @@ function lookup(obj, dotted) {
  */
 function resolveFromPage(pageSrc, varName, namespaces) {
   const re = new RegExp(
-    `const ${varName}\\s*=\\s*t\\(\\s*'([^']+)'[\\s\\S]*?fallback:\\s*'([^']*)'`,
+    `const ${varName}\\s*=\\s*t\\(\\s*['\"]([^'\"]+)['\"][\\s\\S]*?fallback:\\s*['\"]([^'\"]*)['\"]`,
   );
   const m = pageSrc.match(re);
   if (!m) return null;
@@ -230,11 +230,11 @@ function readToolSources() {
 
   const entries = [];
   for (const m of config.matchAll(
-    /^ {2}'([a-z0-9-]+)': \{([\s\S]*?)^ {2}\},?$/gm,
+    /^ {2}['\"]([a-z0-9-]+)['\"]: \{([\s\S]*?)^ {2}\},?$/gm,
   )) {
     const slug = m[1];
     const block = m[2];
-    const cat = block.match(/category:\s*'([^']+)'/);
+    const cat = block.match(/category:\s*['\"]([^'\"]+)['\"]/);
     const pagePath = path.join(pagesDir, `${slug}.astro`);
     if (!fs.existsSync(pagePath)) continue;
     const page = fs.readFileSync(pagePath, "utf8");

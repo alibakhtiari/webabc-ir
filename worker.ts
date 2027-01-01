@@ -888,14 +888,28 @@ export default {
     const isExplicit404 =
       url.pathname.endsWith("/404") || url.pathname.endsWith("/404/");
     const mdPath = markdownPath(url.pathname);
-    const [response, mdHead] = await Promise.all([
+    const bareMdPath = `${url.pathname.replace(/\/$/, "")}.md`;
+    const [response, mdHead, bareMdHead] = await Promise.all([
       env.ASSETS.fetch(request),
       isExplicit404
         ? Promise.resolve(null)
         : env.ASSETS.fetch(
             new Request(new URL(mdPath, url).toString(), { method: "HEAD" }),
           ),
+      isExplicit404 || bareMdPath === mdPath || bareMdPath === ".md"
+        ? Promise.resolve(null)
+        : env.ASSETS.fetch(
+            new Request(new URL(bareMdPath, url).toString(), {
+              method: "HEAD",
+            }),
+          ),
     ]);
+    const resolvedMdPath =
+      mdHead && mdHead.status === 200
+        ? mdPath
+        : bareMdHead && bareMdHead.status === 200
+          ? bareMdPath
+          : null;
     const is404 = isExplicit404 || response.status === 404;
 
     if (is404) {
@@ -985,8 +999,8 @@ export default {
 
     if (headers.get("content-type")?.includes("text/html")) {
       const links = [];
-      if (mdHead && mdHead.status === 200) {
-        links.push(`<${mdPath}>; rel="alternate"; type="text/markdown"`);
+      if (resolvedMdPath) {
+        links.push(`<${resolvedMdPath}>; rel="alternate"; type="text/markdown"`);
       }
       // Machine-readable discovery: advertise the canonical per-locale llms.txt
       // and the structured AI catalog so headless and API clients discover both.

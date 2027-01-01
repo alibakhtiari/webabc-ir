@@ -1,0 +1,35 @@
+{
+  "title": "فاحص زواحف الذكاء الاصطناعي وملف robots.txt | ويب سي",
+  "description": "أداة مجانية لاختبار قواعد robots.txt أمام GPTBot وOAI-SearchBot وPerplexityBot وClaude-SearchBot وGooglebot ومحاكاة سماحية الزحف فورياً.",
+  "heading": "محاكي وصول زواحف الذكاء الاصطناعي لملف robots.txt",
+  "presetLabel": "قالب جاهز",
+  "presetAiReady": "جاهز لاقتباس الذكاء الاصطناعي (موصى به)",
+  "presetSearchOnly": "السماح للبحث ومنع التدريب",
+  "presetStrict": "حظر جميع زواحف AI",
+  "testPathLabel": "المسار المطلوب اختباره",
+  "robotsInputLabel": "محتوى ملف robots.txt الخاص بك",
+  "resultsHeading": "مصفوفة الوصول الحية للزواحف",
+  "copyBtn": "نسخ robots.txt",
+  "copied": "تم نسخ robots.txt إلى الحافظة!",
+  "faq": {
+    "question": "هل يمكن السماح لـ ChatGPT Search وPerplexity بالاقتباس مع حظر زواحف تدريب النماذج؟",
+    "answer": "نعم، عبر منح Allow: / لزواحف البحث والاقتباس (OAI-SearchBot وChatGPT-User وPerplexityBot وClaude-SearchBot وGooglebot) وتطبيق Disallow: / على زواحف التدريب فقط (GPTBot وGoogle-Extended وCCBot)."
+  },
+  "guide": {
+    "how": {
+      "title": "كيفية اختبار صلاحيات زواحف الذكاء الاصطناعي في robots.txt",
+      "paragraphs": [
+        "تفصل محركات الإجابة الحديثة بين زواحف البحث الحي (مثل OAI-SearchBot وPerplexityBot وClaude-SearchBot) وزواحف تدريب النماذج (مثل GPTBot وGoogle-Extended). أي قاعدة خاطئة في User-agent: * قد تحجب صفحاتك بصمت عن AI Overviews وChatGPT Search.",
+        "الصق محتوى robots.txt أو اختر أحد قوالب 2027 الجاهزة، ثم اختبر أي مسار URL وفق معيار RFC 9309 لمقارنة نتيجة السماح أو الحظر عبر 9 زواحف رئيسية للبحث والذكاء الاصطناعي مباشرة داخل المتصفح."
+      ]
+    },
+    "useCases": {
+      "title": "متى تستخدم هذه الأداة",
+      "items": [
+        "التحقق من وصول OAI-SearchBot وPerplexityBot وClaude-SearchBot إلى صفحات الخدمات وملف llms.txt.",
+        "فحص حظر مسارات /api/ ومعلمات التصفية (?tag= و?q=) دون حجب ملفات الموقع الأساسية.",
+        "فصل سياسات اقتباس البحث بالذكاء الاصطناعي عن حظر التدريب على خوادم Cloudflare وووردبريس."
+      ]
+    }
+  }
+}

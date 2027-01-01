@@ -51,7 +51,7 @@
 - [الأسئلة الشائعة](https://webabc.ir/ar/faq/): إجابات على أسئلتك الشائعة حول خدمات ويب إيه بي سي في تصميم المواقع وتحسين محركات البحث والتطوير التقني. كل ما تحتاج معرفته قبل البدء.
 - [سياسة الخصوصية](https://webabc.ir/ar/privacy/): GDPR-compliant privacy and data handling practices.
 - [سياسة الأمان](https://webabc.ir/.well-known/security.txt): Vulnerability reporting policy and security contacts.
-- [كتالوج الذكاء الاصطناعي ومخطط الخدمات](https://webabc.ir/ai-catalog.json): كتالوج JSON منظم وقابل للقراءة آلياً يضم 14 أداة تفاعلية و12 خدمة رقمية للوكلاء الأذكياء.
+- [كتالوج الذكاء الاصطناعي ومخطط الخدمات](https://webabc.ir/ai-catalog.json): كتالوج JSON منظم وقابل للقراءة آلياً يضم 15 أداة تفاعلية و12 خدمة رقمية للوكلاء الأذكياء.
 
 ## الخدمات الأساسية
 
@@ -93,6 +93,8 @@
 - [مولّد ملف llms.txt و robots.txt للذكاء الاصطناعي](https://webabc.ir/ar/tools/llms-txt-generator/): إنشاء ملف llms.txt قياسي وسياسات زواحف الذكاء الاصطناعي لـ ChatGPT وPerplexity وClaude وGoogle AI.
 - [مولّد ومدقق وسوم Hreflang متعددة اللغات](https://webabc.ir/ar/tools/hreflang-generator/): توليد والتحقق من وسوم hreflang المتبادلة في HTML وخريطة XML للمواقع العربية والإنجليزية والخليجية.
 - [حاسبة عائد الاستثمار لسرعة الموقع (LCP)](https://webabc.ir/ar/tools/speed-roi-calculator/): حساب الإيرادات المفقودة بسبب بطء الجوال وفترة استرداد تكلفة تحسين Core Web Vitals.
+- [فاحص زواحف الذكاء الاصطناعي وملف robots.txt](https://webabc.ir/ar/tools/ai-bot-robots-tester/): محاكاة قواعد robots.txt لـ GPTBot وOAI-SearchBot وPerplexityBot وClaude-SearchBot وGooglebot فورياً.
+- [أداة تطبيع النصوص والروابط للسيو العربي والفارسي](https://webabc.ir/ar/tools/arabic-persian-seo-normalizer/): توحيد أحرف ي/ی وك/ک وإزالة التشكيل الزائد وتوليد روابط URL نظيفة للسيو العربي والفارسي.
 
 ## أعمال الحالة ودراسات المشروع
 
@@ -103,6 +105,8 @@
 
 ## الأبحاث والأدلة والمقالات (المدونة)
 
+- [دليل llms.txt v2 وتفاوض محتوى Markdown لزواحف الذكاء الاصطناعي](https://webabc.ir/ar/blog/llms-txt-v2-markdown-negotiation-guide/): تطبيق llms.txt v2 ونسخ .md النظيفة وترويسات HTTP Link وX-Robots-Tag noindex لاقتباس آمن في محركات الذكاء الاصطناعي.
+- [دليل التعافي من تحديثات جوجل الأساسية والسبام نوفمبر وديسمبر 2026](https://webabc.ir/ar/blog/google-december-2026-core-update-recovery/): تشخيص هبوط الزيارات في تحديثات جوجل الأساسية وتحديث السبام أواخر 2026 وفق إطار عملي منظم للتعافي.
 - [مقارنة Astro وNext.js وووردبريس في 2027: الأداء والتكلفة الإجمالية](https://webabc.ir/ar/blog/astro-vs-nextjs-wordpress-performance-2027/): مقارنة هندسية شاملة بين Astro وNext.js وووردبريس في مؤشرات Core Web Vitals وتكلفة الاستضافة والسيو التقني.
 - [دليل السيو العربي وتصميم المواقع ثنائية اللغة لأسواق الخليج (2027)](https://webabc.ir/ar/blog/arabic-seo-gcc-bilingual-guide-2027/): دليل عملي للسيو العربي وتنسيق RTL ووسوم hreflang للمواقع الثنائية اللغة المستهدفة لدبي والرياض ومسقط.
 - [المقالات والأدلة](https://webabc.ir/ar/blog/): مقالات متعمقة في السيو وتطوير الويب الحديث باستخدام Astro واستراتيجيات التسويق الرقمي.

@@ -51,7 +51,7 @@
 - [پرسش‌های متداول](https://webabc.ir/fa/faq/): پاسخ به سوالات رایج درباره خدمات طراحی سایت، سئو و نگهداری وب. تمام آنچه پیش از همکاری با WebABC باید بدانید.
 - [سیاست حفظ حریم خصوصی](https://webabc.ir/fa/privacy/): GDPR-compliant privacy and data handling practices.
 - [سیاست امنیت](https://webabc.ir/.well-known/security.txt): Vulnerability reporting policy and security contacts.
-- [کاتالوگ هوش مصنوعی و مانیفست خدمات](https://webabc.ir/ai-catalog.json): کاتالوگ ماشین‌خوان JSON شامل ۱۴ ابزار تعاملی و ۱۲ خدمت آژانس ویژه عامل‌ها و موتورهای هوش مصنوعی.
+- [کاتالوگ هوش مصنوعی و مانیفست خدمات](https://webabc.ir/ai-catalog.json): کاتالوگ ماشین‌خوان JSON شامل ۱۵ ابزار تعاملی و ۱۲ خدمت آژانس ویژه عامل‌ها و موتورهای هوش مصنوعی.
 
 ## خدمات اصلی
 
@@ -93,6 +93,8 @@
 - [تولیدکننده فایل llms.txt و robots.txt هوش مصنوعی](https://webabc.ir/fa/tools/llms-txt-generator/): ساخت فایل استاندارد llms.txt و قوانین ربات‌های هوش مصنوعی برای ChatGPT، Perplexity، Claude و Google AI.
 - [تولیدکننده و اعتبارسنج تگ Hreflang چندزبانه](https://webabc.ir/fa/tools/hreflang-generator/): ساخت و بررسی دوطرفه تگ‌های hreflang در HTML و XML Sitemap برای سایت‌های فارسی، عربی و انگلیسی.
 - [ماشین‌حساب بازگشت سرمایه سرعت سایت (LCP)](https://webabc.ir/fa/tools/speed-roi-calculator/): محاسبه درآمد ازدست‌رفته به دلیل کندی موبایل و زمان بازگشت سرمایه بهینه‌سازی Core Web Vitals.
+- [ابزار تست ربات‌های هوش مصنوعی و robots.txt](https://webabc.ir/fa/tools/ai-bot-robots-tester/): شبیه‌سازی زنده قوانین robots.txt برای ربات‌های GPTBot، OAI-SearchBot، PerplexityBot، Claude-SearchBot و Googlebot.
+- [ابزار استانداردسازی متن، نیم‌فاصله و اسلاگ سئو](https://webabc.ir/fa/tools/arabic-persian-seo-normalizer/): یکسان‌سازی حروف عربی و فارسی (ي/ی و ك/ک)، اصلاح نیم‌فاصله، حذف اعراب اضافی و ساخت اسلاگ استاندارد سئو.
 
 ## نمونه‌کارها و مطالعات موردی
 
@@ -103,6 +105,8 @@
 
 ## پژوهش‌ها، راهنماها و مقالات (بلاگ)
 
+- [راهنمای llms.txt v2 و مذاکره محتوای Markdown برای ربات‌های AI](https://webabc.ir/fa/blog/llms-txt-v2-markdown-negotiation-guide/): پیاده‌سازی llms.txt v2، آینه‌های .md، هدرهای HTTP Link و قوانین X-Robots-Tag noindex برای استناد ایمن در موتورهای هوش مصنوعی.
+- [راهنمای بازیابی آپدیت‌های هسته و اسپم نوامبر و دسامبر ۲۰۲۶ گوگل](https://webabc.ir/fa/blog/google-december-2026-core-update-recovery/): تشخیص افت ترافیک در آپدیت‌های هسته نوامبر و دسامبر ۲۰۲۶ و آپدیت اسپم گوگل با چارچوب عملی بازیابی سئو.
 - [مقایسه Astro، Next.js و وردپرس در ۲۰۲۷: سرعت Core Web Vitals و هزینه کل](https://webabc.ir/fa/blog/astro-vs-nextjs-wordpress-performance-2027/): مقایسه مهندسی Astro، Next.js و وردپرس از نظر سرعت LCP، پاسخ‌دهی INP، هزینه نگهداری و سئو تکنیکال.
 - [راهنمای جامع سئو سایت عربی و معماری دوزبانه بازارهای خلیج فارس (۲۰۲۷)](https://webabc.ir/fa/blog/arabic-seo-gcc-bilingual-guide-2027/): راهنمای عملی سئو عربی، تایپوگرافی RTL، خوشه‌بندی hreflang و طراحی سایت صادراتی برای دبی، ریاض و مسقط.
 - [مقالات و راهنماها](https://webabc.ir/fa/blog/): مقالات تخصصی درباره سئو، توسعه وب مدرن با Astro و استراتژی‌های بازاریابی دیجیتال.

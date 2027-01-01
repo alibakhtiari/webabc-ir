@@ -1,0 +1,328 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import { getLanguageStaticPaths, type SupportedLanguage } from '@/types/language';
+import { getDictionary } from '@/i18n/get-dictionary';
+import { createTranslator } from '@/i18n/translate';
+
+export const getStaticPaths = getLanguageStaticPaths;
+
+const { lang } = Astro.params;
+const supportedLang = lang as SupportedLanguage;
+const dictionary = await getDictionary(supportedLang);
+const t = createTranslator(dictionary);
+
+const titleText = t('aiBotRobotsTester.title', { fallback: 'AI Bot & robots.txt Policy Tester (2027) | WebABC' });
+const descriptionText = t('aiBotRobotsTester.description', {
+  fallback: 'Free client-side robots.txt tester for GPTBot, OAI-SearchBot, PerplexityBot, Claude-SearchBot, and Googlebot. Simulate crawl rules and export AI-ready policies.',
+});
+
+const guideDict = (dictionary.aiBotRobotsTester as any)?.guide;
+const guide = guideDict
+  ? {
+      how: {
+        title: t('aiBotRobotsTester.guide.how.title', { fallback: 'How It Works' }),
+        paragraphs: Array.isArray(guideDict.how?.paragraphs) ? guideDict.how.paragraphs : [],
+      },
+      useCases: {
+        title: t('aiBotRobotsTester.guide.useCases.title', { fallback: 'When to Use This Tool' }),
+        items: Array.isArray(guideDict.useCases?.items) ? guideDict.useCases.items : [],
+      },
+    }
+  : undefined;
+
+const faqSchema = {
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: t('aiBotRobotsTester.faq.question'),
+      acceptedAnswer: { '@type': 'Answer', text: t('aiBotRobotsTester.faq.answer') },
+    },
+  ],
+};
+---
+
+<ToolLayout
+  title={titleText}
+  description={descriptionText}
+  lang={supportedLang}
+  slug="ai-bot-robots-tester"
+  dictionary={dictionary}
+  faqSchema={faqSchema}
+  guide={guide}
+>
+  <section class="container mx-auto mt-12 mb-20 px-4">
+    <div class="mx-auto max-w-7xl space-y-8" id="robots-tester-root">
+      <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
+        <!-- Input Panel -->
+        <div class="space-y-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3 dark:border-slate-800">
+            <h2 class="text-base font-bold text-gray-900 dark:text-white">
+              {t('aiBotRobotsTester.heading', { fallback: 'AI Bot & robots.txt Policy Simulator' })}
+            </h2>
+            <button type="button" id="robots-copy-btn" class="text-xs font-semibold text-primary hover:underline">
+              {t('aiBotRobotsTester.copyBtn', { fallback: 'Copy robots.txt' })}
+            </button>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-gray-700 dark:text-gray-300">
+              {t('aiBotRobotsTester.presetLabel', { fallback: 'Load Preset' })}
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="preset-ai-ready" class="rounded-lg border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary transition-colors hover:bg-primary/20">
+                {t('aiBotRobotsTester.presetAiReady', { fallback: 'AI Search Ready (Allow Citations)' })}
+              </button>
+              <button type="button" id="preset-search-only" class="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-bold text-gray-700 transition-colors hover:border-primary/40 hover:text-primary dark:border-slate-700 dark:bg-slate-800 dark:text-gray-200">
+                {t('aiBotRobotsTester.presetSearchOnly', { fallback: 'Allow Search, Block Training' })}
+              </button>
+              <button type="button" id="preset-strict" class="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-bold text-gray-700 transition-colors hover:border-primary/40 hover:text-primary dark:border-slate-700 dark:bg-slate-800 dark:text-gray-200">
+                {t('aiBotRobotsTester.presetStrict', { fallback: 'Block All AI Bots' })}
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="robots-test-path" class="mb-1 block text-xs font-bold text-gray-700 dark:text-gray-300">
+              {t('aiBotRobotsTester.testPathLabel', { fallback: 'Target Path to Test' })}
+            </label>
+            <input
+              id="robots-test-path"
+              type="text"
+              dir="ltr"
+              value="/en/services/seo/"
+              class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 font-mono text-xs text-gray-900 focus:border-primary focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+            />
+          </div>
+
+          <div>
+            <label for="robots-txt-input" class="mb-1 block text-xs font-bold text-gray-700 dark:text-gray-300">
+              {t('aiBotRobotsTester.robotsInputLabel', { fallback: 'Your robots.txt Directives' })}
+            </label>
+            <textarea
+              id="robots-txt-input"
+              rows="14"
+              dir="ltr"
+              spellcheck="false"
+              class="w-full rounded-xl border border-gray-200 bg-gray-900 p-4 font-mono text-xs text-emerald-300 focus:border-primary focus:outline-none dark:border-slate-700"
+            ></textarea>
+          </div>
+
+          <p role="status" aria-live="polite" id="robots-copy-status" class="text-center text-xs font-semibold text-emerald-600 opacity-0 transition-opacity">
+            {t('aiBotRobotsTester.copied', { fallback: 'Copied robots.txt to clipboard!' })}
+          </p>
+        </div>
+
+        <!-- Results Matrix -->
+        <div class="space-y-4 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex items-center justify-between border-b border-gray-100 pb-3 dark:border-slate-800">
+            <h2 class="text-base font-bold text-gray-900 dark:text-white">
+              {t('aiBotRobotsTester.resultsHeading', { fallback: 'Live Crawler Access Matrix' })}
+            </h2>
+            <span id="robots-summary-badge" class="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+              9 / 9 ALLOWED
+            </span>
+          </div>
+          <div id="robots-results-list" class="divide-y divide-gray-100 dark:divide-slate-800"></div>
+        </div>
+      </div>
+
+      <!-- Compact AI Crawler Reference Table (GEO Citability) -->
+      <div class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div class="border-b border-gray-100 bg-gray-50/70 px-6 py-3.5 dark:border-slate-800 dark:bg-slate-800/60">
+          <h2 class="text-sm font-bold text-gray-900 dark:text-white">
+            {supportedLang === 'fa'
+              ? 'مرجع تفکیک ربات‌های جستجوی زنده از ربات‌های آموزش مدل (۲۰۲۷)'
+              : supportedLang === 'ar'
+                ? 'مرجع التمييز بين زواحف البحث الحي وزواحف تدريب النماذج (2027)'
+                : '2027 Reference: AI Search Citation Bots vs. Model Training Crawlers'}
+          </h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-start text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-gray-200 text-gray-600 dark:border-slate-700 dark:text-gray-300">
+                <th class="px-5 py-2.5 font-bold">User-Agent</th>
+                <th class="px-5 py-2.5 font-bold">{supportedLang === 'fa' ? 'پلتفرم' : supportedLang === 'ar' ? 'المنصة' : 'Operator'}</th>
+                <th class="px-5 py-2.5 font-bold">{supportedLang === 'fa' ? 'نقش اصلی' : supportedLang === 'ar' ? 'الدور الرئيسي' : 'Primary Role'}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 text-gray-700 dark:divide-slate-800 dark:text-gray-300">
+              <tr>
+                <td class="px-5 py-2.5 font-mono font-bold text-primary">OAI-SearchBot / ChatGPT-User</td>
+                <td class="px-5 py-2.5">OpenAI</td>
+                <td class="px-5 py-2.5">{supportedLang === 'fa' ? 'جستجو و استناد زنده در ChatGPT' : supportedLang === 'ar' ? 'البحث والاقتباس الحي في ChatGPT' : 'Live ChatGPT Search indexing & user citation fetches'}</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-2.5 font-mono font-bold text-primary">PerplexityBot</td>
+                <td class="px-5 py-2.5">Perplexity</td>
+                <td class="px-5 py-2.5">{supportedLang === 'fa' ? 'استناد مستقیم پاسخ‌ها در Perplexity' : supportedLang === 'ar' ? 'اقتباس المصادر المباشر في Perplexity' : 'Direct citation retrieval for Perplexity answers'}</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-2.5 font-mono font-bold text-primary">Claude-SearchBot</td>
+                <td class="px-5 py-2.5">Anthropic</td>
+                <td class="px-5 py-2.5">{supportedLang === 'fa' ? 'بازیابی جستجوی وب برای Claude' : supportedLang === 'ar' ? 'استرجاع نتائج الويب في Claude' : 'Web search retrieval & citations for Claude'}</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-2.5 font-mono font-bold text-amber-600 dark:text-amber-400">GPTBot / Google-Extended / CCBot</td>
+                <td class="px-5 py-2.5">OpenAI / Google / Common Crawl</td>
+                <td class="px-5 py-2.5">{supportedLang === 'fa' ? 'خزش آموزش مدل (قابل تفکیک از جستجو)' : supportedLang === 'ar' ? 'زحف تدريب النماذج (قابل للفصل عن البحث)' : 'Model training corpus opt-in/opt-out controls'}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</ToolLayout>
+
+<script is:inline data-astro-rerun>
+  (() => {
+    const inputEl = document.getElementById('robots-txt-input');
+    const pathEl = document.getElementById('robots-test-path');
+    const resultsEl = document.getElementById('robots-results-list');
+    const badgeEl = document.getElementById('robots-summary-badge');
+    const copyStatusEl = document.getElementById('robots-copy-status');
+
+    const BOTS = [
+      { ua: 'Googlebot', role: 'Google Search & AI Overviews' },
+      { ua: 'OAI-SearchBot', role: 'ChatGPT Search Citations' },
+      { ua: 'ChatGPT-User', role: 'ChatGPT Live Browsing' },
+      { ua: 'PerplexityBot', role: 'Perplexity AI Citations' },
+      { ua: 'Claude-SearchBot', role: 'Claude Web Search' },
+      { ua: 'GPTBot', role: 'OpenAI Model Training' },
+      { ua: 'Google-Extended', role: 'Gemini Training Control' },
+      { ua: 'Applebot-Extended', role: 'Apple Intelligence Training' },
+      { ua: 'CCBot', role: 'Common Crawl Dataset' },
+    ];
+
+    const PRESETS = {
+      aiReady: `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /*?tag=\nDisallow: /*?q=\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\nSitemap: https://webabc.ir/sitemap-index.xml`,
+      searchOnly: `User-agent: *\nAllow: /\nDisallow: /api/\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nSitemap: https://webabc.ir/sitemap-index.xml`,
+      strict: `User-agent: *\nAllow: /\nDisallow: /api/\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: OAI-SearchBot\nDisallow: /\n\nUser-agent: ChatGPT-User\nDisallow: /\n\nUser-agent: PerplexityBot\nDisallow: /\n\nUser-agent: Claude-SearchBot\nDisallow: /\n\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: Applebot-Extended\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /`,
+    };
+
+    function parseRobots(text) {
+      const groups = [];
+      let current = null;
+      text.split(/\r?\n/).forEach((rawLine) => {
+        const line = rawLine.split('#')[0].trim();
+        if (!line) return;
+        const idx = line.indexOf(':');
+        if (idx === -1) return;
+        const key = line.slice(0, idx).trim().toLowerCase();
+        const val = line.slice(idx + 1).trim();
+        if (key === 'user-agent') {
+          if (!current || current.rules.length > 0) {
+            current = { agents: [], rules: [] };
+            groups.push(current);
+          }
+          current.agents.push(val.toLowerCase());
+        } else if ((key === 'allow' || key === 'disallow') && current) {
+          current.rules.push({ type: key, pattern: val });
+        }
+      });
+      return groups;
+    }
+
+    function patternToRegex(pattern) {
+      if (!pattern) return null;
+      const escaped = pattern
+        .replace(/[.+?^${}()|[\]\\]/g, '\\$&')
+        .replace(/\*/g, '.*');
+      const anchored = escaped.endsWith('\\$')
+        ? `^${escaped.slice(0, -2)}$`
+        : `^${escaped}`;
+      return new RegExp(anchored);
+    }
+
+    function evaluateBot(groups, botUa, targetPath) {
+      const uaLower = botUa.toLowerCase();
+      let matchedGroups = groups.filter((g) => g.agents.includes(uaLower));
+      if (matchedGroups.length === 0) {
+        matchedGroups = groups.filter((g) => g.agents.includes('*'));
+      }
+      let bestRule = null;
+      matchedGroups.forEach((g) => {
+        g.rules.forEach((rule) => {
+          if (!rule.pattern) return;
+          const re = patternToRegex(rule.pattern);
+          if (re && re.test(targetPath)) {
+            if (
+              !bestRule ||
+              rule.pattern.length > bestRule.pattern.length ||
+              (rule.pattern.length === bestRule.pattern.length && rule.type === 'allow')
+            ) {
+              bestRule = rule;
+            }
+          }
+        });
+      });
+      if (!bestRule) return { allowed: true, reason: 'Default allow (no matching Disallow)' };
+      return {
+        allowed: bestRule.type === 'allow',
+        reason: `${bestRule.type === 'allow' ? 'Allow' : 'Disallow'}: ${bestRule.pattern}`,
+      };
+    }
+
+    function render() {
+      const groups = parseRobots(inputEl.value);
+      const rawPath = pathEl.value.trim() || '/';
+      const testPath = rawPath.startsWith('/') ? rawPath : `/${rawPath}`;
+      resultsEl.innerHTML = '';
+      let allowedCount = 0;
+
+      BOTS.forEach((bot) => {
+        const verdict = evaluateBot(groups, bot.ua, testPath);
+        if (verdict.allowed) allowedCount += 1;
+
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-3 py-3';
+
+        const left = document.createElement('div');
+        const nameEl = document.createElement('div');
+        nameEl.className = 'font-mono text-xs font-bold text-gray-900 dark:text-white';
+        nameEl.textContent = bot.ua;
+        const metaEl = document.createElement('div');
+        metaEl.className = 'text-xs text-gray-500 dark:text-gray-400';
+        metaEl.textContent = `${bot.role} · ${verdict.reason}`;
+        left.append(nameEl, metaEl);
+
+        const pill = document.createElement('span');
+        pill.className = verdict.allowed
+          ? 'shrink-0 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-400'
+          : 'shrink-0 rounded-full bg-rose-500/10 px-2.5 py-1 text-xs font-bold text-rose-700 dark:text-rose-400';
+        pill.textContent = verdict.allowed ? 'ALLOW' : 'BLOCK';
+
+        row.append(left, pill);
+        resultsEl.appendChild(row);
+      });
+
+      badgeEl.textContent = `${allowedCount} / ${BOTS.length} ALLOWED`;
+    }
+
+    document.getElementById('preset-ai-ready').addEventListener('click', () => {
+      inputEl.value = PRESETS.aiReady;
+      render();
+    });
+    document.getElementById('preset-search-only').addEventListener('click', () => {
+      inputEl.value = PRESETS.searchOnly;
+      render();
+    });
+    document.getElementById('preset-strict').addEventListener('click', () => {
+      inputEl.value = PRESETS.strict;
+      render();
+    });
+    document.getElementById('robots-copy-btn').addEventListener('click', () => {
+      navigator.clipboard.writeText(inputEl.value).then(() => {
+        copyStatusEl.classList.remove('opacity-0');
+        setTimeout(() => copyStatusEl.classList.add('opacity-0'), 2000);
+      });
+    });
+
+    inputEl.addEventListener('input', render);
+    pathEl.addEventListener('input', render);
+
+    inputEl.value = PRESETS.aiReady;
+    render();
+  })();
+</script>

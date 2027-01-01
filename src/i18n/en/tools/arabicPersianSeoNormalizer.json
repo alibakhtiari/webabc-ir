@@ -1,0 +1,35 @@
+{
+  "title": "Arabic & Persian SEO Text & Slug Normalizer | WebABC",
+  "description": "Free Arabic and Persian SEO orthography normalizer: unify ي/ی and ك/ک, strip diacritics, fix ZWNJ spacing, convert digits, and generate clean RTL or Latin URL slugs.",
+  "heading": "Arabic & Persian SEO Orthography & Slug Normalizer",
+  "modeLabel": "Target Locale Standard",
+  "modePersian": "Persian Standard (ی / ک + ZWNJ)",
+  "modeArabic": "Arabic Standard (ي / ك + Clean Hamza)",
+  "inputLabel": "Input Arabic / Persian Text or Heading",
+  "outputTextLabel": "Normalized SEO Copy",
+  "outputSlugLabel": "Clean URL Slug (Native RTL & ASCII)",
+  "copyTextBtn": "Copy Normalized Text",
+  "copySlugBtn": "Copy Slug",
+  "copied": "Copied to clipboard!",
+  "faq": {
+    "question": "Why does unifying ي/ی and ك/ک matter for Arabic and Persian SEO?",
+    "answer": "Mixed Arabic and Persian character codepoints (U+064A vs U+06CC for yeh, and U+0643 vs U+06A9 for kaf) split internal search matching, break exact-phrase keyword checks, and create duplicate faceted URLs. Normalizing orthography before publishing keeps headings, metadata, and URL slugs consistent across MENA search indexes."
+  },
+  "guide": {
+    "how": {
+      "title": "How to Normalize Arabic & Persian Copy for Search & AI",
+      "paragraphs": [
+        "Content teams targeting Iran, UAE, Saudi Arabia, and Oman frequently copy text between Windows, macOS, and CMS editors that mix Arabic yeh (ي) and kaf (ك) with Persian yeh (ی) and kaf (ک), stray tashkeel diacritics, and inconsistent zero-width non-joiner (ZWNJ) characters. While Google normalizes many glyphs, inconsistent codepoints still break internal site search, URL slug deduplication, and exact keyword audits.",
+        "Paste any Arabic or Persian title, product name, or paragraph, choose Persian or Arabic mode, and instantly normalize character variants, unify Western/Persian/Arabic digits, strip decorative diacritics, and generate clean native RTL or ASCII URL slugs 100% client-side."
+      ]
+    },
+    "useCases": {
+      "title": "When to Use This Tool",
+      "items": [
+        "Cleaning bilingual GCC and Iranian e-commerce product titles before importing to WooCommerce, Shopify, or Astro.",
+        "Generating collision-free URL slugs and normalizing Persian ZWNJ half-spaces for cleaner SERP snippets.",
+        "Auditing character-level diffs (ي/ی, ك/ک, أ/إ/ا, ة/ه) across Arabic and Persian SEO landing pages."
+      ]
+    }
+  }
+}

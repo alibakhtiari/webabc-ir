@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="title desc">
+  <title id="title">Late-2026 Google Core and Spam Update Triage Decision Flow</title>
+  <desc id="desc">Visual timeline and triage framework separating the November 2026 Core Update, December 2026 Spam Update, and December 2026 Core Update in Google Search Console.</desc>
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arr-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+  <rect width="960" height="400" rx="18" fill="url(#bg2)" stroke="#334155" stroke-width="1.5"/>
+  <text x="40" y="46" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700">Late-2026 Google Update Isolation &amp; Recovery Framework</text>
+  <text x="40" y="70" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Separate 7-day GSC cohorts by rollout window before editing templates or consolidating URLs</text>
+
+  <!-- Step 1: 3 Timeline Cards -->
+  <rect x="40" y="98" width="275" height="96" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="58" y="126" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="13" font-weight="700">1. Nov 2026 Core Update</text>
+  <text x="58" y="148" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12">Nov 10 - Nov 24 (14 days)</text>
+  <text x="58" y="172" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Compare Nov 3-9 vs Dec 1-7</text>
+
+  <rect x="342" y="98" width="275" height="96" rx="12" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="360" y="126" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="13" font-weight="700">2. Dec 2026 Spam Update</text>
+  <text x="360" y="148" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12">Dec 8 - Dec 9 (28 hours)</text>
+  <text x="360" y="172" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Compare Dec 1-7 vs Dec 10-13</text>
+
+  <rect x="645" y="98" width="275" height="96" rx="12" fill="#0f172a" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="663" y="126" fill="#818cf8" font-family="system-ui, sans-serif" font-size="13" font-weight="700">3. Dec 2026 Core Update</text>
+  <text x="663" y="148" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12">Complex Queries &amp; Personalization</text>
+  <text x="663" y="172" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Audit 6+ word decision queries</text>
+
+  <!-- Step 2: Two Action Tracks -->
+  <rect x="40" y="238" width="420" height="128" rx="12" fill="#064e3b" fill-opacity="0.35" stroke="#34d399" stroke-width="1.5"/>
+  <text x="60" y="268" fill="#34d399" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Track A: Core Relevance Recovery</text>
+  <text x="60" y="294" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">• Upgrade commercial landing pages with first-party proof</text>
+  <text x="60" y="316" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">• Add 40-60w direct answers &amp; decision comparison tables</text>
+  <text x="60" y="338" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">• Merge cannibalizing blogs via single-hop 301 redirects</text>
+
+  <rect x="500" y="238" width="420" height="128" rx="12" fill="#78350f" fill-opacity="0.35" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="520" y="268" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Track B: Spam &amp; Index Hygiene Recovery</text>
+  <text x="520" y="294" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">• Prune scaled doorway/thin pages with 410 Gone or noindex</text>
+  <text x="520" y="316" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">• Block filter query params (?tag=, ?q=) in robots.txt</text>
+  <text x="520" y="338" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">• Reconcile JSON-LD schema with visible author &amp; pricing</text>
+
+  <path d="M 178 194 L 178 234" stroke="#34d399" stroke-width="2" fill="none" marker-end="url(#arr-em)"/>
+  <path d="M 782 194 L 400 234" stroke="#34d399" stroke-width="2" fill="none" marker-end="url(#arr-em)"/>
+  <path d="M 480 194 L 680 234" stroke="#fbbf24" stroke-width="2" fill="none" marker-end="url(#arr-am)"/>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+  <title id="title">llms.txt v2 and HTTP Markdown Content Negotiation Architecture</title>
+  <desc id="desc">Flow diagram showing human browsers requesting text/html and AI crawlers requesting text/markdown routed through a Cloudflare Edge Worker with Vary: Accept, X-Robots-Tag: noindex, and canonical Link headers.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf"/>
+    </marker>
+    <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="420" rx="18" fill="url(#bg)" stroke="#334155" stroke-width="1.5"/>
+  <text x="40" y="46" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700">llms.txt v2 &amp; Edge Markdown Content Negotiation Flow</text>
+  <text x="40" y="70" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Single canonical URL serves clean HTML to browsers and token-efficient Markdown to AI agents with zero duplicate indexing</text>
+
+  <!-- Left: Clients -->
+  <rect x="40" y="108" width="220" height="106" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="58" y="138" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Human Browser / Googlebot</text>
+  <text x="58" y="162" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="12">GET /en/services/seo/</text>
+  <text x="58" y="182" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Accept: text/html</text>
+  <text x="58" y="200" fill="#64748b" font-family="system-ui, sans-serif" font-size="11">Classic SERP Indexing</text>
+
+  <rect x="40" y="246" width="220" height="122" rx="12" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.5"/>
+  <text x="58" y="276" fill="#2dd4bf" font-family="system-ui, sans-serif" font-size="14" font-weight="700">AI Crawler / Agent Client</text>
+  <text x="58" y="300" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="12">GET /llms.txt -&gt; /en/...</text>
+  <text x="58" y="320" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Accept: text/markdown</text>
+  <text x="58" y="344" fill="#64748b" font-family="system-ui, sans-serif" font-size="11">OAI-SearchBot, PerplexityBot,</text>
+  <text x="58" y="359" fill="#64748b" font-family="system-ui, sans-serif" font-size="11">Claude-SearchBot, ChatGPT-User</text>
+
+  <!-- Center: Edge Worker -->
+  <rect x="330" y="146" width="260" height="184" rx="14" fill="#172554" stroke="#60a5fa" stroke-width="2"/>
+  <text x="352" y="180" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Cloudflare Edge Worker</text>
+  <text x="352" y="204" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="12">RFC 9110 Accept Negotiation</text>
+  <rect x="350" y="220" width="220" height="32" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="362" y="240" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11">Vary: Accept</text>
+  <rect x="350" y="260" width="220" height="32" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="362" y="280" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11">Content-Signal: ai-input=yes</text>
+  <text x="352" y="314" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Zero origin latency · Sub-50ms edge</text>
+
+  <!-- Right: Outputs -->
+  <rect x="660" y="108" width="260" height="114" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="678" y="138" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Canonical HTML (200 OK)</text>
+  <text x="678" y="162" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">Content-Type: text/html</text>
+  <text x="678" y="182" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Link: &lt;...index.md&gt;;</text>
+  <text x="678" y="198" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">  rel="alternate"; type="text/markdown"</text>
+
+  <rect x="660" y="246" width="260" height="122" rx="12" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.5"/>
+  <text x="678" y="276" fill="#2dd4bf" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Clean .md Mirror (200 OK)</text>
+  <text x="678" y="300" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">Content-Type: text/markdown</text>
+  <text x="678" y="320" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="11">X-Robots-Tag: noindex, follow</text>
+  <text x="678" y="340" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Link: &lt;canonical-html&gt;;</text>
+  <text x="678" y="356" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">  rel="canonical"</text>
+
+  <!-- Connectors -->
+  <path d="M 260 162 L 326 200" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arrow-sky)"/>
+  <path d="M 260 306 L 326 276" stroke="#2dd4bf" stroke-width="2" fill="none" marker-end="url(#arrow-teal)"/>
+  <path d="M 590 200 L 656 162" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arrow-sky)"/>
+  <path d="M 590 276 L 656 306" stroke="#2dd4bf" stroke-width="2" fill="none" marker-end="url(#arrow-teal)"/>
+</svg>

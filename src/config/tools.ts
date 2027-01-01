@@ -11,6 +11,28 @@ export interface ToolConfig {
 }
 
 export const toolConfigMap: Record<string, ToolConfig> = {
+  "ai-bot-robots-tester": {
+    category: "DeveloperApplication",
+    description:
+      "Simulate RFC 9309 robots.txt allow and disallow rules across Googlebot, OAI-SearchBot, GPTBot, PerplexityBot, and Claude-SearchBot.",
+    related: [
+      { key: "llmsTxtGenerator", route: "llms-txt-generator" },
+      { key: "schemaGenerator", route: "schema-generator" },
+      { key: "hreflangGenerator", route: "hreflang-generator" },
+    ],
+    serviceSlug: "seo",
+  },
+  "arabic-persian-seo-normalizer": {
+    category: "BusinessApplication",
+    description:
+      "Normalize Arabic and Persian SEO orthography (ي/ی, ك/ک, ZWNJ, diacritics, digits) and generate clean native RTL or ASCII URL slugs.",
+    related: [
+      { key: "hreflangGenerator", route: "hreflang-generator" },
+      { key: "metaGenerator", route: "meta-generator" },
+      { key: "readabilityChecker", route: "readability-checker" },
+    ],
+    serviceSlug: "seo",
+  },
   "cost-calculator": {
     category: "BusinessApplication",
     related: [

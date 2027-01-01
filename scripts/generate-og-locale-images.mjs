@@ -325,7 +325,7 @@ function readNamespaces() {
     "utf8",
   );
   const map = new Map();
-  for (const m of src.matchAll(/^\s{2}'?([\w-]+)'?:\s*'([^']+)'/gm)) {
+  for (const m of src.matchAll(/^\s{2}['\"]?([\w-]+)['\"]?:\s*['\"]([^'\"]+)['\"]/gm)) {
     map.set(m[1], m[2]);
   }
   return map;
@@ -340,7 +340,7 @@ function lookup(obj, dotted) {
 /** Same t(key, {fallback}) the .astro page calls, resolved in `lang`. */
 function resolveFromPage(pageSrc, varName, lang, namespaces) {
   const re = new RegExp(
-    `const ${varName}\\s*=\\s*t\\(\\s*'([^']+)'[\\s\\S]*?fallback:\\s*'([^']*)'`,
+    `const ${varName}\\s*=\\s*t\\(\\s*['\"]([^'\"]+)['\"][\\s\\S]*?fallback:\\s*['\"]([^'\"]*)['\"]`,
   );
   const m = pageSrc.match(re);
   if (!m) return null;
@@ -382,11 +382,11 @@ function readServiceSlugs() {
   );
   const info = {};
   for (const m of src.matchAll(
-    /^ {2}'?([a-z-]+)'?: \{\n([\s\S]*?)^ {2}\},?$/gm,
+    /^ {2}['\"]?([a-z-]+)['\"]?: \{\n([\s\S]*?)^ {2}\},?$/gm,
   )) {
     const slug = m[1];
-    const titleKey = (m[2].match(/titleKey:\s*'([^']+)'/) || [])[1];
-    const subtitleKey = (m[2].match(/subtitleKey:\s*'([^']+)'/) || [])[1];
+    const titleKey = (m[2].match(/titleKey:\s*['\"]([^'\"]+)['\"]/) || [])[1];
+    const subtitleKey = (m[2].match(/subtitleKey:\s*['\"]([^'\"]+)['\"]/) || [])[1];
     if (titleKey && subtitleKey) info[slug] = { titleKey, subtitleKey };
   }
   return info;
@@ -427,11 +427,11 @@ function collectCards(lang) {
     "utf8",
   );
   for (const m of toolConfig.matchAll(
-    /^ {2}'([a-z0-9-]+)': \{([\s\S]*?)^ {2}\},?$/gm,
+    /^ {2}['\"]([a-z0-9-]+)['\"]: \{([\s\S]*?)^ {2}\},?$/gm,
   )) {
     const slug = m[1];
     const cat =
-      (m[2].match(/category:\s*'([^']+)'/) || [])[1] || "UtilityApplication";
+      (m[2].match(/category:\s*['\"]([^'\"]+)['\"]/) || [])[1] || "UtilityApplication";
     const pagePath = path.join(ROOT, "src/pages/[lang]/tools", `${slug}.astro`);
     if (!fs.existsSync(pagePath)) continue;
     const page = fs.readFileSync(pagePath, "utf8");

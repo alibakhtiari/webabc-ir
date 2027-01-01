@@ -60,6 +60,8 @@ const namespaces = {
   llmsTxtGenerator: "tools/llmsTxtGenerator",
   hreflangGenerator: "tools/hreflangGenerator",
   speedRoiCalculator: "tools/speedRoiCalculator",
+  aiBotRobotsTester: "tools/aiBotRobotsTester",
+  arabicPersianSeoNormalizer: "tools/arabicPersianSeoNormalizer",
 
   cookieNotice: "cookie",
   privacyPolicy: "privacy",

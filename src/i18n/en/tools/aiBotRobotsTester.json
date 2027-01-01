@@ -1,0 +1,35 @@
+{
+  "title": "AI Bot & robots.txt Policy Tester (2027) | WebABC",
+  "description": "Free client-side robots.txt tester for GPTBot, OAI-SearchBot, PerplexityBot, Claude-SearchBot, and Googlebot. Simulate crawl rules and export AI-ready policies.",
+  "heading": "AI Bot & robots.txt Policy Simulator",
+  "presetLabel": "Load Preset",
+  "presetAiReady": "AI Search Ready (Allow Citations)",
+  "presetSearchOnly": "Allow Search, Block Training",
+  "presetStrict": "Block All AI Bots",
+  "testPathLabel": "Target Path to Test",
+  "robotsInputLabel": "Your robots.txt Directives",
+  "resultsHeading": "Live Crawler Access Matrix",
+  "copyBtn": "Copy robots.txt",
+  "copied": "Copied robots.txt to clipboard!",
+  "faq": {
+    "question": "Can I allow ChatGPT Search and Perplexity citations while blocking AI model training crawlers?",
+    "answer": "Yes. Separate search/citation user-agents (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Googlebot) with Allow: / from training-only crawlers (GPTBot, Google-Extended, CCBot) with Disallow: /. Remember that robots.txt controls crawling, whereas X-Robots-Tag controls indexing."
+  },
+  "guide": {
+    "how": {
+      "title": "How to Test AI Crawler Access in robots.txt",
+      "paragraphs": [
+        "Modern AI answer engines separate real-time search retrieval bots (such as OAI-SearchBot, ChatGPT-User, PerplexityBot, and Claude-SearchBot) from foundation-model training crawlers (such as GPTBot, Google-Extended, and CCBot). Blocking User-agent: * or misordering wildcard Disallow rules can silently strip your brand from Google AI Overviews, ChatGPT Search, and Perplexity citations.",
+        "Paste your existing robots.txt directives or load one of the 2027 presets, enter any target path (such as /en/services/seo/ or /api/contact), and inspect the exact longest-match RFC 9309 allow/disallow verdict for 9 major search and AI crawlers instantly inside your browser with zero server uploads."
+      ]
+    },
+    "useCases": {
+      "title": "When to Use This Tool",
+      "items": [
+        "Auditing whether OAI-SearchBot, PerplexityBot, and Claude-SearchBot can crawl money pages and llms.txt.",
+        "Verifying that /api/ endpoints and parameterized filter URLs (?tag=, ?q=) stay blocked without blocking CSS or JS.",
+        "Separating AI search citation access from training-data opt-outs across Cloudflare, Nginx, or WordPress sites."
+      ]
+    }
+  }
+}

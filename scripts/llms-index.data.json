@@ -54,7 +54,7 @@
       {
         "t": "AI Catalog & Service Manifest",
         "u": "/ai-catalog.json",
-        "d": "Machine-readable JSON catalog of 14 interactive utilities and 12 digital agency services."
+        "d": "Machine-readable JSON catalog of 15 interactive utilities and 12 digital agency services."
       }
     ],
     "fa": [
@@ -111,7 +111,7 @@
       {
         "t": "کاتالوگ هوش مصنوعی و مانیفست خدمات",
         "u": "/ai-catalog.json",
-        "d": "کاتالوگ ماشین‌خوان JSON شامل ۱۴ ابزار تعاملی و ۱۲ خدمت آژانس ویژه عامل‌ها و موتورهای هوش مصنوعی."
+        "d": "کاتالوگ ماشین‌خوان JSON شامل ۱۵ ابزار تعاملی و ۱۲ خدمت آژانس ویژه عامل‌ها و موتورهای هوش مصنوعی."
       }
     ],
     "ar": [
@@ -168,7 +168,7 @@
       {
         "t": "كتالوج الذكاء الاصطناعي ومخطط الخدمات",
         "u": "/ai-catalog.json",
-        "d": "كتالوج JSON منظم وقابل للقراءة آلياً يضم 14 أداة تفاعلية و12 خدمة رقمية للوكلاء الأذكياء."
+        "d": "كتالوج JSON منظم وقابل للقراءة آلياً يضم 15 أداة تفاعلية و12 خدمة رقمية للوكلاء الأذكياء."
       }
     ]
   },
@@ -529,6 +529,16 @@
         "t": "Web Speed & Core Web Vitals ROI Calculator",
         "u": "/en/tools/speed-roi-calculator/",
         "d": "Estimate monthly revenue lost to slow mobile LCP and calculate Core Web Vitals optimization payback."
+      },
+      {
+        "t": "AI Bot & robots.txt Policy Tester (2027)",
+        "u": "/en/tools/ai-bot-robots-tester/",
+        "d": "Simulate RFC 9309 robots.txt allow and disallow rules across Googlebot, OAI-SearchBot, GPTBot, PerplexityBot, and Claude-SearchBot."
+      },
+      {
+        "t": "Arabic & Persian SEO Text & Slug Normalizer",
+        "u": "/en/tools/arabic-persian-seo-normalizer/",
+        "d": "Normalize Arabic and Persian SEO orthography (ي/ی, ك/ک, ZWNJ, diacritics, digits) and generate clean native RTL or ASCII URL slugs."
       }
     ],
     "fa": [
@@ -601,6 +611,16 @@
         "t": "ماشین‌حساب بازگشت سرمایه سرعت سایت (LCP)",
         "u": "/fa/tools/speed-roi-calculator/",
         "d": "محاسبه درآمد ازدست‌رفته به دلیل کندی موبایل و زمان بازگشت سرمایه بهینه‌سازی Core Web Vitals."
+      },
+      {
+        "t": "ابزار تست ربات‌های هوش مصنوعی و robots.txt",
+        "u": "/fa/tools/ai-bot-robots-tester/",
+        "d": "شبیه‌سازی زنده قوانین robots.txt برای ربات‌های GPTBot، OAI-SearchBot، PerplexityBot، Claude-SearchBot و Googlebot."
+      },
+      {
+        "t": "ابزار استانداردسازی متن، نیم‌فاصله و اسلاگ سئو",
+        "u": "/fa/tools/arabic-persian-seo-normalizer/",
+        "d": "یکسان‌سازی حروف عربی و فارسی (ي/ی و ك/ک)، اصلاح نیم‌فاصله، حذف اعراب اضافی و ساخت اسلاگ استاندارد سئو."
       }
     ],
     "ar": [
@@ -673,6 +693,16 @@
         "t": "حاسبة عائد الاستثمار لسرعة الموقع (LCP)",
         "u": "/ar/tools/speed-roi-calculator/",
         "d": "حساب الإيرادات المفقودة بسبب بطء الجوال وفترة استرداد تكلفة تحسين Core Web Vitals."
+      },
+      {
+        "t": "فاحص زواحف الذكاء الاصطناعي وملف robots.txt",
+        "u": "/ar/tools/ai-bot-robots-tester/",
+        "d": "محاكاة قواعد robots.txt لـ GPTBot وOAI-SearchBot وPerplexityBot وClaude-SearchBot وGooglebot فورياً."
+      },
+      {
+        "t": "أداة تطبيع النصوص والروابط للسيو العربي والفارسي",
+        "u": "/ar/tools/arabic-persian-seo-normalizer/",
+        "d": "توحيد أحرف ي/ی وك/ک وإزالة التشكيل الزائد وتوليد روابط URL نظيفة للسيو العربي والفارسي."
       }
     ]
   },
@@ -746,6 +776,16 @@
   },
   "blog": {
     "en": [
+      {
+        "t": "llms.txt v2 & Markdown Content Negotiation Guide",
+        "u": "/en/blog/llms-txt-v2-markdown-negotiation-guide/",
+        "d": "Implement llms.txt v2, clean .md mirrors, HTTP Link headers, and X-Robots-Tag noindex rules so AI crawlers cite your site safely."
+      },
+      {
+        "t": "Google Nov & Dec 2026 Core Update Recovery Playbook",
+        "u": "/en/blog/google-december-2026-core-update-recovery/",
+        "d": "Diagnose traffic drops from Google November 2026 Core, December 2026 Spam, and December 2026 Core updates with a clean recovery framework."
+      },
       {
         "t": "Astro vs Next.js vs WordPress in 2027: Core Web Vitals & Total Cost Benchmark",
         "u": "/en/blog/astro-vs-nextjs-wordpress-performance-2027/",
@@ -949,6 +989,16 @@
     ],
     "fa": [
       {
+        "t": "راهنمای llms.txt v2 و مذاکره محتوای Markdown برای ربات‌های AI",
+        "u": "/fa/blog/llms-txt-v2-markdown-negotiation-guide/",
+        "d": "پیاده‌سازی llms.txt v2، آینه‌های .md، هدرهای HTTP Link و قوانین X-Robots-Tag noindex برای استناد ایمن در موتورهای هوش مصنوعی."
+      },
+      {
+        "t": "راهنمای بازیابی آپدیت‌های هسته و اسپم نوامبر و دسامبر ۲۰۲۶ گوگل",
+        "u": "/fa/blog/google-december-2026-core-update-recovery/",
+        "d": "تشخیص افت ترافیک در آپدیت‌های هسته نوامبر و دسامبر ۲۰۲۶ و آپدیت اسپم گوگل با چارچوب عملی بازیابی سئو."
+      },
+      {
         "t": "مقایسه Astro، Next.js و وردپرس در ۲۰۲۷: سرعت Core Web Vitals و هزینه کل",
         "u": "/fa/blog/astro-vs-nextjs-wordpress-performance-2027/",
         "d": "مقایسه مهندسی Astro، Next.js و وردپرس از نظر سرعت LCP، پاسخ‌دهی INP، هزینه نگهداری و سئو تکنیکال."
@@ -1150,6 +1200,16 @@
       }
     ],
     "ar": [
+      {
+        "t": "دليل llms.txt v2 وتفاوض محتوى Markdown لزواحف الذكاء الاصطناعي",
+        "u": "/ar/blog/llms-txt-v2-markdown-negotiation-guide/",
+        "d": "تطبيق llms.txt v2 ونسخ .md النظيفة وترويسات HTTP Link وX-Robots-Tag noindex لاقتباس آمن في محركات الذكاء الاصطناعي."
+      },
+      {
+        "t": "دليل التعافي من تحديثات جوجل الأساسية والسبام نوفمبر وديسمبر 2026",
+        "u": "/ar/blog/google-december-2026-core-update-recovery/",
+        "d": "تشخيص هبوط الزيارات في تحديثات جوجل الأساسية وتحديث السبام أواخر 2026 وفق إطار عملي منظم للتعافي."
+      },
       {
         "t": "مقارنة Astro وNext.js وووردبريس في 2027: الأداء والتكلفة الإجمالية",
         "u": "/ar/blog/astro-vs-nextjs-wordpress-performance-2027/",
