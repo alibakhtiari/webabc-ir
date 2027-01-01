@@ -6,6 +6,7 @@ import { bindings, defineConfig } from "cf/config";
  */
 
 export default defineConfig({
+  accountId: "ac07c7450925ccb475ebfc9ab75103e1",
   worker: {
     name: "webabc-ir",
     compatibilityDate: "2026-12-22",
